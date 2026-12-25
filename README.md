@@ -1,75 +1,108 @@
 <div align="center">
-  <img src="./assets/Mercury.png" width="104" height="104" alt="MercuryUI logo" />
+  <img src="./assets/Mercury.png" width="88" height="88" alt="MercuryUI logo" />
   <h1>MercuryUI</h1>
   <p><strong>Hold the interface.</strong></p>
-  <p>Tactile React components with soft surfaces, spring motion, and controls that respond to touch.</p>
+  <p>React 19 components built on Base UI with flat matte surfaces, analytical springs, and touch-first controls.</p>
   <p>
-    <a href="#quick-start">Quick start</a> ·
-    <a href="#documentation">Documentation</a> ·
+    <a href="#preview">Preview</a> ·
+    <a href="#whats-inside">What’s inside</a> ·
+    <a href="#install">Install</a> ·
     <a href="#examples">Examples</a> ·
+    <a href="#documentation">Documentation</a> ·
     <a href="#development">Development</a> ·
-    <a href="#license">License</a>
+    <a href="https://www.npmjs.com/package/@mercuryui/ui">npm</a>
   </p>
 </div>
 
-MercuryUI is built for mobile-first interfaces. A popover grows from the button that opened it. A dialog becomes a bottom sheet on a phone. An indicator glides between tabs and stays connected to the navigation. Motion helps explain where things came from and what changed.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/screenshots/hero-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/screenshots/hero-light.png" />
+    <img src="./assets/screenshots/hero-light.png" alt="MercuryUI playground hero showing interactive material sculpture and navigation bar" width="100%" />
+  </picture>
+</p>
 
-The playground brings these ideas together in a world clock you can scrub through daylight, a swipeable card stack, and a focus timer. The component catalog lets you try individual controls and copy their JSX.
+MercuryUI is a mobile-first React component library. A popover opens from the button that triggered it. A dialog becomes a bottom sheet on a phone. Tab indicators run on analytical springs that redirect mid-flight when you tap fast.
 
-| Explore | What you’ll find |
-| --- | --- |
-| **Foundations** | Buttons, form controls, semantic tokens, and light and dark themes |
-| **Navigation and overlays** | Tabs, menus, popovers, dialogs, and mobile sheets built on Base UI |
-| **Data and media** | Interactive charts, carousels, swipe decks, and a lightbox |
-| **Experimental** | Rotary dials, stretching buttons, and other explorations in tactile interaction |
+Surfaces use ten flat matte materials (Ink, Milk, Butter, Pistachio, Peach, Bubblegum, Periwinkle, Tangerine, Sky, and Sage) with minimal borders or shadows. Each color block rebinds its own text and control tokens locally, so contrast holds in both light and dark themes.
 
-## Quick start
+## Preview
 
-Use **Node.js 24** to match CI. From the repository root, install the workspace and start the playground.
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="./assets/screenshots/world-clock.png" alt="Meridian World Clock demo with draggable solar arc, weighted hour and minute drums, and six city cards" width="100%" />
+      <p align="center"><sub><strong>Meridian World Clock</strong>: draggable solar arc, weighted rolling drums, and a 24h daylight scrubber across six cities.</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="./assets/screenshots/components-dark.png" alt="MercuryUI dark theme component catalog showing liquid actions, dynamic island, liquid tabs, and live revenue stat card" width="100%" />
+      <p align="center"><sub><strong>Component catalog (dark theme)</strong>: liquid actions, Dynamic Island, spring-driven tabs, and copyable JSX snippets.</sub></p>
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="./assets/screenshots/tactile-studio.png" alt="Tactile Studio showcasing LiquidRange, SegmentedGauge, ElasticSwitch, OrbitMenu, MorphingFab, and ElasticAccordion" width="760" />
+  <br />
+  <sub><strong>Tactile Studio</strong>: <code>LiquidRange</code>, <code>SegmentedGauge</code>, <code>ElasticSwitch</code>, <code>OrbitMenu</code>, <code>MorphingFab</code>, and <code>ElasticAccordion</code>.</sub>
+</p>
+
+## What’s inside
+
+`@mercuryui/ui` exports **237** components, hooks, and utilities across 13 categories:
+
+| Area | Highlights | Reference |
+| --- | --- | --- |
+| **Foundations & forms** | Buttons, inputs, OTP/PIN fields, switches, sliders, pickers, and color-blocked cards | [Actions](./docs/components/actions.md), [Forms](./docs/components/forms.md), [Pickers](./docs/components/pickers.md), [Layout](./docs/components/layout.md) |
+| **Navigation & overlays** | Tabs, docks, sidebars, popovers, dialogs, bottom sheets, and command palettes on `@base-ui/react` | [Navigation](./docs/components/navigation.md), [Overlays](./docs/components/overlays.md), [Feedback](./docs/components/feedback.md) |
+| **Data & media** | Scrubbable line/bar/donut charts, gauges, heatmaps, tables, carousels, swipe decks, and lightbox | [Data & Charts](./docs/components/data.md), [Media & Interactive](./docs/components/media.md) |
+| **Signature & expressive** | `LiquidButton`, `DynamicIsland`, `LiquidTabs`, `FluidBottomSheet`, `RollingPicker`, `CardStack`, `OrbitMenu` | [Signature](./docs/components/signature.md), [Expressive](./docs/components/expressive.md) |
+| **Experimental** | `StretchableButton`, `SwipeableCardWallet`, `DraggableColorMixer`, `InteractiveRadialDial`, `ElasticNumberPad` | [Experimental](./docs/components/experimental.md) |
+| **Motion, theme & sound** | `ThemeProvider`, `MotionProvider`, `ExpressionScope`, spring physics hooks, and opt-in Web Audio cues | [System](./docs/components/system.md) |
+
+- **Three expression levels**: switch between `essential`, `expressive` (default), and `experimental` globally on `ThemeProvider`, for a subtree with `ExpressionScope`, or on individual components.
+- **Cascade layers**: `@mercuryui/ui/tokens.css` defines `@layer mx.reset, mx.tokens, mx.components, mx.overrides` so your app CSS overrides component rules without `!important`.
+- **Motion & accessibility**: `MotionProvider` honors `prefers-reduced-motion` out of the box (and supports slow-motion `timeScale` for inspecting springs). Focus trapping, keyboard patterns, and ARIA wiring come from Base UI. Web Audio tactile cues are off until enabled.
+
+## Install
+
+Install [`@mercuryui/ui`](https://www.npmjs.com/package/@mercuryui/ui) from npm (requires `react` and `react-dom` `^19.0.0`):
 
 ```sh
-npm ci
-npm run dev
+npm install @mercuryui/ui
 ```
 
-Open [https://localhost:5173](https://localhost:5173). Start in **Gallery** for the interactive demos or open **Components** for examples with copyable JSX.
+The published package is ESM-only with TypeScript declarations and a `'use client'` directive. `@base-ui/react` and `swiper` are installed as dependencies.
 
-`@mercuryui/ui` is consumed as source from this npm workspace. For another app in the monorepo, add `"@mercuryui/ui": "*"` to its dependencies and run `npm install` from the root. Use React and React DOM 19 with a bundler that handles TypeScript and CSS Modules.
-
-## Documentation
-
-Full guides and auto-generated API documentation for all 237 exports from `@mercuryui/ui`:
-
-- [Getting Started](./docs/getting-started.md): installation, CSS layers, and root provider setup
-- [Theming & Expression](./docs/theming-and-expression.md): light/dark themes, 10 material surfaces, accent presets, and the 3-level expression system
-- [Motion & Sound](./docs/motion-and-sound.md): analytical springs, tactile physics hooks, reduced motion, and opt-in Web Audio cues
-- [Accessibility](./docs/accessibility.md): Base UI primitives, keyboard patterns, focus trapping, touch targets, and WCAG AA+ contrast
-- [Component Reference](./docs/components/README.md): complete categorized API docs with props tables and JSX usage snippets
-
-You can also browse and search every guide and component reference directly inside the playground under the **Docs** tab (`#docs`).
-
-## Examples
-
-Each example is a standalone `Example.tsx`. Import the tokens and render the example once from your app entry.
+Import **both** stylesheets once in your app entry (`tokens.css` before `styles.css` so the CSS cascade layers register before component rules), then wrap your app with `ThemeProvider` and `MotionProvider`:
 
 ```tsx
 import { createRoot } from 'react-dom/client';
 import { MotionProvider, ThemeProvider } from '@mercuryui/ui';
 import '@mercuryui/ui/tokens.css';
-import Example from './Example';
+import '@mercuryui/ui/styles.css';
+import App from './App';
 
 createRoot(document.getElementById('root')!).render(
   <ThemeProvider defaultTheme="system">
     <MotionProvider mode="system">
-      <Example />
+      <App />
     </MotionProvider>
   </ThemeProvider>,
 );
 ```
 
-### A popover with a sense of origin
+Exported entry points:
 
-The popup emerges from its trigger. Open it with Enter or Space, and close it with Escape or **Done**.
+- `@mercuryui/ui`: components, providers, hooks, and physics/sound utilities
+- `@mercuryui/ui/tokens.css`: palette, typography, spacing, motion tokens, and `@layer` order
+- `@mercuryui/ui/styles.css`: compiled component styles (including bundled Swiper styles)
+
+## Examples
+
+### Origin-aware popover
+
+The popup expands from its trigger. Open with `Enter` or `Space`, dismiss with `Escape` or **Done**.
 
 ```tsx
 import { Button, Popover } from '@mercuryui/ui';
@@ -94,9 +127,9 @@ export default function Example() {
 }
 ```
 
-### A tactile preference
+### Material button & controlled switch
 
-Compose a material button with a controlled switch. Both controls update the same preference.
+Combine a `butter` material button with a controlled `Switch` driving the same state.
 
 ```tsx
 import { useState } from 'react';
@@ -124,9 +157,9 @@ export default function Example() {
 }
 ```
 
-### Settings with keyboard navigation
+### Keyboard-navigable tabs
 
-Match each tab to its panel with the same value. Use the arrow keys to move between tabs and Enter or Space to select one.
+Match each tab to its panel by `value`. Arrow keys move focus between tabs; `Enter` or `Space` selects.
 
 ```tsx
 import { Tabs } from '@mercuryui/ui';
@@ -145,11 +178,36 @@ export default function Example() {
 }
 ```
 
+## Documentation
+
+Guides and generated API docs for all 237 exports live in [`docs/`](./docs):
+
+- [Getting Started](./docs/getting-started.md): workspace setup, CSS cascade layers, and root providers
+- [Theming & Expression](./docs/theming-and-expression.md): light/dark polarity, the 10 palette materials, accent presets, and expression levels
+- [Motion & Sound](./docs/motion-and-sound.md): analytical spring presets, tactile physics hooks, reduced motion, and Web Audio cues
+- [Accessibility](./docs/accessibility.md): Base UI primitives, keyboard navigation, touch targets, and contrast
+- [Component Reference](./docs/components/README.md): props tables and JSX snippets for every export
+
+All guides and API pages are also searchable inside the playground under **Docs** (`#docs`) or via `⌘K` / `Ctrl+K`.
+
 ## Development
 
-- [Component exports](./packages/ui/src/index.ts) show the current API surface.
-- [Design tokens](./packages/ui/src/tokens/tokens.css) define the palette, surfaces, spacing, and motion.
-- [Playground recipes](./apps/playground/src/sections/demoRecipes.ts) contain more examples, from a date picker to a reorderable board.
+Use **Node.js 24** to match CI. From the repository root, install dependencies and run the playground:
+
+```sh
+npm ci
+npm run dev
+```
+
+Open [https://localhost:5173](https://localhost:5173) to try the **Gallery** demos, browse **Components** with copyable JSX, inspect **Apps**, or search **Docs**. Inside this monorepo workspace, `@mercuryui/ui` resolves directly to `packages/ui/src` (so workspace apps only import `@mercuryui/ui/tokens.css` and rely on their bundler for TypeScript and CSS Modules).
+
+Useful starting points in the repo:
+
+- [`packages/ui/src/index.ts`](./packages/ui/src/index.ts): public exports
+- [`packages/ui/src/tokens/tokens.css`](./packages/ui/src/tokens/tokens.css): palette, surfaces, spacing, and motion tokens
+- [`apps/playground/src/sections/demoRecipes.ts`](./apps/playground/src/sections/demoRecipes.ts): additional component recipes
+
+Run the full check suite (matches [`.github/workflows/check.yml`](./.github/workflows/check.yml)):
 
 ```sh
 npm run docs:generate
@@ -160,8 +218,12 @@ npx playwright install chromium webkit
 npm test
 ```
 
-Run `npm run pack:release --workspace @mercuryui/ui` from the repository root to build the library and write the publishable tarball there. For version 0.1.0, the file is `mercuryui-ui-0.1.0.tgz`.
+To build `@mercuryui/ui` and write a publishable tarball at the repository root (for `0.1.0`, `mercuryui-ui-0.1.0.tgz`):
+
+```sh
+npm run pack:release --workspace @mercuryui/ui
+```
 
 ## License
 
-MercuryUI is licensed under the [Apache License 2.0](./LICENSE). See [NOTICE](./NOTICE) for copyright information.
+Licensed under the [Apache License 2.0](./LICENSE). See [NOTICE](./NOTICE) for copyright information.
