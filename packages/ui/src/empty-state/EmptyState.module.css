@@ -1,0 +1,55 @@
+@layer mx.components {
+  .root {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--mx-space-3);
+    padding: var(--mx-space-8) var(--mx-space-5);
+    border-radius: var(--mx-radius-xl);
+    background: var(--mx-color-surface-subtle);
+    text-align: center;
+  }
+
+  .illustration {
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 22px 12px 22px 12px;
+    background: var(--mx-palette-butter);
+    color: var(--mx-palette-ink);
+
+    & svg {
+      width: 26px;
+      height: 26px;
+    }
+  }
+
+  .title {
+    margin: 0;
+    font-family: var(--mx-font-display);
+    font-size: 20px;
+    font-weight: 750;
+    letter-spacing: var(--mx-tracking-tight);
+    color: var(--mx-color-text);
+  }
+
+  .description {
+    margin: -2px 0 0;
+    max-width: 30ch;
+    font-size: var(--mx-text-sm);
+    line-height: 1.5;
+    color: var(--mx-color-text-muted);
+  }
+
+  .action {
+    margin-top: var(--mx-space-2);
+  }
+}

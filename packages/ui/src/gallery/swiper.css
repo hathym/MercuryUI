@@ -1,0 +1,6 @@
+/* Modular Swiper CSS placed in mx.reset so @layer mx.components overrides cleanly without !important. */
+@import 'swiper/css' layer(mx.reset);
+@import 'swiper/css/effect-cards' layer(mx.reset);
+@import 'swiper/css/free-mode' layer(mx.reset);
+@import 'swiper/css/thumbs' layer(mx.reset);
+@import 'swiper/css/zoom' layer(mx.reset);

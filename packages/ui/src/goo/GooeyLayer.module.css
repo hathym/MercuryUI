@@ -1,0 +1,12 @@
+@layer mx.components {
+  .layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    overflow: visible;
+    z-index: calc(var(--mx-z-popover) - 1);
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+}

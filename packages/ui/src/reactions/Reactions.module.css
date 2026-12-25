@@ -1,0 +1,100 @@
+@layer mx.components {
+  .group {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 4px;
+    border-radius: var(--mx-radius-pill);
+    background: var(--mx-color-surface);
+    box-shadow: inset 0 0 0 1px var(--mx-color-rim);
+  }
+
+  .item {
+    appearance: none;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: var(--mx-size-control);
+    min-height: var(--mx-size-control);
+    margin: 0;
+    padding: 0 12px;
+    border: 0;
+    border-radius: var(--mx-radius-pill);
+    background: transparent;
+    color: var(--mx-color-text-muted);
+    font: inherit;
+    font-size: var(--mx-text-sm);
+    font-weight: var(--mx-weight-medium);
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition:
+      background-color 160ms ease-out,
+      color 160ms ease-out,
+      box-shadow 160ms ease-out,
+      scale 90ms ease-out;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        background-color 160ms ease-out,
+        color 160ms ease-out,
+        box-shadow 160ms ease-out,
+        scale 420ms linear(0, 0.12 5%, 0.36 10%, 0.65 16%, 0.88 22%, 1.03 30%, 1.06 38%, 1.02 52%, 1);
+    }
+
+    &[data-pressed] {
+      background: var(--mx-color-surface-highlight);
+      color: var(--mx-color-text);
+      box-shadow: inset 0 0 0 1px var(--mx-color-rim-strong);
+    }
+
+    &:active:not([data-disabled]) {
+      scale: 0.88;
+      transition-duration: 80ms;
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-pressed], [data-disabled]) {
+        color: var(--mx-color-text);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--mx-color-focus);
+      outline-offset: -2px;
+    }
+  }
+
+  .icon {
+    display: inline-flex;
+    flex: none;
+
+    & svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .item[data-pressed] & {
+      color: var(--mx-color-accent);
+    }
+  }
+
+  .emoji {
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  .count {
+    font-variant-numeric: tabular-nums;
+    font-size: 12px;
+    color: var(--mx-color-text-muted);
+
+    .item[data-pressed] & {
+      color: var(--mx-color-text);
+    }
+  }
+}

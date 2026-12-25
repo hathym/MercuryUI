@@ -1,0 +1,220 @@
+@layer mx.components {
+  /* ── ImageZoom ── */
+  .zoomStage {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--mx-radius-lg);
+    background: var(--mx-color-surface-inset);
+    box-shadow: inset 0 0 0 1px var(--mx-color-rim);
+    cursor: zoom-in;
+
+    &[data-zoomed] { cursor: zoom-out; }
+  }
+
+  .zoomImg {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 280ms var(--mx-ease-out);
+  }
+
+  /* ── ImageComparison ── */
+  .compareWrap {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--mx-radius-lg);
+    user-select: none;
+    touch-action: none;
+    box-shadow: inset 0 0 0 1px var(--mx-color-rim);
+  }
+
+  .compareLayer {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .compareOverlay {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  .compareHandle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #fff;
+    box-shadow: 0 0 12px oklch(0 0 0 / 0.5);
+    cursor: ew-resize;
+    transform: translateX(-1px);
+
+    &::after {
+      content: '↔';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 34px;
+      height: 34px;
+      border-radius: var(--mx-radius-pill);
+      background: var(--mx-color-surface);
+      color: var(--mx-color-text);
+      box-shadow: var(--mx-elevation-3);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+    }
+
+    &:focus-visible { outline: 2px solid var(--mx-color-focus); outline-offset: 2px; }
+  }
+
+  /* ── ResizablePanels ── */
+  .resizable {
+    display: flex;
+    width: 100%;
+    border-radius: var(--mx-radius-lg);
+    overflow: hidden;
+    background: var(--mx-color-surface-subtle);
+    box-shadow: inset 0 0 0 1px var(--mx-color-rim);
+  }
+
+  .resizeHandle {
+    width: 8px;
+    flex: none;
+    cursor: col-resize;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 0;
+    padding: 0;
+
+    &::after {
+      content: '';
+      width: 3px;
+      height: 28px;
+      border-radius: 3px;
+      background: var(--mx-color-rim-strong);
+      transition: background-color 140ms ease-out;
+    }
+
+    &:hover::after,
+    &:focus-visible::after {
+      background: var(--mx-color-accent);
+    }
+
+    &:focus-visible { outline: 2px solid var(--mx-color-focus); outline-offset: -2px; }
+  }
+
+  /* ── ScrollProgress & ScrollShadow ── */
+  .scrollProgressTrack {
+    position: relative;
+    width: 100%;
+    height: 3px;
+    border-radius: var(--mx-radius-pill);
+    background: var(--mx-color-surface-interactive);
+    overflow: hidden;
+  }
+
+  .scrollProgressBar {
+    height: 100%;
+    background: var(--mx-color-accent);
+    transform-origin: left center;
+    transition: transform 80ms linear;
+  }
+
+  .scrollShadow {
+    overflow-y: auto;
+    mask-image: linear-gradient(to bottom, transparent 0, black 16px, black calc(100% - 16px), transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, black 16px, black calc(100% - 16px), transparent 100%);
+  }
+
+  /* ── DraggableList & ReorderableGrid ── */
+  .dragItem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--mx-space-3);
+    padding: 10px 12px;
+    border-radius: var(--mx-radius-md);
+    background: var(--mx-color-surface);
+    box-shadow: inset 0 0 0 1px var(--mx-color-rim);
+    cursor: grab;
+    transition: transform 180ms var(--mx-ease-out), box-shadow 180ms ease-out;
+
+    &[data-dragging] {
+      opacity: 0.6;
+      box-shadow: var(--mx-elevation-3);
+    }
+  }
+
+  /* ── KanbanBoard ── */
+  .kanban {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--mx-space-3);
+  }
+
+  .kanbanCol {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    border-radius: var(--mx-radius-lg);
+    background: var(--mx-color-surface-subtle);
+    box-shadow: inset 0 0 0 1px var(--mx-color-rim);
+  }
+
+  .kanbanCard {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 12px;
+    border-radius: var(--mx-radius-md);
+    background: var(--mx-color-surface);
+    box-shadow: var(--mx-elevation-1);
+    font-size: var(--mx-text-sm);
+  }
+
+  /* ── FloatingToolbar / SelectionToolbar ── */
+  .floatingToolbar {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px;
+    border-radius: var(--mx-radius-pill);
+    background: var(--mx-color-surface-float);
+    backdrop-filter: blur(var(--mx-blur-float));
+    -webkit-backdrop-filter: blur(var(--mx-blur-float));
+    box-shadow: var(--mx-elevation-3);
+  }
+
+  /* ── EmojiPicker ── */
+  .emojiGrid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    max-height: 200px;
+    overflow-y: auto;
+  }
+
+  .emojiBtn {
+    appearance: none;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: var(--mx-radius-sm);
+    background: transparent;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background-color 120ms ease-out, transform 120ms ease-out;
+
+    &:hover { background: var(--mx-color-hover-wash); }
+    &:focus-visible { outline: 2px solid var(--mx-color-focus); outline-offset: -1px; }
+  }
+}

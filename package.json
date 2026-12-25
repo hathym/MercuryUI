@@ -1,0 +1,23 @@
+{
+  "name": "mercury",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w playground",
+    "build": "npm run build -w playground",
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test",
+    "docs:generate": "node scripts/generate-docs.mjs",
+    "check:size": "node scripts/check-size.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.1.2"
+  }
+}

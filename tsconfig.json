@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "resolveJsonModule": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "paths": {
+      "@mercuryui/ui": ["./packages/ui/src/index.ts"],
+      "@mercuryui/ui/tokens.css": ["./packages/ui/src/tokens/tokens.css"]
+    }
+  },
+  "include": ["packages/ui/src", "apps/playground/src", "tests"]
+}

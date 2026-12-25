@@ -1,0 +1,87 @@
+@layer mx.components {
+  .toggle {
+    appearance: none;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--mx-size-control);
+    height: var(--mx-size-control);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--mx-radius-pill);
+    background: var(--mx-palette-ink);
+    color: var(--mx-palette-milk);
+    cursor: pointer;
+    overflow: hidden;
+    flex: none;
+    transition:
+      transform 420ms var(--mx-ease-bouncy),
+      background-color 220ms ease-out,
+      color 220ms ease-out;
+
+    &[data-theme='dark'] {
+      background: var(--mx-palette-butter);
+      color: var(--mx-palette-ink);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        transform: scale(1.06) rotate(-6deg);
+      }
+    }
+
+    &:active {
+      transform: scale(0.9, 1.08);
+      transition-duration: var(--mx-duration-press);
+    }
+
+    &:focus-visible {
+      outline: 2.5px solid var(--mx-color-focus);
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: background-color 180ms ease-out, color 180ms ease-out;
+      &:hover,
+      &:active {
+        transform: none;
+      }
+    }
+  }
+
+  .icon {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    transition:
+      transform 440ms var(--mx-ease-bouncy),
+      opacity 180ms ease-out;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: opacity var(--mx-duration-fade) ease-out;
+      transform: none;
+    }
+  }
+
+  .sun {
+    opacity: 0;
+    transform: rotate(-75deg) scale(0.45);
+
+    .toggle[data-theme='dark'] & {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .moon {
+    opacity: 0;
+    transform: rotate(75deg) scale(0.45);
+
+    .toggle[data-theme='light'] & {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}

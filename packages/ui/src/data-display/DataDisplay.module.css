@@ -1,0 +1,293 @@
+@layer mx.components {
+  /* ── DataTable / SortableTable ── */
+  .tableWrap {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: var(--mx-radius-xl);
+    background: var(--mx-color-surface);
+    padding: 6px;
+  }
+
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--mx-text-sm);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .th {
+    padding: 13px 16px;
+    text-align: start;
+    font-family: var(--mx-font-display);
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: var(--mx-tracking-caps);
+    text-transform: uppercase;
+    color: var(--mx-color-text-subtle);
+    border-bottom: 1px solid var(--mx-color-rim);
+    white-space: nowrap;
+  }
+
+  .sortBtn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 8px;
+    margin: -3px -8px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    cursor: pointer;
+    transition: background-color 140ms ease-out, color 140ms ease-out;
+
+    &:hover { color: var(--mx-color-text); background: var(--mx-color-surface-subtle); }
+    &:focus-visible { outline: 2px solid var(--mx-color-focus); outline-offset: 2px; }
+  }
+
+  .td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--mx-color-rim-subtle);
+    color: var(--mx-color-text);
+  }
+
+  .tr {
+    transition: background-color 140ms ease-out;
+
+    &:last-child .td { border-bottom: 0; }
+    @media (hover: hover) {
+      &:hover { background: var(--mx-color-surface-subtle); }
+    }
+    &[data-selected] {
+      background: var(--mx-palette-butter);
+      color: var(--mx-palette-ink);
+
+      & .td { color: var(--mx-palette-ink); }
+    }
+  }
+
+  /* ── VirtualizedList ── */
+  .virtContainer {
+    overflow-y: auto;
+    position: relative;
+    border-radius: var(--mx-radius-md);
+    background: var(--mx-color-surface-subtle);
+    box-shadow: inset 0 0 0 1px var(--mx-color-rim);
+  }
+
+  /* ── SwipeableListItem ── */
+  .swipeHost {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--mx-radius-md);
+    background: var(--mx-color-surface-inset);
+  }
+
+  .swipeActions {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    display: flex;
+    align-items: stretch;
+  }
+
+  .swipeActionBtn {
+    appearance: none;
+    padding: 0 16px;
+    border: 0;
+    background: var(--mx-color-danger);
+    color: var(--mx-color-danger-contrast);
+    font: inherit;
+    font-size: var(--mx-text-xs);
+    font-weight: var(--mx-weight-semibold);
+    cursor: pointer;
+
+    &[data-tone='accent'] {
+      background: var(--mx-color-accent);
+      color: var(--mx-color-accent-contrast);
+    }
+  }
+
+  .swipeFace {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--mx-space-3);
+    padding: 12px 14px;
+    background: var(--mx-color-surface);
+    box-shadow: inset 0 0 0 1px var(--mx-color-rim);
+    border-radius: inherit;
+    touch-action: pan-y;
+    transition: transform 240ms var(--mx-ease-out);
+
+    &[data-dragging] { transition: none; }
+  }
+
+  /* ── Timeline & ActivityFeed ── */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .timelineItem {
+    position: relative;
+    display: flex;
+    gap: 12px;
+    padding-bottom: 18px;
+
+    &:last-child { padding-bottom: 0; }
+    &:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      inset-inline-start: 9px;
+      top: 22px;
+      bottom: 2px;
+      width: 1px;
+      background: var(--mx-color-rim);
+    }
+  }
+
+  .timelineDot {
+    width: 24px;
+    height: 24px;
+    border-radius: var(--mx-radius-pill);
+    background: var(--mx-color-surface-interactive);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    margin-top: 1px;
+
+    &::after {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--mx-palette-tangerine);
+    }
+
+    &[data-tone='success']::after { background: var(--mx-palette-pistachio); box-shadow: 0 0 0 1.5px var(--mx-palette-ink); }
+    &[data-tone='warning']::after { background: var(--mx-palette-butter); box-shadow: 0 0 0 1.5px var(--mx-palette-ink); }
+    &[data-tone='danger']::after { background: var(--mx-palette-bubblegum); box-shadow: 0 0 0 1.5px var(--mx-palette-ink); }
+    &[data-tone='neutral']::after { background: var(--mx-color-text-subtle); }
+  }
+
+  /* ── TreeView ── */
+  .treeList {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .treeRow {
+    appearance: none;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    width: 100%;
+    min-height: 32px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: var(--mx-radius-sm);
+    background: transparent;
+    color: var(--mx-color-text);
+    font: inherit;
+    font-size: var(--mx-text-sm);
+    text-align: start;
+    cursor: pointer;
+
+    &:hover { background: var(--mx-color-hover-wash); }
+    &[data-selected] { background: var(--mx-color-accent-soft); color: var(--mx-color-accent-text); font-weight: 600; }
+    &:focus-visible { outline: 2px solid var(--mx-color-focus); outline-offset: -1px; }
+  }
+
+  /* ── DescriptionList ── */
+  .dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: var(--mx-space-4);
+    margin: 0;
+  }
+
+  .dt {
+    font-size: var(--mx-text-xs);
+    color: var(--mx-color-text-subtle);
+    margin: 0 0 3px;
+  }
+
+  .dd {
+    margin: 0;
+    font-size: var(--mx-text-sm);
+    font-weight: var(--mx-weight-medium);
+    color: var(--mx-color-text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ── StatCard ── */
+  .statCard {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: var(--mx-pad-card);
+    border-radius: var(--mx-radius-xl);
+    background: var(--mx-color-surface-subtle);
+  }
+
+  .statValue {
+    font-family: var(--mx-font-display);
+    font-size: clamp(32px, 3.6vw, 44px);
+    font-weight: 800;
+    letter-spacing: var(--mx-tracking-display);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--mx-color-text);
+  }
+
+  /* ── Heatmap & Gauge ── */
+  .heatmapGrid {
+    display: grid;
+    gap: 5px;
+  }
+
+  .heatCell {
+    aspect-ratio: 1;
+    border-radius: 8px;
+    background: var(--mx-color-surface-interactive);
+    transition: transform 280ms var(--mx-ease-bouncy);
+
+    &:hover { transform: scale(1.16); }
+  }
+
+  /* ── ChartLegend & ChartTooltip ── */
+  .chartLegend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: var(--mx-text-xs);
+    color: var(--mx-color-text-muted);
+  }
+
+  .chartTooltipCard {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 8px 12px;
+    border-radius: var(--mx-radius-md);
+    background: var(--mx-color-surface);
+    box-shadow: var(--mx-elevation-3);
+    font-size: var(--mx-text-xs);
+    font-variant-numeric: tabular-nums;
+  }
+}

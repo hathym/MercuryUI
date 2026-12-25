@@ -1,0 +1,912 @@
+@layer mx.components {
+  /* ── Material Surface Tokens Helper ── */
+  .matButter { --_mat-bg: var(--mx-palette-butter); --_mat-fg: var(--mx-palette-ink); }
+  .matPistachio { --_mat-bg: var(--mx-palette-pistachio); --_mat-fg: var(--mx-palette-ink); }
+  .matPeach { --_mat-bg: var(--mx-palette-peach); --_mat-fg: var(--mx-palette-ink); }
+  .matBubblegum { --_mat-bg: var(--mx-palette-bubblegum); --_mat-fg: var(--mx-palette-ink); }
+  .matPeriwinkle { --_mat-bg: var(--mx-palette-periwinkle); --_mat-fg: var(--mx-palette-ink); }
+  .matTangerine { --_mat-bg: var(--mx-palette-tangerine); --_mat-fg: var(--mx-palette-ink); }
+  .matSky { --_mat-bg: var(--mx-palette-sky); --_mat-fg: var(--mx-palette-ink); }
+  .matSage { --_mat-bg: var(--mx-palette-sage); --_mat-fg: var(--mx-palette-ink); }
+  .matInk { --_mat-bg: var(--mx-palette-ink); --_mat-fg: var(--mx-palette-milk); }
+  .matMilk { --_mat-bg: var(--mx-palette-milk); --_mat-fg: var(--mx-palette-ink); }
+
+  /* ── 1. RollingPicker (Weighted Tactile Wheel Drum) ── */
+  .rollingRoot {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+    cursor: grab;
+    border-radius: var(--mx-radius-lg);
+    background: var(--_mat-bg, var(--mx-color-surface-inset));
+    color: var(--_mat-fg, var(--mx-color-text));
+    overflow: hidden;
+    outline: none;
+
+    &:active {
+      cursor: grabbing;
+    }
+
+    &:focus-visible {
+      outline: 2.5px solid var(--mx-color-focus);
+      outline-offset: 3px;
+    }
+  }
+
+  .rollingLabel {
+    padding-top: 12px;
+    padding-bottom: 2px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    opacity: 0.8;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .rollingBand {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    top: calc(50% + 12px);
+    transform: translateY(-50%);
+    height: 46px;
+    border-radius: var(--mx-radius-md);
+    background: oklch(0.14 0.01 80 / 0.085);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .rollingViewport {
+    position: relative;
+    width: 100%;
+    height: 158px;
+    overflow: hidden;
+    mask-image: linear-gradient(to bottom, transparent 0%, black 26%, black 74%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 26%, black 74%, transparent 100%);
+  }
+
+  .rollingItem {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mx-font-display);
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    will-change: transform, opacity;
+    z-index: 2;
+  }
+
+  .rollingStepRow {
+    position: absolute;
+    right: 8px;
+    top: calc(50% + 12px);
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    z-index: 4;
+  }
+
+  .rollingStepBtn {
+    appearance: none;
+    width: 28px;
+    height: 28px;
+    border: 0;
+    border-radius: var(--mx-radius-pill);
+    background: oklch(0.14 0.01 80 / 0.09);
+    color: inherit;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 240ms var(--mx-ease-bouncy), background-color 140ms ease-out;
+
+    &:hover {
+      background: oklch(0.14 0.01 80 / 0.16);
+    }
+
+    &:active {
+      transform: scale(0.86);
+    }
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+  }
+
+  /* ── 2. LiquidRange (Chunky Rubber-Band Tactile Slider) ── */
+  .liquidRangeWrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .liquidRangeHead {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .liquidRangeLabel {
+    font-family: var(--mx-font-display);
+    font-size: 16px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+
+  .liquidRangeValue {
+    font-family: var(--mx-font-display);
+    font-size: 20px;
+    font-weight: 750;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .liquidRangeTrack {
+    position: relative;
+    width: 100%;
+    height: 58px;
+    border-radius: var(--mx-radius-pill);
+    background: var(--_track-bg, var(--mx-color-surface-interactive));
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: ew-resize;
+    will-change: transform;
+    outline: none;
+
+    &:focus-visible {
+      outline: 2.5px solid var(--mx-color-focus);
+      outline-offset: 4px;
+    }
+  }
+
+  .liquidRangeFill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    border-radius: var(--mx-radius-pill);
+    background: var(--_fill-bg, var(--mx-palette-tangerine));
+    will-change: width;
+    pointer-events: none;
+  }
+
+  .liquidRangeTicks {
+    position: absolute;
+    inset: 0 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .liquidRangeTick {
+    width: 3px;
+    height: 10px;
+    border-radius: 99px;
+    background: oklch(0.14 0.01 80 / 0.16);
+    transition: transform 220ms var(--mx-ease-bouncy), background-color 140ms ease-out;
+
+    &[data-passed] {
+      background: oklch(0.14 0.01 80 / 0.28);
+    }
+
+    &[data-near] {
+      transform: scaleY(1.8);
+      background: var(--mx-palette-ink);
+    }
+  }
+
+  .liquidRangeThumb {
+    position: absolute;
+    top: 50%;
+    width: 44px;
+    height: 44px;
+    margin-top: -22px;
+    margin-left: -22px;
+    border-radius: var(--mx-radius-pill);
+    background: var(--mx-palette-ink);
+    color: var(--mx-palette-milk);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mx-font-display);
+    font-size: 13px;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+    z-index: 2;
+    will-change: transform, left;
+  }
+
+  /* ── 3. CardStack (Physical Swipeable Deck) ── */
+  .stackScene {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .stackStage {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    height: 470px;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+
+    @media (max-width: 480px) {
+      height: 430px;
+    }
+  }
+
+  .stackCard {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--mx-radius-2xl);
+    overflow: hidden;
+    will-change: transform, opacity;
+    transform-origin: 50% 60%;
+
+    &[data-top='true'] {
+      cursor: grab;
+      touch-action: none;
+    }
+
+    &[data-dragging='true'] {
+      cursor: grabbing;
+    }
+  }
+
+  .stackStamp {
+    position: absolute;
+    top: 24px;
+    padding: 8px 18px;
+    border-radius: var(--mx-radius-pill);
+    font-family: var(--mx-font-display);
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    pointer-events: none;
+    z-index: 6;
+    will-change: transform, opacity;
+  }
+
+  .stackStampRight {
+    left: 22px;
+    background: var(--mx-palette-pistachio);
+    color: var(--mx-palette-ink);
+    transform: rotate(-10deg);
+  }
+
+  .stackStampLeft {
+    right: 22px;
+    background: var(--mx-palette-ink);
+    color: var(--mx-palette-milk);
+    transform: rotate(10deg);
+  }
+
+  .stackControls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .stackActionBtn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 56px;
+    min-width: 56px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: var(--mx-radius-pill);
+    font-family: var(--mx-font-display);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    cursor: pointer;
+    transition: transform 380ms var(--mx-ease-bouncy), background-color 150ms ease-out;
+
+    &:hover {
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    &:active {
+      transform: scale(0.92, 1.07);
+      transition-duration: var(--mx-duration-press);
+    }
+
+    &:focus-visible {
+      outline: 2.5px solid var(--mx-color-focus);
+      outline-offset: 3px;
+    }
+
+    &[data-circle] {
+      width: 56px;
+      padding: 0;
+    }
+
+    &[data-tone='pass'] {
+      background: var(--mx-color-surface-interactive);
+      color: var(--mx-color-text);
+    }
+
+    &[data-tone='keep'] {
+      background: var(--mx-palette-tangerine);
+      color: var(--mx-palette-ink);
+    }
+
+    &[data-tone='rewind'] {
+      background: var(--mx-palette-butter);
+      color: var(--mx-palette-ink);
+    }
+  }
+
+  /* ── 4. StickerBadge (Organic Die-Cut Stamp) ── */
+  .sticker {
+    appearance: none;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 0;
+    padding: 9px 16px;
+    border-radius: var(--mx-radius-pill);
+    background: var(--_mat-bg, var(--mx-palette-butter));
+    color: var(--_mat-fg, var(--mx-palette-ink));
+    font-family: var(--mx-font-display);
+    font-size: 13.5px;
+    font-weight: 750;
+    letter-spacing: -0.015em;
+    line-height: 1;
+    white-space: nowrap;
+    transform: rotate(var(--_rot, 0deg));
+    transition: transform 380ms var(--mx-ease-bouncy), background-color 160ms ease-out;
+
+    &[data-shape='ticket'] {
+      border-radius: 12px;
+      padding: 10px 16px;
+    }
+
+    &[data-shape='blob'] {
+      border-radius: 58% 42% 52% 48% / 48% 58% 42% 52%;
+      padding: 12px 18px;
+    }
+
+    &[data-shape='pill'] {
+      border-radius: var(--mx-radius-pill);
+    }
+
+    &[data-interactive='true'] {
+      cursor: pointer;
+
+      @media (hover: hover) {
+        &:hover {
+          transform: rotate(calc(var(--_rot, 0deg) * -0.5)) scale(1.07);
+        }
+      }
+
+      &:active {
+        transform: rotate(var(--_rot, 0deg)) scale(0.92, 1.09);
+        transition-duration: var(--mx-duration-press);
+      }
+
+      &:focus-visible {
+        outline: 2.5px solid var(--mx-color-focus);
+        outline-offset: 3px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: background-color 140ms ease-out;
+      &:hover,
+      &:active {
+        transform: rotate(var(--_rot, 0deg));
+      }
+    }
+  }
+
+  /* ── 5. KineticType (Variable-Font Responsive Headline) ── */
+  .kineticRoot {
+    position: relative;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    font-family: var(--mx-font-display);
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+  }
+
+  .kineticText {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .kineticGlyph {
+    display: inline-block;
+    transition:
+      font-variation-settings 220ms var(--mx-ease-out),
+      transform 340ms var(--mx-ease-bouncy),
+      color 180ms ease-out;
+    will-change: transform;
+
+    .kineticRoot[data-reduced-motion] & {
+      transition: none;
+      transform: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+      transform: none !important;
+    }
+  }
+
+  /* ── 6. OrbitMenu (Radial Unfolding Action Arc) ── */
+  .orbitRoot {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 240px;
+    height: 220px;
+  }
+
+  .orbitTrigger {
+    appearance: none;
+    position: relative;
+    z-index: 3;
+    width: 72px;
+    height: 72px;
+    border: 0;
+    border-radius: var(--mx-radius-pill);
+    background: var(--mx-palette-tangerine);
+    color: var(--mx-palette-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition:
+      transform 420ms var(--mx-ease-bouncy),
+      background-color 180ms ease-out,
+      color 180ms ease-out;
+
+    &[aria-expanded='true'] {
+      background: var(--mx-palette-ink);
+      color: var(--mx-palette-milk);
+      transform: rotate(45deg) scale(0.94);
+    }
+
+    &:active {
+      transform: scale(0.88, 1.1);
+      transition-duration: var(--mx-duration-press);
+    }
+
+    &:focus-visible {
+      outline: 2.5px solid var(--mx-color-focus);
+      outline-offset: 4px;
+    }
+  }
+
+  .orbitItem {
+    appearance: none;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 56px;
+    height: 56px;
+    margin-left: -28px;
+    margin-top: -28px;
+    border: 0;
+    border-radius: var(--mx-radius-pill);
+    background: var(--_mat-bg, var(--mx-palette-butter));
+    color: var(--_mat-fg, var(--mx-palette-ink));
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mx-font-display);
+    font-size: 21px;
+    line-height: 1;
+    font-weight: 800;
+    cursor: pointer;
+    z-index: 2;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(0, 0, 0) scale(0.35);
+    transition:
+      transform 460ms var(--mx-ease-bouncy) var(--_delay, 0ms),
+      opacity 180ms ease-out var(--_delay, 0ms);
+
+    &[data-open='true'] {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate3d(var(--_ox, 0px), var(--_oy, 0px), 0) scale(1);
+    }
+
+    @media (hover: hover) {
+      &[data-open='true']:hover {
+        transform: translate3d(var(--_ox, 0px), var(--_oy, 0px), 0) scale(1.16);
+      }
+    }
+
+    &[data-open='true']:active {
+      transform: translate3d(var(--_ox, 0px), var(--_oy, 0px), 0) scale(0.9);
+      transition-duration: var(--mx-duration-press);
+    }
+
+    &:focus-visible {
+      outline: 2.5px solid var(--mx-color-focus);
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: opacity 150ms ease-out;
+    }
+  }
+
+  /* 7. MorphingFab (Circular Action -> Expanded Panel) */
+  .morphFabShell {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .morphFabSurface {
+    position: relative;
+    background: var(--_mat-bg, var(--mx-palette-ink));
+    color: var(--_mat-fg, var(--mx-palette-milk));
+    border-radius: 36px;
+    overflow: hidden;
+    transition:
+      width 420ms var(--mx-ease-bouncy),
+      height 420ms var(--mx-ease-bouncy),
+      border-radius 360ms var(--mx-ease-out),
+      background-color 200ms ease-out;
+  }
+
+  .morphFabTrigger {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    height: 100%;
+    min-width: 64px;
+    min-height: 64px;
+    padding: 0 22px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-family: var(--mx-font-display);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2.5px solid var(--mx-color-focus);
+      outline-offset: -4px;
+      border-radius: inherit;
+    }
+  }
+
+  .morphFabPanel {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 248px;
+  }
+
+  /* ── 8. SegmentedGauge (Scrubbable Radial Pill Dial) ── */
+  .gaugeWrap {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+    outline: none;
+    border-radius: var(--mx-radius-xl);
+
+    &:active {
+      cursor: grabbing;
+    }
+
+    &:focus-visible {
+      outline: 2.5px solid var(--mx-color-focus);
+      outline-offset: 4px;
+    }
+  }
+
+  .gaugeCenter {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    padding-top: 12px;
+  }
+
+  .gaugeVal {
+    font-family: var(--mx-font-display);
+    font-size: 44px;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 0.95;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .gaugeSub {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.65;
+    margin-top: 4px;
+  }
+
+  /* ── 9. ElasticAccordion (Borderless Color-Blocked Unfolding) ── */
+  .elasticAccList {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .elasticAccItem {
+    border-radius: var(--mx-radius-lg);
+    background: var(--_mat-bg, var(--mx-color-surface-subtle));
+    color: var(--_mat-fg, var(--mx-color-text));
+    overflow: hidden;
+    transition: transform 360ms var(--mx-ease-bouncy);
+
+    &[data-open='true'] {
+      border-radius: var(--mx-radius-xl);
+    }
+  }
+
+  .elasticAccBtn {
+    appearance: none;
+    width: 100%;
+    min-height: 62px;
+    padding: 14px 16px 14px 22px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    font-family: var(--mx-font-display);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    text-align: start;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2.5px solid var(--mx-color-focus);
+      outline-offset: -3px;
+      border-radius: inherit;
+    }
+  }
+
+  .elasticAccPlus {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--mx-radius-pill);
+    background: oklch(0.14 0.01 80 / 0.1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    transition: transform 420ms var(--mx-ease-bouncy), background-color 160ms ease-out;
+
+    [data-open='true'] & {
+      transform: rotate(45deg) scale(1.06);
+      background: var(--mx-palette-ink);
+      color: var(--mx-palette-milk);
+    }
+  }
+
+  .elasticAccBodyWrap {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 360ms var(--mx-ease-spring);
+
+    [data-open='true'] & {
+      grid-template-rows: 1fr;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  .elasticAccBody {
+    overflow: hidden;
+  }
+
+  .elasticAccBodyInner {
+    padding: 0 22px 20px;
+    font-size: 14.5px;
+    line-height: 1.58;
+    opacity: 0.88;
+  }
+
+  /* ── 10. PeelCard (Interactive Corner-Peeling Art Tile) ── */
+  .peelCard {
+    position: relative;
+    border-radius: var(--mx-radius-xl);
+    overflow: hidden;
+    min-height: 206px;
+    background: var(--_back-bg, var(--mx-surface-ink-card, var(--mx-palette-ink)));
+    color: var(--_back-fg, var(--mx-palette-milk));
+  }
+
+  .peelBack {
+    position: absolute;
+    inset: 0;
+    padding: 24px 24px 66px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .peelFront {
+    position: relative;
+    z-index: 2;
+    min-height: 206px;
+    padding: 24px 24px 64px;
+    border-radius: var(--mx-radius-xl);
+    background: var(--_mat-bg, var(--mx-palette-peach));
+    color: var(--_mat-fg, var(--mx-palette-ink));
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transform-origin: left top;
+    transition:
+      transform 460ms var(--mx-ease-bouncy),
+      border-bottom-right-radius 360ms var(--mx-ease-out);
+
+    .peelCard[data-peeled='true'] & {
+      transform: translate3d(-14%, -82%, 0) rotate(-9deg);
+      border-bottom-right-radius: 68px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: opacity 160ms ease-out;
+      .peelCard[data-peeled='true'] & {
+        transform: none;
+        opacity: 0;
+        pointer-events: none;
+      }
+    }
+  }
+
+  .peelCornerBtn {
+    appearance: none;
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    z-index: 4;
+    height: 40px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: var(--mx-radius-pill);
+    background: var(--mx-palette-ink);
+    color: var(--mx-palette-milk);
+    font-family: var(--mx-font-display);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 340ms var(--mx-ease-bouncy);
+
+    &:hover {
+      transform: scale(1.06);
+    }
+
+    &:active {
+      transform: scale(0.92);
+    }
+
+    &:focus-visible {
+      outline: 2.5px solid var(--mx-color-focus);
+      outline-offset: 2px;
+    }
+  }
+
+  /* ── 11. MagneticDock (Pointer-Attracted Tactile Dock) ── */
+  .magDock {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    border-radius: var(--mx-radius-pill);
+    background: var(--mx-palette-ink);
+    color: var(--mx-palette-milk);
+    box-shadow: var(--mx-shadow-float);
+  }
+
+  .magDockItem {
+    appearance: none;
+    position: relative;
+    height: 46px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: var(--mx-radius-pill);
+    background: transparent;
+    color: inherit;
+    font-family: var(--mx-font-display);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    will-change: transform;
+    transition:
+      background-color 180ms ease-out,
+      color 180ms ease-out,
+      transform 280ms var(--mx-ease-spring);
+
+    &[data-active='true'] {
+      background: var(--mx-palette-butter);
+      color: var(--mx-palette-ink);
+    }
+
+    &:active {
+      scale: 0.92 1.07;
+    }
+
+    &:focus-visible {
+      outline: 2.5px solid var(--mx-palette-butter);
+      outline-offset: 2px;
+    }
+  }
+}

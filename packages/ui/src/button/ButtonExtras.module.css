@@ -1,0 +1,65 @@
+@layer mx.components {
+  .buttonGroup {
+    display: inline-flex;
+    align-items: stretch;
+
+    &[data-orientation='vertical'] {
+      flex-direction: column;
+    }
+
+    &[data-attached] > button:not(:first-child) {
+      margin-inline-start: -1px;
+    }
+
+    &[data-attached][data-orientation='horizontal'] > button:not(:first-child) {
+      border-start-start-radius: 4px;
+      border-end-start-radius: 4px;
+    }
+
+    &[data-attached][data-orientation='horizontal'] > button:not(:last-child) {
+      border-start-end-radius: 4px;
+      border-end-end-radius: 4px;
+    }
+
+    &[data-attached][data-orientation='vertical'] > button:not(:first-child) {
+      margin-inline-start: 0;
+      margin-block-start: -1px;
+      border-start-start-radius: 4px;
+      border-start-end-radius: 4px;
+    }
+
+    &[data-attached][data-orientation='vertical'] > button:not(:last-child) {
+      border-end-start-radius: 4px;
+      border-end-end-radius: 4px;
+    }
+
+    &:not([data-attached]) {
+      gap: var(--mx-space-2);
+    }
+
+    & > button:focus-visible,
+    & > button:hover {
+      z-index: 2;
+    }
+  }
+
+  .splitWrap {
+    display: inline-flex;
+    align-items: stretch;
+    border-radius: var(--mx-radius-button);
+  }
+
+  .splitMain {
+    border-start-end-radius: 4px !important;
+    border-end-end-radius: 4px !important;
+    padding-inline-end: var(--mx-space-4) !important;
+  }
+
+  .splitCaret {
+    border-start-start-radius: 4px !important;
+    border-end-start-radius: 4px !important;
+    min-width: 36px !important;
+    padding: 0 10px !important;
+    margin-inline-start: 1px;
+  }
+}

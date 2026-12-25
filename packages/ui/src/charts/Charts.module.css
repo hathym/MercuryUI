@@ -1,0 +1,372 @@
+@layer mx.components {
+  .wrap {
+    position: relative;
+    width: 100%;
+    outline: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    font-family: var(--mx-font-sans);
+
+    &:focus-visible {
+      outline: 2px solid var(--mx-color-focus);
+      outline-offset: 4px;
+      border-radius: var(--mx-radius-item);
+    }
+  }
+
+  .svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+    touch-action: pan-y;
+
+    &[data-measuring] .linePath,
+    &[data-measuring] .areaPath {
+      transition: none;
+    }
+  }
+
+  .gridLine {
+    stroke: currentColor;
+    stroke-opacity: 0.1;
+    stroke-width: 1;
+    stroke-dasharray: 2 4;
+  }
+
+  .axisLabel {
+    fill: currentColor;
+    opacity: 0.62;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .linePath {
+    fill: none;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: d 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease-out;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: mx-chart-draw 780ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+      animation: none;
+    }
+  }
+
+  .areaPath {
+    transition: d 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease-out;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: mx-chart-fade 560ms ease-out backwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+      animation: none;
+    }
+  }
+
+  .crosshair {
+    stroke: var(--mx-color-handle);
+    stroke-width: 1;
+    stroke-dasharray: 3 3;
+    transition: transform 110ms cubic-bezier(0.22, 1, 0.36, 1), opacity 140ms ease-out;
+  }
+
+  .dotHalo {
+    opacity: 0.24;
+    transition: cx 110ms cubic-bezier(0.22, 1, 0.36, 1), cy 110ms cubic-bezier(0.22, 1, 0.36, 1), opacity 150ms ease-out;
+  }
+
+  .dot {
+    stroke: var(--mx-color-canvas);
+    stroke-width: 2;
+    transition:
+      cx 110ms cubic-bezier(0.22, 1, 0.36, 1),
+      cy 110ms cubic-bezier(0.22, 1, 0.36, 1),
+      r 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 150ms ease-out;
+  }
+
+  .barRect {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    transition:
+      y 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      height 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 320ms var(--mx-ease-bouncy),
+      fill 160ms ease-out,
+      opacity 160ms ease-out;
+
+    &[data-active] {
+      transform: scale(1.06, 1.03);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: mx-bar-rise 540ms linear(0, 0.08 5%, 0.26 10%, 0.48 16%, 0.68 22%, 0.84 28%, 0.94 35%, 1.01 44%, 1.03 54%, 1.01 70%, 1) backwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: opacity var(--mx-duration-fade) ease-out;
+      animation: none;
+    }
+  }
+
+  .tooltip {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 84px;
+    padding: 8px 13px;
+    border-radius: 18px;
+    background: var(--mx-palette-ink);
+    color: var(--mx-palette-milk);
+    box-shadow: var(--mx-shadow-float);
+    pointer-events: none;
+    white-space: nowrap;
+    transform: translate3d(0, 0, 0);
+    transition:
+      transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 130ms ease-out;
+    opacity: 0;
+
+    &[data-visible] {
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: opacity var(--mx-duration-fade) ease-out;
+    }
+  }
+
+  .tooltipLabel {
+    font-size: 11px;
+    color: var(--mx-palette-milk);
+    opacity: 0.72;
+    line-height: 1.2;
+  }
+
+  .tooltipValue {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mx-font-display);
+    font-size: 16px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--mx-palette-butter);
+    line-height: 1.15;
+  }
+
+  .tooltipDot {
+    width: 7px;
+    height: 7px;
+    border-radius: var(--mx-radius-pill);
+    flex: none;
+  }
+
+  /* ---- Donut Chart ---- */
+  .donutLayout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--mx-space-5);
+    width: 100%;
+  }
+
+  .donutStage {
+    position: relative;
+    flex: none;
+  }
+
+  .donutTrack {
+    fill: none;
+    stroke: currentColor;
+    stroke-opacity: 0.12;
+  }
+
+  .donutSeg {
+    fill: none;
+    stroke-linecap: round;
+    cursor: pointer;
+    outline: none;
+
+    &:focus-visible {
+      opacity: 1;
+      stroke-width: 22;
+    }
+    transition:
+      stroke-dasharray 520ms cubic-bezier(0.22, 1, 0.36, 1),
+      stroke-dashoffset 520ms cubic-bezier(0.22, 1, 0.36, 1),
+      stroke-width 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 180ms ease-out;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: opacity var(--mx-duration-fade) ease-out;
+    }
+  }
+
+  .donutCenter {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    pointer-events: none;
+    text-align: center;
+  }
+
+  .donutValue {
+    font-family: var(--mx-font-display);
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: var(--mx-tracking-display);
+    font-variant-numeric: tabular-nums;
+    color: inherit;
+    line-height: 1;
+  }
+
+  .donutLabel {
+    font-family: var(--mx-font-display);
+    font-size: 12px;
+    font-weight: 600;
+    color: inherit;
+    opacity: 0.72;
+    max-width: 112px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .legend {
+    flex: 1;
+    min-width: 140px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .legendItem {
+    appearance: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 36px;
+    margin: 0;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: var(--mx-text-sm);
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 140ms ease-out, opacity 160ms ease-out;
+
+    &[data-active] {
+      background: color-mix(in srgb, currentColor 12%, transparent);
+    }
+
+    &[data-dim] {
+      opacity: 0.45;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--mx-color-focus);
+      outline-offset: -2px;
+    }
+  }
+
+  .legendSwatch {
+    width: 10px;
+    height: 10px;
+    border-radius: var(--mx-radius-pill);
+    flex: none;
+  }
+
+  .legendName {
+    flex: 1;
+    color: inherit;
+    opacity: 0.76;
+
+    .legendItem[data-active] & {
+      opacity: 1;
+    }
+  }
+
+  .legendVal {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    color: inherit;
+  }
+
+  /* ---- Sparkline ---- */
+  .sparkWrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .sparkDot {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: mx-spark-pop 420ms 380ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+  }
+}
+
+@keyframes mx-chart-draw {
+  from {
+    stroke-dasharray: 104 110;
+    stroke-dashoffset: 107;
+  }
+  to {
+    stroke-dasharray: 104 110;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes mx-chart-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mx-bar-rise {
+  from {
+    transform: scaleY(0);
+    opacity: 0.25;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes mx-spark-pop {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

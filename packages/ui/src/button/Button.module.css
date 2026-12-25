@@ -1,0 +1,325 @@
+@layer mx.components {
+  .button {
+    --_bg: var(--mx-color-surface-interactive);
+    --_fg: var(--mx-color-text);
+    --_rim: transparent;
+    --_h: var(--mx-size-control);
+    --_px: var(--mx-space-6);
+    --_r: var(--mx-radius-button);
+
+    appearance: none;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--mx-space-2);
+    min-width: var(--_h);
+    min-height: var(--_h);
+    margin: 0;
+    padding: 0 var(--_px);
+    border: 0;
+    border-radius: var(--_r);
+    background: var(--_bg);
+    color: var(--_fg);
+    font-family: var(--mx-font-display);
+    font-size: var(--mx-text-md);
+    font-weight: 700;
+    letter-spacing: var(--mx-tracking-ui);
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transform-origin: var(--mx-press-x, 50%) var(--mx-press-y, 50%);
+    transform: none;
+    transition:
+      transform 140ms ease-out,
+      background-color var(--mx-duration-hover) ease-out,
+      color var(--mx-duration-hover) ease-out,
+      border-radius 240ms var(--mx-ease-out);
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        transform 460ms var(--mx-ease-bouncy),
+        background-color var(--mx-duration-hover) ease-out,
+        color var(--mx-duration-hover) ease-out,
+        border-radius 300ms var(--mx-ease-bouncy);
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: inset 0 0 0 1.5px var(--_rim);
+      pointer-events: none;
+      transition: opacity 200ms ease-out, box-shadow var(--mx-duration-hover) ease-out;
+    }
+
+    &[data-morphing] {
+      z-index: calc(var(--mx-z-popover) + 1);
+    }
+
+    &[data-morphing]::after {
+      opacity: 0;
+      transition-duration: 0ms;
+    }
+
+    /* Stage 1: Anticipation (directional compression toward touch point) */
+    &[data-pressing] {
+      transform:
+        perspective(420px)
+        translate3d(var(--mx-press-dx, 0px), var(--mx-press-dy, 1px), 0)
+        rotateX(var(--mx-press-rx, 0deg))
+        rotateY(var(--mx-press-ry, 0deg))
+        scale(var(--mx-squish-x, 1.045), var(--mx-squish-y, 0.925));
+      transition: transform 72ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    /* Stage 3: Resolution (elastic recoil for tap vs hold) */
+    @media (prefers-reduced-motion: no-preference) {
+      &[data-recoil='tap'] {
+        animation: mxBtnTapRecoil 300ms var(--mx-ease-out);
+      }
+
+      &[data-recoil='deep'] {
+        animation: mxBtnDeepRecoil 360ms var(--mx-ease-out);
+      }
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]):not([data-pressing]) {
+        --_bg: var(--mx-color-surface-hover);
+        transform: translate3d(0, -1.5px, 0);
+      }
+      &[data-variant='ghost']:hover:not([data-disabled]),
+      &[data-variant='quiet']:hover:not([data-disabled]) {
+        --_bg: var(--mx-color-hover-wash);
+        --_rim: transparent;
+      }
+      &[data-variant='accent']:hover:not([data-disabled]) {
+        --_bg: var(--mx-color-accent-hover);
+      }
+      &[data-variant='destructive']:hover:not([data-disabled]) {
+        --_bg: color-mix(in srgb, var(--mx-color-danger) 88%, var(--mx-palette-ink));
+      }
+      &[data-material]:hover:not([data-disabled]) {
+        filter: brightness(0.97);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2.5px solid var(--mx-color-focus);
+      outline-offset: 3px;
+    }
+
+    &[data-disabled] {
+      opacity: var(--mx-control-disabled-opacity);
+      cursor: default;
+    }
+
+    &[data-full] {
+      width: 100%;
+    }
+
+    /* ── Variants ── */
+    &[data-variant='accent'] {
+      --_bg: var(--mx-color-accent);
+      --_fg: var(--mx-color-accent-contrast);
+      --_rim: transparent;
+    }
+
+    &[data-variant='destructive'] {
+      --_bg: var(--mx-color-danger);
+      --_fg: var(--mx-color-danger-contrast);
+      --_rim: transparent;
+    }
+
+    &[data-variant='outline'] {
+      --_bg: transparent;
+      --_rim: var(--mx-color-rim-strong);
+    }
+
+    &[data-variant='ghost'],
+    &[data-variant='quiet'] {
+      --_bg: transparent;
+      --_rim: transparent;
+    }
+
+    &[data-variant='quiet'] {
+      --_fg: var(--mx-color-text-muted);
+    }
+
+    &[data-state='success'] {
+      --_bg: var(--mx-palette-pistachio);
+      --_fg: var(--mx-palette-ink);
+    }
+
+    /* ── Full-Surface Mercury Materials ── */
+    &[data-material='butter'] { --_bg: var(--mx-palette-butter); --_fg: var(--mx-palette-ink); }
+    &[data-material='pistachio'] { --_bg: var(--mx-palette-pistachio); --_fg: var(--mx-palette-ink); }
+    &[data-material='peach'] { --_bg: var(--mx-palette-peach); --_fg: var(--mx-palette-ink); }
+    &[data-material='bubblegum'] { --_bg: var(--mx-palette-bubblegum); --_fg: var(--mx-palette-ink); }
+    &[data-material='periwinkle'] { --_bg: var(--mx-palette-periwinkle); --_fg: var(--mx-palette-ink); }
+    &[data-material='tangerine'] { --_bg: var(--mx-palette-tangerine); --_fg: var(--mx-palette-ink); }
+    &[data-material='sky'] { --_bg: var(--mx-palette-sky); --_fg: var(--mx-palette-ink); }
+    &[data-material='sage'] { --_bg: var(--mx-palette-sage); --_fg: var(--mx-palette-ink); }
+    &[data-material='ink'] { --_bg: var(--mx-palette-ink); --_fg: var(--mx-palette-milk); }
+    &[data-material='milk'] { --_bg: var(--mx-palette-milk); --_fg: var(--mx-palette-ink); }
+
+    /* ── Sizes ── */
+    &[data-size='sm'] {
+      --_h: var(--mx-size-control-sm);
+      --_px: var(--mx-space-4);
+      font-size: var(--mx-text-sm);
+    }
+
+    &[data-size='lg'] {
+      --_h: var(--mx-size-control-lg);
+      --_px: var(--mx-space-7);
+      font-size: var(--mx-text-lg);
+    }
+
+    /* ── Silhouettes ── */
+    &[data-shape='pill'] {
+      --_r: var(--mx-radius-pill);
+    }
+
+    &[data-shape='squircle'] {
+      --_r: var(--mx-radius-squircle);
+    }
+
+    &[data-shape='asymmetric'] {
+      --_r: var(--mx-radius-asymmetric);
+    }
+
+    &[data-shape='circle'] {
+      --_r: var(--mx-radius-pill);
+      width: var(--_h);
+      padding: 0;
+    }
+
+    /* Explicit radius prop always overrides shape radius */
+    &[data-radius='xs'] { --_r: var(--mx-radius-xs); }
+    &[data-radius='sm'] { --_r: var(--mx-radius-sm); }
+    &[data-radius='md'] { --_r: var(--mx-radius-md); }
+    &[data-radius='lg'] { --_r: var(--mx-radius-lg); }
+    &[data-radius='pill'] { --_r: var(--mx-radius-pill); }
+
+    /* Experimental mode uses asymmetric corners for non-circle buttons */
+    &[data-expression='experimental']:not([data-shape='circle']):not([data-radius]) {
+      --_r: 30px 14px 30px 14px;
+    }
+
+    &[data-expression='essential']:not([data-shape='circle']):not([data-radius]) {
+      --_r: 12px;
+    }
+
+    & svg {
+      flex: none;
+      width: var(--mx-size-icon);
+      height: var(--mx-size-icon);
+    }
+  }
+
+  .content {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--mx-space-2);
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: mxBtnSwap 260ms var(--mx-ease-bouncy);
+    }
+  }
+
+  .label {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* Participating icons respond playfully to hover & press */
+  .iconLead,
+  .iconTrail {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    transition: transform 280ms var(--mx-ease-bouncy);
+  }
+
+  @media (hover: hover) {
+    .button:hover:not([data-disabled]) .iconLead {
+      transform: translateX(-2px) rotate(-6deg);
+    }
+
+    .button:hover:not([data-disabled]) .iconTrail {
+      transform: translateX(3px);
+    }
+  }
+
+  .button[data-pressing] .iconLead {
+    transform: scale(0.9) rotate(-10deg);
+  }
+
+  .button[data-pressing] .iconTrail {
+    transform: translateX(4px) scale(0.92);
+  }
+
+  .spinner {
+    width: 16px;
+    height: 16px;
+    border: 2.2px solid currentColor;
+    border-top-color: transparent;
+    border-radius: 50%;
+    flex: none;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: mxBtnSpin 640ms linear infinite;
+    }
+  }
+
+  .successPath {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 0;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: mxBtnCheckDraw 300ms var(--mx-ease-out) both;
+    }
+  }
+
+  @keyframes mxBtnSpin {
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes mxBtnCheckDraw {
+    from { stroke-dashoffset: 100; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  @keyframes mxBtnSwap {
+    from {
+      opacity: 0;
+      transform: translateY(5px) scale(0.92);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes mxBtnTapRecoil {
+    0% { transform: scale(1.03, 0.95); }
+    45% { transform: scale(0.985, 1.035); }
+    100% { transform: scale(1, 1); }
+  }
+
+  @keyframes mxBtnDeepRecoil {
+    0% { transform: scale(1.06, 0.91); }
+    40% { transform: scale(0.96, 1.06); }
+    72% { transform: scale(1.015, 0.99); }
+    100% { transform: scale(1, 1); }
+  }
+}

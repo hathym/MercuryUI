@@ -1,0 +1,621 @@
+/*
+ * Mercury Design Tokens
+ * Layer order is declared once here; every component stylesheet lives in `mx.components`,
+ * so app styles in `mx.overrides` (or unlayered styles) always win without !important.
+ *
+ * Light (Milk & Ink) and Dark (Ink & Luminous Color-Block) are equally expressive.
+ * Color is treated as a compositional material across entire surfaces.
+ */
+@layer mx.reset, mx.tokens, mx.components, mx.overrides;
+
+@layer mx.tokens {
+  :root {
+    color-scheme: light;
+
+    /* ── Signature Palette (Compositional Material Swatches) ── */
+    --mx-palette-ink: #171717;
+    --mx-palette-milk: #FAF9F6;
+    --mx-palette-butter: #FFE58F;
+    --mx-palette-pistachio: #E5F5BC;
+    --mx-palette-peach: #FFD9BD;
+    --mx-palette-bubblegum: #FFC9D8;
+    --mx-palette-periwinkle: #B8B8FF;
+    --mx-palette-tangerine: #FF784F;
+    --mx-palette-sky: #AFE4FF;
+    --mx-palette-sage: #C9DCD1;
+
+    /* Accessible Ink-on-Color material pairs (all >= 6.0:1 WCAG AA+/AAA) */
+    --mx-on-ink: #FAF9F6;
+    --mx-on-milk: #171717;
+    --mx-on-butter: #171717;
+    --mx-on-pistachio: #171717;
+    --mx-on-peach: #171717;
+    --mx-on-bubblegum: #171717;
+    --mx-on-periwinkle: #171717;
+    --mx-on-tangerine: #171717;
+    --mx-on-sky: #171717;
+    --mx-on-sage: #171717;
+
+    /* ── Light Theme Foundations: Warm Milk & Bold Ink ── */
+    --mx-color-canvas: #FAF9F6;
+    --mx-color-surface-subtle: #F2EFE9;
+    --mx-color-surface: #FFFFFF;
+    --mx-color-surface-raised: #FFFFFF;
+    --mx-color-surface-interactive: #EAE6DD;
+    --mx-color-surface-hover: #E0DCD1;
+    --mx-color-surface-highlight: #FFFFFF;
+    --mx-color-surface-float: color-mix(in srgb, #FAF9F6 92%, transparent);
+    --mx-color-surface-inset: #EFECE5;
+
+    /* ── Borderless Separation (whisper-quiet tonal edges, zero heavy chrome) ── */
+    --mx-color-rim: oklch(0.18 0.01 80 / 0.065);
+    --mx-color-rim-strong: oklch(0.18 0.01 80 / 0.14);
+    --mx-color-rim-subtle: oklch(0.18 0.01 80 / 0.04);
+    --mx-color-highlight-top: transparent;
+    --mx-color-handle: oklch(0.18 0.01 80 / 0.24);
+    --mx-color-hover-wash: oklch(0.18 0.01 80 / 0.055);
+
+    /* ── Typography Colors (WCAG AA+ verified across all surfaces) ── */
+    --mx-color-text: #171717;
+    --mx-color-text-secondary: #484640;
+    --mx-color-text-muted: #484640;
+    --mx-color-text-subtle: #57544D;
+    --mx-color-text-disabled: #8D8980;
+    --mx-color-inverse-bg: #171717;
+    --mx-color-inverse-text: #FAF9F6;
+
+    /* ── Semantic & Expressive Accent (Tangerine Material Default) ── */
+    --mx-color-accent: #FF784F;
+    --mx-color-accent-hover: #F56438;
+    --mx-color-accent-contrast: #171717;
+    --mx-color-accent-text: #B83E18;
+    --mx-color-accent-soft: #FFE5DC;
+    --mx-color-accent-border: color-mix(in srgb, #FF784F 42%, transparent);
+
+    --mx-color-success: #2C7A57;
+    --mx-color-success-fill: #E5F5BC;
+    --mx-color-success-contrast: #FAF9F6;
+    --mx-color-success-soft: #E5F5BC;
+    --mx-color-success-border: color-mix(in srgb, #2C7A57 26%, transparent);
+
+    --mx-color-warning: #9A5F0A;
+    --mx-color-warning-fill: #FFE58F;
+    --mx-color-warning-contrast: #FAF9F6;
+    --mx-color-warning-soft: #FFE58F;
+    --mx-color-warning-border: color-mix(in srgb, #9A5F0A 26%, transparent);
+
+    --mx-color-danger: #C93A2B;
+    --mx-color-error: var(--mx-color-danger);
+    --mx-color-destructive: var(--mx-color-danger);
+    --mx-color-danger-contrast: #FAF9F6;
+    --mx-color-danger-soft: #FFC9D8;
+    --mx-color-danger-border: color-mix(in srgb, #C93A2B 28%, transparent);
+
+    --mx-color-info: #2864A8;
+    --mx-color-info-fill: #AFE4FF;
+    --mx-color-info-contrast: #FAF9F6;
+    --mx-color-info-soft: #AFE4FF;
+    --mx-color-info-border: color-mix(in srgb, #2864A8 26%, transparent);
+
+    --mx-color-selection: #FFE58F;
+    --mx-color-focus: #171717;
+    --mx-color-focus-ring: var(--mx-color-focus);
+    --mx-color-disabled-bg: oklch(0.18 0.01 80 / 0.045);
+    --mx-color-backdrop: oklch(0.12 0.006 80 / 0.34);
+    --mx-color-overlay: var(--mx-color-backdrop);
+    --mx-color-shadow: oklch(0.14 0.01 70 / 0.08);
+
+    /* Chart Ramp (Light theme contrast) */
+    --mx-chart-1: #E4552A;
+    --mx-chart-2: #6D6DF2;
+    --mx-chart-3: #2C8A65;
+    --mx-chart-4: #D99B16;
+    --mx-chart-5: #2986C4;
+    --mx-chart-6: #D95F84;
+
+    /* ── Elevation Scale (Flat color-blocking at rest; clean lift only for floating overlays) ── */
+    --mx-elevation-0: none;
+    --mx-elevation-1: none;
+    --mx-elevation-2: 0 6px 20px -8px var(--mx-color-shadow);
+    --mx-elevation-3: 0 14px 32px -12px var(--mx-color-shadow);
+    --mx-elevation-4: 0 20px 44px -14px var(--mx-color-shadow);
+    --mx-elevation-5: 0 28px 56px -16px var(--mx-color-shadow);
+
+    --mx-shadow-float: 0 16px 36px -14px var(--mx-color-shadow), 0 2px 6px -2px var(--mx-color-shadow);
+    --mx-blur-surface: 16px;
+    --mx-blur-float: 20px;
+
+    /* Geometry and Silhouettes */
+    --mx-radius-xs: 10px;
+    --mx-radius-sm: 14px;
+    --mx-radius-md: 20px;
+    --mx-radius-lg: 28px;
+    --mx-radius-xl: 34px;
+    --mx-radius-2xl: 42px;
+    --mx-radius-pill: 9999px;
+    --mx-radius-button: 22px;
+    --mx-radius-squircle: 24px;
+    --mx-radius-asymmetric: 28px 12px 28px 12px;
+    --mx-radius-pebble: 42% 58% 48% 52% / 52% 44% 56% 48%;
+    --mx-radius-ticket: 20px;
+
+    --mx-radius-item: var(--mx-radius-md);
+    --mx-radius-card: var(--mx-radius-xl);
+    --mx-radius-panel: var(--mx-radius-xl);
+    --mx-radius-sheet: var(--mx-radius-2xl);
+
+    /* ── Expression Intensity Tokens (Default: Expressive) ── */
+    --mx-expression-scale: 1;
+    --mx-squish-x: 1.045;
+    --mx-squish-y: 0.925;
+    --mx-tilt-max: 5deg;
+    --mx-slider-track-h: 32px;
+    --mx-switch-w: 64px;
+    --mx-switch-h: 36px;
+    --mx-checkbox-size: 28px;
+    --mx-checkbox-radius: 10px;
+    --mx-checkbox-checked-radius: 14px;
+    --mx-card-hover-lift: -3px;
+    --mx-card-hover-tilt: -0.6deg;
+
+    /* ── Fingers-First Sizing & Density (48px generous default touch target) ── */
+    --mx-size-control-sm: 40px;
+    --mx-size-control: 48px;
+    --mx-size-control-lg: 56px;
+    --mx-size-touch: 48px;
+    --mx-size-icon-sm: 16px;
+    --mx-size-icon: 18px;
+    --mx-size-icon-lg: 22px;
+    --mx-pad-card: var(--mx-space-6);
+    --mx-gap-control: var(--mx-space-3);
+
+    /* ── Shared Form Control Primitives (Borderless tactile inset surfaces) ── */
+    --mx-control-height: var(--mx-size-control);
+    --mx-control-height-sm: var(--mx-size-control-sm);
+    --mx-control-px: 18px;
+    --mx-control-px-sm: 14px;
+    --mx-control-radius: var(--mx-radius-md);
+    --mx-control-radius-sm: var(--mx-radius-sm);
+    --mx-control-bg: var(--mx-color-surface-inset);
+    --mx-control-bg-hover: var(--mx-color-surface-interactive);
+    --mx-control-bg-focus: var(--mx-color-surface);
+    --mx-control-border: inset 0 0 0 1.5px transparent;
+    --mx-control-border-hover: inset 0 0 0 1.5px var(--mx-color-rim-strong);
+    --mx-control-border-focus: inset 0 0 0 2px var(--mx-color-focus);
+    --mx-control-border-invalid: inset 0 0 0 2px var(--mx-color-danger);
+    --mx-control-disabled-opacity: 0.45;
+
+    /* Solid matte switch thumb */
+    --mx-switch-thumb: #FAF9F6;
+    --mx-switch-thumb-shadow: 0 2px 6px oklch(0.14 0.01 70 / 0.14);
+
+    /* ── Spacing Scale (4px rhythm) ── */
+    --mx-space-0: 0px;
+    --mx-space-1: 4px;
+    --mx-space-2: 8px;
+    --mx-space-3: 12px;
+    --mx-space-4: 16px;
+    --mx-space-5: 20px;
+    --mx-space-6: 24px;
+    --mx-space-7: 28px;
+    --mx-space-8: 32px;
+    --mx-space-10: 40px;
+    --mx-space-12: 48px;
+    --mx-space-16: 64px;
+
+    /* ── Expressive Typographic Pairing: Bricolage Grotesque + DM Sans ── */
+    --mx-font-sans: 'DM Sans Variable', 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --mx-font-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', var(--mx-font-sans);
+    --mx-font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Code', Menlo, Monaco, Consolas, monospace;
+
+    --mx-text-caption: 11px;
+    --mx-text-xs: 12.5px;
+    --mx-text-sm: 13.5px;
+    --mx-text-md: 15px;
+    --mx-text-lg: 17px;
+    --mx-text-title: 20px;
+    --mx-text-heading: 26px;
+    --mx-text-display: 38px;
+    --mx-text-hero: clamp(40px, 6vw, 72px);
+    --mx-text-monument: clamp(68px, 11vw, 144px);
+
+    --mx-leading-monument: 0.96;
+    --mx-leading-tight: 1.1;
+    --mx-leading-snug: 1.26;
+    --mx-leading: 1.5;
+    --mx-leading-relaxed: 1.64;
+
+    /* Loosened editorial display tracking so Bricolage Grotesque breathes cleanly */
+    --mx-tracking-monument: -0.028em;
+    --mx-tracking-display: -0.02em;
+    --mx-tracking-tight: -0.012em;
+    --mx-tracking-ui: -0.005em;
+    --mx-tracking-sm: 0em;
+    --mx-tracking-caps: 0.08em;
+
+    --mx-weight-regular: 400;
+    --mx-weight-medium: 500;
+    --mx-weight-semibold: 600;
+    --mx-weight-bold: 750;
+
+    /* ── Motion Tokens (Physical, snappy, interruptible springs) ── */
+    --mx-duration-press: 85ms;
+    --mx-duration-hover: 150ms;
+    --mx-duration-fade: 170ms;
+    --mx-duration-toggle: 240ms;
+    --mx-duration-select: 280ms;
+    --mx-duration-popover: 260ms;
+    --mx-duration-modal: 360ms;
+    --mx-duration-morph: 440ms;
+
+    --mx-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --mx-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+    --mx-ease-spring: linear(
+      0,
+      0.088 4%,
+      0.285 8.5%,
+      0.515 13%,
+      0.728 18%,
+      0.896 23%,
+      1.005 28.5%,
+      1.055 34.5%,
+      1.06 41%,
+      1.041 48.5%,
+      1.018 57%,
+      1.003 67%,
+      0.999 78%,
+      1
+    );
+    --mx-ease-bouncy: linear(
+      0,
+      0.115 4%,
+      0.38 9%,
+      0.69 14.5%,
+      0.945 20.5%,
+      1.1 27%,
+      1.14 34%,
+      1.085 42%,
+      1.01 51%,
+      0.978 60%,
+      0.993 71%,
+      1.004 83%,
+      1
+    );
+
+    /* ── Z-Index Layers ── */
+    --mx-z-sticky: 20;
+    --mx-z-nav: 40;
+    --mx-z-popover: 50;
+    --mx-z-sheet: 60;
+    --mx-z-modal: 65;
+    --mx-z-tooltip: 75;
+    --mx-z-toast: 85;
+
+    --mx-popover-gap: 12px;
+  }
+
+  /* ── Three Levels of Expression (Global & Component-Level Scopes) ── */
+  /* 1. Essential: Quiet, minimal, precise and practical */
+  :root[data-expression='essential'],
+  [data-expression='essential'],
+  :root[data-style='restrained'] {
+    --mx-radius-xs: 6px;
+    --mx-radius-sm: 9px;
+    --mx-radius-md: 12px;
+    --mx-radius-lg: 16px;
+    --mx-radius-xl: 20px;
+    --mx-radius-2xl: 24px;
+    --mx-radius-button: 12px;
+    --mx-radius-squircle: 12px;
+    --mx-radius-asymmetric: 12px;
+    --mx-expression-scale: 0.4;
+    --mx-squish-x: 1.01;
+    --mx-squish-y: 0.975;
+    --mx-tilt-max: 1.2deg;
+    --mx-slider-track-h: 14px;
+    --mx-switch-w: 52px;
+    --mx-switch-h: 30px;
+    --mx-checkbox-size: 22px;
+    --mx-checkbox-radius: 6px;
+    --mx-checkbox-checked-radius: 6px;
+    --mx-card-hover-lift: -1px;
+    --mx-card-hover-tilt: 0deg;
+    --mx-ease-bouncy: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* 2. Expressive (DEFAULT): Bold proportions, distinctive shapes, playful motion */
+  :root[data-expression='expressive'],
+  [data-expression='expressive'] {
+    --mx-radius-xs: 10px;
+    --mx-radius-sm: 14px;
+    --mx-radius-md: 20px;
+    --mx-radius-lg: 28px;
+    --mx-radius-xl: 34px;
+    --mx-radius-2xl: 42px;
+    --mx-radius-button: 22px;
+    --mx-radius-squircle: 24px;
+    --mx-radius-asymmetric: 28px 12px 28px 12px;
+    --mx-expression-scale: 1;
+    --mx-squish-x: 1.045;
+    --mx-squish-y: 0.925;
+    --mx-tilt-max: 5deg;
+    --mx-slider-track-h: 32px;
+    --mx-switch-w: 64px;
+    --mx-switch-h: 36px;
+    --mx-checkbox-size: 28px;
+    --mx-checkbox-radius: 10px;
+    --mx-checkbox-checked-radius: 14px;
+    --mx-card-hover-lift: -3px;
+    --mx-card-hover-tilt: -0.6deg;
+  }
+
+  /* 3. Experimental: Asymmetric geometry, larger controls, higher spring amplitude */
+  :root[data-expression='experimental'],
+  [data-expression='experimental'] {
+    --mx-radius-xs: 12px;
+    --mx-radius-sm: 18px;
+    --mx-radius-md: 26px;
+    --mx-radius-lg: 34px;
+    --mx-radius-xl: 42px;
+    --mx-radius-2xl: 52px;
+    --mx-radius-button: 30px 14px 30px 14px;
+    --mx-radius-squircle: 30px;
+    --mx-radius-asymmetric: 36px 12px 36px 12px;
+    --mx-expression-scale: 1.45;
+    --mx-squish-x: 1.08;
+    --mx-squish-y: 0.87;
+    --mx-tilt-max: 8.5deg;
+    --mx-slider-track-h: 42px;
+    --mx-switch-w: 72px;
+    --mx-switch-h: 40px;
+    --mx-checkbox-size: 32px;
+    --mx-checkbox-radius: 14px 8px 14px 8px;
+    --mx-checkbox-checked-radius: 50%;
+    --mx-card-hover-lift: -6px;
+    --mx-card-hover-tilt: -1.4deg;
+  }
+
+  /* ── Density Modes ── */
+  :root[data-density='compact'] {
+    --mx-size-control-sm: 34px;
+    --mx-size-control: 40px;
+    --mx-size-control-lg: 46px;
+    --mx-pad-card: var(--mx-space-4);
+    --mx-gap-control: var(--mx-space-2);
+    --mx-text-md: 14px;
+  }
+
+  :root[data-density='comfortable'] {
+    --mx-size-control-sm: 42px;
+    --mx-size-control: 52px;
+    --mx-size-control-lg: 60px;
+    --mx-pad-card: var(--mx-space-7);
+    --mx-gap-control: var(--mx-space-4);
+    --mx-text-md: 15.5px;
+  }
+
+  /* ── Dark Theme: Bold Ink Obsidian & Luminous Pastel Surfaces ── */
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+
+    --mx-color-canvas: #111110;
+    --mx-color-surface-subtle: #1E1D1B;
+    --mx-color-surface: #242320;
+    --mx-color-surface-raised: #2D2C28;
+    --mx-color-surface-interactive: #31302B;
+    --mx-color-surface-hover: #3C3A34;
+    --mx-color-surface-highlight: #363530;
+    --mx-color-surface-float: color-mix(in srgb, #111110 90%, transparent);
+    --mx-color-surface-inset: #181715;
+    --mx-surface-ink-card: #22211E;
+
+    --mx-color-rim: oklch(0.98 0.005 90 / 0.08);
+    --mx-color-rim-strong: oklch(0.98 0.005 90 / 0.16);
+    --mx-color-rim-subtle: oklch(0.98 0.005 90 / 0.045);
+    --mx-color-handle: oklch(0.98 0.005 90 / 0.24);
+    --mx-color-hover-wash: oklch(0.98 0.005 90 / 0.07);
+
+    --mx-color-text: #FAF9F6;
+    --mx-color-text-secondary: #CEC9BF;
+    --mx-color-text-muted: #CEC9BF;
+    --mx-color-text-subtle: #B0AAA0;
+    --mx-color-text-disabled: #6F6B64;
+    --mx-color-inverse-bg: #FAF9F6;
+    --mx-color-inverse-text: #171717;
+
+    --mx-color-accent: #FF784F;
+    --mx-color-accent-hover: #FF8E6B;
+    --mx-color-accent-contrast: #171717;
+    --mx-color-accent-text: #FF8E6B;
+    --mx-color-accent-soft: color-mix(in srgb, #FF784F 18%, transparent);
+    --mx-color-accent-border: color-mix(in srgb, #FF784F 36%, transparent);
+
+    --mx-color-success: #9BE08E;
+    --mx-color-success-contrast: #171717;
+    --mx-color-success-soft: color-mix(in srgb, #E5F5BC 16%, transparent);
+    --mx-color-success-border: color-mix(in srgb, #E5F5BC 32%, transparent);
+
+    --mx-color-warning: #FFE58F;
+    --mx-color-warning-contrast: #171717;
+    --mx-color-warning-soft: color-mix(in srgb, #FFE58F 16%, transparent);
+    --mx-color-warning-border: color-mix(in srgb, #FFE58F 32%, transparent);
+
+    --mx-color-danger: #FF8FA3;
+    --mx-color-danger-contrast: #171717;
+    --mx-color-danger-soft: color-mix(in srgb, #FFC9D8 18%, transparent);
+    --mx-color-danger-border: color-mix(in srgb, #FFC9D8 34%, transparent);
+
+    --mx-color-info: #AFE4FF;
+    --mx-color-info-contrast: #171717;
+    --mx-color-info-soft: color-mix(in srgb, #AFE4FF 16%, transparent);
+    --mx-color-info-border: color-mix(in srgb, #AFE4FF 32%, transparent);
+
+    --mx-color-selection: color-mix(in srgb, #FFE58F 28%, transparent);
+    --mx-color-focus: #FAF9F6;
+    --mx-color-disabled-bg: oklch(1 0 0 / 0.05);
+    --mx-color-backdrop: oklch(0 0 0 / 0.62);
+    --mx-color-shadow: oklch(0 0 0 / 0.44);
+
+    --mx-chart-1: #FF784F;
+    --mx-chart-2: #B8B8FF;
+    --mx-chart-3: #E5F5BC;
+    --mx-chart-4: #FFE58F;
+    --mx-chart-5: #AFE4FF;
+    --mx-chart-6: #FFC9D8;
+
+    --mx-switch-thumb: #FAF9F6;
+    --mx-switch-thumb-shadow: 0 2px 6px oklch(0 0 0 / 0.3);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      color-scheme: dark;
+
+      --mx-color-canvas: #171717;
+      --mx-color-surface-subtle: #1F1E1C;
+      --mx-color-surface: #242320;
+      --mx-color-surface-raised: #2D2C28;
+      --mx-color-surface-interactive: #31302B;
+      --mx-color-surface-hover: #3C3A34;
+      --mx-color-surface-highlight: #363530;
+      --mx-color-surface-float: color-mix(in srgb, #171717 90%, transparent);
+      --mx-color-surface-inset: #121210;
+
+      --mx-color-rim: oklch(0.98 0.005 90 / 0.08);
+      --mx-color-rim-strong: oklch(0.98 0.005 90 / 0.16);
+      --mx-color-rim-subtle: oklch(0.98 0.005 90 / 0.045);
+      --mx-color-handle: oklch(0.98 0.005 90 / 0.24);
+      --mx-color-hover-wash: oklch(0.98 0.005 90 / 0.07);
+
+      --mx-color-text: #FAF9F6;
+      --mx-color-text-secondary: #CEC9BF;
+      --mx-color-text-muted: #CEC9BF;
+      --mx-color-text-subtle: #B0AAA0;
+      --mx-color-text-disabled: #6F6B64;
+      --mx-color-inverse-bg: #FAF9F6;
+      --mx-color-inverse-text: #171717;
+
+      --mx-color-accent: #FF784F;
+      --mx-color-accent-hover: #FF8E6B;
+      --mx-color-accent-contrast: #171717;
+      --mx-color-accent-text: #FF8E6B;
+      --mx-color-accent-soft: color-mix(in srgb, #FF784F 18%, transparent);
+      --mx-color-accent-border: color-mix(in srgb, #FF784F 36%, transparent);
+
+      --mx-color-success: #9BE08E;
+      --mx-color-success-contrast: #171717;
+      --mx-color-warning: #FFE58F;
+      --mx-color-warning-contrast: #171717;
+      --mx-color-danger: #FF8FA3;
+      --mx-color-danger-contrast: #171717;
+      --mx-color-info: #AFE4FF;
+      --mx-color-info-contrast: #171717;
+
+      --mx-color-selection: color-mix(in srgb, #FFE58F 28%, transparent);
+      --mx-color-focus: #FAF9F6;
+      --mx-color-disabled-bg: oklch(1 0 0 / 0.05);
+      --mx-color-backdrop: oklch(0 0 0 / 0.62);
+      --mx-color-shadow: oklch(0 0 0 / 0.44);
+
+      --mx-chart-1: #FF784F;
+      --mx-chart-2: #B8B8FF;
+      --mx-chart-3: #E5F5BC;
+      --mx-chart-4: #FFE58F;
+      --mx-chart-5: #AFE4FF;
+      --mx-chart-6: #FFC9D8;
+    }
+  }
+
+  /* ── Expressive Material Accent Presets (Ink contrast on bold pastels) ── */
+  :root[data-accent='tangerine'] {
+    --mx-color-accent: #FF784F;
+    --mx-color-accent-hover: #F56438;
+    --mx-color-accent-contrast: #171717;
+  }
+  :root[data-accent='periwinkle'],
+  :root[data-accent='indigo'],
+  :root[data-accent='violet'] {
+    --mx-color-accent: #B8B8FF;
+    --mx-color-accent-hover: #A4A4FF;
+    --mx-color-accent-contrast: #171717;
+  }
+  :root[data-accent='butter'],
+  :root[data-accent='amber'] {
+    --mx-color-accent: #FFE58F;
+    --mx-color-accent-hover: #FFD966;
+    --mx-color-accent-contrast: #171717;
+  }
+  :root[data-accent='pistachio'],
+  :root[data-accent='emerald'] {
+    --mx-color-accent: #E5F5BC;
+    --mx-color-accent-hover: #D6EE9C;
+    --mx-color-accent-contrast: #171717;
+  }
+  :root[data-accent='bubblegum'],
+  :root[data-accent='rose'] {
+    --mx-color-accent: #FFC9D8;
+    --mx-color-accent-hover: #FFB0C7;
+    --mx-color-accent-contrast: #171717;
+  }
+  :root[data-accent='sky'] {
+    --mx-color-accent: #AFE4FF;
+    --mx-color-accent-hover: #8ED8FF;
+    --mx-color-accent-contrast: #171717;
+  }
+  :root[data-accent='sage'] {
+    --mx-color-accent: #C9DCD1;
+    --mx-color-accent-hover: #B4D0C0;
+    --mx-color-accent-contrast: #171717;
+  }
+  :root[data-accent='ink'],
+  :root[data-accent='mono'] {
+    --mx-color-accent: #171717;
+    --mx-color-accent-hover: #2E2E2E;
+    --mx-color-accent-contrast: #FAF9F6;
+  }
+  :root[data-theme='dark'][data-accent='ink'],
+  :root[data-theme='dark'][data-accent='mono'] {
+    --mx-color-accent: #FAF9F6;
+    --mx-color-accent-hover: #EAE6DD;
+    --mx-color-accent-contrast: #171717;
+  }
+
+  @media (forced-colors: active) {
+    :root {
+      --mx-color-rim: ButtonBorder;
+      --mx-color-rim-strong: Highlight;
+      --mx-color-focus: Highlight;
+      --mx-color-accent: Highlight;
+      --mx-color-accent-contrast: HighlightText;
+    }
+  }
+}
+
+@layer mx.reset {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-padding-top: var(--mx-topbar-offset, 88px);
+  }
+
+  ::selection {
+    background: var(--mx-color-selection);
+    color: var(--mx-palette-ink);
+  }
+
+  :where(.mx-root, .mx-root *) {
+    box-sizing: border-box;
+  }
+
+  :where(*, *::before, *::after) {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :where(button, a, input, textarea, select, [tabindex], [role]):focus:not(:focus-visible) {
+    outline: none;
+  }
+}

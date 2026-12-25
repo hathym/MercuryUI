@@ -1,0 +1,199 @@
+@layer mx.components {
+  .viewport {
+    position: fixed;
+    left: 50%;
+    bottom: calc(var(--mx-space-4) + env(safe-area-inset-bottom) + var(--mx-toast-offset-bottom, 0px));
+    transform: translateX(-50%);
+    z-index: 90;
+    display: flex;
+    flex-direction: column;
+    width: min(380px, calc(100vw - 32px));
+    pointer-events: none;
+    outline: none;
+  }
+
+  .toast {
+    --gap: 10px;
+    --peek: 10px;
+    --scale: calc(max(0, 1 - (var(--toast-index) * 0.06)));
+    --shrink: calc(1 - var(--scale));
+    --height: var(--toast-frontmost-height, var(--toast-height));
+    --offset-y: calc(
+      var(--toast-offset-y) * -1 +
+      (var(--toast-index) * var(--gap) * -1) +
+      var(--toast-swipe-movement-y)
+    );
+
+    box-sizing: border-box;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: calc(100 - var(--toast-index));
+    height: var(--height);
+    padding: 12px 14px;
+    border-radius: 26px;
+    background: var(--mx-palette-ink);
+    color: var(--mx-palette-milk);
+    font-family: var(--mx-font-sans);
+    box-shadow: var(--mx-shadow-float);
+    transform-origin: bottom center;
+    transform:
+      translateX(var(--toast-swipe-movement-x))
+      translateY(calc(var(--toast-swipe-movement-y) - (var(--toast-index) * var(--peek)) - (var(--shrink) * var(--height))))
+      scale(var(--scale));
+    opacity: 1;
+    pointer-events: auto;
+    user-select: none;
+    -webkit-user-select: none;
+    outline: none;
+    transition:
+      transform 420ms var(--mx-ease-bouncy),
+      opacity 220ms ease-out,
+      height 200ms ease-out;
+
+    :root[data-theme='dark'] & {
+      background: var(--mx-color-surface-raised);
+      color: var(--mx-palette-milk);
+      box-shadow: inset 0 0 0 1px var(--mx-color-rim-strong), var(--mx-shadow-float);
+    }
+
+    &[data-expanded] {
+      height: var(--toast-height);
+      transform: translateX(var(--toast-swipe-movement-x)) translateY(var(--offset-y));
+    }
+
+    &[data-limited] {
+      opacity: 0;
+    }
+
+    &[data-starting-style] {
+      opacity: 0;
+      transform: translateY(120%) scale(0.84, 1.12);
+    }
+
+    &[data-ending-style] {
+      opacity: 0;
+      transform: translateY(110%) scale(0.9);
+    }
+
+    &[data-ending-style][data-swipe-direction='down'] {
+      transform: translateY(calc(var(--toast-swipe-movement-y) + 120%));
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: opacity var(--mx-duration-fade) ease-out;
+      &[data-starting-style],
+      &[data-ending-style] {
+        transform: none;
+      }
+    }
+
+    &:focus-visible {
+      outline: 2.5px solid var(--mx-palette-butter);
+      outline-offset: 2px;
+    }
+  }
+
+  .content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .toneDot {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    background: var(--mx-palette-butter);
+    color: var(--mx-palette-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    &[data-type='accent'] {
+      background: var(--mx-palette-pistachio);
+    }
+
+    &[data-type='danger'] {
+      background: var(--mx-palette-bubblegum);
+    }
+  }
+
+  .tonePip {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--mx-palette-ink);
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .title {
+    margin: 0;
+    font-family: var(--mx-font-display);
+    font-size: var(--mx-text-sm);
+    font-weight: 700;
+    color: inherit;
+  }
+
+  .description {
+    margin: 0;
+    font-size: 12.5px;
+    color: inherit;
+    opacity: 0.76;
+  }
+
+  .close {
+    position: relative;
+    appearance: none;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    margin: -2px -2px -2px 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--mx-radius-pill);
+    background: oklch(1 0 0 / 0.12);
+    color: inherit;
+    cursor: pointer;
+    transition: transform 260ms var(--mx-ease-bouncy), background-color 150ms ease-out;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background: oklch(1 0 0 / 0.22);
+        transform: scale(1.08);
+      }
+    }
+
+    &:active {
+      transform: scale(0.88);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--mx-palette-butter);
+      outline-offset: 2px;
+    }
+
+    & svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+}

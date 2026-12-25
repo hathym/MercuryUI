@@ -1,0 +1,563 @@
+/* Swiper base & module styles live in ./swiper.css inside @layer mx.reset. */
+
+@layer mx.components {
+  /* ---- Shared Controls ---- */
+  .navBtn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--mx-size-control);
+    height: var(--mx-size-control);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--mx-radius-pill);
+    background: var(--mx-color-surface);
+    color: var(--mx-color-text);
+    box-shadow: inset 0 0 0 1px var(--mx-color-rim);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition: scale 90ms ease-out, background-color 140ms ease-out;
+
+    &:active:not(:disabled) {
+      scale: 0.92;
+    }
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--mx-color-focus);
+      outline-offset: 2px;
+    }
+
+    & svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  .openImage {
+    appearance: none;
+    position: absolute;
+    inset-block-start: 10px;
+    inset-inline-end: 10px;
+    z-index: 12;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--mx-size-control);
+    height: var(--mx-size-control);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--mx-radius-pill);
+    background: oklch(0.16 0.003 270 / 0.68);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: oklch(0.97 0 0);
+    box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.16);
+    font: inherit;
+    cursor: pointer;
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity 150ms ease-out,
+      scale 90ms ease-out,
+      visibility 0s linear 0s;
+
+    &[data-hidden] {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition:
+        opacity 150ms ease-out,
+        scale 90ms ease-out,
+        visibility 0s linear 150ms;
+    }
+
+    &:active {
+      scale: 0.92;
+    }
+
+    &:focus-visible {
+      outline: 2px solid oklch(0.96 0 0);
+      outline-offset: 2px;
+    }
+
+    & svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  .carouselViewport .openImage {
+    inset-inline-end: calc(6% + 12px);
+  }
+
+  .dots {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 auto;
+    padding: 2px 6px;
+    border-radius: var(--mx-radius-pill);
+    background: var(--mx-color-surface);
+    box-shadow: inset 0 0 0 1px var(--mx-color-rim);
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .dot {
+    appearance: none;
+    display: grid;
+    place-items: center;
+    flex: 0 0 var(--mx-size-control);
+    height: var(--mx-size-control);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--mx-radius-pill);
+    background: transparent;
+    cursor: pointer;
+
+    &::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: inherit;
+      background: var(--mx-color-text-subtle);
+      transition: width 280ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease-out;
+    }
+
+    &[data-active]::before {
+      width: 22px;
+      background: var(--mx-color-text);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--mx-color-focus);
+      outline-offset: -4px;
+    }
+  }
+
+  .slideScrim {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 32px 16px 14px;
+    background: linear-gradient(to top, oklch(0 0 0 / 0.72), transparent);
+    pointer-events: none;
+  }
+
+  .slideTitle {
+    margin: 0;
+    font-size: var(--mx-text-md);
+    font-weight: var(--mx-weight-medium);
+    color: oklch(0.97 0 0);
+  }
+
+  .slideCaption {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: oklch(1 0 0 / 0.76);
+  }
+
+  /* ---- 1. Carousel Gallery (Swiper) ---- */
+  .carouselRoot {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mx-space-3);
+    width: 100%;
+  }
+
+  .carouselViewport {
+    position: relative;
+    width: 100%;
+  }
+
+  .carouselSwiper {
+    width: 100%;
+    overflow: hidden;
+    padding: 2px 0;
+    border-radius: var(--mx-radius-panel);
+    outline: none;
+
+    &:focus-visible {
+      outline: 2px solid var(--mx-color-focus);
+      outline-offset: 3px;
+    }
+  }
+
+  .carouselSlide {
+    width: 88%;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--mx-radius-panel);
+    overflow: hidden;
+    background: var(--mx-color-surface);
+    box-shadow: inset 0 0 0 1px var(--mx-color-rim);
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    will-change: transform, opacity;
+
+    & img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+  }
+
+  .carouselFooter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--mx-space-2);
+
+    @media (max-width: 460px) {
+      justify-content: center;
+      gap: var(--mx-space-2) var(--mx-space-4);
+
+      & .dots {
+        order: -1;
+        width: 100%;
+      }
+    }
+  }
+
+  /* ---- 2. Swipe Deck (Swiper EffectCards) ---- */
+  .deckRoot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--mx-space-4);
+    width: 100%;
+    /* EffectCards fans rotated back-cards past the stage box; clip X so mobile viewports never expand. */
+    overflow-x: clip;
+  }
+
+  .deckStage {
+    position: relative;
+    width: 100%;
+    max-width: 310px;
+    aspect-ratio: 4 / 5;
+    padding: 0 18px;
+    box-sizing: border-box;
+    outline: none;
+
+    &:focus-visible {
+      outline: 2px solid var(--mx-color-focus);
+      outline-offset: 6px;
+      border-radius: var(--mx-radius-panel);
+    }
+  }
+
+  .deckSwiper {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .deckCard {
+    position: relative;
+    border-radius: var(--mx-radius-sheet);
+    overflow: hidden;
+    background: var(--mx-color-surface);
+    box-shadow:
+      inset 0 0 0 1px var(--mx-color-rim-strong),
+      0 14px 34px var(--mx-color-shadow);
+    user-select: none;
+    -webkit-user-select: none;
+
+    & img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+  }
+
+  .deckControls {
+    display: flex;
+    align-items: center;
+    gap: var(--mx-space-4);
+  }
+
+  .counter {
+    font-size: var(--mx-text-sm);
+    font-variant-numeric: tabular-nums;
+    color: var(--mx-color-text-muted);
+    min-width: 48px;
+    text-align: center;
+  }
+
+  /* ---- 3. Filmstrip Gallery (Linked Swipers + Thumbs + FreeMode) ---- */
+  .filmRoot {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--mx-space-3);
+    width: 100%;
+  }
+
+  .filmStage {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: var(--mx-radius-panel);
+    overflow: hidden;
+    background: var(--mx-color-surface);
+    box-shadow: inset 0 0 0 1px var(--mx-color-rim);
+    outline: none;
+
+    &:focus-visible {
+      outline: 2px solid var(--mx-color-focus);
+      outline-offset: 3px;
+    }
+  }
+
+  .filmSlide {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+
+    & img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+  }
+
+  .filmStrip {
+    width: 100%;
+    padding: 4px 2px;
+    box-sizing: border-box;
+  }
+
+  .filmThumbSlide {
+    width: 68px;
+    height: 52px;
+  }
+
+  .filmThumb {
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--mx-color-surface);
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    opacity: 0.55;
+    transform: scale(0.95);
+    transition:
+      opacity 180ms ease-out,
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 180ms ease-out;
+
+    &[data-active] {
+      opacity: 1;
+      transform: scale(1);
+      box-shadow: 0 0 0 2px var(--mx-color-canvas), 0 0 0 4px var(--mx-color-focus);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--mx-color-focus);
+      outline-offset: 2px;
+    }
+
+    & img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+  }
+
+  /* ---- 4. Masonry Grid Gallery ---- */
+  .masonry {
+    column-count: 2;
+    column-gap: var(--mx-space-3);
+    width: 100%;
+
+    @media (min-width: 560px) {
+      column-count: 3;
+    }
+  }
+
+  .masonryTile {
+    appearance: none;
+    position: relative;
+    display: block;
+    width: 100%;
+    margin: 0 0 var(--mx-space-3);
+    padding: 0;
+    border: 0;
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--mx-color-surface);
+    box-shadow: inset 0 0 0 1px var(--mx-color-rim);
+    break-inside: avoid;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: scale 120ms ease-out;
+
+    &:active {
+      scale: 0.96;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--mx-color-focus);
+      outline-offset: 2px;
+    }
+
+    & img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+  }
+
+  /* ---- Lightbox Overlay (Base UI Dialog + Swiper Zoom) ---- */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: oklch(0.06 0.002 270 / 0.985);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    color: oklch(0.97 0 0);
+    font-family: var(--mx-font-sans);
+    touch-action: none;
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 200ms ease-out, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transform: none;
+      transition: opacity var(--mx-duration-fade) ease-out;
+
+      &[data-starting-style],
+      &[data-ending-style] {
+        transform: none;
+        opacity: 0;
+      }
+    }
+  }
+
+  .lightbox .navBtn {
+    background: oklch(0.18 0.003 270 / 0.78);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: oklch(0.96 0 0);
+    box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.14);
+  }
+
+  .lightboxTop {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    padding:
+      calc(var(--mx-space-3) + env(safe-area-inset-top))
+      calc(var(--mx-space-4) + env(safe-area-inset-right))
+      var(--mx-space-2)
+      calc(var(--mx-space-4) + env(safe-area-inset-left));
+    z-index: 2;
+  }
+
+  .lightboxCounter {
+    padding: 6px 12px;
+    border-radius: var(--mx-radius-pill);
+    background: oklch(0.18 0.003 270 / 0.72);
+    font-size: var(--mx-text-sm);
+    font-variant-numeric: tabular-nums;
+    color: oklch(0.96 0 0);
+    box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.12);
+  }
+
+  .lightboxStage {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .lightboxSwiper {
+    width: 100%;
+    height: 100%;
+  }
+
+  .lightboxSlide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 16px;
+    box-sizing: border-box;
+  }
+
+  .lightboxImg {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 20px;
+    object-fit: contain;
+    box-shadow: 0 20px 60px oklch(0 0 0 / 0.65);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .lightboxBottom {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--mx-space-3);
+    padding:
+      var(--mx-space-2)
+      calc(var(--mx-space-4) + env(safe-area-inset-right))
+      calc(var(--mx-space-4) + env(safe-area-inset-bottom))
+      calc(var(--mx-space-4) + env(safe-area-inset-left));
+    z-index: 2;
+  }
+
+  .lightboxMeta {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+  }
+}

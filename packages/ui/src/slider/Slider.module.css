@@ -1,0 +1,178 @@
+@layer mx.components {
+  .root {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .label {
+    font-family: var(--mx-font-display);
+    font-size: var(--mx-text-sm);
+    font-weight: 700;
+    letter-spacing: var(--mx-tracking-ui);
+    color: inherit;
+  }
+
+  .valuePill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: var(--mx-radius-pill);
+    background: var(--mx-color-surface-interactive);
+    color: var(--mx-color-text);
+    font-family: var(--mx-font-display);
+    font-size: 13px;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    transition: transform 280ms var(--mx-ease-bouncy), background-color 180ms ease-out;
+
+    .root[data-dragging] & {
+      background: var(--mx-palette-ink);
+      color: var(--mx-palette-milk);
+      transform: scale(1.08);
+
+      :root[data-theme='dark'] & {
+        background: var(--mx-palette-butter);
+        color: var(--mx-palette-ink);
+      }
+    }
+  }
+
+  .elasticWrap {
+    width: 100%;
+    transform: translate3d(var(--mx-sl-over-x, 0px), 0, 0) scale(var(--mx-sl-sx, 1), var(--mx-sl-sy, 1));
+    transition: transform 420ms var(--mx-ease-bouncy);
+
+    .root[data-dragging] & {
+      transition: none;
+    }
+  }
+
+  .control {
+    display: flex;
+    align-items: center;
+    min-height: var(--mx-size-control);
+    cursor: pointer;
+  }
+
+  .track {
+    position: relative;
+    width: 100%;
+    height: var(--mx-slider-track-h, 32px);
+    border-radius: var(--mx-radius-pill);
+    background: var(--mx-color-surface-interactive);
+    overflow: visible;
+    transition: height 280ms var(--mx-ease-bouncy), background-color 180ms ease-out;
+
+    /* Dynamic swelling when actively manipulated */
+    .root[data-dragging] & {
+      height: calc(var(--mx-slider-track-h, 32px) + 4px);
+    }
+  }
+
+  .indicator {
+    height: 100%;
+    border-radius: var(--mx-radius-pill);
+    background: var(--mx-color-accent);
+    transition: background-color 180ms ease-out;
+  }
+
+  .ticks {
+    position: absolute;
+    inset: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+
+  .tick {
+    width: 4px;
+    height: 4px;
+    border-radius: 99px;
+    background: var(--mx-palette-ink);
+    opacity: 0.22;
+
+    :root[data-theme='dark'] & {
+      background: var(--mx-palette-milk);
+      opacity: 0.28;
+    }
+  }
+
+  .thumb {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: calc(var(--mx-slider-track-h, 32px) + 6px);
+    min-height: 26px;
+    border-radius: var(--mx-radius-pill);
+    background: var(--mx-palette-ink);
+    color: var(--mx-palette-milk);
+    box-shadow: 0 0 0 3px var(--mx-color-canvas);
+    transition: scale 140ms ease-out, width 220ms var(--mx-ease-bouncy);
+
+    :root[data-theme='dark'] & {
+      background: var(--mx-palette-milk);
+      color: var(--mx-palette-ink);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        scale 380ms var(--mx-ease-bouncy),
+        width 260ms var(--mx-ease-bouncy);
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: -12px;
+    }
+
+    &[data-dragging] {
+      width: 18px;
+      scale: 1.08 1.14;
+    }
+
+    &:has(:focus-visible) {
+      outline: 2.5px solid var(--mx-color-focus);
+      outline-offset: 3px;
+    }
+  }
+
+  .thumbGrip {
+    width: 2px;
+    height: 12px;
+    border-radius: 99px;
+    background: currentColor;
+    opacity: 0.55;
+  }
+
+  /* Essential mode keeps a quiet, minimal circular knob */
+  :root[data-expression='essential'] .thumb,
+  [data-expression='essential'] .thumb {
+    width: 22px;
+    height: 22px;
+  }
+
+  :root[data-expression='essential'] .thumbGrip,
+  [data-expression='essential'] .thumbGrip {
+    display: none;
+  }
+
+  .root[data-disabled] {
+    opacity: 0.45;
+  }
+}

@@ -1,0 +1,29 @@
+@layer mx.components {
+  .skeleton {
+    display: block;
+    border-radius: var(--mx-radius-item);
+    background: var(--mx-color-surface-highlight);
+
+    &[data-shape='pill'] {
+      border-radius: var(--mx-radius-pill);
+    }
+
+    &[data-shape='circle'] {
+      border-radius: var(--mx-radius-pill);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: mx-skeleton-pulse 1.5s ease-in-out infinite;
+    }
+  }
+}
+
+@keyframes mx-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}

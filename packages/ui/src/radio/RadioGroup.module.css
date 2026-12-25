@@ -1,0 +1,124 @@
+@layer mx.components {
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    gap: var(--mx-space-3);
+    min-height: var(--mx-size-control);
+    padding: 0 var(--mx-space-2);
+    border-radius: var(--mx-radius-item);
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition: background-color 140ms ease-out;
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--mx-color-surface);
+      }
+    }
+  }
+
+  .radio {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 26px;
+    height: 26px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--mx-radius-pill);
+    background: transparent;
+    cursor: pointer;
+    outline: none;
+    transition: transform 360ms var(--mx-ease-bouncy);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: -11px;
+    }
+
+    &:active:not([data-disabled]) {
+      transform: scale(0.88);
+      transition-duration: 75ms;
+    }
+
+    &:focus-visible {
+      outline: 2.5px solid var(--mx-color-focus);
+      outline-offset: 3px;
+    }
+
+    &[data-disabled] {
+      opacity: 0.45;
+      cursor: default;
+    }
+  }
+
+  /* Single SVG coordinate space guarantees exact concentric centering at every DPR and zoom level. */
+  .svg {
+    display: block;
+    width: 26px;
+    height: 26px;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .outer {
+    fill: var(--mx-color-surface-interactive);
+    transition: fill 180ms ease-out;
+
+    .radio[data-checked] & {
+      fill: var(--mx-color-accent);
+    }
+  }
+
+  .ring {
+    fill: none;
+    stroke: var(--mx-color-rim-strong);
+    stroke-width: 1.5;
+    transition: stroke-opacity 180ms ease-out;
+
+    .radio[data-checked] & {
+      stroke-opacity: 0;
+    }
+  }
+
+  .innerDot {
+    fill: var(--mx-color-accent-contrast);
+    transform-box: view-box;
+    transform-origin: 13px 13px;
+    opacity: 0;
+    transform: scale(0);
+    transition: transform 340ms var(--mx-ease-bouncy), opacity 140ms ease-out;
+
+    .radio[data-checked] & {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: opacity var(--mx-duration-fade) ease-out;
+      transform: none;
+    }
+  }
+
+  .indicator {
+    display: none;
+  }
+
+  .label {
+    font-size: var(--mx-text-md);
+    color: var(--mx-color-text);
+  }
+}

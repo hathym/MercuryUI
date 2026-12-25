@@ -1,0 +1,50 @@
+@layer mx.components {
+  .root {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    overflow: hidden;
+    border-radius: var(--mx-radius-pill);
+    background: var(--mx-color-surface-highlight);
+    color: var(--mx-color-text);
+    box-shadow: inset 0 0 0 1px var(--mx-color-rim);
+    font-family: var(--mx-font-sans);
+    font-weight: var(--mx-weight-medium);
+    line-height: 1;
+    user-select: none;
+    -webkit-user-select: none;
+
+    &[data-size='sm'] {
+      width: 32px;
+      height: 32px;
+      font-size: 12px;
+    }
+
+    &[data-size='md'] {
+      width: 44px;
+      height: 44px;
+      font-size: var(--mx-text-sm);
+    }
+
+    &[data-size='lg'] {
+      width: 56px;
+      height: 56px;
+      font-size: var(--mx-text-lg);
+    }
+  }
+
+  .image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .fallback {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+  }
+}

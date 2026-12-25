@@ -1,0 +1,383 @@
+@layer mx.components {
+  /* ── Tooltip ── */
+  .tooltipPopup {
+    padding: 8px 13px;
+    border-radius: var(--mx-radius-pill);
+    background: var(--mx-palette-ink);
+    color: var(--mx-palette-butter);
+    font-family: var(--mx-font-display);
+    font-size: 12.5px;
+    font-weight: 750;
+    box-shadow: var(--mx-elevation-3);
+    max-width: 240px;
+    pointer-events: none;
+    transition: opacity 150ms ease-out, transform 280ms var(--mx-ease-bouncy);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+      transform: scale(0.84) translateY(3px);
+    }
+  }
+
+  /* ── HoverCard ── */
+  .hoverCard {
+    width: min(300px, calc(100vw - 32px));
+    padding: var(--mx-space-4);
+    border-radius: var(--mx-radius-lg);
+    background: var(--mx-color-surface);
+    box-shadow: var(--mx-elevation-4);
+    color: var(--mx-color-text);
+    font-size: var(--mx-text-sm);
+    z-index: var(--mx-z-popover);
+    transition: opacity 160ms ease-out, transform 200ms var(--mx-ease-out);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+      transform: translateY(4px) scale(0.97);
+    }
+  }
+
+  .modalLayer {
+    position: fixed;
+    inset: 0;
+    z-index: var(--mx-z-sheet);
+    pointer-events: auto;
+  }
+
+  /* ── CommandPalette / SpotlightSearch ── */
+  .cmdBackdrop {
+    position: fixed;
+    inset: 0;
+    z-index: var(--mx-z-modal);
+    background: var(--mx-color-backdrop);
+    backdrop-filter: blur(6px);
+    overscroll-behavior: contain;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: clamp(48px, 12vh, 110px) var(--mx-space-4) var(--mx-space-6);
+  }
+
+  .cmdDialog {
+    width: min(560px, 100%);
+    max-height: min(520px, calc(100dvh - 120px));
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--mx-radius-xl);
+    background: var(--mx-color-surface);
+    box-shadow: var(--mx-elevation-5);
+    overflow: hidden;
+    outline: none;
+    @media (prefers-reduced-motion: no-preference) {
+      animation: mxCmdIn 220ms var(--mx-ease-out);
+    }
+  }
+
+  @keyframes mxCmdIn {
+    from { opacity: 0; transform: translateY(-8px) scale(0.97); }
+  }
+
+  .cmdSearchRow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--mx-color-rim);
+    color: var(--mx-color-text-muted);
+  }
+
+  .cmdInput {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: var(--mx-color-text);
+    font: inherit;
+    font-size: var(--mx-text-md);
+    outline: none;
+
+    &::placeholder { color: var(--mx-color-text-subtle); }
+  }
+
+  .cmdList {
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .cmdGroupLabel {
+    padding: 8px 10px 4px;
+    font-size: 11px;
+    font-weight: var(--mx-weight-semibold);
+    letter-spacing: var(--mx-tracking-caps);
+    text-transform: uppercase;
+    color: var(--mx-color-text-subtle);
+  }
+
+  .cmdItem {
+    appearance: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: var(--mx-radius-md);
+    background: transparent;
+    color: var(--mx-color-text);
+    font-family: var(--mx-font-display);
+    font-size: var(--mx-text-sm);
+    text-align: start;
+    cursor: pointer;
+    transition: background-color 140ms ease-out, transform 240ms var(--mx-ease-bouncy);
+
+    &[data-active] {
+      background: var(--mx-palette-butter);
+      color: var(--mx-palette-ink);
+      transform: translateX(3px);
+
+      & .cmdItemLabel,
+      & .cmdItemDesc {
+        color: var(--mx-palette-ink);
+      }
+
+      & .cmdShortcut {
+        background: var(--mx-palette-ink);
+        color: var(--mx-palette-milk);
+        box-shadow: none;
+      }
+    }
+  }
+
+  .cmdItemText {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+  }
+
+  .cmdItemLabel {
+    flex: none;
+    font-weight: var(--mx-weight-medium);
+    color: var(--mx-color-text);
+    white-space: nowrap;
+  }
+
+  .cmdItemDesc {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--mx-text-xs);
+    color: var(--mx-color-text-muted);
+  }
+
+  .cmdShortcut {
+    flex: none;
+    margin-inline-start: auto;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: var(--mx-color-surface-subtle);
+    box-shadow: inset 0 0 0 1px var(--mx-color-rim);
+    color: var(--mx-color-text-subtle);
+    font-family: var(--mx-font-mono);
+    font-size: 11px;
+  }
+
+  .cmdFooter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px;
+    border-top: 1px solid var(--mx-color-rim);
+    font-size: 11px;
+    color: var(--mx-color-text-subtle);
+  }
+
+  /* ── Drawer ── */
+  .drawerBackdrop {
+    position: fixed;
+    inset: 0;
+    z-index: var(--mx-z-sheet);
+    background: var(--mx-color-backdrop);
+    overscroll-behavior: contain;
+    display: flex;
+    @media (prefers-reduced-motion: no-preference) {
+      animation: mxFadeIn 180ms ease-out;
+    }
+  }
+
+  @keyframes mxFadeIn {
+    from { opacity: 0; }
+  }
+
+  @keyframes mxDrawerRightIn {
+    from { transform: translate3d(100%, 0, 0); }
+  }
+
+  @keyframes mxDrawerLeftIn {
+    from { transform: translate3d(-100%, 0, 0); }
+  }
+
+  @keyframes mxDrawerBottomIn {
+    from { transform: translate3d(0, 100%, 0); }
+  }
+
+  .drawerPanel {
+    position: fixed;
+    z-index: calc(var(--mx-z-sheet) + 1);
+    display: flex;
+    flex-direction: column;
+    background: var(--mx-color-surface);
+    box-shadow: var(--mx-elevation-5);
+    overflow: hidden;
+    overscroll-behavior: contain;
+    outline: none;
+
+    &[data-side='right'] {
+      top: 0;
+      bottom: 0;
+      inset-inline-end: 0;
+      width: min(420px, 92vw);
+      border-start-start-radius: var(--mx-radius-xl);
+      border-end-start-radius: var(--mx-radius-xl);
+      @media (prefers-reduced-motion: no-preference) {
+        animation: mxDrawerRightIn 320ms var(--mx-ease-spring);
+      }
+    }
+
+    &[data-side='left'] {
+      top: 0;
+      bottom: 0;
+      inset-inline-start: 0;
+      width: min(360px, 92vw);
+      border-start-end-radius: var(--mx-radius-xl);
+      border-end-end-radius: var(--mx-radius-xl);
+      @media (prefers-reduced-motion: no-preference) {
+        animation: mxDrawerLeftIn 320ms var(--mx-ease-spring);
+      }
+    }
+
+    &[data-side='bottom'] {
+      left: 0;
+      right: 0;
+      bottom: 0;
+      max-height: 88dvh;
+      border-start-start-radius: var(--mx-radius-2xl);
+      border-start-end-radius: var(--mx-radius-2xl);
+      @media (prefers-reduced-motion: no-preference) {
+        animation: mxDrawerBottomIn 340ms var(--mx-ease-spring);
+      }
+    }
+  }
+
+  .drawerHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--mx-space-4) var(--mx-space-5);
+    border-bottom: 1px solid var(--mx-color-rim);
+  }
+
+  .drawerBody {
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--mx-space-5);
+  }
+
+  /* ── FullscreenDialog ── */
+  .fullscreenPanel {
+    position: fixed;
+    inset: 0;
+    z-index: var(--mx-z-modal);
+    display: flex;
+    flex-direction: column;
+    background: var(--mx-color-canvas);
+    color: var(--mx-color-text);
+    overscroll-behavior: contain;
+    outline: none;
+    @media (prefers-reduced-motion: no-preference) {
+      animation: mxCmdIn 220ms var(--mx-ease-out);
+    }
+  }
+
+  /* ── ActionSheet ── */
+  .actionSheetList {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .actionSheetBtn {
+    appearance: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 48px;
+    padding: 0 var(--mx-space-4);
+    border: 0;
+    border-radius: var(--mx-radius-md);
+    background: var(--mx-color-surface-interactive);
+    color: var(--mx-color-text);
+    font: inherit;
+    font-size: var(--mx-text-md);
+    font-weight: var(--mx-weight-medium);
+    cursor: pointer;
+
+    &[data-tone='danger'] { color: var(--mx-color-danger); }
+    &:hover { background: var(--mx-color-surface-hover); }
+    &:focus-visible { outline: 2px solid var(--mx-color-focus); outline-offset: -2px; }
+  }
+
+  /* ── SpeedDial ── */
+  .speedDial {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column-reverse;
+    align-items: flex-end;
+    gap: var(--mx-space-2);
+  }
+
+  .speedDialActions {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-end;
+    gap: 8px;
+  }
+
+  .speedDialItem {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    @media (prefers-reduced-motion: no-preference) {
+      animation: mxDialIn 200ms var(--mx-ease-out) both;
+    }
+  }
+
+  @keyframes mxDialIn {
+    from { opacity: 0; transform: translateY(8px) scale(0.92); }
+  }
+
+  .speedDialTag {
+    padding: 4px 10px;
+    border-radius: var(--mx-radius-pill);
+    background: var(--mx-color-surface);
+    box-shadow: var(--mx-elevation-2);
+    font-size: var(--mx-text-xs);
+    font-weight: var(--mx-weight-medium);
+    color: var(--mx-color-text);
+    white-space: nowrap;
+  }
+}

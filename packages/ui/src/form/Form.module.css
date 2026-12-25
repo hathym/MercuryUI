@@ -1,0 +1,28 @@
+@layer mx.components {
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mx-space-4);
+    width: 100%;
+  }
+
+  .fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mx-space-3);
+    margin: 0;
+    padding: var(--mx-space-4);
+    border: 0;
+    border-radius: var(--mx-radius-panel);
+    background: var(--mx-color-surface);
+    box-shadow: inset 0 0 0 1px var(--mx-color-rim);
+  }
+
+  .legend {
+    padding: 0;
+    margin-bottom: var(--mx-space-1);
+    font-size: var(--mx-text-sm);
+    font-weight: var(--mx-weight-medium);
+    color: var(--mx-color-text-muted);
+  }
+}

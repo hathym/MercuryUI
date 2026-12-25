@@ -1,0 +1,858 @@
+@layer mx.components {
+  /* ── 1. StretchableButton ── */
+  .stretchBtn {
+    --_bg: var(--mx-palette-ink);
+    --_fg: var(--mx-palette-milk);
+
+    appearance: none;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 56px;
+    padding: 0 28px;
+    border: 0;
+    border-radius: var(--mx-radius-pill);
+    background: var(--_bg);
+    color: var(--_fg);
+    font-family: var(--mx-font-display);
+    font-size: 16.5px;
+    font-weight: 800;
+    letter-spacing: var(--mx-tracking-ui);
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+    will-change: transform;
+
+    :root[data-theme='dark'] &[data-material='ink'] {
+      background: var(--mx-palette-butter);
+      color: var(--mx-palette-ink);
+    }
+
+    &[data-material='tangerine'] { --_bg: var(--mx-palette-tangerine); --_fg: var(--mx-palette-ink); }
+    &[data-material='butter'] { --_bg: var(--mx-palette-butter); --_fg: var(--mx-palette-ink); }
+    &[data-material='pistachio'] { --_bg: var(--mx-palette-pistachio); --_fg: var(--mx-palette-ink); }
+    &[data-material='periwinkle'] { --_bg: var(--mx-palette-periwinkle); --_fg: var(--mx-palette-ink); }
+    &[data-material='bubblegum'] { --_bg: var(--mx-palette-bubblegum); --_fg: var(--mx-palette-ink); }
+    &[data-material='peach'] { --_bg: var(--mx-palette-peach); --_fg: var(--mx-palette-ink); }
+    &[data-material='sky'] { --_bg: var(--mx-palette-sky); --_fg: var(--mx-palette-ink); }
+
+    &:active {
+      cursor: grabbing;
+    }
+
+    &:focus-visible {
+      outline: 2.5px solid var(--mx-color-focus);
+      outline-offset: 4px;
+    }
+  }
+
+  /* ── 2. MorphingCheckbox ── */
+  .morphCheckWrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .morphCheckBtn {
+    --_accent: var(--mx-palette-pistachio);
+
+    appearance: none;
+    position: relative;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 11px 16px 11px 16px;
+    background: var(--mx-color-surface-interactive);
+    color: var(--mx-palette-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex: none;
+    transition:
+      border-radius 360ms var(--mx-ease-bouncy),
+      background-color 180ms ease-out,
+      transform 380ms var(--mx-ease-bouncy);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: -8px;
+    }
+
+    &[data-material='butter'] { --_accent: var(--mx-palette-butter); }
+    &[data-material='pistachio'] { --_accent: var(--mx-palette-pistachio); }
+    &[data-material='tangerine'] { --_accent: var(--mx-palette-tangerine); }
+    &[data-material='periwinkle'] { --_accent: var(--mx-palette-periwinkle); }
+    &[data-material='bubblegum'] { --_accent: var(--mx-palette-bubblegum); }
+    &[data-material='sky'] { --_accent: var(--mx-palette-sky); }
+    &[data-material='ink'] { --_accent: var(--mx-palette-ink); }
+
+    &[data-checked='true'] {
+      border-radius: 50%;
+      background: var(--_accent);
+    }
+
+    &[data-material='ink'][data-checked='true'] {
+      color: var(--mx-palette-milk);
+    }
+
+    &:active {
+      transform: scale(0.84) rotate(-8deg);
+      transition-duration: 75ms;
+    }
+
+    &:focus-visible {
+      outline: 2.5px solid var(--mx-color-focus);
+      outline-offset: 3px;
+    }
+  }
+
+  .morphCheckLabel {
+    font-family: var(--mx-font-display);
+    font-size: 15.5px;
+    font-weight: 700;
+    color: inherit;
+    transition: opacity 200ms ease-out;
+
+    &[data-checked='true'] {
+      opacity: 0.78;
+      text-decoration: line-through;
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  .morphSpark {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 99px;
+    pointer-events: none;
+    opacity: 0;
+
+    @media (prefers-reduced-motion: no-preference) {
+      .morphCheckBtn[data-burst='true'] & {
+        animation: mxSparkBurst 460ms var(--mx-ease-out) forwards;
+      }
+    }
+  }
+
+  @keyframes mxSparkBurst {
+    0% {
+      opacity: 1;
+      transform: translate(0, 0) scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(var(--_sx), var(--_sy)) scale(0.2);
+    }
+  }
+
+  /* ── 3. LiquidProgress ── */
+  .liqProgRoot {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .liqProgHead {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .liqProgLabel {
+    font-family: var(--mx-font-display);
+    font-size: 14px;
+    font-weight: 750;
+    color: inherit;
+  }
+
+  .liqProgPct {
+    font-family: var(--mx-font-display);
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: var(--mx-tracking-display);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: inherit;
+  }
+
+  .liqProgTrack {
+    position: relative;
+    width: 100%;
+    height: 44px;
+    border-radius: var(--mx-radius-pill);
+    background: var(--mx-color-surface-interactive);
+    overflow: hidden;
+  }
+
+  .liqProgFill {
+    position: relative;
+    height: 100%;
+    border-radius: var(--mx-radius-pill);
+    background: var(--mx-color-accent);
+    transition: width 520ms var(--mx-ease-bouncy);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-inline-end: 14px;
+    min-width: 44px;
+    overflow: hidden;
+  }
+
+  .liqProgWave {
+    position: absolute;
+    inset: 0;
+    opacity: 0.25;
+    pointer-events: none;
+  }
+
+  .liqProgPillText {
+    position: relative;
+    z-index: 1;
+    font-family: var(--mx-font-display);
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--mx-palette-ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ── 4. StickerReactions ── */
+  .stickerBar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .stickerReactBtn {
+    appearance: none;
+    border: 0;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 18px 10px 18px 10px;
+    background: var(--mx-color-surface-subtle);
+    color: var(--mx-color-text);
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--mx-font-display);
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transform: rotate(var(--_rot, 0deg));
+    transition:
+      transform 380ms var(--mx-ease-bouncy),
+      background-color 180ms ease-out,
+      color 180ms ease-out;
+
+    &[data-active='true'] {
+      background: var(--_mat, var(--mx-palette-butter));
+      color: var(--mx-palette-ink);
+      transform: rotate(calc(var(--_rot, 0deg) * 1.4)) scale(1.06);
+    }
+
+    &:hover {
+      transform: rotate(0deg) scale(1.08) translateY(-2px);
+    }
+
+    &:active {
+      transform: scale(0.9, 1.08);
+      transition-duration: 75ms;
+    }
+
+    &:focus-visible {
+      outline: 2.5px solid var(--mx-color-focus);
+      outline-offset: 2px;
+    }
+  }
+
+  .stickerReactCount {
+    font-variant-numeric: tabular-nums;
+    display: inline-block;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: mxReactPop 280ms var(--mx-ease-bouncy);
+    }
+  }
+
+  @keyframes mxReactPop {
+    0% { transform: scale(1.38) translateY(-2px); }
+    100% { transform: scale(1) translateY(0); }
+  }
+
+  /* ── 5. MagneticSegmentedControl ── */
+  .magSegRoot {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px;
+    border-radius: var(--mx-radius-pill);
+    background: var(--mx-color-surface-subtle);
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar { display: none; }
+  }
+
+  .magSegIndicator {
+    position: absolute;
+    top: 5px;
+    bottom: 5px;
+    left: 0;
+    border-radius: var(--mx-radius-pill);
+    background: var(--mx-palette-ink);
+    pointer-events: none;
+    z-index: 0;
+    will-change: transform, width;
+
+    :root[data-theme='dark'] & {
+      background: var(--mx-palette-butter);
+    }
+  }
+
+  .magSegBtn {
+    appearance: none;
+    position: relative;
+    z-index: 1;
+    min-height: 42px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: var(--mx-radius-pill);
+    background: transparent;
+    color: var(--mx-color-text-muted);
+    font-family: var(--mx-font-display);
+    font-size: 14px;
+    font-weight: 750;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 180ms ease-out, transform 240ms var(--mx-ease-bouncy);
+
+    &[data-active='true'] {
+      color: var(--mx-palette-milk);
+
+      :root[data-theme='dark'] & {
+        color: var(--mx-palette-ink);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2.5px solid var(--mx-color-focus);
+      outline-offset: -2px;
+    }
+  }
+
+  /* ── 6. ElasticBottomNavigation ── */
+  .elasticNav {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 7px;
+    border-radius: var(--mx-radius-pill);
+    background: var(--mx-palette-ink);
+    color: var(--mx-palette-milk);
+    box-shadow: var(--mx-shadow-float);
+    max-width: 100%;
+
+    :root[data-theme='dark'] & {
+      background: var(--mx-color-surface-raised);
+    }
+  }
+
+  .elasticNavPill {
+    position: absolute;
+    top: 7px;
+    bottom: 7px;
+    left: 0;
+    border-radius: var(--mx-radius-pill);
+    background: var(--mx-palette-butter);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .elasticNavBtn {
+    appearance: none;
+    position: relative;
+    z-index: 1;
+    min-height: 46px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: var(--mx-radius-pill);
+    background: transparent;
+    color: oklch(0.98 0.005 90 / 0.72);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mx-font-display);
+    font-size: 13.5px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: color 180ms ease-out, transform 320ms var(--mx-ease-bouncy);
+
+    &[data-active='true'] {
+      color: var(--mx-palette-ink);
+    }
+
+    &:active {
+      transform: scale(0.92, 1.07);
+    }
+
+    &:focus-visible {
+      outline: 2.5px solid var(--mx-palette-butter);
+      outline-offset: 2px;
+    }
+  }
+
+  .elasticNavIcon {
+    display: inline-flex;
+    transition: transform 340ms var(--mx-ease-bouncy);
+
+    .elasticNavBtn[data-active='true'] & {
+      transform: scale(1.14) rotate(-6deg);
+    }
+  }
+
+  /* ── 7. MorphingNotification ── */
+  .morphNotif {
+    display: inline-flex;
+    flex-direction: column;
+    max-width: 100%;
+    border-radius: 999px;
+    background: var(--mx-palette-ink);
+    color: var(--mx-palette-milk);
+    overflow: hidden;
+    transition:
+      border-radius 360ms var(--mx-ease-bouncy),
+      padding 320ms var(--mx-ease-out),
+      transform 360ms var(--mx-ease-bouncy);
+
+    &[data-expanded='true'] {
+      border-radius: 28px;
+      width: min(380px, 100%);
+    }
+
+    :root[data-theme='dark'] & {
+      background: var(--mx-color-surface-raised);
+    }
+  }
+
+  .morphNotifTrigger {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    min-height: 48px;
+    padding: 8px 16px 8px 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    text-align: start;
+    width: 100%;
+    font-family: var(--mx-font-display);
+    font-size: 14px;
+    font-weight: 750;
+
+    &:focus-visible {
+      outline: 2.5px solid var(--mx-palette-butter);
+      outline-offset: -3px;
+      border-radius: inherit;
+    }
+  }
+
+  .morphNotifDot {
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    background: var(--mx-palette-tangerine);
+    color: var(--mx-palette-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    font-size: 14px;
+
+    &[data-tone='butter'] { background: var(--mx-palette-butter); }
+    &[data-tone='pistachio'] { background: var(--mx-palette-pistachio); }
+    &[data-tone='periwinkle'] { background: var(--mx-palette-periwinkle); }
+    &[data-tone='bubblegum'] { background: var(--mx-palette-bubblegum); }
+  }
+
+  .morphNotifBody {
+    padding: 0 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 13.5px;
+    line-height: 1.48;
+    color: oklch(0.98 0.005 90 / 0.82);
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: mxNotifFade 240ms var(--mx-ease-out);
+    }
+  }
+
+  @keyframes mxNotifFade {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── 8. ElasticNumberPad ── */
+  .numPad {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .numPadDisplay {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-radius: 26px;
+    background: var(--mx-color-surface-subtle);
+    min-height: 76px;
+  }
+
+  .numPadValue {
+    font-family: var(--mx-font-display);
+    font-size: clamp(32px, 5vw, 44px);
+    font-weight: 800;
+    letter-spacing: var(--mx-tracking-display);
+    font-variant-numeric: tabular-nums;
+    color: var(--mx-color-text);
+    line-height: 1;
+  }
+
+  .numPadGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .numKey {
+    appearance: none;
+    height: 60px;
+    border: 0;
+    border-radius: 22px;
+    background: var(--mx-color-surface);
+    color: var(--mx-color-text);
+    font-family: var(--mx-font-display);
+    font-size: 22px;
+    font-weight: 800;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    transition:
+      transform 380ms var(--mx-ease-bouncy),
+      background-color 150ms ease-out;
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--mx-color-surface-interactive);
+        transform: translateY(-2px);
+      }
+    }
+
+    &:active {
+      transform: scale(1.08, 0.86);
+      background: var(--mx-palette-butter);
+      color: var(--mx-palette-ink);
+      transition-duration: 70ms;
+    }
+
+    &[data-action='confirm'] {
+      background: var(--mx-palette-tangerine);
+      color: var(--mx-palette-ink);
+    }
+
+    &[data-action='backspace'] {
+      background: var(--mx-color-surface-subtle);
+      font-size: 18px;
+    }
+
+    &:focus-visible {
+      outline: 2.5px solid var(--mx-color-focus);
+      outline-offset: 2px;
+    }
+  }
+
+  /* ── 9. RollingTimePicker ── */
+  .timePickerCard {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+  }
+
+  .timePickerDrums {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  /* ── 10. KineticCalendar ── */
+  .calRoot {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px;
+    border-radius: var(--mx-radius-xl);
+    background: var(--mx-color-surface);
+    width: 100%;
+    max-width: 360px;
+  }
+
+  .calHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .calMonth {
+    font-family: var(--mx-font-display);
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: var(--mx-tracking-tight);
+    color: var(--mx-color-text);
+  }
+
+  .calNavBtn {
+    appearance: none;
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--mx-color-surface-subtle);
+    color: var(--mx-color-text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-weight: 800;
+    transition: transform 300ms var(--mx-ease-bouncy), background-color 150ms ease-out;
+
+    &:hover { background: var(--mx-color-surface-interactive); }
+    &:active { transform: scale(0.88); }
+    &:focus-visible { outline: 2.5px solid var(--mx-color-focus); outline-offset: 2px; }
+  }
+
+  .calWeekdays,
+  .calGrid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+    text-align: center;
+  }
+
+  .calWeekday {
+    font-family: var(--mx-font-display);
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--mx-color-text-subtle);
+    padding-bottom: 4px;
+  }
+
+  .calDay {
+    appearance: none;
+    position: relative;
+    aspect-ratio: 1;
+    min-height: 38px;
+    border: 0;
+    border-radius: 14px;
+    background: transparent;
+    color: var(--mx-color-text);
+    font-family: var(--mx-font-display);
+    font-size: 14px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 340ms var(--mx-ease-bouncy), background-color 150ms ease-out, border-radius 240ms var(--mx-ease-bouncy);
+
+    @media (hover: hover) {
+      &:hover:not([data-selected='true']) {
+        background: var(--mx-color-surface-subtle);
+        transform: scale(1.08);
+      }
+    }
+
+    &:active {
+      transform: scale(0.86);
+    }
+
+    &[data-selected='true'] {
+      background: var(--mx-palette-ink);
+      color: var(--mx-palette-butter);
+      border-radius: 50%;
+      transform: scale(1.06);
+
+      :root[data-theme='dark'] & {
+        background: var(--mx-palette-butter);
+        color: var(--mx-palette-ink);
+      }
+    }
+
+    &[data-marked='true']::after {
+      content: '';
+      position: absolute;
+      bottom: 4px;
+      width: 5px;
+      height: 5px;
+      border-radius: 99px;
+      background: var(--mx-palette-tangerine);
+    }
+
+    &:focus-visible {
+      outline: 2.5px solid var(--mx-color-focus);
+      outline-offset: 2px;
+    }
+  }
+
+  /* ── 11. SwipeableCardWallet ── */
+  .walletStage {
+    position: relative;
+    width: 100%;
+    max-width: 390px;
+    height: 276px;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .walletCard {
+    position: absolute;
+    inset-inline: 0;
+    height: 204px;
+    border-radius: 30px;
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: grab;
+    touch-action: pan-y;
+    border: 0;
+    text-align: start;
+    transition:
+      transform 460ms var(--mx-ease-bouncy),
+      opacity 220ms ease-out;
+    box-shadow: 0 10px 28px -14px oklch(0.12 0.01 80 / 0.28);
+
+    &:active {
+      cursor: grabbing;
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--mx-color-focus);
+      outline-offset: 3px;
+    }
+  }
+
+  /* ── 12. PullToReveal ── */
+  .pullHost {
+    position: relative;
+    border-radius: var(--mx-radius-xl);
+    background: var(--mx-color-surface-subtle);
+    overflow: hidden;
+    touch-action: pan-x;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .pullSecret {
+    padding: 16px 20px;
+    background: var(--mx-palette-butter);
+    color: var(--mx-palette-ink);
+    font-family: var(--mx-font-display);
+    font-size: 14px;
+    font-weight: 750;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .pullCurtain {
+    position: relative;
+    z-index: 1;
+    background: var(--mx-color-surface);
+    color: var(--mx-color-text);
+    border-radius: var(--mx-radius-xl);
+    padding: 18px 20px;
+    cursor: grab;
+
+    &:active {
+      cursor: grabbing;
+    }
+  }
+
+  /* ── 13. DraggableColorMixer ── */
+  .mixerRoot {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+  }
+
+  .mixerBowl {
+    position: relative;
+    min-height: 172px;
+    border-radius: var(--mx-radius-2xl);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    transition: background-color 320ms var(--mx-ease-out);
+  }
+
+  .mixerDroplets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .mixerDrop {
+    appearance: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 50% 42% 54% 46% / 46% 54% 44% 56%;
+    border: 2.5px solid var(--mx-palette-ink);
+    cursor: pointer;
+    transition: transform 360ms var(--mx-ease-bouncy);
+
+    &[data-selected='true'] {
+      transform: scale(1.16) rotate(-8deg);
+      box-shadow: 0 0 0 3px var(--mx-color-canvas);
+    }
+
+    &:active {
+      transform: scale(0.88);
+    }
+
+    &:focus-visible {
+      outline: 2.5px solid var(--mx-color-focus);
+      outline-offset: 3px;
+    }
+  }
+}

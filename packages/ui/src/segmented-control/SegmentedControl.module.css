@@ -1,0 +1,106 @@
+@layer mx.components {
+  .list {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 4px;
+    border-radius: var(--mx-radius-pill);
+    background: var(--mx-color-surface-inset);
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &[data-size='sm'] .tab {
+      min-height: 32px;
+      padding: 0 12px;
+      font-size: 12.5px;
+    }
+
+    &[data-size='lg'] .tab {
+      min-height: 46px;
+      padding: 0 20px;
+      font-size: var(--mx-text-md);
+    }
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .indicator {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 0;
+    width: var(--active-tab-width);
+    border-radius: var(--mx-radius-pill);
+    background: var(--mx-palette-ink);
+    transform: translate3d(var(--active-tab-left), 0, 0);
+    pointer-events: none;
+    z-index: 0;
+
+    :root[data-theme='dark'] & {
+      background: var(--mx-palette-butter);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        transform 420ms var(--mx-ease-bouncy),
+        width 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    &[data-motion='reduced'] {
+      transition: none;
+    }
+  }
+
+  .tab {
+    appearance: none;
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    margin: 0;
+    padding: 0 16px;
+    border: 0;
+    border-radius: var(--mx-radius-pill);
+    background: transparent;
+    color: var(--mx-color-text-muted);
+    font-family: var(--mx-font-display);
+    font-size: var(--mx-text-sm);
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition: color 150ms ease-out;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: -4px 0;
+    }
+
+    &[data-active] {
+      color: var(--mx-palette-milk);
+
+      :root[data-theme='dark'] & {
+        color: var(--mx-palette-ink);
+      }
+    }
+
+    &[data-disabled] {
+      opacity: 0.45;
+      cursor: default;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--mx-color-focus);
+      outline-offset: -2px;
+    }
+  }
+}

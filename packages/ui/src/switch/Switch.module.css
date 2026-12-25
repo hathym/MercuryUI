@@ -1,0 +1,181 @@
+@layer mx.components {
+  .root {
+    --_w: var(--mx-switch-w, 64px);
+    --_h: var(--mx-switch-h, 36px);
+    --_pad: 4px;
+    --_thumb: calc(var(--_h) - var(--_pad) * 2);
+    --_travel: calc(var(--_w) - var(--_h));
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: var(--_w);
+    height: var(--_h);
+    padding: var(--_pad);
+    margin: 0;
+    border: 0;
+    border-radius: var(--mx-radius-pill);
+    background: var(--mx-color-surface-interactive);
+    cursor: pointer;
+    outline: none;
+    flex: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: pan-y;
+    transform: translate3d(var(--mx-sw-track-x, 0px), 0, 0);
+    transition:
+      background-color 220ms ease-out,
+      transform 380ms var(--mx-ease-bouncy);
+
+    /* Expand touch hit target to >= 48px tall without enlarging visual geometry */
+    &::before {
+      content: '';
+      position: absolute;
+      inset: -8px -4px;
+    }
+
+    &[data-dragging] {
+      transition: background-color 180ms ease-out;
+    }
+
+    &:active:not([data-disabled]):not([data-dragging]) {
+      transform: scale(1.05, 0.93);
+      transition-duration: 75ms;
+    }
+
+    &[data-checked] {
+      background: var(--mx-color-accent);
+    }
+
+    &[data-disabled] {
+      opacity: 0.45;
+      cursor: default;
+    }
+
+    &:focus-visible {
+      outline: 2.5px solid var(--mx-color-focus);
+      outline-offset: 3px;
+    }
+  }
+
+  /* Quiet tactile cues inside the track */
+  .trackCueOn,
+  .trackCueOff {
+    position: absolute;
+    pointer-events: none;
+    transition: opacity 200ms ease-out, transform 300ms var(--mx-ease-bouncy);
+  }
+
+  .trackCueOn {
+    left: 12px;
+    width: 2px;
+    height: 10px;
+    border-radius: 99px;
+    background: var(--mx-color-accent-contrast);
+    opacity: 0;
+    transform: scaleY(0.4);
+
+    .root[data-checked] & {
+      opacity: 0.55;
+      transform: none;
+    }
+  }
+
+  .trackCueOff {
+    right: 11px;
+    width: 8px;
+    height: 8px;
+    border-radius: 99px;
+    border: 2px solid var(--mx-color-text-muted);
+    opacity: 0.35;
+    transform: none;
+
+    .root[data-checked] & {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+  }
+
+  .thumb {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--_thumb);
+    height: var(--_thumb);
+    border-radius: var(--mx-radius-pill);
+    background: var(--mx-palette-ink);
+    box-shadow: var(--mx-switch-thumb-shadow);
+    transform: translate3d(0, 0, 0);
+    transform-origin: left center;
+    pointer-events: none;
+    transition:
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      width 160ms ease-out,
+      background-color 180ms ease-out;
+
+    :root[data-theme='dark'] & {
+      background: var(--mx-palette-milk);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        transform 440ms var(--mx-ease-bouncy),
+        width 220ms var(--mx-ease-out),
+        background-color 180ms ease-out;
+    }
+
+    &[data-checked] {
+      transform: translate3d(var(--_travel), 0, 0);
+      transform-origin: right center;
+
+      :root[data-theme='dark'] & {
+        background: var(--mx-palette-ink);
+      }
+    }
+
+    /* Live stretch during direct pointer drag */
+    .root[data-dragging] & {
+      width: calc(var(--_thumb) + var(--mx-sw-stretch, 0px));
+      transform: translate3d(var(--mx-sw-drag-x, 0px), 0, 0);
+      transition: none;
+    }
+
+    /* Anticipation stretch on quick press */
+    .root:active:not([data-disabled]):not([data-dragging]) & {
+      @media (prefers-reduced-motion: no-preference) {
+        width: calc(var(--_thumb) + 9px);
+      }
+
+      &[data-checked] {
+        transform: translate3d(calc(var(--_travel) - 9px), 0, 0);
+      }
+    }
+
+    &[data-motion='reduced'] {
+      transition:
+        transform var(--mx-duration-fade) ease-out,
+        background-color var(--mx-duration-fade) ease-out;
+    }
+  }
+
+  .thumbCore {
+    width: 8px;
+    height: 8px;
+    border-radius: 99px;
+    background: var(--mx-palette-milk);
+    opacity: 0.35;
+    transform: scale(0.75);
+    transition: transform 320ms var(--mx-ease-bouncy), opacity 180ms ease-out, background-color 180ms ease-out;
+
+    :root[data-theme='dark'] & {
+      background: var(--mx-palette-ink);
+    }
+
+    .thumb[data-checked] & {
+      opacity: 0.95;
+      transform: none;
+      background: var(--mx-palette-butter);
+    }
+  }
+}

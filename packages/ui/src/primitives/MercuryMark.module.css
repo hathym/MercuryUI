@@ -1,0 +1,45 @@
+@layer mx.components {
+  .mark {
+    display: inline-block;
+    flex: none;
+    vertical-align: middle;
+  }
+
+  .animated {
+    overflow: visible;
+  }
+
+  .dropMain {
+    transform-origin: 9.6px 14.4px;
+    @media (prefers-reduced-motion: no-preference) {
+      animation: mxMercuryBreath 1.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    }
+  }
+
+  .dropSatellite {
+    transform-origin: 16.6px 7.4px;
+    @media (prefers-reduced-motion: no-preference) {
+      animation: mxMercuryDrift 1.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    }
+  }
+
+  @keyframes mxMercuryBreath {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.06);
+    }
+  }
+
+  @keyframes mxMercuryDrift {
+    0%, 100% {
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: translate3d(-2.2px, 2.2px, 0) scale(0.92);
+      opacity: 0.85;
+    }
+  }
+}

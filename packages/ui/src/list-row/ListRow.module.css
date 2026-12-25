@@ -1,0 +1,108 @@
+@layer mx.components {
+  .group {
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--mx-radius-panel);
+    background: var(--mx-color-surface);
+    box-shadow: inset 0 0 0 1px var(--mx-color-rim);
+    overflow: hidden;
+  }
+
+  .row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--mx-space-3);
+    min-height: 52px;
+    padding: 8px var(--mx-space-4);
+    color: var(--mx-color-text);
+    font-family: var(--mx-font-sans);
+
+    & + &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: var(--mx-space-4);
+      right: var(--mx-space-4);
+      height: 1px;
+      background: var(--mx-color-rim);
+    }
+  }
+
+  .rowButton {
+    appearance: none;
+    width: 100%;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition: background-color 140ms ease-out;
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--mx-color-surface-hover);
+      }
+    }
+
+    &:active {
+      background: var(--mx-color-surface-highlight);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--mx-color-focus);
+      outline-offset: -2px;
+    }
+  }
+
+  .leading {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 24px;
+    height: 24px;
+    color: var(--mx-color-text-muted);
+
+    & svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  .body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .title {
+    font-size: var(--mx-text-md);
+    font-weight: var(--mx-weight-regular);
+    color: var(--mx-color-text);
+  }
+
+  .subtitle {
+    font-size: var(--mx-text-sm);
+    color: var(--mx-color-text-muted);
+  }
+
+  .trailing {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--mx-space-2);
+    color: var(--mx-color-text-subtle);
+    font-size: var(--mx-text-sm);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+}

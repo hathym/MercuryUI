@@ -1,0 +1,147 @@
+@layer mx.components {
+  .positioner {
+    z-index: var(--mx-z-popover);
+    width: var(--positioner-width);
+    height: var(--positioner-height);
+    max-width: var(--available-width);
+    max-height: var(--available-height);
+    pointer-events: none;
+  }
+
+  .popup {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 148px;
+    max-width: min(320px, var(--available-width));
+    max-height: min(460px, var(--available-height));
+    border-radius: var(--mx-radius-panel);
+    color: var(--mx-color-text);
+    font-family: var(--mx-font-sans);
+    font-size: var(--mx-text-md);
+    line-height: var(--mx-leading);
+    outline: none;
+    pointer-events: auto;
+    transform-origin: center center;
+    -webkit-tap-highlight-color: transparent;
+
+    /* Closing popups let rapid taps hit the trigger immediately to reverse mid-flight. */
+    &[data-closed] {
+      pointer-events: none;
+    }
+
+    &[data-morphing] {
+      will-change: transform;
+    }
+
+    /* Reduced motion: calm opacity fade, zero spatial movement or blur. */
+    &[data-motion='reduced'] {
+      transition: opacity var(--mx-duration-fade) ease-out;
+
+      &[data-starting-style],
+      &[data-ending-style] {
+        opacity: 0;
+      }
+    }
+  }
+
+  /* Flat opaque charcoal surface behind the content. */
+  .surface {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--mx-color-surface);
+    pointer-events: none;
+    z-index: 0;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: inset 0 0 0 1px var(--mx-color-rim), var(--mx-shadow-float);
+      pointer-events: none;
+      transition: opacity 220ms ease-out;
+    }
+
+    .popup[data-morphing] &::after {
+      opacity: 0;
+      transition-duration: 0ms;
+    }
+
+    .popup:focus-visible & {
+      outline: 2px solid var(--mx-color-focus);
+      outline-offset: 3px;
+    }
+  }
+
+  .clip {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    border-radius: inherit;
+    overflow: clip;
+  }
+
+  .content {
+    box-sizing: border-box;
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: var(--mx-space-3);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    transform-origin: center top;
+  }
+
+  .title {
+    margin: 0;
+    font-family: var(--mx-font-display);
+    font-size: 17px;
+    font-weight: 750;
+    letter-spacing: var(--mx-tracking-ui);
+    color: var(--mx-color-text);
+  }
+
+  .description {
+    margin: var(--mx-space-1) 0 0;
+    font-size: var(--mx-text-sm);
+    color: var(--mx-color-text-muted);
+  }
+
+  .close {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--mx-size-control);
+    min-height: var(--mx-size-control);
+    margin: 0;
+    padding: 0 var(--mx-space-3);
+    border: 0;
+    border-radius: var(--mx-radius-pill);
+    background: transparent;
+    color: var(--mx-color-text-muted);
+    font: inherit;
+    font-size: var(--mx-text-sm);
+    font-weight: var(--mx-weight-medium);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--mx-color-text);
+        background: var(--mx-color-surface-highlight);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--mx-color-focus);
+      outline-offset: -2px;
+    }
+  }
+}
