@@ -1,13 +1,13 @@
 {
   "name": "MercuryUI",
   "short_name": "MercuryUI",
-  "start_url": "/",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#FAF9F6",
   "theme_color": "#FAF9F6",
   "icons": [
     {
-      "src": "/mercury-logo.png",
+      "src": "./mercury-logo.png",
       "sizes": "1254x1254",
       "type": "image/png",
       "purpose": "any"
