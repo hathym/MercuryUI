@@ -12,7 +12,8 @@
     "typecheck": "tsc --noEmit",
     "test": "playwright test",
     "docs:generate": "node scripts/generate-docs.mjs",
-    "check:size": "node scripts/check-size.mjs"
+    "check:size": "node scripts/check-size.mjs",
+    "deploy": "npm run docs:generate && npm run deploy -w playground"
   },
   "devDependencies": {
     "@playwright/test": "1.66.1",

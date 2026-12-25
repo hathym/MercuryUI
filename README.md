@@ -4,22 +4,24 @@
   <p><strong>Hold the interface.</strong></p>
   <p>React 19 components built on Base UI with flat matte surfaces, analytical springs, and touch-first controls.</p>
   <p>
+    <a href="https://mercuryui.hathym-com.workers.dev">Live Playground</a> ·
+    <a href="https://mercuryui.hathym-com.workers.dev/#docs">Live Docs</a> ·
+    <a href="https://www.npmjs.com/package/@mercuryui/ui">npm</a> ·
     <a href="#preview">Preview</a> ·
-    <a href="#whats-inside">What’s inside</a> ·
     <a href="#install">Install</a> ·
     <a href="#examples">Examples</a> ·
-    <a href="#documentation">Documentation</a> ·
-    <a href="#development">Development</a> ·
-    <a href="https://www.npmjs.com/package/@mercuryui/ui">npm</a>
+    <a href="#development">Development</a>
   </p>
 </div>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/screenshots/hero-dark.png" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/screenshots/hero-light.png" />
-    <img src="./assets/screenshots/hero-light.png" alt="MercuryUI playground hero showing interactive material sculpture and navigation bar" width="100%" />
-  </picture>
+  <a href="https://mercuryui.hathym-com.workers.dev">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/screenshots/hero-dark.png" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/screenshots/hero-light.png" />
+      <img src="./assets/screenshots/hero-light.png" alt="MercuryUI playground hero showing interactive material sculpture and navigation bar" width="100%" />
+    </picture>
+  </a>
 </p>
 
 MercuryUI is a mobile-first React component library. A popover opens from the button that triggered it. A dialog becomes a bottom sheet on a phone. Tab indicators run on analytical springs that redirect mid-flight when you tap fast.
@@ -31,20 +33,26 @@ Surfaces use ten flat matte materials (Ink, Milk, Butter, Pistachio, Peach, Bubb
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="./assets/screenshots/world-clock.png" alt="Meridian World Clock demo with draggable solar arc, weighted hour and minute drums, and six city cards" width="100%" />
-      <p align="center"><sub><strong>Meridian World Clock</strong>: draggable solar arc, weighted rolling drums, and a 24h daylight scrubber across six cities.</sub></p>
+      <a href="https://mercuryui.hathym-com.workers.dev/#gallery/exp-world-clock">
+        <img src="./assets/screenshots/world-clock.png" alt="Meridian World Clock demo with draggable solar arc, weighted hour and minute drums, and six city cards" width="100%" />
+      </a>
+      <p align="center"><sub><strong><a href="https://mercuryui.hathym-com.workers.dev/#gallery/exp-world-clock">Meridian World Clock</a></strong>: draggable solar arc, weighted rolling drums, and a 24h daylight scrubber across six cities.</sub></p>
     </td>
     <td width="50%" valign="top">
-      <img src="./assets/screenshots/components-dark.png" alt="MercuryUI dark theme component catalog showing liquid actions, dynamic island, liquid tabs, and live revenue stat card" width="100%" />
-      <p align="center"><sub><strong>Component catalog (dark theme)</strong>: liquid actions, Dynamic Island, spring-driven tabs, and copyable JSX snippets.</sub></p>
+      <a href="https://mercuryui.hathym-com.workers.dev/#components/signature">
+        <img src="./assets/screenshots/components-dark.png" alt="MercuryUI dark theme component catalog showing liquid actions, dynamic island, liquid tabs, and live revenue stat card" width="100%" />
+      </a>
+      <p align="center"><sub><strong><a href="https://mercuryui.hathym-com.workers.dev/#components/signature">Component catalog (dark theme)</a></strong>: liquid actions, Dynamic Island, spring-driven tabs, and copyable JSX snippets.</sub></p>
     </td>
   </tr>
 </table>
 
 <p align="center">
-  <img src="./assets/screenshots/tactile-studio.png" alt="Tactile Studio showcasing LiquidRange, SegmentedGauge, ElasticSwitch, OrbitMenu, MorphingFab, and ElasticAccordion" width="760" />
+  <a href="https://mercuryui.hathym-com.workers.dev/#gallery/exp-tactile-studio">
+    <img src="./assets/screenshots/tactile-studio.png" alt="Tactile Studio showcasing LiquidRange, SegmentedGauge, ElasticSwitch, OrbitMenu, MorphingFab, and ElasticAccordion" width="760" />
+  </a>
   <br />
-  <sub><strong>Tactile Studio</strong>: <code>LiquidRange</code>, <code>SegmentedGauge</code>, <code>ElasticSwitch</code>, <code>OrbitMenu</code>, <code>MorphingFab</code>, and <code>ElasticAccordion</code>.</sub>
+  <sub><strong><a href="https://mercuryui.hathym-com.workers.dev/#gallery/exp-tactile-studio">Tactile Studio</a></strong>: <code>LiquidRange</code>, <code>SegmentedGauge</code>, <code>ElasticSwitch</code>, <code>OrbitMenu</code>, <code>MorphingFab</code>, and <code>ElasticAccordion</code>.</sub>
 </p>
 
 ## What’s inside
@@ -188,7 +196,7 @@ Guides and generated API docs for all 237 exports live in [`docs/`](./docs):
 - [Accessibility](./docs/accessibility.md): Base UI primitives, keyboard navigation, touch targets, and contrast
 - [Component Reference](./docs/components/README.md): props tables and JSX snippets for every export
 
-All guides and API pages are also searchable inside the playground under **Docs** (`#docs`) or via `⌘K` / `Ctrl+K`.
+All guides and API pages are also searchable online in the [live docs](https://mercuryui.hathym-com.workers.dev/#docs) (press `⌘K` / `Ctrl+K` to jump to any component).
 
 ## Development
 
@@ -216,6 +224,12 @@ npm run build
 npm run check:size
 npx playwright install chromium webkit
 npm test
+```
+
+To regenerate docs and deploy the playground to Cloudflare Workers Static Assets (configured in [`apps/playground/cloudflare.config.ts`](./apps/playground/cloudflare.config.ts)):
+
+```sh
+npm run deploy
 ```
 
 To build `@mercuryui/ui` and write a publishable tarball at the repository root (for `0.1.0`, `mercuryui-ui-0.1.0.tgz`):
