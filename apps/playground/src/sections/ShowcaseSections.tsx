@@ -118,6 +118,7 @@ import {
   TextField,
   Timeline,
   TimePicker,
+  toast,
   ToggleGroup,
   Tooltip,
   TooltipBar,
@@ -134,6 +135,7 @@ import {
   type SmartToastItem,
 } from '@mercuryui/ui';
 import { GALLERY_IMAGES } from '../galleryArt';
+import { ToastStudioExperience } from '../experiences/ToastStudioExperience';
 import { DemoUsage } from './DemoUsage';
 import styles from '../App.module.css';
 
@@ -596,7 +598,39 @@ export function SignatureSection({ notify }: { notify: (title: string, tone?: 'a
           </div>
 
           <div id="sec-sig-toasts" className={styles.scrollAnchor} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <h3 className={styles.cardTitle}>Toast stack</h3>
+            <h3 className={styles.cardTitle}>Toasts &amp; morphing pills</h3>
+            <div className={styles.row}>
+              <Button size="sm" variant="accent" onClick={() => toast.success('Release published')}>
+                Morph success
+              </Button>
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() =>
+                  void toast.promise(
+                    new Promise<string>((resolve) => window.setTimeout(() => resolve('42ms'), 1000)),
+                    { loading: 'Deploying…', success: (ms) => `Deployed in ${ms}`, error: 'Deploy failed' },
+                  )
+                }
+              >
+                Promise morph
+              </Button>
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() =>
+                  toast.success('Draft deleted', {
+                    material: 'butter',
+                    action: {
+                      label: 'Undo',
+                      onClick: () => ({ type: 'info', title: 'Draft restored' }),
+                    },
+                  })
+                }
+              >
+                Butter undo
+              </Button>
+            </div>
             <SmartToastStack
               items={toasts}
               onDismiss={(id) => setToasts((prev) => prev.filter((t) => t.id !== id))}
@@ -1348,6 +1382,11 @@ export function FeedbackSection({ notify }: { notify: (title: string, tone?: 'ac
 
   return (
     <div className={styles.sectionGrid}>
+      <div id="sec-fb-toast" className={styles.stage}>
+        <ToastStudioExperience embedded />
+        <DemoUsage demoId="sec-fb-toast" />
+      </div>
+
       <div id="sec-fb-alerts" className={styles.stage}>
         <div className={styles.cardHead}>
           <h2 className={styles.cardTitle}>Alerts &amp; status</h2>

@@ -28,6 +28,7 @@ import { TactilePlaygroundExperience } from './experiences/TactilePlaygroundExpe
 import { LiveActivities } from './experiences/LiveActivities';
 import { HeroSculpture } from './experiences/HeroSculpture';
 import { ExperimentalLabExperience } from './experiences/ExperimentalLabExperience';
+import { ToastStudioExperience } from './experiences/ToastStudioExperience';
 import { SoulTestCanvas } from './experiences/SoulTestCanvas';
 import { COMPONENT_INDEX, type ExampleTabId } from './componentIndex';
 import type { ComponentDocEntry } from './docs/componentDocs.generated';
@@ -625,6 +626,7 @@ function PlaygroundShell() {
                         { label: 'Card Stack', anchor: 'exp-card-stack' },
                         { label: 'Tactile Studio', anchor: 'exp-tactile-studio' },
                         { label: 'Experimental Lab', anchor: 'exp-lab' },
+                        { label: 'Morphing Toast', anchor: 'exp-toast-studio' },
                       ].map((item, index) => (
                         <button
                           type="button"
@@ -641,6 +643,7 @@ function PlaygroundShell() {
                   <IllustratedStackExperience />
                   <TactilePlaygroundExperience />
                   <ExperimentalLabExperience notify={notify} />
+                  <ToastStudioExperience />
 
                   {/* Palette Strip Footer */}
                   <section className={styles.paletteStripSection} aria-label="Full Mercury Color System">

@@ -136,6 +136,10 @@ const SPECIFIC_ROUTES = {
   Pagination: '#components/navigation/sec-nav-wayfinding',
   Sidebar: '#components/navigation/sec-nav-wayfinding',
   CollapsibleSidebar: '#components/navigation/sec-nav-wayfinding',
+  Toaster: '#components/feedback/sec-fb-toast',
+  toast: '#components/feedback/sec-fb-toast',
+  createToaster: '#components/feedback/sec-fb-toast',
+  useToast: '#components/feedback/sec-fb-toast',
   Alert: '#components/feedback/sec-fb-alerts',
   Banner: '#components/feedback/sec-fb-alerts',
   InlineMessage: '#components/feedback/sec-fb-alerts',
@@ -565,6 +569,29 @@ function accessibilityNotes(name, kind, cat) {
 
 function buildUsageSnippet(entry) {
   const { name, kind, subParts, props } = entry;
+  if (name === 'Toaster') {
+    return `import { Button, Toaster, toast } from '@mercuryui/ui';
+
+export function Example() {
+  return (
+    <>
+      <Toaster position="top-center" />
+      <Button onClick={() => toast.success('Saved changes')}>Save</Button>
+    </>
+  );
+}`;
+  }
+  if (name === 'toast') {
+    return `import { toast } from '@mercuryui/ui';
+
+toast.success('Saved');
+toast.error('Payment failed', { description: 'Card declined' });
+toast.promise(save(), {
+  loading: 'Saving…',
+  success: 'Saved',
+  error: (err) => \`Failed: \${String(err)}\`,
+});`;
+  }
   if (name === 'DynamicIsland') {
     return `import { DynamicIsland } from '@mercuryui/ui';
 

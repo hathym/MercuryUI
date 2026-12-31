@@ -242,6 +242,17 @@ export const DEMO_RECIPES = {
 </>`,
     note: 'Use breadcrumbs to show hierarchy and pagination to change position within a collection.',
   },
+  'sec-fb-toast': {
+    imports: 'Button, Toaster, toast',
+    example: `<>
+  <Toaster position="top-center" />
+  <Button onClick={() => toast.success('Saved changes')}>Save</Button>
+  <Button onClick={() => toast.promise(save(), { loading: 'Saving…', success: 'Saved', error: 'Failed' })}>
+    Run promise
+  </Button>
+</>`,
+    note: 'One pill morphs in place across status changes, progress updates, and synchronous action patches. Press Alt+T to focus or Esc to dismiss.',
+  },
   'sec-fb-alerts': {
     imports: 'Alert, Banner',
     example: `<>

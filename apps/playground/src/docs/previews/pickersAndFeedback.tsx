@@ -12,6 +12,8 @@ import {
   CopyButton,
   DatePicker,
   DateRangePicker,
+  DEFAULT_TOAST_ICONS,
+  DEFAULT_TOAST_SPRINGS,
   Dropzone,
   EmptyState,
   ErrorState,
@@ -31,10 +33,14 @@ import {
   SuccessState,
   TagInput,
   TimePicker,
+  toast,
+  TOAST_TIMING,
   Toaster,
+  toastSpringEasing,
   UndoToast,
   useOnlineStatus,
   useToast,
+  createToaster,
   type NotificationItem,
 } from '@mercuryui/ui';
 import { PreviewNote, type PreviewRegistry } from './shared';
@@ -257,22 +263,38 @@ function EmptyStatePreview() {
 }
 
 function ToastTriggerPreview() {
-  const toast = useToast();
+  const t = useToast();
   return (
     <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
       <Button
         size="sm"
         variant="accent"
-        onClick={() => toast.add({ title: 'Release published', description: '@mercuryui/ui v0.3.0 is live.' })}
+        onClick={() => t.success('Release published', { description: '@mercuryui/ui is live.' })}
       >
-        Show toast
+        Success
       </Button>
       <Button
         size="sm"
         variant="neutral"
-        onClick={() => toast.add({ title: 'Copied token', description: '--mx-color-accent' })}
+        onClick={() =>
+          void t.promise(
+            new Promise<void>((resolve) => window.setTimeout(resolve, 900)),
+            { loading: 'Saving changes…', success: 'Saved', error: 'Failed to save' },
+          )
+        }
       >
-        Queue second
+        Promise morph
+      </Button>
+      <Button
+        size="sm"
+        variant="neutral"
+        onClick={() =>
+          t.success('Item archived', {
+            action: { label: 'Undo', onClick: () => ({ type: 'info', title: 'Restored' }) },
+          })
+        }
+      >
+        Undo action
       </Button>
     </div>
   );
@@ -282,8 +304,29 @@ function ToasterPreview() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 8, alignItems: 'flex-start' }}>
       <ToastTriggerPreview />
-      <PreviewNote>Wrap your app root once with &lt;Toaster&gt; (already active in this playground).</PreviewNote>
-      {false && <Toaster><div /></Toaster>}
+      <PreviewNote>
+        Mount &lt;Toaster /&gt; once at your app root, then call toast.success(), toast.promise(), or useToast().
+      </PreviewNote>
+      {false && <Toaster position="top-center" />}
+    </div>
+  );
+}
+
+function ToastControllerPreview() {
+  return (
+    <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+      <Button size="sm" variant="accent" onClick={() => toast.success('Copied link')}>
+        toast.success()
+      </Button>
+      <Button size="sm" variant="destructive" onClick={() => toast.error('Upload failed', { description: 'Try again' })}>
+        toast.error()
+      </Button>
+      <Button size="sm" variant="neutral" onClick={() => toast.warning('Low disk space')}>
+        toast.warning()
+      </Button>
+      <Button size="sm" variant="ghost" onClick={() => toast.dismiss()}>
+        Dismiss
+      </Button>
     </div>
   );
 }
@@ -483,6 +526,62 @@ function UseOnlineStatusPreview() {
   );
 }
 
+function CreateToasterPreview() {
+  const [count, setCount] = React.useState(0);
+  const isolated = React.useMemo(() => createToaster({ position: 'bottom-right' }), []);
+  return (
+    <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+      <Button
+        size="sm"
+        variant="neutral"
+        onClick={() => {
+          isolated.info('Isolated toast');
+          setCount(isolated.getState().toasts.length);
+        }}
+      >
+        Push to isolated store
+      </Button>
+      <PreviewNote>Active isolated toasts: {count}</PreviewNote>
+    </div>
+  );
+}
+
+function ToastTimingPreview() {
+  return (
+    <PreviewNote>
+      openDelay: {TOAST_TIMING.openDelay}ms · closing: {TOAST_TIMING.closing}ms · exit: {TOAST_TIMING.exit}ms · duration: {TOAST_TIMING.duration}ms
+    </PreviewNote>
+  );
+}
+
+function DefaultToastIconsPreview() {
+  const types = Object.keys(DEFAULT_TOAST_ICONS) as Array<keyof typeof DEFAULT_TOAST_ICONS>;
+  return (
+    <div style={{ display: 'flex', gap: 14, alignItems: 'center', flexWrap: 'wrap' }}>
+      {types.map((type) => (
+        <span key={type} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12.5 }}>
+          <svg viewBox="0 0 24 24" width={20} height={20} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            {DEFAULT_TOAST_ICONS[type].map((d) => (
+              <path key={d} d={d} />
+            ))}
+          </svg>
+          {type}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function ToastSpringEasingPreview() {
+  const enter = React.useMemo(() => toastSpringEasing(DEFAULT_TOAST_SPRINGS.enter), []);
+  const morph = React.useMemo(() => toastSpringEasing(DEFAULT_TOAST_SPRINGS.morph), []);
+  return (
+    <PreviewNote>
+      enter settle: {enter.duration}ms (k={DEFAULT_TOAST_SPRINGS.enter.stiffness}, c={DEFAULT_TOAST_SPRINGS.enter.damping}) · morph settle: {morph.duration}ms (k={DEFAULT_TOAST_SPRINGS.morph.stiffness}, c={DEFAULT_TOAST_SPRINGS.morph.damping})
+    </PreviewNote>
+  );
+}
+
 export const PICKERS_AND_FEEDBACK_PREVIEWS: PreviewRegistry = {
   Select: () => <SelectPreview />,
   Combobox: () => <ComboboxPreview />,
@@ -502,7 +601,13 @@ export const PICKERS_AND_FEEDBACK_PREVIEWS: PreviewRegistry = {
   Skeleton: () => <SkeletonPreview />,
   EmptyState: () => <EmptyStatePreview />,
   Toaster: () => <ToasterPreview />,
+  toast: () => <ToastControllerPreview />,
+  createToaster: () => <CreateToasterPreview />,
   useToast: () => <ToastTriggerPreview />,
+  TOAST_TIMING: () => <ToastTimingPreview />,
+  DEFAULT_TOAST_ICONS: () => <DefaultToastIconsPreview />,
+  toastSpringEasing: () => <ToastSpringEasingPreview />,
+  DEFAULT_TOAST_SPRINGS: () => <ToastSpringEasingPreview />,
   Alert: () => <AlertPreview />,
   Banner: () => <BannerPreview />,
   InlineMessage: () => <InlineMessagePreview />,

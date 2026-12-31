@@ -12,7 +12,7 @@ export type PlaygroundRoute =
   | { view: 'examples'; tab: ExampleTabId; anchor?: string };
 
 const componentSections = new Map(COMPONENT_INDEX.map(({ anchorId, section }) => [anchorId, section]));
-const galleryAnchors = new Set(['exp-world-clock', 'exp-card-stack', 'exp-tactile-studio', 'exp-lab']);
+const galleryAnchors = new Set(['exp-world-clock', 'exp-card-stack', 'exp-tactile-studio', 'exp-lab', 'exp-toast-studio']);
 
 export function libraryDemoHash(section: LibraryTabId, anchor?: string) {
   return `#components/${section}${anchor ? `/${anchor}` : ''}`;

@@ -11,7 +11,13 @@ Toasts, alerts, banners, progress indicators, loaders, and empty states.
 - [`Skeleton`](#skeleton) (component)
 - [`EmptyState`](#emptystate) (component)
 - [`Toaster`](#toaster) (provider)
+- [`toast`](#toast) (utility)
+- [`createToaster`](#createtoaster) (utility)
 - [`useToast`](#usetoast) (hook)
+- [`TOAST_TIMING`](#toast_timing) (constant)
+- [`DEFAULT_TOAST_ICONS`](#default_toast_icons) (constant)
+- [`toastSpringEasing`](#toastspringeasing) (utility)
+- [`DEFAULT_TOAST_SPRINGS`](#default_toast_springs) (constant)
 - [`Alert`](#alert) (component)
 - [`Banner`](#banner) (component)
 - [`InlineMessage`](#inlinemessage) (component)
@@ -147,17 +153,21 @@ export function Example() {
 
 ## Toaster
 
-Interactive MercuryUI Toaster component in the Feedback & Status category.
+Spring-morphing toast viewport inspired by Ding and styled with MercuryUI materials. Mount once at the root of your app (standalone `<Toaster />` or wrapping `<Toaster>{children}</Toaster>`), then call `toast.success()`, `toast.error()`, `toast.promise()`, or `useToast()` anywhere.
 
 - **Kind**: `provider`
 - **Source**: `packages/ui/src/toast/Toast.tsx`
-- **Extends**: `Omit<BaseToast.Provider.Props, 'children'>`
 
 ```tsx
-import { Toaster } from '@mercuryui/ui';
+import { Button, Toaster, toast } from '@mercuryui/ui';
 
 export function Example() {
-  return <Toaster>Example</Toaster>;
+  return (
+    <>
+      <Toaster position="top-center" />
+      <Button onClick={() => toast.success('Saved changes')}>Save</Button>
+    </>
+  );
 }
 ```
 
@@ -165,17 +175,68 @@ export function Example() {
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `bottomOffset` | `number` | - | - |
-| `className` | `string` | - | Additional CSS class name applied to the root element. |
-| `children` * | `React.ReactNode` | - | Component content. |
+| `position` | `ToastPosition` | - | Viewport edge placement. Defaults to `'top-center'`. |
+| `theme` | `ToastTheme` | - | Color polarity. Defaults to `'system'` (follows ThemeProvider or OS preference). |
+| `held` | `ToastHeldMode` | - | How new toasts interact with held toasts (`'list'` \| `'queue'` \| `'replace'`). |
+| `sound` | `ToastSoundOption` | - | Optional Web Audio chimes (`true`, `false`, `'mercury'`, or custom callback). |
+| `volume` | `number` | - | Master sound volume (`0` to `1`). Defaults to `0.5`. |
+| `filled` | `boolean` | - | Fill pills with semantic status surfaces by default. |
+| `springs` | `ToastSpringSettings` | - | Custom spring stiffness/damping for enter, morph, and stack motions. |
+| `icons` | `ToastIcons` | - | Custom 24x24 SVG stroke path lists per status type. |
+| `labels` | `Partial<ToastLabels>` | - | Localized accessible labels for the region and dismiss button. |
+| `bottomOffset` | `number` | - | Extra clearance from the bottom viewport edge (px). |
+| `topOffset` | `number` | - | Extra clearance from the top viewport edge (px). |
+| `expression` | `ExpressionLevel` | - | Expression level override (`'essential'` \| `'expressive'` \| `'experimental'`). |
+| `store` | `ToasterStore` | `toast` | Optional isolated toast store from `createToaster()`. Defaults to global `toast`. |
+| `className` | `string` | - | Additional CSS class applied to the toast viewport. |
+| `style` | `React.CSSProperties` | - | Inline style overrides applied to the toast viewport. |
+| `children` | `React.ReactNode` | - | Optional children - `<Toaster />` works both standalone and as an app wrapper. |
 
 **Accessibility**: Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.
 
 ---
 
+## toast
+
+Utility helper exported from @mercuryui/ui.
+
+- **Kind**: `utility`
+- **Source**: `packages/ui/src/toast/Toast.tsx`
+
+```tsx
+import { toast } from '@mercuryui/ui';
+
+toast.success('Saved');
+toast.error('Payment failed', { description: 'Card declined' });
+toast.promise(save(), {
+  loading: 'Saving…',
+  success: 'Saved',
+  error: (err) => `Failed: ${String(err)}`,
+});
+```
+
+**Accessibility**: Respects user reduced-motion preferences when paired with MotionProvider.
+
+---
+
+## createToaster
+
+Utility helper exported from @mercuryui/ui.
+
+- **Kind**: `utility`
+- **Source**: `packages/ui/src/toast/Toast.tsx`
+
+```tsx
+import { createToaster } from '@mercuryui/ui';
+```
+
+**Accessibility**: Respects user reduced-motion preferences when paired with MotionProvider.
+
+---
+
 ## useToast
 
-React hook exported from @mercuryui/ui for feedback & status workflows.
+Returns the nearest `<Toaster>` store (or the global `toast` controller) along with reactive `toasts` state and backwards-compatible `add()` support.
 
 - **Kind**: `hook`
 - **Source**: `packages/ui/src/toast/Toast.tsx`
@@ -187,6 +248,73 @@ function Example() {
   const result = useToast();
   return null;
 }
+```
+
+**Accessibility**: Respects user reduced-motion preferences when paired with MotionProvider.
+
+---
+
+## TOAST_TIMING
+
+Exported library constant (TOAST_TIMING).
+
+- **Kind**: `constant`
+- **Source**: `packages/ui/src/toast/Toast.tsx`
+
+```tsx
+import { TOAST_TIMING } from '@mercuryui/ui';
+```
+
+**Accessibility**: Respects user reduced-motion preferences when paired with MotionProvider.
+
+---
+
+## DEFAULT_TOAST_ICONS
+
+Exported library constant (DEFAULT_TOAST_ICONS).
+
+- **Kind**: `constant`
+- **Source**: `packages/ui/src/toast/icons.ts`
+
+```tsx
+import { DEFAULT_TOAST_ICONS } from '@mercuryui/ui';
+```
+
+**Accessibility**: Respects user reduced-motion preferences when paired with MotionProvider.
+
+---
+
+## toastSpringEasing
+
+Bakes a spring into a CSS `linear()` easing curve and settle duration (ms) so CSS transitions and keyframes run off the main thread.
+
+- **Kind**: `utility`
+- **Source**: `packages/ui/src/toast/physics.ts`
+
+```tsx
+import { toastSpringEasing } from '@mercuryui/ui';
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `easing` * | `string` | - | - |
+| `duration` * | `number` | - | - |
+
+**Accessibility**: Respects user reduced-motion preferences when paired with MotionProvider.
+
+---
+
+## DEFAULT_TOAST_SPRINGS
+
+Exported library constant (DEFAULT_TOAST_SPRINGS).
+
+- **Kind**: `constant`
+- **Source**: `packages/ui/src/toast/physics.ts`
+
+```tsx
+import { DEFAULT_TOAST_SPRINGS } from '@mercuryui/ui';
 ```
 
 **Accessibility**: Respects user reduced-motion preferences when paired with MotionProvider.

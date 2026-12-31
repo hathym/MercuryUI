@@ -1,6 +1,6 @@
-# MercuryUI v0.3.4 Component Reference
+# MercuryUI v0.4.0 Component Reference
 
-Complete API reference for all **237** exports from `@mercuryui/ui`.
+Complete API reference for all **243** exports from `@mercuryui/ui`.
 
 ## Categories
 
@@ -11,7 +11,7 @@ Complete API reference for all **237** exports from `@mercuryui/ui`.
 | [Pickers & Selection](./pickers.md) | 13 | Selects, comboboxes, date/time pickers, color pickers, and upload controls. |
 | [Navigation](./navigation.md) | 14 | Tabs, docks, sidebars, breadcrumbs, steppers, pagination, and menus. |
 | [Overlays & Popups](./overlays.md) | 16 | Popovers, dialogs, drawers, bottom sheets, tooltips, and command palettes. |
-| [Feedback & Status](./feedback.md) | 21 | Toasts, alerts, banners, progress indicators, loaders, and empty states. |
+| [Feedback & Status](./feedback.md) | 27 | Toasts, alerts, banners, progress indicators, loaders, and empty states. |
 | [Data Display & Charts](./data.md) | 24 | Tables, virtualized lists, charts, gauges, heatmaps, timelines, and stat cards. |
 | [Layout & Typography](./layout.md) | 22 | Surfaces, cards, stacks, grids, containers, headings, text, and icons. |
 | [Media & Interactive](./media.md) | 23 | Carousels, galleries, lightboxes, zoom, split panes, drag lists, and boards. |
@@ -67,10 +67,13 @@ Complete API reference for all **237** exports from `@mercuryui/ui`.
 | [`Container`](./layout.md#container) | `component` | Layout & Typography | `packages/ui/src/layout/Layout.tsx` |
 | [`ContextMenu`](./overlays.md#contextmenu) | `compound` | Overlays & Popups | `packages/ui/src/context-menu/ContextMenu.tsx` |
 | [`CopyButton`](./feedback.md#copybutton) | `component` | Feedback & Status | `packages/ui/src/feedback/Feedback.tsx` |
+| [`createToaster`](./feedback.md#createtoaster) | `utility` | Feedback & Status | `packages/ui/src/toast/Toast.tsx` |
 | [`createVelocityTracker`](./system.md#createvelocitytracker) | `utility` | Motion, Theme & Sound | `packages/ui/src/motion/physics.ts` |
 | [`DataTable`](./data.md#datatable) | `component` | Data Display & Charts | `packages/ui/src/data-display/DataDisplay.tsx` |
 | [`DatePicker`](./pickers.md#datepicker) | `component` | Pickers & Selection | `packages/ui/src/forms-advanced/Pickers.tsx` |
 | [`DateRangePicker`](./pickers.md#daterangepicker) | `component` | Pickers & Selection | `packages/ui/src/forms-advanced/Pickers.tsx` |
+| [`DEFAULT_TOAST_ICONS`](./feedback.md#default_toast_icons) | `constant` | Feedback & Status | `packages/ui/src/toast/icons.ts` |
+| [`DEFAULT_TOAST_SPRINGS`](./feedback.md#default_toast_springs) | `constant` | Feedback & Status | `packages/ui/src/toast/physics.ts` |
 | [`defaultMotion`](./system.md#defaultmotion) | `utility` | Motion, Theme & Sound | `packages/ui/src/motion/MotionProvider.tsx` |
 | [`DescriptionList`](./data.md#descriptionlist) | `component` | Data Display & Charts | `packages/ui/src/data-display/DataDisplay.tsx` |
 | [`Dialog`](./overlays.md#dialog) | `compound` | Overlays & Popups | `packages/ui/src/dialog/Dialog.tsx` |
@@ -241,7 +244,10 @@ Complete API reference for all **237** exports from `@mercuryui/ui`.
 | [`ThemeToggle`](./system.md#themetoggle) | `component` | Motion, Theme & Sound | `packages/ui/src/theme/Theme.tsx` |
 | [`Timeline`](./data.md#timeline) | `component` | Data Display & Charts | `packages/ui/src/data-display/DataDisplay.tsx` |
 | [`TimePicker`](./pickers.md#timepicker) | `component` | Pickers & Selection | `packages/ui/src/forms-advanced/Pickers.tsx` |
+| [`toast`](./feedback.md#toast) | `utility` | Feedback & Status | `packages/ui/src/toast/Toast.tsx` |
+| [`TOAST_TIMING`](./feedback.md#toast_timing) | `constant` | Feedback & Status | `packages/ui/src/toast/Toast.tsx` |
 | [`Toaster`](./feedback.md#toaster) | `provider` | Feedback & Status | `packages/ui/src/toast/Toast.tsx` |
+| [`toastSpringEasing`](./feedback.md#toastspringeasing) | `utility` | Feedback & Status | `packages/ui/src/toast/physics.ts` |
 | [`Toggle`](./forms.md#toggle) | `component` | Forms & Inputs | `packages/ui/src/forms-advanced/FormFields.tsx` |
 | [`ToggleGroup`](./forms.md#togglegroup) | `component` | Forms & Inputs | `packages/ui/src/forms-advanced/FormFields.tsx` |
 | [`Tooltip`](./overlays.md#tooltip) | `component` | Overlays & Popups | `packages/ui/src/overlays/Overlays.tsx` |

@@ -116,7 +116,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#components/foundations/sec-core-surfaces",
     "accessibility": "Respects user reduced-motion preferences when paired with MotionProvider.",
     "importCode": "import { MERCURY_VERSION } from '@mercuryui/ui';",
-    "usageCode": "import { MERCURY_VERSION } from '@mercuryui/ui';\n\nconsole.log(MERCURY_VERSION); // \"0.3.4\""
+    "usageCode": "import { MERCURY_VERSION } from '@mercuryui/ui';\n\nconsole.log(MERCURY_VERSION); // \"0.4.0\""
   },
   {
     "name": "Button",
@@ -1688,36 +1688,161 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Feedback & Status",
     "sourcePath": "packages/ui/src/toast/Toast.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI Toaster component in the Feedback & Status category.",
+    "summary": "Spring-morphing toast viewport inspired by Ding and styled with MercuryUI materials. Mount once at the root of your app (standalone `<Toaster />` or wrapping `<Toaster>{children}</Toaster>`), then call `toast.success()`, `toast.error()`, `toast.promise()`, or `useToast()` anywhere.",
     "subParts": [],
-    "extendsClause": "Omit<BaseToast.Provider.Props, 'children'>",
+    "extendsClause": "",
     "props": [
+      {
+        "name": "position",
+        "type": "ToastPosition",
+        "required": false,
+        "defaultValue": "",
+        "description": "Viewport edge placement. Defaults to `'top-center'`."
+      },
+      {
+        "name": "theme",
+        "type": "ToastTheme",
+        "required": false,
+        "defaultValue": "",
+        "description": "Color polarity. Defaults to `'system'` (follows ThemeProvider or OS preference)."
+      },
+      {
+        "name": "held",
+        "type": "ToastHeldMode",
+        "required": false,
+        "defaultValue": "",
+        "description": "How new toasts interact with held toasts (`'list'` | `'queue'` | `'replace'`)."
+      },
+      {
+        "name": "sound",
+        "type": "ToastSoundOption",
+        "required": false,
+        "defaultValue": "",
+        "description": "Optional Web Audio chimes (`true`, `false`, `'mercury'`, or custom callback)."
+      },
+      {
+        "name": "volume",
+        "type": "number",
+        "required": false,
+        "defaultValue": "",
+        "description": "Master sound volume (`0` to `1`). Defaults to `0.5`."
+      },
+      {
+        "name": "filled",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "",
+        "description": "Fill pills with semantic status surfaces by default."
+      },
+      {
+        "name": "springs",
+        "type": "ToastSpringSettings",
+        "required": false,
+        "defaultValue": "",
+        "description": "Custom spring stiffness/damping for enter, morph, and stack motions."
+      },
+      {
+        "name": "icons",
+        "type": "ToastIcons",
+        "required": false,
+        "defaultValue": "",
+        "description": "Custom 24x24 SVG stroke path lists per status type."
+      },
+      {
+        "name": "labels",
+        "type": "Partial<ToastLabels>",
+        "required": false,
+        "defaultValue": "",
+        "description": "Localized accessible labels for the region and dismiss button."
+      },
       {
         "name": "bottomOffset",
         "type": "number",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Extra clearance from the bottom viewport edge (px)."
+      },
+      {
+        "name": "topOffset",
+        "type": "number",
+        "required": false,
+        "defaultValue": "",
+        "description": "Extra clearance from the top viewport edge (px)."
+      },
+      {
+        "name": "expression",
+        "type": "ExpressionLevel",
+        "required": false,
+        "defaultValue": "",
+        "description": "Expression level override (`'essential'` | `'expressive'` | `'experimental'`)."
+      },
+      {
+        "name": "store",
+        "type": "ToasterStore",
+        "required": false,
+        "defaultValue": "toast",
+        "description": "Optional isolated toast store from `createToaster()`. Defaults to global `toast`."
       },
       {
         "name": "className",
         "type": "string",
         "required": false,
         "defaultValue": "",
-        "description": "Additional CSS class name applied to the root element."
+        "description": "Additional CSS class applied to the toast viewport."
+      },
+      {
+        "name": "style",
+        "type": "React.CSSProperties",
+        "required": false,
+        "defaultValue": "",
+        "description": "Inline style overrides applied to the toast viewport."
       },
       {
         "name": "children",
         "type": "React.ReactNode",
-        "required": true,
+        "required": false,
         "defaultValue": "",
-        "description": "Component content."
+        "description": "Optional children - `<Toaster />` works both standalone and as an app wrapper."
       }
     ],
-    "demoRoute": "#components/feedback/sec-fb-alerts",
+    "demoRoute": "#components/feedback/sec-fb-toast",
     "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
     "importCode": "import { Toaster } from '@mercuryui/ui';",
-    "usageCode": "import { Toaster } from '@mercuryui/ui';\n\nexport function Example() {\n  return <Toaster>Example</Toaster>;\n}"
+    "usageCode": "import { Button, Toaster, toast } from '@mercuryui/ui';\n\nexport function Example() {\n  return (\n    <>\n      <Toaster position=\"top-center\" />\n      <Button onClick={() => toast.success('Saved changes')}>Save</Button>\n    </>\n  );\n}"
+  },
+  {
+    "name": "toast",
+    "slug": "toast",
+    "kind": "utility",
+    "category": "feedback",
+    "categoryTitle": "Feedback & Status",
+    "sourcePath": "packages/ui/src/toast/Toast.tsx",
+    "aliasOf": null,
+    "summary": "Utility helper exported from @mercuryui/ui.",
+    "subParts": [],
+    "extendsClause": "",
+    "props": [],
+    "demoRoute": "#components/feedback/sec-fb-toast",
+    "accessibility": "Respects user reduced-motion preferences when paired with MotionProvider.",
+    "importCode": "import { toast } from '@mercuryui/ui';",
+    "usageCode": "import { toast } from '@mercuryui/ui';\n\ntoast.success('Saved');\ntoast.error('Payment failed', { description: 'Card declined' });\ntoast.promise(save(), {\n  loading: 'Saving…',\n  success: 'Saved',\n  error: (err) => `Failed: ${String(err)}`,\n});"
+  },
+  {
+    "name": "createToaster",
+    "slug": "create-toaster",
+    "kind": "utility",
+    "category": "feedback",
+    "categoryTitle": "Feedback & Status",
+    "sourcePath": "packages/ui/src/toast/Toast.tsx",
+    "aliasOf": null,
+    "summary": "Utility helper exported from @mercuryui/ui.",
+    "subParts": [],
+    "extendsClause": "",
+    "props": [],
+    "demoRoute": "#components/feedback/sec-fb-toast",
+    "accessibility": "Respects user reduced-motion preferences when paired with MotionProvider.",
+    "importCode": "import { createToaster } from '@mercuryui/ui';",
+    "usageCode": "import { createToaster } from '@mercuryui/ui';"
   },
   {
     "name": "useToast",
@@ -1727,14 +1852,97 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Feedback & Status",
     "sourcePath": "packages/ui/src/toast/Toast.tsx",
     "aliasOf": null,
-    "summary": "React hook exported from @mercuryui/ui for feedback & status workflows.",
+    "summary": "Returns the nearest `<Toaster>` store (or the global `toast` controller) along with reactive `toasts` state and backwards-compatible `add()` support.",
+    "subParts": [],
+    "extendsClause": "",
+    "props": [],
+    "demoRoute": "#components/feedback/sec-fb-toast",
+    "accessibility": "Respects user reduced-motion preferences when paired with MotionProvider.",
+    "importCode": "import { useToast } from '@mercuryui/ui';",
+    "usageCode": "import { useToast } from '@mercuryui/ui';\n\nfunction Example() {\n  const result = useToast();\n  return null;\n}"
+  },
+  {
+    "name": "TOAST_TIMING",
+    "slug": "toast_timing",
+    "kind": "constant",
+    "category": "feedback",
+    "categoryTitle": "Feedback & Status",
+    "sourcePath": "packages/ui/src/toast/Toast.tsx",
+    "aliasOf": null,
+    "summary": "Exported library constant (TOAST_TIMING).",
     "subParts": [],
     "extendsClause": "",
     "props": [],
     "demoRoute": "#components/feedback/sec-fb-alerts",
     "accessibility": "Respects user reduced-motion preferences when paired with MotionProvider.",
-    "importCode": "import { useToast } from '@mercuryui/ui';",
-    "usageCode": "import { useToast } from '@mercuryui/ui';\n\nfunction Example() {\n  const result = useToast();\n  return null;\n}"
+    "importCode": "import { TOAST_TIMING } from '@mercuryui/ui';",
+    "usageCode": "import { TOAST_TIMING } from '@mercuryui/ui';"
+  },
+  {
+    "name": "DEFAULT_TOAST_ICONS",
+    "slug": "default_toast_icons",
+    "kind": "constant",
+    "category": "feedback",
+    "categoryTitle": "Feedback & Status",
+    "sourcePath": "packages/ui/src/toast/icons.ts",
+    "aliasOf": null,
+    "summary": "Exported library constant (DEFAULT_TOAST_ICONS).",
+    "subParts": [],
+    "extendsClause": "",
+    "props": [],
+    "demoRoute": "#components/feedback/sec-fb-alerts",
+    "accessibility": "Respects user reduced-motion preferences when paired with MotionProvider.",
+    "importCode": "import { DEFAULT_TOAST_ICONS } from '@mercuryui/ui';",
+    "usageCode": "import { DEFAULT_TOAST_ICONS } from '@mercuryui/ui';"
+  },
+  {
+    "name": "toastSpringEasing",
+    "slug": "toast-spring-easing",
+    "kind": "utility",
+    "category": "feedback",
+    "categoryTitle": "Feedback & Status",
+    "sourcePath": "packages/ui/src/toast/physics.ts",
+    "aliasOf": null,
+    "summary": "Bakes a spring into a CSS `linear()` easing curve and settle duration (ms) so CSS transitions and keyframes run off the main thread.",
+    "subParts": [],
+    "extendsClause": "",
+    "props": [
+      {
+        "name": "easing",
+        "type": "string",
+        "required": true,
+        "defaultValue": "",
+        "description": ""
+      },
+      {
+        "name": "duration",
+        "type": "number",
+        "required": true,
+        "defaultValue": "",
+        "description": ""
+      }
+    ],
+    "demoRoute": "#components/feedback/sec-fb-alerts",
+    "accessibility": "Respects user reduced-motion preferences when paired with MotionProvider.",
+    "importCode": "import { toastSpringEasing } from '@mercuryui/ui';",
+    "usageCode": "import { toastSpringEasing } from '@mercuryui/ui';"
+  },
+  {
+    "name": "DEFAULT_TOAST_SPRINGS",
+    "slug": "default_toast_springs",
+    "kind": "constant",
+    "category": "feedback",
+    "categoryTitle": "Feedback & Status",
+    "sourcePath": "packages/ui/src/toast/physics.ts",
+    "aliasOf": null,
+    "summary": "Exported library constant (DEFAULT_TOAST_SPRINGS).",
+    "subParts": [],
+    "extendsClause": "",
+    "props": [],
+    "demoRoute": "#components/feedback/sec-fb-alerts",
+    "accessibility": "Respects user reduced-motion preferences when paired with MotionProvider.",
+    "importCode": "import { DEFAULT_TOAST_SPRINGS } from '@mercuryui/ui';",
+    "usageCode": "import { DEFAULT_TOAST_SPRINGS } from '@mercuryui/ui';"
   },
   {
     "name": "LineChart",

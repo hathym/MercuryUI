@@ -1,6 +1,19 @@
 import { StrictMode, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { CarouselGallery, Combobox, Dialog, FilmstripGallery, FluidBottomSheet, MasonryGallery, SwipeDeck } from '@mercuryui/ui';
+import {
+  CarouselGallery,
+  Combobox,
+  Dialog,
+  FilmstripGallery,
+  FluidBottomSheet,
+  MasonryGallery,
+  MotionProvider,
+  SwipeDeck,
+  ThemeProvider,
+  toast,
+  Toaster,
+  useToast,
+} from '@mercuryui/ui';
 import '@mercuryui/ui/tokens.css';
 import {
   ChartCase,
@@ -75,6 +88,33 @@ function GuardedFluidSheet() {
   </>;
 }
 
+function ToastCase() {
+  (window as unknown as { __toast: typeof toast }).__toast = toast;
+  function LegacyButtons() {
+    const t = useToast();
+    return (
+      <div style={{ display: 'flex', gap: 8, padding: 16, flexWrap: 'wrap' }}>
+        <button type="button" onClick={() => t.add({ title: 'Legacy accent', description: 'From useToast', type: 'accent' })}>
+          Legacy Accent
+        </button>
+        <button type="button" onClick={() => t.add({ title: 'Legacy danger', type: 'danger' })}>
+          Legacy Danger
+        </button>
+        <input aria-label="Busy field" placeholder="Type here" />
+      </div>
+    );
+  }
+  return (
+    <ThemeProvider defaultTheme="light">
+      <MotionProvider mode="system">
+        <Toaster position="top-center">
+          <LegacyButtons />
+        </Toaster>
+      </MotionProvider>
+    </ThemeProvider>
+  );
+}
+
 const view = location.hash.slice(1);
 const galleries: Record<string, typeof SwipeDeck | undefined> = {
   deck: SwipeDeck,
@@ -98,6 +138,7 @@ const cases: Record<string, (() => React.JSX.Element) | undefined> = {
   motion: MotionCase,
   theme: ThemeCase,
   'empty-galleries': EmptyGalleryCase,
+  toast: ToastCase,
 };
 const Case = cases[view];
 createRoot(document.getElementById('root')!).render(

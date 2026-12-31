@@ -72,6 +72,7 @@ export const COMPONENT_INDEX: IndexedComponent[] = [
   { id: 'c-breadcrumbs', name: 'Breadcrumbs, Stepper & Pagination', section: 'navigation', anchorId: 'sec-nav-wayfinding', summary: 'Wayfinding breadcrumbs, steps, pagination & collapsible sidebar', keywords: ['breadcrumbs', 'stepper', 'pagination', 'sidebar'] },
 
   /* ── Feedback ── */
+  { id: 'c-toaster', name: 'Toaster & toast', section: 'feedback', anchorId: 'sec-fb-toast', summary: 'Spring-morphing pill toasts with promise flow, progress, undo patch & drag dismiss', keywords: ['toast', 'toaster', 'ding', 'morph', 'promise', 'progress', 'undo', 'notification'] },
   { id: 'c-alert', name: 'Alert & Banner', section: 'feedback', anchorId: 'sec-fb-alerts', summary: 'Semantic alerts, banners, inline status & confirm popover', keywords: ['alert', 'banner', 'snackbar', 'copy', 'connection', 'confirm'] },
   { id: 'c-notifications', name: 'NotificationCenter', section: 'feedback', anchorId: 'sec-fb-notif', summary: 'Grouped unread inbox with one-click mark-all-read', keywords: ['notification', 'inbox', 'unread'] },
   { id: 'c-loading-overlay', name: 'LoadingOverlay & States', section: 'feedback', anchorId: 'sec-fb-states', summary: 'Animated Mercury-mark loader, pull-to-refresh & state cards', keywords: ['loading', 'loader', 'pull to refresh', 'empty', 'error', 'success'] },
