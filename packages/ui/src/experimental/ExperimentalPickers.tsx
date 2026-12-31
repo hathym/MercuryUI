@@ -91,6 +91,8 @@ export interface RollingTimePickerProps {
   minute: number;
   onChange: (next: { hour: number; minute: number }) => void;
   minuteStep?: number;
+  /** Enable 3D cylindrical drum perspective on both hour and minute drums. */
+  perspective?: boolean | number;
   className?: string;
 }
 
@@ -104,6 +106,7 @@ export function RollingTimePicker({
   minute,
   onChange,
   minuteStep = 5,
+  perspective = false,
   className,
 }: RollingTimePickerProps) {
   const minItems = React.useMemo(
@@ -124,6 +127,7 @@ export function RollingTimePicker({
           label="Hour"
           material="butter"
           loop
+          perspective={perspective}
           items={HOURS_24}
           value={hour}
           onValueChange={(v) => onChange({ hour: Number(v), minute: snappedMin })}
@@ -132,6 +136,7 @@ export function RollingTimePicker({
           label="Minute"
           material="pistachio"
           loop
+          perspective={perspective}
           items={minItems}
           value={snappedMin}
           onValueChange={(v) => onChange({ hour, minute: Number(v) })}

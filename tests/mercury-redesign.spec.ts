@@ -381,6 +381,7 @@ test.describe('Mercury Redesign Verification', () => {
 
     const missing: string[] = [];
     const crashed: string[] = [];
+    const collapsed: string[] = [];
     for (const slug of slugs) {
       await page.evaluate((s) => {
         window.location.hash = `#docs/${s}`;
@@ -395,14 +396,20 @@ test.describe('Mercury Redesign Verification', () => {
         );
         const alert = document.querySelector('[role="alert"]');
         const crashedMsg = alert?.textContent?.includes('Preview unavailable') ? alert.textContent : null;
-        return { heading, crashedMsg };
+        const stage = document.querySelector('[data-preview-surface]');
+        const child = stage?.firstElementChild as HTMLElement | null;
+        const rect = child?.getBoundingClientRect();
+        const empty = !rect || rect.width < 4 || rect.height < 4;
+        return { heading, crashedMsg, empty };
       });
       if (!result.heading) missing.push(slug);
       if (result.crashedMsg) crashed.push(`${slug}: ${result.crashedMsg}`);
+      if (result.empty) collapsed.push(slug);
     }
 
     expect(missing).toEqual([]);
     expect(crashed).toEqual([]);
+    expect(collapsed).toEqual([]);
     expect(errors).toEqual([]);
   });
 });

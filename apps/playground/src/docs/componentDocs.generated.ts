@@ -116,7 +116,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#components/foundations/sec-core-surfaces",
     "accessibility": "Respects user reduced-motion preferences when paired with MotionProvider.",
     "importCode": "import { MERCURY_VERSION } from '@mercuryui/ui';",
-    "usageCode": "import { MERCURY_VERSION } from '@mercuryui/ui';\n\nconsole.log(MERCURY_VERSION); // \"0.3.1\""
+    "usageCode": "import { MERCURY_VERSION } from '@mercuryui/ui';\n\nconsole.log(MERCURY_VERSION); // \"0.3.2\""
   },
   {
     "name": "Button",
@@ -2979,7 +2979,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Expressive Controls",
     "sourcePath": "packages/ui/src/expressive/RollingPicker.tsx",
     "aliasOf": null,
-    "summary": "Physically weighted rolling drum picker. Supports pointer drag with velocity inertia, rubber-band boundaries, wheel scrubbing, step buttons, and full keyboard navigation (ArrowUp/Down, Home, End).",
+    "summary": "Enable 3D cylindrical drum perspective (`true` for default 520px depth, or a custom perspective distance in px). */ perspective?: boolean | number; 'aria-label'?: string; className?: string; } const ITEM_HEIGHT = 44; const CYLINDER_STEP_DEG = 28; const CYLINDER_RADIUS = Math.round(ITEM_HEIGHT / ((CYLINDER_STEP_DEG * Math.PI) / 180)); /** Physically weighted rolling drum picker. Supports pointer drag with velocity inertia, rubber-band boundaries, wheel scrubbing, step buttons, optional 3D cylindrical perspective, and full keyboard navigation (ArrowUp/Down, Home, End).",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -3024,6 +3024,13 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "required": false,
         "defaultValue": "false",
         "description": ""
+      },
+      {
+        "name": "perspective",
+        "type": "boolean | number",
+        "required": false,
+        "defaultValue": "false",
+        "description": "Enable 3D cylindrical drum perspective (`true` for default 520px depth, or a custom perspective distance in px)."
       },
       {
         "name": "aria-label",
@@ -8403,6 +8410,20 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "description": ""
       },
       {
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "defaultValue": "",
+        "description": "Controlled value."
+      },
+      {
+        "name": "items",
+        "type": "EmojiOption[]",
+        "required": false,
+        "defaultValue": "DEFAULT_EMOJI_OPTIONS",
+        "description": "Array of items rendered by the component."
+      },
+      {
         "name": "className",
         "type": "string",
         "required": false,
@@ -8873,6 +8894,13 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "description": ""
       },
       {
+        "name": "defaultActiveId",
+        "type": "string",
+        "required": false,
+        "defaultValue": "",
+        "description": ""
+      },
+      {
         "name": "onSelect",
         "type": "(id: string) => void",
         "required": false,
@@ -8920,6 +8948,13 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
       },
       {
         "name": "activeId",
+        "type": "string",
+        "required": false,
+        "defaultValue": "",
+        "description": ""
+      },
+      {
+        "name": "defaultActiveId",
         "type": "string",
         "required": false,
         "defaultValue": "",
@@ -9766,6 +9801,13 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "required": false,
         "defaultValue": "5",
         "description": ""
+      },
+      {
+        "name": "perspective",
+        "type": "boolean | number",
+        "required": false,
+        "defaultValue": "false",
+        "description": "Enable 3D cylindrical drum perspective on both hour and minute drums."
       },
       {
         "name": "className",

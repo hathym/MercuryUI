@@ -1600,9 +1600,9 @@ export function GallerySection({ notify }: { notify: (title: string, tone?: 'acc
     { id: 'done', title: 'Shipped', cards: [{ id: 'c3', title: 'Zero-reflow morph', tag: 'Perf' }] },
   ]);
   const [barReactions, setBarReactions] = React.useState([
-    { emoji: '👍', count: 14, reacted: true },
-    { emoji: '👀', count: 8, reacted: false },
-    { emoji: '👏', count: 5, reacted: false },
+    { emoji: 'thumbs-up', label: 'Approve', count: 14, reacted: true },
+    { emoji: 'eye', label: 'Watching', count: 8, reacted: false },
+    { emoji: 'heart', label: 'Love', count: 5, reacted: false },
   ]);
 
   const moveKanban = (cardId: string, fromId: string, toId: string) => {

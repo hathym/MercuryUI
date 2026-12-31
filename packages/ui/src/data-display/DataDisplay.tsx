@@ -572,7 +572,7 @@ export function ChartTooltip({
       <span style={{ color: 'var(--mx-color-text-subtle)', fontWeight: 540 }}>{title}</span>
       {items.map((item) => (
         <span key={item.label} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-          {item.color && <span style={{ width: 7, height: 7, borderRadius: '50%', background: item.color }} />}
+          {item.color && <span style={{ width: 8, height: 8, borderRadius: '50%', background: item.color }} />}
           <span>{item.label}:</span>
           <strong style={{ color: 'var(--mx-color-text)' }}>{item.value}</strong>
         </span>

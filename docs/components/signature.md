@@ -233,6 +233,7 @@ export function Example() {
 | --- | --- | --- | --- |
 | `items` * | `MercuryDockItem[]` | - | Array of items rendered by the component. |
 | `activeId` | `string` | - | - |
+| `defaultActiveId` | `string` | - | - |
 | `onSelect` | `(id: string) => void` | - | - |
 | `magnify` | `boolean` | `true` | - |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
@@ -263,6 +264,7 @@ export function Example() {
 | --- | --- | --- | --- |
 | `items` * | `MercuryDockItem[]` | - | Array of items rendered by the component. |
 | `activeId` | `string` | - | - |
+| `defaultActiveId` | `string` | - | - |
 | `onSelect` | `(id: string) => void` | - | - |
 | `magnify` | `boolean` | `true` | - |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |

@@ -239,70 +239,150 @@
   /* ── MercuryDock ── */
   .mercuryDock {
     composes: mx-ink from global;
+    position: relative;
     display: inline-flex;
-    align-items: flex-end;
-    gap: 6px;
-    padding: 8px;
+    align-items: center;
+    gap: 2px;
+    padding: 5px;
     border-radius: var(--mx-radius-pill);
     background: var(--mx-palette-ink);
     color: var(--mx-palette-milk);
-    box-shadow: var(--mx-shadow-float);
+    box-shadow:
+      inset 0 1px 0 oklch(1 0 0 / 0.11),
+      inset 0 0 0 1px oklch(1 0 0 / 0.07),
+      var(--mx-shadow-float);
+    max-width: 100%;
 
     :root[data-theme='dark'] & {
       background: var(--mx-color-surface-raised);
     }
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      clip-path: inset(0 round 9999px);
+      background: radial-gradient(
+        110px circle at var(--_mx, 50%) 0%,
+        oklch(1 0 0 / 0.11),
+        transparent 72%
+      );
+      opacity: 0;
+      pointer-events: none;
+      z-index: 0;
+      transition: opacity 220ms ease-out;
+    }
+
+    &[data-hovering]::before {
+      opacity: 1;
+    }
+  }
+
+  .mercuryDockPill {
+    position: absolute;
+    top: 5px;
+    bottom: 5px;
+    left: 0;
+    width: max(1px, calc(var(--mx-pill-right) - var(--mx-pill-left)));
+    border-radius: var(--mx-radius-pill);
+    background: var(--mx-color-accent);
+    box-shadow:
+      inset 0 1px 0 oklch(1 0 0 / 0.28),
+      0 2px 10px -2px color-mix(in srgb, var(--mx-color-accent) 42%, transparent);
+    transform: translate3d(var(--mx-pill-left), 0, 0);
+    pointer-events: none;
+    z-index: 1;
+    will-change: transform, width;
   }
 
   .mercuryDockItem {
     appearance: none;
     position: relative;
+    z-index: 2;
     display: inline-flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 3px;
-    min-width: 56px;
-    height: 52px;
-    padding: 0 12px 4px;
+    gap: 7px;
+    height: 36px;
+    padding: 0 14px;
+    margin: 0;
     border: 0;
     border-radius: var(--mx-radius-pill);
     background: transparent;
-    color: oklch(0.98 0.005 90 / 0.7);
-    font-family: var(--mx-font-display);
-    font-size: 11.5px;
-    font-weight: 750;
+    color: oklch(0.98 0.005 90 / 0.68);
+    font-family: var(--mx-font-sans);
+    font-size: 13px;
+    font-weight: 560;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    white-space: nowrap;
     cursor: pointer;
-    transform-origin: bottom center;
-    transition: transform 320ms var(--mx-ease-bouncy), background-color 160ms ease-out, color 160ms ease-out;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition: color 180ms ease-out, background-color 160ms ease-out, transform 140ms var(--mx-ease-out);
 
     @media (hover: hover) {
-      &:hover {
+      &:hover:not([data-active]) {
         color: var(--mx-palette-milk);
-        background: oklch(1 0 0 / 0.12);
+        background: oklch(1 0 0 / 0.08);
       }
     }
 
     &:active {
-      transform: scale(.965);
-      transition-duration: 75ms;
+      transform: scale(0.96);
     }
 
     &[data-active] {
-      background: var(--mx-color-accent);
+      color: var(--mx-color-accent-contrast);
+      font-weight: 640;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--mx-color-focus);
+      outline-offset: 2px;
+    }
+  }
+
+  .mercuryDockIcon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    transform: scale(var(--_s, 1));
+    transition: transform 220ms var(--mx-ease-spring);
+
+    & > svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .mercuryDockLabel {
+    line-height: 1;
+  }
+
+  .mercuryDockBadge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: var(--mx-radius-pill);
+    background: oklch(1 0 0 / 0.14);
+    color: var(--mx-palette-milk);
+    font-size: 11px;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+
+    .mercuryDockItem[data-active] & {
+      background: color-mix(in srgb, var(--mx-color-accent-contrast) 16%, transparent);
       color: var(--mx-color-accent-contrast);
     }
-
-    &[data-active]::after {
-      content: '';
-      position: absolute;
-      bottom: 4px;
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: var(--mx-color-accent-contrast);
-    }
-
-    &:focus-visible { outline: 2.5px solid var(--mx-palette-butter); outline-offset: 2px; }
   }
 
   /* ── ElasticSwitch ── */

@@ -259,12 +259,14 @@
   /* ── Heatmap & Gauge ── */
   .heatmapGrid {
     display: grid;
+    width: 100%;
     gap: 5px;
   }
 
   .heatCell {
+    min-width: 12px;
     aspect-ratio: 1;
-    border-radius: 8px;
+    border-radius: 6px;
     background: var(--mx-color-surface-interactive);
     transition: transform 280ms var(--mx-ease-bouncy);
 

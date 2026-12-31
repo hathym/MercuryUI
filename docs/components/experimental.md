@@ -281,6 +281,7 @@ export function Example() {
 | `minute` * | `number` | - | - |
 | `onChange` * | `(next: { hour: number; minute: number }) => void` | - | - |
 | `minuteStep` | `number` | `5` | - |
+| `perspective` | `boolean \| number` | `false` | Enable 3D cylindrical drum perspective on both hour and minute drums. |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
 **Accessibility**: Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.

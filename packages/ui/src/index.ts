@@ -420,6 +420,7 @@ export {
   type KanbanColumn,
   type KanbanCard,
   type ToolbarAction,
+  type EmojiOption,
   type ReactionOption,
   type ShareSheetProps,
 } from './interactive/Interactive';

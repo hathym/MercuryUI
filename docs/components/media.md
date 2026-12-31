@@ -556,6 +556,8 @@ export function Example() {
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `onSelect` * | `(emoji: string) => void` | - | - |
+| `value` | `string` | - | Controlled value. |
+| `items` | `EmojiOption[]` | `DEFAULT_EMOJI_OPTIONS` | Array of items rendered by the component. |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
 **Accessibility**: Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.

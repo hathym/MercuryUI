@@ -17,6 +17,8 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    min-width: min(148px, 100%);
+    max-width: 100%;
     user-select: none;
     -webkit-user-select: none;
     touch-action: none;
@@ -35,6 +37,37 @@
       outline: 2.5px solid var(--mx-color-focus);
       outline-offset: 3px;
     }
+
+    &[data-perspective]::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 3;
+      background: linear-gradient(
+        to bottom,
+        color-mix(in srgb, currentColor 9%, transparent) 0%,
+        transparent 28%,
+        transparent 72%,
+        color-mix(in srgb, currentColor 9%, transparent) 100%
+      );
+    }
+  }
+
+  .rollingSizer {
+    display: block;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    pointer-events: none;
+    padding-inline: 52px;
+    font-family: var(--mx-font-display);
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
 
   .rollingLabel {
@@ -50,15 +83,21 @@
     z-index: 3;
   }
 
+  .rollingDrum {
+    position: relative;
+    width: 100%;
+    height: 158px;
+  }
+
   .rollingBand {
     position: absolute;
     left: 8px;
     right: 8px;
-    top: calc(50% + 12px);
+    top: 50%;
     transform: translateY(-50%);
-    height: 46px;
+    height: 48px;
     border-radius: var(--mx-radius-md);
-    background: oklch(0.14 0.01 80 / 0.085);
+    background: color-mix(in srgb, currentColor 8.5%, transparent);
     pointer-events: none;
     z-index: 1;
   }
@@ -66,10 +105,15 @@
   .rollingViewport {
     position: relative;
     width: 100%;
-    height: 158px;
+    height: 100%;
     overflow: hidden;
     mask-image: linear-gradient(to bottom, transparent 0%, black 26%, black 74%, transparent 100%);
     -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 26%, black 74%, transparent 100%);
+
+    .rollingRoot[data-perspective] & {
+      perspective: var(--_rolling-perspective, 520px);
+      perspective-origin: 50% 50%;
+    }
   }
 
   .rollingItem {
@@ -78,36 +122,42 @@
     right: 0;
     top: 50%;
     height: 44px;
+    padding-inline: 48px;
     display: flex;
     align-items: center;
     justify-content: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     font-family: var(--mx-font-display);
     font-size: 28px;
     font-weight: 700;
     letter-spacing: -0.04em;
     font-variant-numeric: tabular-nums;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
     will-change: transform, opacity;
     z-index: 2;
   }
 
   .rollingStepRow {
     position: absolute;
-    right: 8px;
-    top: calc(50% + 12px);
+    right: 14px;
+    top: 50%;
     transform: translateY(-50%);
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 2px;
     z-index: 4;
   }
 
   .rollingStepBtn {
     appearance: none;
-    width: 28px;
-    height: 28px;
+    width: 24px;
+    height: 20px;
     border: 0;
-    border-radius: var(--mx-radius-pill);
-    background: oklch(0.14 0.01 80 / 0.09);
+    border-radius: 7px;
+    background: color-mix(in srgb, currentColor 8%, transparent);
     color: inherit;
     display: inline-flex;
     align-items: center;
@@ -116,11 +166,11 @@
     transition: transform 240ms var(--mx-ease-bouncy), background-color 140ms ease-out;
 
     &:hover {
-      background: oklch(0.14 0.01 80 / 0.16);
+      background: color-mix(in srgb, currentColor 16%, transparent);
     }
 
     &:active {
-      transform: scale(0.86);
+      transform: scale(0.88);
     }
 
     &:focus-visible {

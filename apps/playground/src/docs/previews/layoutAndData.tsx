@@ -470,10 +470,14 @@ export const LAYOUT_AND_DATA_PREVIEWS: PreviewRegistry = {
   ),
   Gauge: () => <GaugePreview />,
   Heatmap: () => (
-    <Heatmap values={[1, 3, 2, 4, 0, 2, 4, 3, 1, 2, 4, 4, 2, 1, 3, 2, 0, 1, 3, 4, 2]} columns={7} />
+    <div style={{ width: 'min(320px, 100%)' }}>
+      <Heatmap values={[1, 3, 2, 4, 0, 2, 4, 3, 1, 2, 4, 4, 2, 1, 3, 2, 0, 1, 3, 4, 2]} columns={7} />
+    </div>
   ),
   CalendarHeatmap: () => (
-    <CalendarHeatmap values={[0, 2, 4, 3, 1, 2, 4, 3, 2, 4, 1, 0, 3, 4, 2, 3, 1, 4, 2, 3, 1]} />
+    <div style={{ width: 'min(480px, 100%)' }}>
+      <CalendarHeatmap values={[0, 2, 4, 3, 1, 2, 4, 3, 2, 4, 1, 0, 3, 4, 2, 3, 1, 4, 2, 3, 1, 0, 2, 4, 3, 2, 1, 4]} />
+    </div>
   ),
   ChartLegend: () => (
     <ChartLegend

@@ -46,19 +46,34 @@ import { PREVIEW_ICONS, PreviewNote, type PreviewRegistry } from './shared';
 
 function RollingPickerPreview() {
   const [city, setCity] = React.useState<string | number>('Paris');
+  const [is3D, setIs3D] = React.useState(true);
   return (
-    <RollingPicker
-      label="City"
-      material="periwinkle"
-      value={city}
-      onValueChange={setCity}
-      items={[
-        { value: 'Tokyo', label: 'Tokyo' },
-        { value: 'Paris', label: 'Paris' },
-        { value: 'New York', label: 'New York' },
-        { value: 'Seoul', label: 'Seoul' },
-      ]}
-    />
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 12, alignItems: 'flex-start' }}>
+      <RollingPicker
+        label="City"
+        material="periwinkle"
+        perspective={is3D}
+        loop
+        value={city}
+        onValueChange={setCity}
+        items={[
+          { value: 'Tokyo', label: 'Tokyo' },
+          { value: 'Paris', label: 'Paris' },
+          { value: 'New York', label: 'New York' },
+          { value: 'Seoul', label: 'Seoul' },
+          { value: 'Zurich', label: 'Zurich' },
+          { value: 'London', label: 'London' },
+        ]}
+      />
+      <div style={{ display: 'inline-flex', gap: 6 }}>
+        <Button size="sm" variant={is3D ? 'accent' : 'neutral'} onClick={() => setIs3D(true)}>
+          3D Drum
+        </Button>
+        <Button size="sm" variant={!is3D ? 'accent' : 'neutral'} onClick={() => setIs3D(false)}>
+          Flat 2D
+        </Button>
+      </div>
+    </div>
   );
 }
 
@@ -233,7 +248,7 @@ function MercuryDockPreview() {
       onSelect={setActive}
       items={[
         { id: 'home', label: 'Home', icon: PREVIEW_ICONS.home },
-        { id: 'inbox', label: 'Inbox', icon: PREVIEW_ICONS.inbox },
+        { id: 'inbox', label: 'Inbox', icon: PREVIEW_ICONS.inbox, badge: 3 },
         { id: 'files', label: 'Files', icon: PREVIEW_ICONS.folder },
         { id: 'prefs', label: 'Prefs', icon: PREVIEW_ICONS.sliders },
       ]}

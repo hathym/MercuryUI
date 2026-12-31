@@ -6,7 +6,9 @@ import { Slider } from '../slider/Slider';
 import { Spinner, StatusDot } from '../primitives/Primitives';
 import { useResolvedMotion } from '../motion/MotionProvider';
 import { MOTION_SPRINGS, rubberBand } from '../motion/spring';
+import { playTactile } from '../motion/sound';
 import { useSpringAnimation } from '../motion/useSpring';
+import { useSelectionPill } from '../highlight/useSelectionPill';
 import { cx } from '../utils/refs';
 import { useModalA11y } from '../utils/useModalA11y';
 import styles from './Signature.module.css';
@@ -634,11 +636,13 @@ export interface MercuryDockItem {
   id: string;
   label: string;
   icon: React.ReactNode;
+  badge?: number | string;
 }
 
 export interface MercuryDockProps {
   items: MercuryDockItem[];
   activeId?: string;
+  defaultActiveId?: string;
   onSelect?: (id: string) => void;
   magnify?: boolean;
   className?: string;
@@ -647,44 +651,100 @@ export interface MercuryDockProps {
 export function MercuryDock({
   items,
   activeId,
+  defaultActiveId,
   onSelect,
   magnify = true,
   className,
 }: MercuryDockProps) {
   const resolvedMotion = useResolvedMotion();
-  const [pointerX, setPointerX] = React.useState<number | null>(null);
+  const isControlled = activeId !== undefined;
+  const [innerId, setInnerId] = React.useState(() => defaultActiveId ?? items[0]?.id);
+  const currentId = isControlled ? activeId : innerId;
+  const navRef = React.useRef<HTMLElement>(null);
+  const pillRef = useSelectionPill();
   const itemRefs = React.useRef<Array<HTMLButtonElement | null>>([]);
+  const iconRefs = React.useRef<Array<HTMLSpanElement | null>>([]);
   const canMagnify = magnify && resolvedMotion !== 'reduced';
+
+  const select = (id: string) => {
+    playTactile('tap');
+    if (!isControlled) setInnerId(id);
+    onSelect?.(id);
+  };
+
+  const resetProximity = () => {
+    navRef.current?.removeAttribute('data-hovering');
+    for (const iconEl of iconRefs.current) {
+      if (iconEl) iconEl.style.removeProperty('--_s');
+    }
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (!canMagnify || e.pointerType !== 'mouse') return;
+    const nav = navRef.current;
+    if (!nav) return;
+    const navRect = nav.getBoundingClientRect();
+    nav.style.setProperty('--_mx', `${(e.clientX - navRect.left).toFixed(1)}px`);
+    nav.setAttribute('data-hovering', '');
+    for (let i = 0; i < items.length; i++) {
+      const btn = itemRefs.current[i];
+      const iconEl = iconRefs.current[i];
+      if (!btn || !iconEl) continue;
+      const r = btn.getBoundingClientRect();
+      const dist = Math.abs(e.clientX - (r.left + r.width / 2));
+      const lift = Math.max(0, 1 - dist / 96);
+      const scale = 1 + lift * 0.14;
+      iconEl.style.setProperty('--_s', scale.toFixed(3));
+    }
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, idx: number) => {
+    if (items.length === 0) return;
+    let nextIdx: number | null = null;
+    if (e.key === 'ArrowRight') nextIdx = (idx + 1) % items.length;
+    else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + items.length) % items.length;
+    else if (e.key === 'Home') nextIdx = 0;
+    else if (e.key === 'End') nextIdx = items.length - 1;
+    if (nextIdx === null) return;
+    e.preventDefault();
+    const target = itemRefs.current[nextIdx];
+    target?.focus();
+    select(items[nextIdx]!.id);
+  };
 
   return (
     <nav
+      ref={navRef}
       aria-label="Mercury dock"
       className={cx(styles.mercuryDock, className)}
-      onPointerMove={(e) => {
-        if (canMagnify && e.pointerType === 'mouse') setPointerX(e.clientX);
-      }}
-      onPointerLeave={() => setPointerX(null)}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={resetProximity}
     >
+      <span ref={pillRef} className={styles.mercuryDockPill} aria-hidden="true" />
       {items.map((item, idx) => {
-        let scale = 1;
-        if (canMagnify && pointerX !== null && itemRefs.current[idx]) {
-          const r = itemRefs.current[idx]!.getBoundingClientRect();
-          const dist = Math.abs(pointerX - (r.left + r.width / 2));
-          scale = 1 + Math.max(0, 1 - dist / 100) * 0.095;
-        }
+        const active = currentId === item.id;
         return (
           <button
             key={item.id}
             ref={(el) => { itemRefs.current[idx] = el; }}
             type="button"
-            data-active={activeId === item.id ? '' : undefined}
-            aria-current={activeId === item.id ? 'page' : undefined}
-            onClick={() => onSelect?.(item.id)}
+            data-active={active ? '' : undefined}
+            aria-current={active ? 'page' : undefined}
+            onClick={() => select(item.id)}
+            onKeyDown={(e) => handleKeyDown(e, idx)}
             className={styles.mercuryDockItem}
-            style={{ transform: scale > 1.005 ? `scale(${scale.toFixed(3)}) translateY(${-((scale - 1) * 10).toFixed(1)}px)` : undefined }}
           >
-            {item.icon}
-            <span>{item.label}</span>
+            <span
+              ref={(el) => { iconRefs.current[idx] = el; }}
+              className={styles.mercuryDockIcon}
+              aria-hidden="true"
+            >
+              {item.icon}
+            </span>
+            <span className={styles.mercuryDockLabel}>{item.label}</span>
+            {item.badge != null && (
+              <span className={styles.mercuryDockBadge}>{item.badge}</span>
+            )}
           </button>
         );
       })}

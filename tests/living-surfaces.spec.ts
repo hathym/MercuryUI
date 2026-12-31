@@ -255,3 +255,185 @@ test('Timeline connector, Switch cues, Stepper, and ResizablePanels have pixel-p
   });
   expect(Math.abs(switchMetrics.onCenter - switchMetrics.offFromRight)).toBeLessThanOrEqual(0.5);
 });
+
+test('ReorderableGrid and DraggableList render cleanly with zero label/meta/button overlap', async ({ page }) => {
+  await page.goto('/tests/playground.html#docs/reorderable-grid');
+  const gridPreview = page.getByRole('region', { name: 'ReorderableGrid live preview' });
+  await expect(gridPreview).toBeVisible();
+  const gridItems = gridPreview.getByRole('listitem');
+  await expect(gridItems).toHaveCount(4);
+
+  const gridMetrics = await gridItems.evaluateAll((nodes) =>
+    nodes.map((item) => {
+      const main = item.firstElementChild as HTMLElement;
+      const labelGroup = main.children[0] as HTMLElement;
+      const actions = main.children[1] as HTMLElement;
+      const copy = labelGroup.children[1] as HTMLElement;
+      const label = copy.children[0] as HTMLElement;
+      const meta = copy.children[1] as HTMLElement | undefined;
+      const itemRect = item.getBoundingClientRect();
+      const labelRect = label.getBoundingClientRect();
+      const actionsRect = actions.getBoundingClientRect();
+      const metaRect = meta?.getBoundingClientRect();
+      return {
+        labelText: label.textContent,
+        metaText: meta?.textContent,
+        itemWidth: itemRect.width,
+        labelLeft: labelRect.left,
+        labelRight: labelRect.right,
+        labelBottom: labelRect.bottom,
+        actionsLeft: actionsRect.left,
+        metaLeft: metaRect?.left ?? null,
+        metaTop: metaRect?.top ?? null,
+        metaRight: metaRect?.right ?? null,
+        labelTruncated: label.scrollWidth > label.clientWidth + 1,
+      };
+    }),
+  );
+
+  for (const m of gridMetrics) {
+    expect(m.itemWidth).toBeGreaterThanOrEqual(210);
+    expect(m.labelRight).toBeLessThanOrEqual(m.actionsLeft + 0.5);
+    expect(m.metaTop).not.toBeNull();
+    expect(m.metaTop!).toBeGreaterThanOrEqual(m.labelBottom - 0.5);
+    expect(m.metaRight!).toBeLessThanOrEqual(m.actionsLeft + 0.5);
+    expect(Math.abs(m.labelLeft - m.metaLeft!)).toBeLessThanOrEqual(0.5);
+    expect(m.labelTruncated).toBe(false);
+  }
+  await gridPreview.screenshot({ path: 'test-results/screenshots/reorderable-grid-fixed.png' });
+
+  // Also verify DraggableList keeps label, meta, and actions non-overlapping
+  await page.goto('/tests/playground.html#docs/draggable-list');
+  const listPreview = page.getByRole('region', { name: 'DraggableList live preview' });
+  await expect(listPreview).toBeVisible();
+  const listMetrics = await listPreview.getByRole('listitem').evaluateAll((nodes) =>
+    nodes.map((item) => {
+      const main = item.firstElementChild as HTMLElement;
+      const copy = (main.children[0] as HTMLElement).children[1] as HTMLElement;
+      const label = copy.children[0] as HTMLElement;
+      const actions = main.children[1] as HTMLElement;
+      return {
+        labelRight: label.getBoundingClientRect().right,
+        actionsLeft: actions.getBoundingClientRect().left,
+      };
+    }),
+  );
+  for (const m of listMetrics) {
+    expect(m.labelRight).toBeLessThanOrEqual(m.actionsLeft + 0.5);
+  }
+});
+
+test('EmojiPicker and ReactionBar render crisp Mercury SVG icons with zero raw emojis', async ({ page }) => {
+  await page.goto('/tests/playground.html#docs/emoji-picker');
+  const pickerPreview = page.getByRole('region', { name: 'EmojiPicker live preview' });
+  await expect(pickerPreview).toBeVisible();
+
+  const buttons = pickerPreview.locator('[role="grid"] button');
+  await expect(buttons).toHaveCount(28);
+  const svgCount = await pickerPreview.locator('[role="grid"] button svg').count();
+  expect(svgCount).toBe(28);
+
+  // Default selected item is "heart" ("Love")
+  const loveBtn = pickerPreview.getByRole('button', { name: 'Love' });
+  await expect(loveBtn).toHaveAttribute('data-selected', '');
+  await pickerPreview.getByRole('button', { name: 'Momentum' }).click();
+  await expect(pickerPreview.getByRole('button', { name: 'Momentum' })).toHaveAttribute('data-selected', '');
+  await expect(pickerPreview).toContainText('Selected: flame');
+  await pickerPreview.screenshot({ path: 'test-results/screenshots/emoji-picker-fixed.png' });
+
+  await page.goto('/tests/playground.html#docs/reaction-bar');
+  const reactionPreview = page.getByRole('region', { name: 'ReactionBar live preview' });
+  await expect(reactionPreview).toBeVisible();
+  expect(await reactionPreview.locator('button svg').count()).toBe(3);
+  await reactionPreview.screenshot({ path: 'test-results/screenshots/reaction-bar-fixed.png' });
+});
+
+test('MercuryDock has sleek compact height, no dot indicator, and gliding liquid pill with arrow-key navigation', async ({ page }) => {
+  await page.goto('/tests/playground.html#docs/mercury-dock');
+  const preview = page.getByRole('region', { name: 'MercuryDock live preview' });
+  await expect(preview).toBeVisible();
+
+  const nav = preview.getByRole('navigation', { name: 'Mercury dock' });
+  const navBox = (await nav.boundingBox())!;
+  expect(navBox.height).toBeLessThanOrEqual(48);
+
+  const filesBtn = nav.getByRole('button', { name: 'Files' });
+  await filesBtn.click();
+  await expect(filesBtn).toHaveAttribute('data-active', '');
+
+  // No decorative dot pseudo-element beneath the active item
+  const hasAfterDot = await filesBtn.evaluate((el) => {
+    const content = getComputedStyle(el, '::after').content;
+    return content !== 'none' && content !== '';
+  });
+  expect(hasAfterDot).toBe(false);
+
+  // Gliding selection pill settles directly behind the active button
+  const pill = nav.locator('> span').first();
+  await expect.poll(async () => {
+    const p = (await pill.boundingBox())!;
+    const b = (await filesBtn.boundingBox())!;
+    return Math.max(Math.abs(p.x - b.x), Math.abs(p.width - b.width));
+  }).toBeLessThan(1.5);
+
+  await preview.screenshot({ path: 'test-results/screenshots/mercury-dock-redesigned.png' });
+
+  // Keyboard ArrowRight advances selection and moves the pill
+  await filesBtn.focus();
+  await page.keyboard.press('ArrowRight');
+  const prefsBtn = nav.getByRole('button', { name: 'Prefs' });
+  await expect(prefsBtn).toBeFocused();
+  await expect(prefsBtn).toHaveAttribute('data-active', '');
+});
+
+test('RollingPicker sizes intrinsically without collapsing and centers band with step controls', async ({ page }) => {
+  await page.goto('/tests/playground.html#docs/rolling-picker');
+  const preview = page.getByRole('region', { name: 'RollingPicker live preview' });
+  await expect(preview).toBeVisible();
+
+  const spin = preview.getByRole('spinbutton', { name: 'City' });
+  const box = (await spin.boundingBox())!;
+  // Must fit "New York" + symmetric insets without collapsing to a narrow strip
+  expect(box.width).toBeGreaterThanOrEqual(200);
+
+  // Verify the active band and step buttons are vertically centered on the drum (0px drift)
+  const alignment = await spin.evaluate((root) => {
+    const drum = root.lastElementChild as HTMLElement;
+    const band = drum.children[0] as HTMLElement;
+    const steps = drum.children[2] as HTMLElement;
+    const drumRect = drum.getBoundingClientRect();
+    const bandRect = band.getBoundingClientRect();
+    const stepsRect = steps.getBoundingClientRect();
+    const drumCenterY = drumRect.top + drumRect.height / 2;
+    return {
+      bandDrift: Math.abs(bandRect.top + bandRect.height / 2 - drumCenterY),
+      stepsDrift: Math.abs(stepsRect.top + stepsRect.height / 2 - drumCenterY),
+    };
+  });
+  expect(alignment.bandDrift).toBeLessThanOrEqual(0.5);
+  expect(alignment.stepsDrift).toBeLessThanOrEqual(0.5);
+
+  // 3D cylindrical perspective mode is active by default in the preview and applies rotateX
+  await expect(spin).toHaveAttribute('data-perspective', '');
+  const has3DRotate = await spin.evaluate((root) => {
+    const items = Array.from(root.querySelectorAll('[aria-hidden="true"] > div')) as HTMLElement[];
+    return items.some((el) => el.style.transform.includes('rotateX('));
+  });
+  expect(has3DRotate).toBe(true);
+  await preview.screenshot({ path: 'test-results/screenshots/rolling-picker-3d.png' });
+
+  // Toggling to Flat 2D removes data-perspective and switches to 2D translate/scale
+  await preview.getByRole('button', { name: 'Flat 2D' }).click();
+  await expect(spin).not.toHaveAttribute('data-perspective', '');
+  await preview.screenshot({ path: 'test-results/screenshots/rolling-picker-fixed.png' });
+
+  // Also verify RollingTimePicker renders two full-width drums cleanly side-by-side
+  await page.goto('/tests/playground.html#docs/rolling-time-picker');
+  const timePreview = page.getByRole('region', { name: 'RollingTimePicker live preview' });
+  await expect(timePreview).toBeVisible();
+  const drums = timePreview.getByRole('spinbutton');
+  await expect(drums).toHaveCount(2);
+  expect((await drums.nth(0).boundingBox())!.width).toBeGreaterThanOrEqual(140);
+  expect((await drums.nth(1).boundingBox())!.width).toBeGreaterThanOrEqual(140);
+  await timePreview.screenshot({ path: 'test-results/screenshots/rolling-time-picker-fixed.png' });
+});

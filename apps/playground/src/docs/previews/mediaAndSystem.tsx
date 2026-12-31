@@ -96,7 +96,7 @@ function ReorderableGridPreview() {
     { id: 'd', label: 'Tangerine', meta: '#FF784F' },
   ]);
   return (
-    <div style={{ width: 'min(440px, 100%)' }}>
+    <div style={{ width: 'min(520px, 100%)' }}>
       <ReorderableGrid items={items} onReorder={setItems} />
     </div>
   );
@@ -145,20 +145,20 @@ function FloatingToolbarPreview() {
 }
 
 function EmojiPickerPreview() {
-  const [emoji, setEmoji] = React.useState('✨');
+  const [selected, setSelected] = React.useState('heart');
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 8, alignItems: 'flex-start' }}>
-      <EmojiPicker onSelect={setEmoji} />
-      <PreviewNote>Selected: {emoji}</PreviewNote>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'flex-start' }}>
+      <EmojiPicker value={selected} onSelect={setSelected} />
+      <PreviewNote>Selected: {selected}</PreviewNote>
     </div>
   );
 }
 
 function ReactionBarPreview() {
   const [items, setItems] = React.useState<ReactionOption[]>([
-    { emoji: '🔥', count: 12, reacted: true },
-    { emoji: '✨', count: 7, reacted: false },
-    { emoji: '👏', count: 4, reacted: false },
+    { emoji: 'flame', label: 'Momentum', count: 12, reacted: true },
+    { emoji: 'heart', label: 'Love', count: 7, reacted: false },
+    { emoji: 'thumbs-up', label: 'Approve', count: 4, reacted: false },
   ]);
   return (
     <ReactionBar
