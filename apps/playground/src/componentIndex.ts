@@ -27,7 +27,7 @@ export const COMPONENT_INDEX: IndexedComponent[] = [
   /* ── Signature ── */
   { id: 'c-liquid-button', name: 'LiquidButton', section: 'signature', anchorId: 'sec-sig-actions', summary: 'Capsule button with idle, loading, success & error morph states', keywords: ['liquid', 'capsule', 'status', 'publish'] },
   { id: 'c-morphing-popover', name: 'MorphingPopover', section: 'signature', anchorId: 'sec-sig-actions', summary: 'Droplet-morphing popover emerging from its trigger', keywords: ['popover', 'morph', 'gooey', 'neck'] },
-  { id: 'c-dynamic-island', name: 'DynamicIsland', section: 'signature', anchorId: 'sec-sig-actions', summary: 'Live status capsule with idle, loading, success & expanded views', keywords: ['island', 'status', 'recording', 'live'] },
+  { id: 'c-dynamic-island', name: 'DynamicIsland', section: 'signature', anchorId: 'sec-sig-actions', summary: 'Drag to expand a live activity and merge a second control', keywords: ['island', 'status', 'recording', 'live'] },
   { id: 'c-liquid-tabs', name: 'LiquidTabs', section: 'signature', anchorId: 'sec-sig-tabs', summary: 'Shared-element tabs with dual velocity-preserving springs', keywords: ['tabs', 'indicator', 'spring'] },
   { id: 'c-animated-number', name: 'AnimatedNumber', section: 'signature', anchorId: 'sec-sig-metrics', summary: 'Smoothly interpolating tabular numeric readout', keywords: ['counter', 'ticker', 'metric', 'revenue', 'number'] },
   { id: 'c-elastic-switch', name: 'ElasticSwitch', section: 'signature', anchorId: 'sec-sig-controls', summary: 'Drag-or-tap switch with stretching tactile thumb', keywords: ['switch', 'toggle', 'elastic', 'drag'] },

@@ -119,7 +119,7 @@ export function ExperimentalLabExperience({
       {/* Experimental Components Grid */}
       <div className={styles.labGrid}>
         {/* StretchableButton, MorphingNotification, StickerReactions */}
-        <div className={styles.studioTile} style={{ background: 'var(--mx-palette-butter)', color: 'var(--mx-palette-ink)' }}>
+        <div className={styles.studioTile} style={{ background: 'var(--mx-palette-butter)', color: 'var(--mx-palette-ink)', justifyContent: 'flex-start' }}>
           <h3 className={styles.studioTileTitle}>Stretch, Morph &amp; Stamp</h3>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
             <StretchableButton
@@ -152,7 +152,7 @@ export function ExperimentalLabExperience({
               <Button size="sm" material="butter" onClick={() => notify('Accepted from MorphingNotification', 'accent')}>
                 Approve
               </Button>
-              <Button size="sm" variant="ghost" style={{ color: '#FAF9F6' }} onClick={() => notify('Snoozed 15m')}>
+              <Button size="sm" variant="ghost" onClick={() => notify('Snoozed 15m')}>
                 Snooze
               </Button>
             </div>

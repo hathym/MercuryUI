@@ -562,6 +562,21 @@ function accessibilityNotes(name, kind, cat) {
 
 function buildUsageSnippet(entry) {
   const { name, kind, subParts, props } = entry;
+  if (name === 'DynamicIsland') {
+    return `import { DynamicIsland } from '@mercuryui/ui';
+
+export function Example() {
+  return (
+    <DynamicIsland
+      state="idle"
+      title="Night Swim"
+      subtitle="1:24"
+      secondary={{ label: 'Timer', icon: '5m' }}
+      actions={<button type="button">Pause</button>}
+    />
+  );
+}`;
+  }
   if (name === 'MERCURY_VERSION') {
     return `import { MERCURY_VERSION } from '@mercuryui/ui';\n\nconsole.log(MERCURY_VERSION); // "${VERSION}"`;
   }

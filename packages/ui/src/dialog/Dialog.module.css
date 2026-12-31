@@ -30,6 +30,7 @@
   }
 
   .sheetPopup {
+    composes: mx-ink from global;
     box-sizing: border-box;
     position: relative;
     width: 100%;
@@ -114,6 +115,7 @@
 
   /* ---- Desktop Centered Dialog (Base UI Dialog) ---- */
   .dialogPopup {
+    composes: mx-ink from global;
     box-sizing: border-box;
     position: fixed;
     & * {

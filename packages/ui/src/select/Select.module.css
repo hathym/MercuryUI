@@ -104,13 +104,8 @@
 
     .trigger[data-popup-open] & {
       transform: rotate(180deg);
-      background: var(--mx-palette-ink);
-      color: var(--mx-palette-milk);
-
-      :root[data-theme='dark'] & {
-        background: var(--mx-palette-butter);
-        color: var(--mx-palette-ink);
-      }
+      background: var(--mx-color-active-bg);
+      color: var(--mx-color-active-text);
     }
 
     & svg {
@@ -129,6 +124,7 @@
   }
 
   .popup {
+    composes: mx-ink from global;
     box-sizing: border-box;
     position: relative;
     display: flex;

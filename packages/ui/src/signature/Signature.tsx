@@ -226,18 +226,41 @@ export function ExpandableCard({
   const layerRef = React.useRef<HTMLDivElement>(null);
   const modalRef = React.useRef<HTMLDivElement>(null);
   const closeRef = React.useRef<HTMLButtonElement>(null);
-  const originRef = React.useRef<{ dx: number; dy: number } | null>(null);
+  const [present, setPresent] = React.useState(false);
+  const bounds = React.useRef({ dx: 0, dy: 0, sx: 1, sy: 1 });
+  const morph = useSpringAnimation(value => {
+    const modal = modalRef.current;
+    const layer = layerRef.current;
+    if (!modal || !layer) return;
+    const { dx, dy, sx, sy } = bounds.current;
+    const t = 1 - value;
+    layer.style.opacity = String(Math.min(1, value * 3));
+    modal.style.transform = t === 0 ? '' :
+      `translate3d(${dx * t}px, ${dy * t}px, 0) scale(${1 + (sx - 1) * t}, ${1 + (sy - 1) * t})`;
+    modal.style.setProperty('--reveal', String(Math.max(0, Math.min(1, (value - .24) / .76))));
+  }, MOTION_SPRINGS.sheet);
+
+  React.useLayoutEffect(() => {
+    const modal = modalRef.current;
+    const origin = triggerRef.current?.getBoundingClientRect();
+    if (!modal || !origin) return;
+    if (!present) {
+      const target = modal.getBoundingClientRect();
+      bounds.current = {
+        dx: origin.left + origin.width / 2 - target.left - target.width / 2,
+        dy: origin.top + origin.height / 2 - target.top - target.height / 2,
+        sx: origin.width / Math.max(1, target.width),
+        sy: origin.height / Math.max(1, target.height),
+      };
+      morph.setImmediate(0);
+      setPresent(true);
+    }
+    if (!open) triggerRef.current?.focus({ preventScroll: true });
+    morph.animateTo(+open, { onComplete: () => setPresent(open) });
+  }, [open, present, morph]);
 
   const openModal = () => {
-    const r = triggerRef.current?.getBoundingClientRect();
-    if (r) {
-      originRef.current = {
-        dx: r.left + r.width / 2 - window.innerWidth / 2,
-        dy: r.top + r.height / 2 - window.innerHeight / 2,
-      };
-    } else {
-      originRef.current = null;
-    }
+    triggerRef.current?.focus({ preventScroll: true });
     setOpen(true);
   };
 
@@ -249,13 +272,6 @@ export function ExpandableCard({
     returnFocusRef: triggerRef,
     onClose: () => setOpen(false),
   });
-
-  const modalOriginStyle = originRef.current
-    ? ({
-        '--_from-x': `${Math.max(-180, Math.min(180, originRef.current.dx * 0.28)).toFixed(1)}px`,
-        '--_from-y': `${Math.max(-140, Math.min(140, originRef.current.dy * 0.28)).toFixed(1)}px`,
-      } as React.CSSProperties)
-    : undefined;
 
   return (
     <>
@@ -284,24 +300,27 @@ export function ExpandableCard({
         {preview && <div style={{ marginTop: 12 }}>{preview}</div>}
       </div>
 
-      {open &&
+      {(open || present) &&
         typeof document !== 'undefined' &&
         createPortal(
           <div
             ref={layerRef}
             className={styles.expandBackdrop}
+            aria-hidden={!open}
+            style={{ pointerEvents: open ? undefined : 'none' }}
             onClick={(e) => {
               if (e.target === e.currentTarget) setOpen(false);
             }}
           >
             <div
+              inert={!open}
               ref={modalRef}
               role="dialog"
               aria-modal="true"
               aria-labelledby={titleId}
               className={styles.expandModal}
-              style={modalOriginStyle}
             >
+              <div style={{ opacity: 'var(--reveal, 0)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12, marginBottom: 16 }}>
                 <div>
                   <h3 id={titleId} style={{ margin: 0, fontFamily: 'var(--mx-font-display)', fontSize: 20, fontWeight: 540, letterSpacing: 'var(--mx-tracking-tight)' }}>{title}</h3>
@@ -312,6 +331,7 @@ export function ExpandableCard({
                 </Button>
               </div>
               {children}
+              </div>
             </div>
           </div>,
           document.body,
@@ -331,6 +351,21 @@ export interface FluidBottomSheetProps {
   children: React.ReactNode;
 }
 
+const SHEET_INTERACTIVE_SELECTOR =
+  'button, a, input, textarea, select, label, [role="button"], [role="slider"], [role="switch"], [role="checkbox"], [role="radio"], [contenteditable="true"], [data-no-sheet-drag]';
+
+function findScrollableAncestor(target: HTMLElement | null, boundary: HTMLElement | null): HTMLElement | null {
+  let node: HTMLElement | null = target;
+  while (node && node !== boundary) {
+    const overflowY = getComputedStyle(node).overflowY;
+    if ((overflowY === 'auto' || overflowY === 'scroll') && node.scrollHeight > node.clientHeight + 1) {
+      return node;
+    }
+    node = node.parentElement;
+  }
+  return null;
+}
+
 export function FluidBottomSheet({
   open,
   onOpenChange,
@@ -342,17 +377,102 @@ export function FluidBottomSheet({
   const resolvedMotion = useResolvedMotion();
   const titleId = React.useId();
   const layerRef = React.useRef<HTMLDivElement>(null);
+  const backdropRef = React.useRef<HTMLDivElement>(null);
   const sheetRef = React.useRef<HTMLDivElement>(null);
+  const handleRef = React.useRef<HTMLDivElement>(null);
+  const bodyRef = React.useRef<HTMLDivElement>(null);
   const [snapIndex, setSnapIndex] = React.useState(initialSnap);
-  const [dragY, setDragY] = React.useState(0);
-  const dragRef = React.useRef<{ startY: number; lastY: number; lastT: number; vy: number } | null>(null);
-
-  React.useEffect(() => {
-    if (open) {
-      setSnapIndex(initialSnap);
-      setDragY(0);
+  const [present, setPresent] = React.useState(open);
+  const dragRef = React.useRef<{
+    id: number;
+    startX: number;
+    startY: number;
+    origin: number;
+    last: number;
+    at: number;
+    velocity: number;
+    active: boolean;
+    scrollEl: HTMLElement | null;
+  } | null>(null);
+  const [viewport, resize] = React.useState(() => typeof window === 'undefined' ? 800 : window.innerHeight);
+  const viewportRef = React.useRef(viewport);
+  viewportRef.current = viewport;
+  const snapPointsRef = React.useRef(snapPoints);
+  snapPointsRef.current = snapPoints;
+  const applyHeight = React.useCallback((h: number) => {
+    const clamped = Math.max(0, h);
+    const sheet = sheetRef.current;
+    if (sheet) {
+      const corner = Math.max(0, Math.min(38, clamped / 2));
+      sheet.style.height = `${clamped}px`;
+      sheet.style.borderTopLeftRadius = `${corner}px`;
+      sheet.style.borderTopRightRadius = `${corner}px`;
     }
+    const backdrop = backdropRef.current;
+    if (backdrop) {
+      const denom = Math.max(1, viewportRef.current * (snapPointsRef.current[0] || 0.5));
+      backdrop.style.opacity = String(Math.max(0, Math.min(1, clamped / denom)));
+    }
+  }, []);
+  const spring = useSpringAnimation(applyHeight, MOTION_SPRINGS.sheet);
+  const target = viewport * (snapPoints[snapIndex] ?? .5);
+
+  React.useLayoutEffect(() => {
+    if (!open) return;
+    setPresent(true);
+    setSnapIndex(initialSnap);
+    const update = () => resize(window.innerHeight);
+    update();
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
   }, [open, initialSnap]);
+
+  React.useLayoutEffect(() => {
+    if (!open) {
+      dragRef.current = null;
+      sheetRef.current?.removeAttribute('data-dragging');
+    }
+    if (!dragRef.current?.active && (open || present)) {
+      applyHeight(spring.stateRef.current.value);
+      spring.animateTo(open ? target : 0, { onComplete: () => setPresent(open) });
+    }
+  }, [open, present, target, spring, applyHeight]);
+
+  // Keep touch-action synced so touch drags work anywhere on non-scrollable sheets or below max snap.
+  React.useLayoutEffect(() => {
+    const body = bodyRef.current;
+    if (!body || !open) return;
+    const syncTouchAction = () => {
+      const scrollable = body.scrollHeight > body.clientHeight + 1;
+      const atMax = snapIndex >= snapPoints.length - 1;
+      body.style.touchAction = scrollable && atMax ? 'pan-y' : 'none';
+    };
+    syncTouchAction();
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(syncTouchAction);
+    ro.observe(body);
+    return () => ro.disconnect();
+  }, [open, snapIndex, snapPoints.length, children]);
+
+  function release(e: React.PointerEvent, cancel = false) {
+    const d = dragRef.current;
+    if (!d || d.id !== e.pointerId) return;
+    dragRef.current = null;
+    sheetRef.current?.removeAttribute('data-dragging');
+    if (!d.active) return;
+    const velocity = cancel || e.timeStamp - d.at > 90 ? 0 : d.velocity;
+    const projected = cancel ? target : d.origin + d.startY - d.last + velocity * .16;
+    const next = snapPoints.reduce((best, point, index) =>
+      Math.abs(point * viewport - projected) < Math.abs((snapPoints[best] ?? .5) * viewport - projected) ? index : best, snapIndex);
+    if (!cancel && projected < (snapPoints[0] ?? .5) * viewport * .58) {
+      // Return to the current snap unless the parent commits the close.
+      spring.animateTo(target, { velocity });
+      onOpenChange(false);
+    } else {
+      setSnapIndex(next);
+      spring.animateTo((snapPoints[next] ?? .5) * viewport, { velocity });
+    }
+  }
 
   useModalA11y({
     open,
@@ -361,20 +481,19 @@ export function FluidBottomSheet({
     onClose: () => onOpenChange(false),
   });
 
-  if (!open || typeof document === 'undefined') return null;
-
-  const currentFrac = snapPoints[Math.min(snapIndex, snapPoints.length - 1)] ?? 0.5;
-  const heightPx = Math.round((typeof window !== 'undefined' ? window.innerHeight : 800) * currentFrac);
+  if ((!open && !present) || typeof document === 'undefined') return null;
 
   return createPortal(
-    <div ref={layerRef} className={styles.fluidLayer}>
+    <div ref={layerRef} className={styles.fluidLayer} aria-hidden={!open} style={{ pointerEvents: open ? undefined : 'none' }}>
       <div
+        ref={backdropRef}
         className={styles.fluidBackdrop}
-        style={{ opacity: Math.max(0.15, 1 - Math.max(0, dragY) / 300) }}
+        style={{ opacity: 0 }}
         onClick={() => onOpenChange(false)}
         aria-hidden="true"
       />
       <div
+        inert={!open}
         ref={sheetRef}
         role="dialog"
         aria-modal="true"
@@ -382,54 +501,111 @@ export function FluidBottomSheet({
         aria-label={title ? undefined : 'Bottom sheet'}
         data-motion={resolvedMotion}
         className={styles.fluidSheet}
-        style={{
-          height: heightPx,
-          transform: dragY !== 0 ? `translate3d(0, ${dragY}px, 0)` : undefined,
-          transition:
-            dragRef.current !== null || resolvedMotion === 'reduced'
-              ? 'none'
-              : 'height 340ms var(--mx-ease-spring), transform 320ms var(--mx-ease-spring)',
+        style={{ height: 0, borderTopLeftRadius: 0, borderTopRightRadius: 0 }}
+        onPointerDown={e => {
+          if (!e.isPrimary || e.button !== 0) return;
+          const el = e.target instanceof HTMLElement ? e.target : null;
+          const fromHandle = Boolean(handleRef.current && el && handleRef.current.contains(el));
+          if (!fromHandle && el?.closest(SHEET_INTERACTIVE_SELECTOR)) return;
+
+          const scrollEl = fromHandle ? null : findScrollableAncestor(el, sheetRef.current);
+          // Let clicks on a native scrollbar scroll without dragging the sheet.
+          if (scrollEl) {
+            const sr = scrollEl.getBoundingClientRect();
+            if (e.clientX >= sr.left + scrollEl.clientWidth) return;
+          }
+
+          if (fromHandle) {
+            // Keep native selection drags from stealing pointer capture in WebKit.
+            e.preventDefault();
+            spring.stop();
+            sheetRef.current?.setAttribute('data-dragging', '');
+            dragRef.current = {
+              id: e.pointerId,
+              startX: e.clientX,
+              startY: e.clientY,
+              origin: spring.stateRef.current.value,
+              last: e.clientY,
+              at: e.timeStamp,
+              velocity: 0,
+              active: true,
+              scrollEl: null,
+            };
+            sheetRef.current?.setPointerCapture(e.pointerId);
+            return;
+          }
+
+          // Prevent mouse drag on sheet chrome/non-scrollable surfaces from selecting text.
+          if (e.pointerType === 'mouse' && (!scrollEl || scrollEl.scrollTop <= 0)) {
+            e.preventDefault();
+          }
+
+          dragRef.current = {
+            id: e.pointerId,
+            startX: e.clientX,
+            startY: e.clientY,
+            origin: spring.stateRef.current.value,
+            last: e.clientY,
+            at: e.timeStamp,
+            velocity: 0,
+            active: false,
+            scrollEl,
+          };
         }}
-      >
-        <div
-          className={styles.fluidHandleZone}
-          onPointerDown={(e) => {
-            const now = performance.now();
-            dragRef.current = { startY: e.clientY, lastY: e.clientY, lastT: now, vy: 0 };
-            e.currentTarget.setPointerCapture(e.pointerId);
-          }}
-          onPointerMove={(e) => {
-            const d = dragRef.current;
-            if (!d) return;
-            const now = performance.now();
-            const dt = Math.max(1, now - d.lastT);
-            d.vy = (e.clientY - d.lastY) / dt; // px/ms
-            d.lastY = e.clientY;
-            d.lastT = now;
+        onPointerMove={e => {
+          const d = dragRef.current;
+          if (!d || d.id !== e.pointerId) return;
+
+          if (!d.active) {
+            const dx = e.clientX - d.startX;
             const dy = e.clientY - d.startY;
-            setDragY(dy < 0 ? rubberBand(dy, 100, 0.4) : dy);
-          }}
-          onPointerUp={() => {
-            const d = dragRef.current;
-            if (!d) return;
-            const vy = d.vy;
-            dragRef.current = null;
-            if (dragY > 110 || vy > 0.65) {
-              if (snapIndex > 0) setSnapIndex((i) => i - 1);
-              else onOpenChange(false);
-            } else if ((dragY < -45 || vy < -0.55) && snapIndex < snapPoints.length - 1) {
-              setSnapIndex((i) => i + 1);
+            if (Math.abs(dx) < 5 && Math.abs(dy) < 5) return;
+            if (Math.abs(dx) > Math.abs(dy)) {
+              dragRef.current = null;
+              return;
             }
-            setDragY(0);
-          }}
-          onPointerCancel={() => {
-            dragRef.current = null;
-            setDragY(0);
-          }}
-        >
+            if (d.scrollEl) {
+              if (dy > 0 && d.scrollEl.scrollTop > 0) {
+                dragRef.current = null;
+                return;
+              }
+              if (dy < 0 && snapIndex >= snapPoints.length - 1) {
+                dragRef.current = null;
+                return;
+              }
+            }
+            d.active = true;
+            d.startY = e.clientY;
+            d.last = e.clientY;
+            d.at = e.timeStamp;
+            d.origin = spring.stateRef.current.value;
+            window.getSelection()?.removeAllRanges();
+            spring.stop();
+            sheetRef.current?.setAttribute('data-dragging', '');
+            try {
+              sheetRef.current?.setPointerCapture(e.pointerId);
+            } catch {
+              // ignore synthetic pointers without capture support
+            }
+          }
+
+          const speed = (d.last - e.clientY) * 1000 / Math.max(8, e.timeStamp - d.at);
+          d.velocity = Math.max(-1800, Math.min(1800, speed));
+          d.last = e.clientY;
+          d.at = e.timeStamp;
+          const limit = viewport * (snapPoints.at(-1) ?? .5);
+          const raw = d.origin + d.startY - d.last;
+          if (resolvedMotion !== 'reduced')
+            spring.setImmediate(Math.max(0, raw > limit ? limit + rubberBand(raw - limit, 72) : raw));
+        }}
+        onPointerUp={e => release(e)}
+        onPointerCancel={e => release(e, true)}
+        onLostPointerCapture={e => release(e, true)}
+      >
+        <div ref={handleRef} className={styles.fluidHandleZone}>
           <span className={styles.fluidHandle} aria-hidden="true" />
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 20px 10px' }}>
+        <div className={styles.fluidHeader}>
           <span id={titleId} style={{ fontFamily: 'var(--mx-font-display)', fontWeight: 560, fontSize: 16, letterSpacing: 'var(--mx-tracking-tight)' }}>{title}</span>
           <div style={{ display: 'inline-flex', gap: 6 }}>
             {snapPoints.length > 1 && (
@@ -446,7 +622,7 @@ export function FluidBottomSheet({
             </Button>
           </div>
         </div>
-        <div style={{ flex: 1, overflowY: 'auto', overscrollBehavior: 'contain', padding: '0 20px 24px' }}>{children}</div>
+        <div ref={bodyRef} className={styles.fluidBody}>{children}</div>
       </div>
     </div>,
     document.body,
@@ -494,7 +670,7 @@ export function MercuryDock({
         if (canMagnify && pointerX !== null && itemRefs.current[idx]) {
           const r = itemRefs.current[idx]!.getBoundingClientRect();
           const dist = Math.abs(pointerX - (r.left + r.width / 2));
-          scale = 1 + Math.max(0, 1 - dist / 100) * 0.18;
+          scale = 1 + Math.max(0, 1 - dist / 100) * 0.095;
         }
         return (
           <button
@@ -574,62 +750,6 @@ export function ElasticSwitch({
     >
       <span className={styles.elasticThumb} aria-hidden="true" />
     </button>
-  );
-}
-
-/* ── 8. DynamicIsland ── */
-export type DynamicIslandState = 'idle' | 'loading' | 'success' | 'expanded';
-
-export interface DynamicIslandProps {
-  state: DynamicIslandState;
-  title: React.ReactNode;
-  subtitle?: React.ReactNode;
-  actions?: React.ReactNode;
-  onClick?: () => void;
-  className?: string;
-}
-
-export function DynamicIsland({
-  state,
-  title,
-  subtitle,
-  actions,
-  onClick,
-  className,
-}: DynamicIslandProps) {
-  const isExpanded = state === 'expanded';
-  return (
-    <div
-      role="status"
-      aria-live="polite"
-      onClick={onClick}
-      className={cx(styles.island, className)}
-      style={{
-        width: isExpanded ? 320 : state === 'idle' ? 236 : 252,
-        padding: isExpanded ? '14px 16px' : '9px 15px',
-        cursor: onClick ? 'pointer' : undefined,
-      }}
-    >
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, whiteSpace: 'nowrap' }}>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 13, fontWeight: 540 }}>
-          {state === 'loading' ? (
-            <Spinner size="xs" tone="accent" />
-          ) : state === 'success' ? (
-            <StatusDot tone="success" />
-          ) : (
-            <StatusDot tone="accent" />
-          )}
-          <span>{title}</span>
-        </span>
-        {subtitle && !isExpanded && <span style={{ fontSize: 11.5, color: '#a8a8b5', fontVariantNumeric: 'tabular-nums' }}>{subtitle}</span>}
-      </div>
-      {isExpanded && (
-        <div style={{ marginTop: 10, display: 'flex', flexDirection: 'column', gap: 10 }}>
-          {subtitle && <span style={{ fontSize: 12, color: '#b6b6c2' }}>{subtitle}</span>}
-          {actions && <div style={{ display: 'flex', gap: 8 }}>{actions}</div>}
-        </div>
-      )}
-    </div>
   );
 }
 
@@ -797,11 +917,57 @@ export function MorphingSearch({
 }: MorphingSearchProps) {
   const [open, setOpen] = React.useState(false);
   const [query, setQuery] = React.useState('');
-  const inputRef = React.useRef<HTMLInputElement>(null);
-
-  React.useEffect(() => {
-    if (open) requestAnimationFrame(() => inputRef.current?.focus());
-  }, [open]);
+  const rootRef = React.useRef<HTMLDivElement>(null);
+  const drawerRef = React.useRef<HTMLDivElement>(null);
+  const trigger = React.useRef<HTMLButtonElement>(null);
+  const input = React.useRef<HTMLInputElement>(null);
+  const results = React.useRef<HTMLDivElement>(null);
+  const mountedRef = React.useRef(false);
+  const applyLayout = React.useCallback((p: number, h: number) => {
+    const root = rootRef.current;
+    if (root) {
+      root.style.width = `${194 + 166 * p}px`;
+      root.style.borderRadius = `${24 + 6 * p}px`;
+    }
+    const drawer = drawerRef.current;
+    if (drawer) drawer.style.height = `${Math.max(0, p * h)}px`;
+    const listEl = results.current;
+    if (listEl) {
+      listEl.style.opacity = String(Math.max(0, (p - 0.2) / 0.8));
+      listEl.style.transform = `scale(${0.92 + 0.08 * p})`;
+    }
+  }, []);
+  const morph = useSpringAnimation(
+    p => applyLayout(p, measure.stateRef.current.value),
+    MOTION_SPRINGS.sheet,
+  );
+  const measure = useSpringAnimation(
+    h => applyLayout(morph.stateRef.current.value, h),
+    MOTION_SPRINGS.selection,
+  );
+  React.useLayoutEffect(() => {
+    const node = results.current;
+    if (!node) return;
+    measure.setImmediate(node.offsetHeight);
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(() => measure.animateTo(node.offsetHeight));
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [measure]);
+  React.useLayoutEffect(() => {
+    if (!mountedRef.current) {
+      mountedRef.current = true;
+      morph.setImmediate(+open);
+    } else {
+      morph.animateTo(+open);
+    }
+    if (open) input.current?.focus({ preventScroll: true });
+  }, [open, morph]);
+  const close = () => {
+    setOpen(false);
+    setQuery('');
+    trigger.current?.focus({ preventScroll: true });
+  };
 
   const list = query.trim()
     ? suggestions.filter((s) => s.toLowerCase().includes(query.toLowerCase()))
@@ -810,71 +976,40 @@ export function MorphingSearch({
       : suggestions.slice(0, 5);
 
   return (
-    <div className={cx(styles.morphSearch, className)}>
-      {!open ? (
-        <button type="button" onClick={() => setOpen(true)} className={styles.morphSearchTrigger}>
-          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true">
-            <circle cx="9" cy="9" r="5.5" />
-            <path d="M13.5 13.5L17 17" />
-          </svg>
-          <span>{placeholder}</span>
+    <div ref={rootRef} className={cx(styles.morphSearch, className)}
+      onKeyDown={event => {
+        if (event.key === 'Escape' && open) { event.stopPropagation(); close(); }
+      }}
+      style={{ width: 194, borderRadius: 24 }}>
+      <div className={styles.searchRow}>
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true">
+          <circle cx="9" cy="9" r="5.5" />
+          <path d="M13.5 13.5L17 17" />
+        </svg>
+        <input ref={input} value={query} readOnly={!open} tabIndex={open ? 0 : -1}
+          aria-hidden={!open} aria-label={placeholder} placeholder={placeholder}
+          onChange={event => setQuery(event.target.value)}
+          onKeyDown={event => {
+            if (event.key === 'Enter' && open && list[0]) {
+              event.preventDefault();
+              onSelect(list[0]);
+              close();
+            }
+          }} />
+        <button ref={trigger} type="button" aria-expanded={open} aria-label={open ? 'Cancel' : placeholder}
+          onClick={() => open ? close() : setOpen(true)}>
+          {open ? 'Cancel' : null}
         </button>
-      ) : (
-        <div className={styles.morphSearchExpanded}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 12px', borderBottom: '1px solid var(--mx-color-rim)' }}>
-            <input
-              ref={inputRef}
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Escape') setOpen(false);
-                if (e.key === 'Enter' && list[0]) {
-                  onSelect(list[0]);
-                  setOpen(false);
-                  setQuery('');
-                }
-              }}
-              placeholder={placeholder}
-              aria-label={placeholder}
-              style={{ flex: 1, border: 0, background: 'transparent', color: 'var(--mx-color-text)', font: 'inherit', fontSize: 14, outline: 'none' }}
-            />
-            <Button size="sm" variant="ghost" onClick={() => setOpen(false)}>
-              Esc
-            </Button>
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', padding: 6 }}>
-            <span style={{ padding: '4px 8px', fontSize: 11, color: 'var(--mx-color-text-subtle)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-              {query.trim() ? 'Suggestions' : 'Recent'}
-            </span>
-            {list.map((item) => (
-              <button
-                key={item}
-                type="button"
-                onClick={() => {
-                  onSelect(item);
-                  setOpen(false);
-                  setQuery('');
-                }}
-                style={{
-                  appearance: 'none',
-                  textAlign: 'start',
-                  padding: '8px 10px',
-                  border: 0,
-                  borderRadius: 'var(--mx-radius-sm)',
-                  background: 'transparent',
-                  color: 'var(--mx-color-text)',
-                  font: 'inherit',
-                  fontSize: 13,
-                  cursor: 'pointer',
-                }}
-              >
-                {item}
-              </button>
-            ))}
-          </div>
+      </div>
+      <div ref={drawerRef} inert={!open} aria-hidden={!open} style={{ height: 0, overflow: 'hidden' }}>
+        <div ref={results} className={styles.searchResults}
+          style={{ opacity: 0, transform: 'scale(0.92)' }}>
+          <span>{!list.length ? 'No matches' : query.trim() || !recents.length ? 'Suggestions' : 'Recent'}</span>
+          {list.map(item => (
+            <button type="button" key={item} onClick={() => { onSelect(item); close(); }}>{item}</button>
+          ))}
         </div>
-      )}
+      </div>
     </div>
   );
 }

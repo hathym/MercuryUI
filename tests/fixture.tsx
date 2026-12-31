@@ -1,6 +1,6 @@
 import { StrictMode, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { CarouselGallery, Combobox, Dialog, FilmstripGallery, MasonryGallery, SwipeDeck } from '@mercuryui/ui';
+import { CarouselGallery, Combobox, Dialog, FilmstripGallery, FluidBottomSheet, MasonryGallery, SwipeDeck } from '@mercuryui/ui';
 import '@mercuryui/ui/tokens.css';
 import {
   ChartCase,
@@ -61,6 +61,20 @@ function Sheet({ guard }: { guard: boolean }) {
     </Dialog.Root>
   );
 }
+function GuardedFluidSheet() {
+  const [open, setOpen] = useState(false);
+  const [declined, setDeclined] = useState(false);
+  return <>
+    <button onClick={() => setOpen(true)}>Open fluid sheet</button>
+    <FluidBottomSheet open={open} onOpenChange={next => {
+      if (!next && !declined) setDeclined(true);
+      else setOpen(next);
+    }}>
+      {declined ? 'Close declined' : 'Ready'}
+    </FluidBottomSheet>
+  </>;
+}
+
 const view = location.hash.slice(1);
 const galleries: Record<string, typeof SwipeDeck | undefined> = {
   deck: SwipeDeck,
@@ -73,6 +87,7 @@ const galleryKey = looping ? view.slice(0, -'-loop'.length) : view;
 const Gallery = galleries[galleryKey];
 const galleryProps = looping ? { images, loop: true } : { images };
 const cases: Record<string, (() => React.JSX.Element) | undefined> = {
+  'guarded-fluid': GuardedFluidSheet,
   combobox: ComboCase,
   morph: MorphCase,
   controls: ControlCase,

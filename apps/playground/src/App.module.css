@@ -172,17 +172,12 @@
   }
 
   &:active {
-    transform: scale(0.93, 1.06);
+    transform: scale(.966);
   }
 
   &[data-active='true'] {
-    background: var(--mx-palette-ink);
-    color: var(--mx-palette-milk);
-
-    :root[data-theme='dark'] & {
-      background: var(--mx-palette-butter);
-      color: var(--mx-palette-ink);
-    }
+    background: var(--mx-color-active-bg);
+    color: var(--mx-color-active-text);
   }
 
   &:focus-visible {
@@ -369,7 +364,7 @@
   padding-top: 8px;
 
   @media (min-width: 960px) {
-    grid-template-columns: 1.2fr 1fr;
+    grid-template-columns: 1fr 1fr;
     gap: 44px;
   }
 }
@@ -384,13 +379,28 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+  justify-content: center;
+  margin-block: -18px;
 }
+.posterPillRow button {
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 16px;
+  background: var(--mx-color-surface-subtle);
+  color: var(--mx-color-text);
+  cursor: pointer;
+  font: 550 14px var(--mx-font-sans);
+}
+.posterPillRow span { color: var(--mx-color-text-subtle); margin-right: 6px; }
+.posterPillRow button:hover { background: var(--mx-color-surface-hover); }
+.posterPillRow button:active { scale: .97; }
+.posterPillRow button:focus-visible { outline: 2px solid var(--mx-color-focus); outline-offset: 2px; }
 
 .posterHeadline {
   font-family: var(--mx-font-display);
   margin: 0;
   font-size: clamp(50px, 7.6vw, 96px);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: var(--mx-tracking-monument, -0.028em);
   line-height: 0.96;
   color: var(--mx-color-text);
@@ -946,8 +956,8 @@
   padding: 0;
   border: 0;
   border-radius: var(--mx-radius-pill);
-  background: var(--mx-palette-butter);
-  color: var(--mx-palette-ink);
+  background: var(--mx-color-accent);
+  color: var(--mx-color-accent-contrast);
   font-family: var(--mx-font-display);
   font-size: var(--mx-text-sm);
   font-weight: 750;

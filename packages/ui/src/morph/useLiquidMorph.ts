@@ -323,33 +323,7 @@ export function useLiquidMorphPopup(
         return;
       }
 
-      const { tRect, pRect, side, tRadius, pRadius, triggerBg, surfaceBg, sameSurface } = geo;
-
-      // When the trigger has a distinct color or transparent fill (e.g. primary accent button,
-      // destructive button, outline/ghost trigger), a gooey neck or starting buried inside the
-      // trigger causes jarring color blending. Use a clean, origin-aware spring drop instead.
-      if (!sameSurface) {
-        const overshoot = progress > 1 ? progress - 1 : 0;
-        const dropEase = 1 - Math.pow(1 - clamped, 1.8);
-        const scale = lerp(0.92, 1, dropEase) + overshoot * 0.25;
-        const offsetPx = (1 - dropEase) * 10;
-        const ox = side === 'right' ? -offsetPx : side === 'left' ? offsetPx : 0;
-        const oy = side === 'bottom' ? -offsetPx : side === 'top' ? offsetPx : 0;
-
-        popup.style.transform = `translate3d(${ox.toFixed(2)}px, ${oy.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
-        popup.style.opacity = clamped >= 0.995 ? '' : clamp(clamped / 0.35, 0, 1).toFixed(3);
-        if (lastRadiusRef.current !== '') {
-          lastRadiusRef.current = '';
-          surface.style.borderRadius = '';
-          if (clip) clip.style.borderRadius = '';
-        }
-        content.style.opacity = '';
-        content.style.transform = '';
-        content.style.filter = '';
-        clearNeck();
-        setMorphingAttr(false);
-        return;
-      }
+      const { tRect, pRect, side, tRadius, pRadius, triggerBg, surfaceBg, sameSurface, opaquePair } = geo;
 
       const isHoriz = side === 'left' || side === 'right';
       const tcx = tRect.left + tRect.width / 2;
@@ -357,27 +331,23 @@ export function useLiquidMorphPopup(
       const pcx = pRect.left + pRect.width / 2;
       const pcy = pRect.top + pRect.height / 2;
 
-      const s0 = clamp(
-        Math.min((tRect.width * 0.84) / pRect.width, (tRect.height * 0.84) / pRect.height),
-        0.1,
-        0.8,
-      );
-      const scaleEase = Math.pow(clamped, 1.15);
-      const overshoot = progress > 1 ? progress - 1 : 0;
-      const baseScale = lerp(s0, 1, scaleEase) + overshoot * 0.85;
-
-      const stretchWave = Math.sin(clamped * Math.PI);
-      const stretch = mode === 'liquid' ? stretchWave * 0.06 : stretchWave * 0.022;
-      const sx = Math.max(0.1, baseScale * (isHoriz ? 1 + stretch : 1 - stretch * 0.65));
-      const sy = Math.max(0.1, baseScale * (isHoriz ? 1 - stretch * 0.65 : 1 + stretch));
-
-      const travelEase = 1 - Math.pow(1 - clamped, 1.45);
+      // Interpolate the two axes independently from the trigger footprint.
+      // Let the leading edge travel first, then let the cross axis fill out.
+      const scaleEase = clamped;
+      const overshoot = Math.max(0, progress - 1);
+      const wave = clamped * (1 - clamped);
+      const lead = mode === 'liquid' ? wave * .34 : 0;
+      const axis = (start: number, end: number, along: boolean) =>
+        lerp(clamp(start / end, .06, 1.4), 1, clamped + (along ? lead : -lead)) + overshoot * .45;
+      const sx = axis(tRect.width, pRect.width, isHoriz);
+      const sy = axis(tRect.height, pRect.height, !isHoriz);
+      const travelEase = clamped + wave * .36;
       const tx = lerp(tcx - pcx, 0, travelEase) + (pcx - tcx) * overshoot * 0.3;
       const ty = lerp(tcy - pcy, 0, travelEase) + (pcy - tcy) * overshoot * 0.3;
 
       popup.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`;
       popup.style.opacity =
-        mode === 'liquid' ? '1' : String(clamp(clamped / 0.14, 0, 1));
+        mode === 'liquid' && sameSurface ? '1' : String(clamp(clamped / (opaquePair ? .32 : .54), 0, 1));
 
       const maxR = Math.min(pRect.width, pRect.height) / 2;
       const morphRadius = Math.min(
@@ -392,20 +362,20 @@ export function useLiquidMorphPopup(
       }
 
       // Content sharpens after the surface clears the trigger.
-      const cp = clamp((clamped - 0.3) / 0.64, 0, 1);
+      const cp = clamp((clamped - .18) / .77, 0, 1);
       const cEased = cp * cp * (3 - 2 * cp);
-      const shiftAmt = (1 - cEased) * 7;
+      const shiftAmt = (1 - cEased) * 4;
       const cdx = side === 'right' ? -shiftAmt : side === 'left' ? shiftAmt : 0;
       const cdy = side === 'bottom' ? -shiftAmt : side === 'top' ? shiftAmt : 0;
       content.style.opacity = cEased >= 0.999 ? '' : cEased.toFixed(3);
       content.style.transform =
-        cEased >= 0.999
+        clamped >= 0.999
           ? ''
-          : `translate3d(${cdx.toFixed(1)}px, ${cdy.toFixed(1)}px, 0) scale(${(0.96 + 0.04 * cEased).toFixed(4)})`;
+          : `translate3d(${cdx.toFixed(1)}px, ${cdy.toFixed(1)}px, 0) scale(${(Math.sqrt(sx * sy) / sx).toFixed(4)}, ${(Math.sqrt(sx * sy) / sy).toFixed(4)})`;
 
       if (mode === 'liquid') {
         const bp = clamp((clamped - 0.42) / 0.52, 0, 1);
-        const blurPx = (1 - bp) * (1 - bp) * 4.5;
+        const blurPx = (1 - bp) * (1 - bp) * 2;
         content.style.filter = blurPx > 0.12 ? `blur(${blurPx.toFixed(2)}px)` : '';
       } else {
         content.style.filter = '';
@@ -425,7 +395,7 @@ export function useLiquidMorphPopup(
       };
       const animRx = Math.min(morphRadius * sx, animW / 2);
       const animRy = Math.min(morphRadius * sy, animH / 2);
-      const drawNeck = mode === 'liquid' && sameSurface;
+      const drawNeck = mode === 'liquid' && opaquePair;
 
       if (drawNeck) {
         const neck = computeNeckGeometry(

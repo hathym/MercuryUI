@@ -37,8 +37,8 @@
     }
 
     &:focus-visible {
-      background: var(--mx-palette-butter);
-      color: var(--mx-palette-ink);
+      background: var(--mx-color-accent);
+      color: var(--mx-color-accent-contrast);
       border-radius: 26px;
       box-shadow: inset 0 0 0 2.5px var(--mx-palette-ink);
       transform: translateY(-4px) scale(1.06);

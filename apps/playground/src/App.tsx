@@ -9,7 +9,6 @@ import {
   MotionProvider,
   Popover,
   SegmentedControl,
-  StickerBadge,
   Switch,
   Tabs,
   ThemeProvider,
@@ -26,6 +25,7 @@ import type { ShowcaseCategory } from './sections/ShowcaseSections';
 import { WorldClockExperience } from './experiences/WorldClockExperience';
 import { IllustratedStackExperience } from './experiences/IllustratedStackExperience';
 import { TactilePlaygroundExperience } from './experiences/TactilePlaygroundExperience';
+import { LiveActivities } from './experiences/LiveActivities';
 import { HeroSculpture } from './experiences/HeroSculpture';
 import { ExperimentalLabExperience } from './experiences/ExperimentalLabExperience';
 import { SoulTestCanvas } from './experiences/SoulTestCanvas';
@@ -124,8 +124,8 @@ const LIBRARY_TABS: Array<{ id: LibraryTabId; label: string; subtitle: string }>
 ];
 
 const PALETTE_SWATCHES = [
-  { name: 'Ink', hex: '#171717', darkText: false },
-  { name: 'Milk', hex: '#FAF9F6', darkText: true },
+  { name: 'Ink', hex: '#0B0B0E', darkText: false },
+  { name: 'Milk', hex: '#F6F6F9', darkText: true },
   { name: 'Butter', hex: '#FFE58F', darkText: true },
   { name: 'Pistachio', hex: '#E5F5BC', darkText: true },
   { name: 'Peach', hex: '#FFD9BD', darkText: true },
@@ -561,36 +561,21 @@ function PlaygroundShell() {
                   {/* Editorial Poster Hero */}
                   <section className={styles.posterHero} aria-label="Mercury Creative Direction">
                     <div className={styles.posterHeroLeft}>
-                      <div className={styles.posterPillRow}>
-                        <StickerBadge material="butter" rotate={-2} onClick={() => jumpToAnchor('exp-world-clock')}>
-                          01 · World Clock
-                        </StickerBadge>
-                        <StickerBadge material="periwinkle" rotate={1.5} onClick={() => jumpToAnchor('exp-card-stack')}>
-                          02 · Card Stack
-                        </StickerBadge>
-                        <StickerBadge material="pistachio" rotate={-1.5} onClick={() => jumpToAnchor('exp-tactile-studio')}>
-                          03 · Tactile Studio
-                        </StickerBadge>
-                        <StickerBadge material="peach" rotate={1.8} onClick={() => jumpToAnchor('exp-lab')}>
-                          04 · Experimental Lab
-                        </StickerBadge>
-                      </div>
-
                       <h1 className={styles.posterHeadline}>
                         Hold the <KineticType text="interface." size="inherit" baseWeight={700} peakWeight={800} />
                       </h1>
 
                       <p className={styles.posterLead}>
-                        Tactile React components with physical mass, organic silhouettes, and spring physics.
+                        React components that stretch under your touch and settle into place. Try the player controls.
                       </p>
 
                       <div className={styles.posterActions}>
                         <Button
-                          variant="accent"
+                          material={resolvedTheme === 'dark' ? 'milk' : 'ink'}
                           size="lg"
                           onClick={() => jumpToAnchor('exp-world-clock')}
                         >
-                          Explore Gallery ↓
+                          Explore Gallery
                         </Button>
                         <Button
                           variant="neutral"
@@ -602,11 +587,17 @@ function PlaygroundShell() {
                       </div>
                     </div>
 
-                    {/* Original Interactive Kinetic Sculpture Centerpiece */}
-                    <HeroSculpture />
+                    <LiveActivities />
                   </section>
 
                   {/* The Signature Art-Directed Experiences & Experimental Lab */}
+                  <nav className={styles.posterPillRow} aria-label="Gallery experiences">
+                    {['World Clock', 'Card Stack', 'Tactile Studio', 'Experimental Lab'].map((label, index) => (
+                      <button type="button" key={label} onClick={() => jumpToAnchor(['exp-world-clock','exp-card-stack','exp-tactile-studio','exp-lab'][index])}>
+                        <span>0{index + 1}</span> {label}
+                      </button>
+                    ))}
+                  </nav>
                   <WorldClockExperience />
                   <IllustratedStackExperience />
                   <TactilePlaygroundExperience />
@@ -622,6 +613,7 @@ function PlaygroundShell() {
                         Open Full Component Library →
                       </Button>
                     </div>
+                    <HeroSculpture />
                     <div className={styles.tenSwatches}>
                       {PALETTE_SWATCHES.map((sw) => (
                         <div
@@ -629,7 +621,7 @@ function PlaygroundShell() {
                           className={styles.tenSwatchChip}
                           style={{
                             background: sw.hex,
-                            color: sw.darkText ? '#171717' : '#FAF9F6',
+                            color: sw.darkText ? '#0B0B0E' : '#F6F6F9',
                           }}
                         >
                           <span style={{ fontFamily: 'var(--mx-font-display)', fontWeight: 750, fontSize: 15 }}>
@@ -759,7 +751,7 @@ function PlaygroundShell() {
 
 export function App() {
   return (
-    <ThemeProvider defaultTheme="light" defaultAccent="tangerine">
+    <ThemeProvider defaultTheme="light" defaultAccent="mint">
       <Toaster bottomOffset={96}>
         <PlaygroundShell />
       </Toaster>

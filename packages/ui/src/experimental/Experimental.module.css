@@ -407,7 +407,7 @@
     }
 
     &:active {
-      transform: scale(0.92, 1.07);
+      transform: scale(.97, .955);
     }
 
     &:focus-visible {
@@ -426,22 +426,30 @@
   }
 
   /* ── 7. MorphingNotification ── */
+  .morphNotifHost {
+    display: flex;
+    justify-content: flex-start;
+    width: 100%;
+    min-width: 0;
+  }
+
   .morphNotif {
-    display: inline-flex;
+    composes: mx-ink from global;
+    position: relative;
+    display: flex;
     flex-direction: column;
     max-width: 100%;
-    border-radius: 999px;
+    border-radius: 26px;
     background: var(--mx-palette-ink);
     color: var(--mx-palette-milk);
+    box-shadow: var(--mx-shadow-float);
     overflow: hidden;
-    transition:
-      border-radius 360ms var(--mx-ease-bouncy),
-      padding 320ms var(--mx-ease-out),
-      transform 360ms var(--mx-ease-bouncy);
+    will-change: width, border-radius;
+    transition: transform 240ms var(--mx-ease-spring);
 
-    &[data-expanded='true'] {
-      border-radius: 28px;
-      width: min(380px, 100%);
+    &:has(> .morphNotifTrigger:active) {
+      transform: scale(0.985);
+      transition-duration: 75ms;
     }
 
     :root[data-theme='dark'] & {
@@ -454,8 +462,8 @@
     border: 0;
     background: transparent;
     color: inherit;
-    min-height: 48px;
-    padding: 8px 16px 8px 10px;
+    min-height: 52px;
+    padding: 9px 14px 9px 11px;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -464,18 +472,66 @@
     width: 100%;
     font-family: var(--mx-font-display);
     font-size: 14px;
-    font-weight: 750;
+    font-weight: 700;
+    -webkit-tap-highlight-color: transparent;
 
     &:focus-visible {
-      outline: 2.5px solid var(--mx-palette-butter);
+      outline: 2px solid var(--mx-color-focus);
       outline-offset: -3px;
       border-radius: inherit;
     }
   }
 
+  .morphNotifHeading {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+  }
+
+  .morphNotifTitle {
+    display: block;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.25;
+  }
+
+  .morphNotifSummary {
+    display: block;
+    max-width: 100%;
+    font-family: var(--mx-font-sans);
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--mx-color-text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color 180ms ease-out;
+
+    .morphNotif[data-expanded='true'] & {
+      white-space: normal;
+      color: var(--mx-color-text-secondary);
+    }
+  }
+
+  .morphNotifToggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    flex: none;
+    color: var(--mx-color-text-muted);
+  }
+
   .morphNotifDot {
-    width: 30px;
-    height: 30px;
+    width: 32px;
+    height: 32px;
     border-radius: 999px;
     background: var(--mx-palette-tangerine);
     color: var(--mx-palette-ink);
@@ -491,23 +547,22 @@
     &[data-tone='bubblegum'] { background: var(--mx-palette-bubblegum); }
   }
 
-  .morphNotifBody {
-    padding: 0 16px 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    font-size: 13.5px;
-    line-height: 1.48;
-    color: oklch(0.98 0.005 90 / 0.82);
-
-    @media (prefers-reduced-motion: no-preference) {
-      animation: mxNotifFade 240ms var(--mx-ease-out);
-    }
+  .morphNotifDrawer {
+    overflow: hidden;
+    will-change: height;
   }
 
-  @keyframes mxNotifFade {
-    from { opacity: 0; transform: translateY(-6px); }
-    to { opacity: 1; transform: translateY(0); }
+  .morphNotifBody {
+    box-sizing: border-box;
+    padding: 4px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 13.5px;
+    line-height: 1.48;
+    color: var(--mx-color-text-secondary);
+    transform-origin: top left;
+    will-change: transform, opacity;
   }
 
   /* ── 8. ElasticNumberPad ── */

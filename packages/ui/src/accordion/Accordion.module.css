@@ -78,13 +78,8 @@
 
     .trigger[data-panel-open] & {
       transform: rotate(180deg);
-      background: var(--mx-palette-ink);
-      color: var(--mx-palette-milk);
-
-      :root[data-theme='dark'] & {
-        background: var(--mx-palette-butter);
-        color: var(--mx-palette-ink);
-      }
+      background: var(--mx-color-active-bg);
+      color: var(--mx-color-active-text);
     }
 
     & svg {

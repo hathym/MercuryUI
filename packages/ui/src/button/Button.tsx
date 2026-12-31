@@ -85,7 +85,7 @@ export function Button(props: ButtonProps) {
 
   const local = React.useRef<HTMLButtonElement>(null);
   const merged = useMergedRefs<HTMLButtonElement>(ref, local);
-  useTactilePress(local, { maxTilt: 6, maxShift: 3, expression });
+  useTactilePress(local, { maxTilt: 2, maxShift: 1.5, expression });
 
   const resolvedState: ButtonState = status ?? (loading ? 'loading' : 'idle');
   const normalizedVariant =

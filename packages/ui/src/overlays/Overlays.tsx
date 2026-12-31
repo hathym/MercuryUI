@@ -341,6 +341,21 @@ export function BottomSheet({
   );
 }
 
+const SHEET_INTERACTIVE_SELECTOR =
+  'button, a, input, textarea, select, label, [role="button"], [role="slider"], [role="switch"], [role="checkbox"], [role="radio"], [contenteditable="true"], [data-no-sheet-drag]';
+
+function findSheetScrollable(target: HTMLElement | null, boundary: HTMLElement | null): HTMLElement | null {
+  let node: HTMLElement | null = target;
+  while (node && node !== boundary) {
+    const oy = getComputedStyle(node).overflowY;
+    if ((oy === 'auto' || oy === 'scroll') && node.scrollHeight > node.clientHeight + 1) {
+      return node;
+    }
+    node = node.parentElement;
+  }
+  return null;
+}
+
 function FluidBottomSheetInline({
   open,
   onOpenChange,
@@ -356,10 +371,20 @@ function FluidBottomSheetInline({
   const titleId = React.useId();
   const layerRef = React.useRef<HTMLDivElement>(null);
   const sheetRef = React.useRef<HTMLDivElement>(null);
+  const handleRef = React.useRef<HTMLDivElement>(null);
   const [snapIdx, setSnapIdx] = React.useState(initialSnap);
   const [dragY, setDragY] = React.useState(0);
   const [dragging, setDragging] = React.useState(false);
-  const dragRef = React.useRef<{ startY: number; lastY: number; lastT: number; vy: number } | null>(null);
+  const dragRef = React.useRef<{
+    id: number;
+    startX: number;
+    startY: number;
+    lastY: number;
+    lastT: number;
+    vy: number;
+    active: boolean;
+    scrollEl: HTMLElement | null;
+  } | null>(null);
 
   React.useEffect(() => {
     if (open) {
@@ -382,6 +407,33 @@ function FluidBottomSheetInline({
   const heightVh = Math.round(activeSnap * 100);
   const backdropAlpha = Math.max(0.18, 1 - Math.max(0, dragY) / 380);
 
+  const finishDrag = (cancel = false) => {
+    const d = dragRef.current;
+    dragRef.current = null;
+    if (!d || !d.active) {
+      setDragging(false);
+      return;
+    }
+    setDragging(false);
+    if (cancel) {
+      setDragY(0);
+      return;
+    }
+    if (dragY > 110 || d.vy > 750) {
+      if (snapIdx > 0 && dragY < 220 && d.vy < 1300) {
+        setSnapIdx((i) => Math.max(0, i - 1));
+        setDragY(0);
+      } else {
+        onOpenChange(false);
+      }
+    } else if ((dragY < -24 || d.vy < -550) && snapIdx < snapPoints.length - 1) {
+      setSnapIdx((i) => Math.min(snapPoints.length - 1, i + 1));
+      setDragY(0);
+    } else {
+      setDragY(0);
+    }
+  };
+
   return createPortal(
     <div ref={layerRef} className={styles.modalLayer}>
       <div
@@ -403,60 +455,108 @@ function FluidBottomSheetInline({
           maxHeight: '94dvh',
           borderRadius: 'var(--mx-radius-sheet) var(--mx-radius-sheet) 0 0',
           transform: `translate3d(0, ${dragY.toFixed(1)}px, 0)`,
+          userSelect: dragging ? 'none' : undefined,
           transition: dragging
             ? 'none'
             : 'height 380ms var(--mx-ease-bouncy), transform 420ms var(--mx-ease-bouncy)',
         }}
+        onPointerDown={(e) => {
+          if (!e.isPrimary || e.button !== 0) return;
+          const el = e.target instanceof HTMLElement ? e.target : null;
+          const fromHandle = Boolean(handleRef.current && el && handleRef.current.contains(el));
+          if (!fromHandle && el?.closest(SHEET_INTERACTIVE_SELECTOR)) return;
+
+          const scrollEl = fromHandle ? null : findSheetScrollable(el, sheetRef.current);
+          if (scrollEl) {
+            const sr = scrollEl.getBoundingClientRect();
+            if (e.clientX >= sr.left + scrollEl.clientWidth) return;
+          }
+
+          if (fromHandle) {
+            e.preventDefault();
+            sheetRef.current?.setPointerCapture(e.pointerId);
+            setDragging(true);
+            dragRef.current = {
+              id: e.pointerId,
+              startX: e.clientX,
+              startY: e.clientY,
+              lastY: e.clientY,
+              lastT: e.timeStamp,
+              vy: 0,
+              active: true,
+              scrollEl: null,
+            };
+            return;
+          }
+
+          if (e.pointerType === 'mouse' && (!scrollEl || scrollEl.scrollTop <= 0)) {
+            e.preventDefault();
+          }
+
+          dragRef.current = {
+            id: e.pointerId,
+            startX: e.clientX,
+            startY: e.clientY,
+            lastY: e.clientY,
+            lastT: e.timeStamp,
+            vy: 0,
+            active: false,
+            scrollEl,
+          };
+        }}
+        onPointerMove={(e) => {
+          const d = dragRef.current;
+          if (!d || d.id !== e.pointerId) return;
+          if (!d.active) {
+            const dx = e.clientX - d.startX;
+            const dy = e.clientY - d.startY;
+            if (Math.abs(dx) < 5 && Math.abs(dy) < 5) return;
+            if (Math.abs(dx) > Math.abs(dy)) {
+              dragRef.current = null;
+              return;
+            }
+            if (d.scrollEl) {
+              if (dy > 0 && d.scrollEl.scrollTop > 0) {
+                dragRef.current = null;
+                return;
+              }
+              if (dy < 0 && snapIdx >= snapPoints.length - 1) {
+                dragRef.current = null;
+                return;
+              }
+            }
+            d.active = true;
+            d.startY = e.clientY;
+            d.lastY = e.clientY;
+            d.lastT = e.timeStamp;
+            window.getSelection()?.removeAllRanges();
+            setDragging(true);
+            try {
+              sheetRef.current?.setPointerCapture(e.pointerId);
+            } catch {
+              // ignore
+            }
+          }
+          const dt = Math.max(0.001, (e.timeStamp - d.lastT) / 1000);
+          d.vy = (e.clientY - d.lastY) / dt;
+          d.lastY = e.clientY;
+          d.lastT = e.timeStamp;
+          const raw = e.clientY - d.startY;
+          const damped = raw < 0 ? -Math.min(54, Math.abs(raw) * 0.28) : raw;
+          setDragY(damped);
+        }}
+        onPointerUp={() => finishDrag(false)}
+        onPointerCancel={() => finishDrag(true)}
+        onLostPointerCapture={() => finishDrag(true)}
       >
         <div
+          ref={handleRef}
           style={{
             padding: '12px 0 8px',
             display: 'flex',
             justifyContent: 'center',
             cursor: dragging ? 'grabbing' : 'grab',
             touchAction: 'none',
-          }}
-          onPointerDown={(e) => {
-            if (e.button !== 0) return;
-            e.currentTarget.setPointerCapture(e.pointerId);
-            setDragging(true);
-            dragRef.current = { startY: e.clientY, lastY: e.clientY, lastT: e.timeStamp, vy: 0 };
-          }}
-          onPointerMove={(e) => {
-            const d = dragRef.current;
-            if (!d) return;
-            const dt = Math.max(0.001, (e.timeStamp - d.lastT) / 1000);
-            d.vy = (e.clientY - d.lastY) / dt;
-            d.lastY = e.clientY;
-            d.lastT = e.timeStamp;
-            const raw = e.clientY - d.startY;
-            // Elastic resistance when pulling upward past the tallest snap
-            const damped = raw < 0 ? -Math.min(54, Math.abs(raw) * 0.28) : raw;
-            setDragY(damped);
-          }}
-          onPointerUp={() => {
-            const d = dragRef.current;
-            dragRef.current = null;
-            setDragging(false);
-            if (!d) return;
-            if (dragY > 110 || d.vy > 750) {
-              if (snapIdx > 0 && dragY < 220 && d.vy < 1300) {
-                setSnapIdx((i) => Math.max(0, i - 1));
-                setDragY(0);
-              } else {
-                onOpenChange(false);
-              }
-            } else if ((dragY < -24 || d.vy < -550) && snapIdx < snapPoints.length - 1) {
-              setSnapIdx((i) => Math.min(snapPoints.length - 1, i + 1));
-              setDragY(0);
-            } else {
-              setDragY(0);
-            }
-          }}
-          onPointerCancel={() => {
-            dragRef.current = null;
-            setDragging(false);
-            setDragY(0);
           }}
         >
           <span
@@ -469,7 +569,7 @@ function FluidBottomSheetInline({
             }}
           />
         </div>
-        <div className={styles.drawerHead}>
+        <div className={styles.drawerHead} style={{ touchAction: 'none', userSelect: 'none', cursor: dragging ? 'grabbing' : 'grab' }}>
           <div>
             {title && (
               <span id={titleId} style={{ fontFamily: 'var(--mx-font-display)', fontWeight: 750, fontSize: 20, letterSpacing: 'var(--mx-tracking-tight)', display: 'block' }}>

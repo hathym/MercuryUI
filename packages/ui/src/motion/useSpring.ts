@@ -14,6 +14,7 @@ export function useSpringAnimation(
   const settings = useMotionSettings();
   const stateRef = React.useRef<SpringState>({ value: 0, velocity: 0, target: 0 });
   const rafRef = React.useRef(0);
+  const completion = React.useRef<(() => void) | undefined>(undefined);
   const updateRef = React.useRef(onUpdate);
   updateRef.current = onUpdate;
   const configRef = React.useRef(config);
@@ -24,6 +25,7 @@ export function useSpringAnimation(
   motionRef.current = resolvedMotion;
 
   const stop = React.useCallback(() => {
+    completion.current = undefined;
     cancelAnimationFrame(rafRef.current);
     rafRef.current = 0;
   }, []);
@@ -56,6 +58,7 @@ export function useSpringAnimation(
 
       const cfg = opts?.config ?? configRef.current;
       stop();
+      completion.current = opts?.onComplete;
       let prev = performance.now();
 
       const tick = (now: number) => {
@@ -68,6 +71,7 @@ export function useSpringAnimation(
           rafRef.current = requestAnimationFrame(tick);
         } else {
           rafRef.current = 0;
+          completion.current = undefined;
           opts?.onComplete?.();
         }
       };
@@ -77,7 +81,14 @@ export function useSpringAnimation(
     [stop],
   );
 
+  React.useLayoutEffect(() => {
+    if (resolvedMotion !== 'reduced' || !rafRef.current) return;
+    const finish = completion.current;
+    setImmediate(stateRef.current.target);
+    finish?.();
+  }, [resolvedMotion, setImmediate]);
+
   React.useEffect(() => stop, [stop]);
 
-  return { stateRef, animateTo, setImmediate, stop };
+  return React.useMemo(() => ({ stateRef, animateTo, setImmediate, stop }), [animateTo, setImmediate, stop]);
 }

@@ -2,6 +2,14 @@
 
 Motion in MercuryUI is physics-driven rather than duration-only. Interactions follow three phases: **anticipation** (immediate contact acknowledgment), **response** (direct manipulation), and **resolution** (spring settlement that preserves gesture velocity).
 
+## Live activities
+
+Use `DynamicIsland` for one primary activity and an optional second activity. The second control separates in the compact state and moves into the header as the details open. Keep its icon small and give it an accessible label. Tapping the header, pressing Enter or Space, and dragging vertically all control expansion. Escape collapses the surface.
+
+Without a custom click handler, the island manages its own expansion. For controlled use, set `state` to `"expanded"` in response to `onExpandedChange(true)` and restore the previous status on close. Actions stay mounted during the transition and become inert when collapsed.
+
+The same spring runner powers selection indicators, search, cards and sheets. Changing a destination preserves velocity. Switching to reduced motion during a transition settles it immediately.
+
 ## MotionProvider
 
 Wrap your app with `MotionProvider` to configure how motion resolves:

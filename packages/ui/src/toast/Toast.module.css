@@ -13,6 +13,7 @@
   }
 
   .toast {
+    composes: mx-ink from global;
     --gap: 10px;
     --peek: 10px;
     --scale: calc(max(0, 1 - (var(--toast-index) * 0.06)));

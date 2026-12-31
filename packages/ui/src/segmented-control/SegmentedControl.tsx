@@ -1,7 +1,7 @@
+import { useSelectionPill } from '../highlight/useSelectionPill';
 import * as React from 'react';
-import { useResolvedMotion } from '../motion/MotionProvider';
 import { cx } from '../utils/refs';
-import { handleRovingRadioKeyDown, indicatorStyle, useActiveIndicator } from '../utils/radiogroup';
+import { handleRovingRadioKeyDown } from '../utils/radiogroup';
 import styles from './SegmentedControl.module.css';
 
 export interface SegmentedOption {
@@ -33,7 +33,7 @@ export function SegmentedControl({
   'aria-label': ariaLabel,
   className,
 }: SegmentedControlProps) {
-  const resolvedMotion = useResolvedMotion();
+  const pill = useSelectionPill();
   const isControlled = value !== undefined;
   const firstEnabled = options.find((opt) => !opt.disabled)?.value;
   const [internalValue, setInternalValue] = React.useState(
@@ -41,7 +41,7 @@ export function SegmentedControl({
   );
   const current = isControlled ? value : internalValue;
   const hasEnabledSelection = options.some((opt) => opt.value === current && !opt.disabled);
-  const { listRef, indicator } = useActiveIndicator(current, options.length);
+  const listRef = React.useRef<HTMLDivElement>(null);
   const draggingRef = React.useRef(false);
 
   const select = React.useCallback(
@@ -74,7 +74,6 @@ export function SegmentedControl({
       aria-label={ariaLabel}
       data-size={size}
       className={cx(styles.list, className)}
-      style={indicatorStyle(indicator)}
       onKeyDown={handleRovingRadioKeyDown}
       onPointerDown={(e) => {
         if (e.button === 0) draggingRef.current = true;
@@ -89,7 +88,7 @@ export function SegmentedControl({
         draggingRef.current = false;
       }}
     >
-      <span aria-hidden="true" data-motion={resolvedMotion} className={styles.indicator} />
+      <span aria-hidden="true" ref={pill} className={styles.indicator} />
       {options.map((opt) => {
         const checked = current === opt.value;
         const tabbable =

@@ -1,3 +1,4 @@
+import { useSelectionPill } from '../highlight/useSelectionPill';
 import { Tabs as BaseTabs } from '@base-ui/react/tabs';
 import { cx } from '../utils/refs';
 import styles from './Tabs.module.css';
@@ -14,9 +15,10 @@ function List({
   children,
   ...rest
 }: Omit<BaseTabs.List.Props, 'className'> & { className?: string }) {
+  const pill = useSelectionPill();
   return (
     <BaseTabs.List {...rest} className={cx(styles.list, className)}>
-      <BaseTabs.Indicator className={styles.indicator} />
+      <span aria-hidden="true" ref={pill} className={styles.indicator} />
       {children}
     </BaseTabs.List>
   );

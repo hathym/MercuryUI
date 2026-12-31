@@ -424,6 +424,7 @@ export {
 } from './interactive/Interactive';
 
 /* ── Signature Mercury Components ── */
+export { DynamicIsland, type DynamicIslandProps, type DynamicIslandState } from './signature/DynamicIsland';
 export {
   LiquidButton,
   MorphingPopover,
@@ -433,7 +434,6 @@ export {
   MercuryDock,
   MercuryDock as FloatingDock,
   ElasticSwitch,
-  DynamicIsland,
   SmartToastStack,
   StackedToasts,
   LiquidSlider,
@@ -451,8 +451,6 @@ export {
   type MercuryDockProps,
   type MercuryDockItem,
   type ElasticSwitchProps,
-  type DynamicIslandProps,
-  type DynamicIslandState,
   type SmartToastStackProps,
   type SmartToastItem,
   type LiquidSliderProps,

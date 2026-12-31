@@ -15,13 +15,14 @@ import {
 } from '../docs/componentDocs.generated';
 import { DOC_GUIDES } from '../docs/docGuides';
 import { CodeHighlight, inferLanguage } from '../docs/CodeHighlight';
+import { ComponentLivePreview } from '../docs/previews';
 import styles from './DocsSection.module.css';
 
 export { DOC_GUIDES, type DocGuideMeta, type DocGuideSlug } from '../docs/docGuides';
 
 const MATERIAL_TABLE = [
-  { name: 'Ink', token: '--mx-palette-ink', hex: '#171717', inkText: false },
-  { name: 'Milk', token: '--mx-palette-milk', hex: '#FAF9F6', inkText: true },
+  { name: 'Ink', token: '--mx-palette-ink', hex: '#0B0B0E', inkText: false },
+  { name: 'Milk', token: '--mx-palette-milk', hex: '#F6F6F9', inkText: true },
   { name: 'Butter', token: '--mx-palette-butter', hex: '#FFE58F', inkText: true },
   { name: 'Pistachio', token: '--mx-palette-pistachio', hex: '#E5F5BC', inkText: true },
   { name: 'Peach', token: '--mx-palette-peach', hex: '#FFD9BD', inkText: true },
@@ -43,7 +44,7 @@ import { App } from './App';
 createRoot(document.getElementById('root')!).render(
   <ThemeProvider
     defaultTheme="system"
-    defaultAccent="tangerine"
+    defaultAccent="mint"
     defaultExpression="expressive"
   >
     <MotionProvider mode="system">
@@ -120,10 +121,10 @@ function CodeBlock({ label, code }: { label: string; code: string }) {
 export interface DocsSectionProps {
   activeSlug?: string;
   onSelectSlug: (slug?: string) => void;
-  onOpenHash: (hash: string) => void;
+  onOpenHash?: (hash: string) => void;
 }
 
-export function DocsSection({ activeSlug, onSelectSlug, onOpenHash }: DocsSectionProps) {
+export function DocsSection({ activeSlug, onSelectSlug }: DocsSectionProps) {
   const { sound, setSound } = useTheme();
   const [query, setQuery] = React.useState('');
   const [expandedCats, setExpandedCats] = React.useState<Record<string, boolean>>({
@@ -483,7 +484,7 @@ export function DocsSection({ activeSlug, onSelectSlug, onOpenHash }: DocsSectio
                     className={styles.swatchCard}
                     style={{
                       background: sw.hex,
-                      color: sw.inkText ? '#171717' : '#FAF9F6',
+                      color: sw.inkText ? '#0B0B0E' : '#F6F6F9',
                     }}
                   >
                     <strong style={{ fontFamily: 'var(--mx-font-display)', fontSize: 15 }}>{sw.name}</strong>
@@ -696,13 +697,6 @@ export function DocsSection({ activeSlug, onSelectSlug, onOpenHash }: DocsSectio
                 )}
               </div>
               <div className={styles.actionRow}>
-                <Button
-                  size="sm"
-                  variant="accent"
-                  onClick={() => onOpenHash(activeComponent.demoRoute)}
-                >
-                  Open live demo
-                </Button>
                 <CopyButton
                   value={activeComponent.importCode}
                   label="Copy import"
@@ -712,6 +706,8 @@ export function DocsSection({ activeSlug, onSelectSlug, onOpenHash }: DocsSectio
                 />
               </div>
             </header>
+
+            <ComponentLivePreview entry={activeComponent} />
 
             <section className={styles.sectionBlock}>
               <h2 className={styles.sectionHeading}>Usage</h2>

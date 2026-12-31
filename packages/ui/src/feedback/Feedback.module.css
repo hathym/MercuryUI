@@ -179,6 +179,7 @@
 
   /* ── NotificationCenter ── */
   .notifPanel {
+    composes: mx-ink from global;
     width: min(360px, calc(100vw - 32px));
     display: flex;
     flex-direction: column;

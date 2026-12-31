@@ -6,8 +6,8 @@ MercuryUI separates **theme polarity** (light/dark), **accent color**, **density
 
 `ThemeProvider` accepts `defaultTheme="light" | "dark" | "system"` and writes `data-theme="light"` or `data-theme="dark"` to `document.documentElement`.
 
-- **Light (Milk & Ink)**: Warm paper canvas (`#FAF9F6`) with deep ink typography (`#171717`).
-- **Dark (Ink & Luminous Color-Block)**: Matte charcoal canvas (`#171717`) with milk text (`#FAF9F6`) and high-contrast color-blocked cards.
+- **Light (Milk & Ink)**: Cool neutral canvas (`#F6F6F9`) with deep ink typography (`#0B0B0E`).
+- **Dark (Ink & Luminous Color-Block)**: Matte obsidian canvas (`#050506`) with milk text (`#F6F6F9`) and high-contrast color-blocked cards.
 
 Use `useTheme()` or `<ThemeToggle />` to switch themes at runtime:
 
@@ -31,24 +31,24 @@ Instead of tinting borders or relying on heavy shadows, MercuryUI uses flat matt
 
 | Material | Token | Hex | On-Surface Text |
 | --- | --- | --- | --- |
-| Ink | `--mx-palette-ink` | `#171717` | `#FAF9F6` |
-| Milk | `--mx-palette-milk` | `#FAF9F6` | `#171717` |
-| Butter | `--mx-palette-butter` | `#FFE58F` | `#171717` |
-| Pistachio | `--mx-palette-pistachio` | `#E5F5BC` | `#171717` |
-| Peach | `--mx-palette-peach` | `#FFD9BD` | `#171717` |
-| Bubblegum | `--mx-palette-bubblegum` | `#FFC9D8` | `#171717` |
-| Periwinkle | `--mx-palette-periwinkle` | `#B8B8FF` | `#171717` |
-| Tangerine | `--mx-palette-tangerine` | `#FF784F` | `#171717` |
-| Sky | `--mx-palette-sky` | `#AFE4FF` | `#171717` |
-| Sage | `--mx-palette-sage` | `#C9DCD1` | `#171717` |
+| Ink | `--mx-palette-ink` | `#0B0B0E` | `#F6F6F9` |
+| Milk | `--mx-palette-milk` | `#F6F6F9` | `#0B0B0E` |
+| Butter | `--mx-palette-butter` | `#FFE58F` | `#0B0B0E` |
+| Pistachio | `--mx-palette-pistachio` | `#E5F5BC` | `#0B0B0E` |
+| Peach | `--mx-palette-peach` | `#FFD9BD` | `#0B0B0E` |
+| Bubblegum | `--mx-palette-bubblegum` | `#FFC9D8` | `#0B0B0E` |
+| Periwinkle | `--mx-palette-periwinkle` | `#B8B8FF` | `#0B0B0E` |
+| Tangerine | `--mx-palette-tangerine` | `#FF784F` | `#0B0B0E` |
+| Sky | `--mx-palette-sky` | `#AFE4FF` | `#0B0B0E` |
+| Sage | `--mx-palette-sage` | `#C9DCD1` | `#0B0B0E` |
 
 Every pastel `Surface` and `Card` tone locally rebinds `--mx-color-text`, `--mx-color-text-muted`, and interactive surface tokens to Ink polarity, while `tone="ink"` rebinds them to Milk polarity. Nested controls inherit readable contrast automatically in both light and dark modes.
 
 ## Accent Presets & Custom Accents
 
-Eight built-in presets are exported via `ACCENT_PRESETS`:
+MercuryUI defaults to mint. The nine presets in `ACCENT_PRESETS` are
 
-`tangerine`, `butter`, `pistachio`, `periwinkle`, `bubblegum`, `sky`, `sage`, and `ink`.
+`mint`, `tangerine`, `butter`, `pistachio`, `periwinkle`, `bubblegum`, `sky`, `sage`, and `ink`.
 
 You can also set any valid CSS color dynamically using `setCustomAccent('#6D6DF2')` from `useTheme()`.
 

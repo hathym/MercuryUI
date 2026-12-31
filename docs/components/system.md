@@ -50,7 +50,7 @@ Exported library constant (MERCURY_VERSION).
 ```tsx
 import { MERCURY_VERSION } from '@mercuryui/ui';
 
-console.log(MERCURY_VERSION); // "0.2.0"
+console.log(MERCURY_VERSION); // "0.3.0"
 ```
 
 **Accessibility**: Respects user reduced-motion preferences when paired with MotionProvider.
@@ -377,7 +377,7 @@ import { expressionAmplitude } from '@mercuryui/ui';
 
 ## useTactilePress
 
-Max directional tilt in degrees on edge press (default 5). */ maxTilt?: number; /** Max directional shift in pixels toward touch point (default 3). */ maxShift?: number; /** Optional acoustic micro-sound on press (plays only when global Mercury sound is enabled). */ sound?: TactileSoundKind; /** Component-level expression override. */ expression?: ExpressionLevel; } const MIN_PRESS_MS = 95; const SLOW_PRESS_MS = 220; /** Imperative, zero-rerender directional compression & 3-stage press physics hook. Writes `--mx-press-x`, `--mx-press-y`, `--mx-press-dx`, `--mx-press-dy`, `--mx-press-rx`, `--mx-press-ry`, and `data-pressing` / `data-recoil` directly to the DOM. Differentiates quick taps (crisp snap) from slow deliberate presses (deeper compression + springy recoil).
+Max directional tilt in degrees on edge press (default 5). */ maxTilt?: number; /** Max directional shift in pixels toward touch point (default 3). */ maxShift?: number; /** Optional acoustic micro-sound on press (plays only when global Mercury sound is enabled). */ sound?: TactileSoundKind; /** Component-level expression override. */ expression?: ExpressionLevel; } const MIN_PRESS_MS = 95; /** Imperative, zero-rerender directional compression & press physics hook. Writes `--mx-press-x`, `--mx-press-y`, `--mx-press-dx`, `--mx-press-dy`, `--mx-press-rx`, `--mx-press-ry`, and `data-pressing` directly to the DOM.
 
 - **Kind**: `hook`
 - **Source**: `packages/ui/src/motion/physics.ts`
@@ -502,7 +502,7 @@ export function Example() {
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `defaultTheme` | `ThemeMode` | `'system'` | Theme used before stored preferences are read. Defaults to `'system'`. |
-| `defaultAccent` | `AccentPreset` | `'tangerine'` | Default accent preset. |
+| `defaultAccent` | `AccentPreset` | `'mint'` | Default accent preset. |
 | `defaultDensity` | `DensityMode` | `'default'` | Default spacing/control density. |
 | `defaultExpression` | `ExpressionLevel` | - | Three-tier expression level: `'essential'`, `'expressive'` (default), or `'experimental'`. |
 | `defaultStyleMode` | `StyleMode` | `'expressive'` | Legacy alias for expression (`'restrained'` -> `'essential'`). |

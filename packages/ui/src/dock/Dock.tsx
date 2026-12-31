@@ -1,7 +1,7 @@
+import { useSelectionPill } from '../highlight/useSelectionPill';
 import * as React from 'react';
-import { useResolvedMotion } from '../motion/MotionProvider';
 import { cx } from '../utils/refs';
-import { handleRovingRadioKeyDown, indicatorStyle, useActiveIndicator } from '../utils/radiogroup';
+import { handleRovingRadioKeyDown } from '../utils/radiogroup';
 import styles from './Dock.module.css';
 
 interface DockContextValue {
@@ -92,7 +92,7 @@ function List({
   ...rest
 }: Omit<React.ComponentProps<'div'>, 'role'>) {
   const ctx = useDockContext('Dock.List');
-  const resolvedMotion = useResolvedMotion();
+  const pill = useSelectionPill();
   const items = collectDockItems(children);
   const firstEnabledValue = items.find((item) => !item.disabled)?.value;
   const hasEnabledSelection = items.some((item) => item.value === ctx.value && !item.disabled);
@@ -100,16 +100,13 @@ function List({
     () => ({ firstEnabledValue, hasEnabledSelection }),
     [firstEnabledValue, hasEnabledSelection],
   );
-  const { listRef, indicator } = useActiveIndicator(ctx.value, items.length);
 
   return (
     <DockListContext.Provider value={listCtx}>
       <div
         {...rest}
-        ref={listRef}
         role="radiogroup"
         className={cx(styles.list, className)}
-        style={{ ...rest.style, ...indicatorStyle(indicator) }}
         onKeyDown={(e) => {
           onKeyDown?.(e);
           if (!e.defaultPrevented) handleRovingRadioKeyDown(e);
@@ -117,7 +114,7 @@ function List({
       >
         <span
           aria-hidden="true"
-          data-motion={resolvedMotion}
+          ref={pill}
           className={styles.indicator}
         />
         {children}

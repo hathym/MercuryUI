@@ -1,5 +1,6 @@
 @layer mx.components {
   .bar {
+    composes: mx-ink from global;
     position: relative;
     display: inline-flex;
     align-items: center;

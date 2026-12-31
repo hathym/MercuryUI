@@ -19,13 +19,13 @@ export interface SpringState {
 }
 
 export const MOTION_DURATIONS = {
-  press: 85,
-  hover: 150,
-  toggle: 240,
-  selection: 280,
-  popover: 260,
-  modal: 360,
-  morph: 440,
+  press: 95,
+  hover: 180,
+  toggle: 290,
+  selection: 330,
+  popover: 360,
+  modal: 420,
+  morph: 480,
 } as const;
 
 export const MOTION_EASING = {
@@ -58,28 +58,28 @@ export const MOTION_SPRINGS: Record<
   | 'recoil',
   SpringConfig
 > = {
-  snappy: { response: 0.22, dampingRatio: 0.86 },
-  tactile: { response: 0.28, dampingRatio: 0.72 },
-  selection: { response: 0.32, dampingRatio: 0.76 },
-  popoverOpen: { response: 0.34, dampingRatio: 0.78 },
-  popoverClose: { response: 0.26, dampingRatio: 0.96 },
-  sheet: { response: 0.38, dampingRatio: 0.82 },
-  expressive: { response: 0.44, dampingRatio: 0.74 },
-  gentle: { response: 0.5, dampingRatio: 0.9 },
-  squish: { response: 0.24, dampingRatio: 0.62 },
-  elastic: { response: 0.34, dampingRatio: 0.58 },
-  throw: { response: 0.44, dampingRatio: 0.72 },
-  dial: { response: 0.26, dampingRatio: 0.74 },
-  magnetic: { response: 0.2, dampingRatio: 0.68 },
+  snappy: { response: 0.275, dampingRatio: 0.908 },
+  tactile: { response: 0.335, dampingRatio: 0.831 },
+  selection: { response: 0.375, dampingRatio: 0.853 },
+  popoverOpen: { response: 0.395, dampingRatio: 0.864 },
+  popoverClose: { response: 0.315, dampingRatio: 0.963 },
+  sheet: { response: 0.435, dampingRatio: 0.886 },
+  expressive: { response: 0.495, dampingRatio: 0.842 },
+  gentle: { response: 0.540, dampingRatio: 0.930 },
+  squish: { response: 0.295, dampingRatio: 0.776 },
+  elastic: { response: 0.395, dampingRatio: 0.754 },
+  throw: { response: 0.495, dampingRatio: 0.831 },
+  dial: { response: 0.315, dampingRatio: 0.842 },
+  magnetic: { response: 0.255, dampingRatio: 0.809 },
   /* Individual component motion personalities */
-  button: { response: 0.23, dampingRatio: 0.66 },
-  switchSnap: { response: 0.29, dampingRatio: 0.64 },
-  sliderDetent: { response: 0.2, dampingRatio: 0.78 },
-  checkboxStamp: { response: 0.26, dampingRatio: 0.56 },
-  inputLift: { response: 0.32, dampingRatio: 0.88 },
-  toastDrop: { response: 0.36, dampingRatio: 0.7 },
-  cardLift: { response: 0.34, dampingRatio: 0.72 },
-  recoil: { response: 0.31, dampingRatio: 0.54 },
+  button: { response: 0.285, dampingRatio: 0.798 },
+  switchSnap: { response: 0.345, dampingRatio: 0.787 },
+  sliderDetent: { response: 0.255, dampingRatio: 0.864 },
+  checkboxStamp: { response: 0.315, dampingRatio: 0.743 },
+  inputLift: { response: 0.375, dampingRatio: 0.919 },
+  toastDrop: { response: 0.415, dampingRatio: 0.820 },
+  cardLift: { response: 0.395, dampingRatio: 0.831 },
+  recoil: { response: 0.365, dampingRatio: 0.732 },
 };
 
 const REST_DELTA = 0.0005;

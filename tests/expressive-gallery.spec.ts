@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 const PLAYGROUND_URL = '/tests/playground.html';
 const SHOT_DIR =
-  'C:/Users/hatem/.gemini/antigravity/brain/ebb7d672-f44f-4b7b-a7c8-0d7110663adc/scratch/visual';
+  'test-results/screenshots/visual';
 
 function relativeLuminance(rgb: [number, number, number]): number {
   const s = rgb.map((v) => {

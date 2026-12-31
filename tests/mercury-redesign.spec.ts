@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 const PLAYGROUND_URL = '/tests/playground.html';
 const AFTER_DIR =
-  'C:/Users/hatem/.gemini/antigravity/brain/2e1926b6-0acc-4b7c-9af3-e858fe79cf25/scratch/after';
+  'test-results/screenshots/after';
 
 test.describe('Mercury Redesign Verification', () => {
   test('zero horizontal overflow from 320px to 1440px across Gallery, Components & Apps', async ({
@@ -321,13 +321,15 @@ test.describe('Mercury Redesign Verification', () => {
     await page.getByRole('button', { name: 'SwipeableCardWallet' }).click();
     await expect(page.getByRole('heading', { name: 'SwipeableCardWallet' })).toBeVisible();
     await expect(page.getByRole('table')).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Open live demo' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Live Preview' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Open live demo' })).toHaveCount(0);
 
-    // Switch to Button API & capture light + dark screenshots
+    // Switch to Button API & interact with the inline Live Preview directly on the docs page
     await filter.fill('Button');
     await page.getByRole('button', { name: 'Button', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'Button', exact: true })).toBeVisible();
     await expect(page.getByRole('cell', { name: 'expression', exact: true })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Button live preview' }).getByRole('button', { name: 'Save changes' })).toBeVisible();
     await page.screenshot({ path: `${AFTER_DIR}/docs-button-light.png` });
 
     // Dark mode check on Dialog (rich multi-line JSX) + Button
@@ -339,11 +341,12 @@ test.describe('Mercury Redesign Verification', () => {
     await page.waitForTimeout(200);
     await page.screenshot({ path: `${AFTER_DIR}/docs-dialog-dark.png` });
 
-    // Verify Open live demo navigates straight into the component library
-    await filter.fill('Button');
-    await page.getByRole('button', { name: 'Button', exact: true }).click();
-    await page.getByRole('button', { name: 'Open live demo' }).click();
-    await expect(page.locator('#sec-core-buttons')).toBeVisible();
+    // Verify ButtonGroup inline preview responds to interaction directly on its doc page
+    await filter.fill('ButtonGroup');
+    await page.getByRole('button', { name: 'ButtonGroup', exact: true }).click();
+    const bgPreview = page.getByRole('region', { name: 'ButtonGroup live preview' });
+    await bgPreview.getByRole('button', { name: 'Center' }).click();
+    await expect(bgPreview).toContainText('Alignment: center');
 
     // Direct hash load & 320px zero horizontal overflow check
     await page.setViewportSize({ width: 320, height: 844 });
@@ -353,5 +356,53 @@ test.describe('Mercury Redesign Verification', () => {
       () => document.documentElement.scrollWidth - window.innerWidth,
     );
     expect(overflow).toBeLessThanOrEqual(1);
+  });
+
+  test('every one of the 237 doc pages renders an inline Live Preview with zero runtime errors', async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (err) => errors.push(err.message));
+
+    await page.setViewportSize({ width: 1280, height: 844 });
+    await page.goto(`${PLAYGROUND_URL}#docs/button`);
+    await expect(page.getByRole('heading', { name: 'Live Preview' })).toBeVisible();
+
+    // Collect every API reference slug from the mobile select options.
+    const slugs = await page.evaluate(() => {
+      const select = document.querySelector('select');
+      if (!select) return [] as string[];
+      const guideSlugs = new Set(['', 'getting-started', 'theming-and-expression', 'motion-and-sound', 'accessibility']);
+      return Array.from(select.querySelectorAll('option'))
+        .map((o) => o.value)
+        .filter((v) => !guideSlugs.has(v));
+    });
+    expect(slugs.length).toBeGreaterThanOrEqual(230);
+
+    const missing: string[] = [];
+    const crashed: string[] = [];
+    for (const slug of slugs) {
+      await page.evaluate((s) => {
+        window.location.hash = `#docs/${s}`;
+      }, slug);
+      await page.waitForFunction(
+        (s) => window.location.hash === `#docs/${s}`,
+        slug,
+      );
+      const result = await page.evaluate(() => {
+        const heading = Array.from(document.querySelectorAll('h2')).some(
+          (h) => h.textContent?.trim() === 'Live Preview',
+        );
+        const alert = document.querySelector('[role="alert"]');
+        const crashedMsg = alert?.textContent?.includes('Preview unavailable') ? alert.textContent : null;
+        return { heading, crashedMsg };
+      });
+      if (!result.heading) missing.push(slug);
+      if (result.crashedMsg) crashed.push(`${slug}: ${result.crashedMsg}`);
+    }
+
+    expect(missing).toEqual([]);
+    expect(crashed).toEqual([]);
+    expect(errors).toEqual([]);
   });
 });

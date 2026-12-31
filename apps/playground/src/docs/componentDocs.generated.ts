@@ -116,7 +116,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#components/foundations/sec-core-surfaces",
     "accessibility": "Respects user reduced-motion preferences when paired with MotionProvider.",
     "importCode": "import { MERCURY_VERSION } from '@mercuryui/ui';",
-    "usageCode": "import { MERCURY_VERSION } from '@mercuryui/ui';\n\nconsole.log(MERCURY_VERSION); // \"0.2.0\""
+    "usageCode": "import { MERCURY_VERSION } from '@mercuryui/ui';\n\nconsole.log(MERCURY_VERSION); // \"0.3.0\""
   },
   {
     "name": "Button",
@@ -2694,7 +2694,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Motion, Theme & Sound",
     "sourcePath": "packages/ui/src/motion/physics.ts",
     "aliasOf": null,
-    "summary": "Max directional tilt in degrees on edge press (default 5). */ maxTilt?: number; /** Max directional shift in pixels toward touch point (default 3). */ maxShift?: number; /** Optional acoustic micro-sound on press (plays only when global Mercury sound is enabled). */ sound?: TactileSoundKind; /** Component-level expression override. */ expression?: ExpressionLevel; } const MIN_PRESS_MS = 95; const SLOW_PRESS_MS = 220; /** Imperative, zero-rerender directional compression & 3-stage press physics hook. Writes `--mx-press-x`, `--mx-press-y`, `--mx-press-dx`, `--mx-press-dy`, `--mx-press-rx`, `--mx-press-ry`, and `data-pressing` / `data-recoil` directly to the DOM. Differentiates quick taps (crisp snap) from slow deliberate presses (deeper compression + springy recoil).",
+    "summary": "Max directional tilt in degrees on edge press (default 5). */ maxTilt?: number; /** Max directional shift in pixels toward touch point (default 3). */ maxShift?: number; /** Optional acoustic micro-sound on press (plays only when global Mercury sound is enabled). */ sound?: TactileSoundKind; /** Component-level expression override. */ expression?: ExpressionLevel; } const MIN_PRESS_MS = 95; /** Imperative, zero-rerender directional compression & press physics hook. Writes `--mx-press-x`, `--mx-press-y`, `--mx-press-dx`, `--mx-press-dy`, `--mx-press-rx`, `--mx-press-ry`, and `data-pressing` directly to the DOM.",
     "subParts": [],
     "extendsClause": "",
     "props": [],
@@ -2826,7 +2826,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "name": "defaultAccent",
         "type": "AccentPreset",
         "required": false,
-        "defaultValue": "'tangerine'",
+        "defaultValue": "'mint'",
         "description": "Default accent preset."
       },
       {
@@ -8494,6 +8494,80 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "usageCode": "import { ShareSheet } from '@mercuryui/ui';\n\nexport function Example() {\n  return <ShareSheet url=\"Example\" trigger={<button type=\"button\">Open</button>} />;\n}"
   },
   {
+    "name": "DynamicIsland",
+    "slug": "dynamic-island",
+    "kind": "component",
+    "category": "signature",
+    "categoryTitle": "Signature Components",
+    "sourcePath": "packages/ui/src/signature/DynamicIsland.tsx",
+    "aliasOf": null,
+    "summary": "Interactive MercuryUI DynamicIsland component in the Signature Components category.",
+    "subParts": [],
+    "extendsClause": "",
+    "props": [
+      {
+        "name": "state",
+        "type": "DynamicIslandState",
+        "required": true,
+        "defaultValue": "",
+        "description": ""
+      },
+      {
+        "name": "title",
+        "type": "React.ReactNode",
+        "required": true,
+        "defaultValue": "",
+        "description": "Primary heading or title content."
+      },
+      {
+        "name": "subtitle",
+        "type": "React.ReactNode",
+        "required": false,
+        "defaultValue": "",
+        "description": ""
+      },
+      {
+        "name": "actions",
+        "type": "React.ReactNode",
+        "required": false,
+        "defaultValue": "",
+        "description": ""
+      },
+      {
+        "name": "onClick",
+        "type": "() => void",
+        "required": false,
+        "defaultValue": "",
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": "",
+        "description": "Additional CSS class name applied to the root element."
+      },
+      {
+        "name": "onExpandedChange",
+        "type": "(expanded: boolean) => void",
+        "required": false,
+        "defaultValue": "",
+        "description": "When provided, set state to expanded in response to opening."
+      },
+      {
+        "name": "secondary",
+        "type": "{ label: string; icon: React.ReactNode; onClick?: () => void }",
+        "required": false,
+        "defaultValue": "",
+        "description": "A second activity that joins the main surface when it opens."
+      }
+    ],
+    "demoRoute": "#components/signature/sec-sig-actions",
+    "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
+    "importCode": "import { DynamicIsland } from '@mercuryui/ui';",
+    "usageCode": "import { DynamicIsland } from '@mercuryui/ui';\n\nexport function Example() {\n  return (\n    <DynamicIsland\n      state=\"idle\"\n      title=\"Night Swim\"\n      subtitle=\"1:24\"\n      secondary={{ label: 'Timer', icon: '5m' }}\n      actions={<button type=\"button\">Pause</button>}\n    />\n  );\n}"
+  },
+  {
     "name": "LiquidButton",
     "slug": "liquid-button",
     "kind": "component",
@@ -8923,66 +8997,6 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
     "importCode": "import { ElasticSwitch } from '@mercuryui/ui';",
     "usageCode": "import { ElasticSwitch } from '@mercuryui/ui';\n\nexport function Example() {\n  return <ElasticSwitch />;\n}"
-  },
-  {
-    "name": "DynamicIsland",
-    "slug": "dynamic-island",
-    "kind": "component",
-    "category": "signature",
-    "categoryTitle": "Signature Components",
-    "sourcePath": "packages/ui/src/signature/Signature.tsx",
-    "aliasOf": null,
-    "summary": "Interactive MercuryUI DynamicIsland component in the Signature Components category.",
-    "subParts": [],
-    "extendsClause": "",
-    "props": [
-      {
-        "name": "state",
-        "type": "DynamicIslandState",
-        "required": true,
-        "defaultValue": "",
-        "description": ""
-      },
-      {
-        "name": "title",
-        "type": "React.ReactNode",
-        "required": true,
-        "defaultValue": "",
-        "description": "Primary heading or title content."
-      },
-      {
-        "name": "subtitle",
-        "type": "React.ReactNode",
-        "required": false,
-        "defaultValue": "",
-        "description": ""
-      },
-      {
-        "name": "actions",
-        "type": "React.ReactNode",
-        "required": false,
-        "defaultValue": "",
-        "description": ""
-      },
-      {
-        "name": "onClick",
-        "type": "() => void",
-        "required": false,
-        "defaultValue": "",
-        "description": ""
-      },
-      {
-        "name": "className",
-        "type": "string",
-        "required": false,
-        "defaultValue": "",
-        "description": "Additional CSS class name applied to the root element."
-      }
-    ],
-    "demoRoute": "#components/signature/sec-sig-actions",
-    "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
-    "importCode": "import { DynamicIsland } from '@mercuryui/ui';",
-    "usageCode": "import { DynamicIsland } from '@mercuryui/ui';\n\nexport function Example() {\n  return <DynamicIsland state=\"Example\" title=\"Example\" />;\n}"
   },
   {
     "name": "SmartToastStack",

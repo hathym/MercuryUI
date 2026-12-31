@@ -125,14 +125,11 @@ export interface TactilePressOptions {
 }
 
 const MIN_PRESS_MS = 95;
-const SLOW_PRESS_MS = 220;
 
 /**
- * Imperative, zero-rerender directional compression & 3-stage press physics hook.
+ * Imperative, zero-rerender directional compression & press physics hook.
  * Writes `--mx-press-x`, `--mx-press-y`, `--mx-press-dx`, `--mx-press-dy`,
- * `--mx-press-rx`, `--mx-press-ry`, and `data-pressing` / `data-recoil` directly to the DOM.
- *
- * Differentiates quick taps (crisp snap) from slow deliberate presses (deeper compression + springy recoil).
+ * `--mx-press-rx`, `--mx-press-ry`, and `data-pressing` directly to the DOM.
  */
 export function useTactilePress(
   ref: React.RefObject<HTMLElement | null>,
@@ -153,7 +150,6 @@ export function useTactilePress(
     if (!el) return;
     let downAt = 0;
     let releaseTimer = 0;
-    let recoilTimer = 0;
     let isPressed = false;
 
     const isDisabled = () => el.matches(':disabled, [data-disabled], [aria-disabled="true"]');
@@ -181,8 +177,6 @@ export function useTactilePress(
 
     const startPress = (clientX?: number, clientY?: number) => {
       window.clearTimeout(releaseTimer);
-      window.clearTimeout(recoilTimer);
-      el.removeAttribute('data-recoil');
       downAt = performance.now();
       isPressed = true;
       playTactile(soundKind);
@@ -192,24 +186,16 @@ export function useTactilePress(
       el.setAttribute('data-pressing', '');
     };
 
-    const endPress = (withRecoil = true) => {
+    const endPress = () => {
       if (!isPressed && !el.hasAttribute('data-pressing')) return;
       isPressed = false;
       window.clearTimeout(releaseTimer);
       const heldMs = performance.now() - downAt;
       const wait = Math.max(0, MIN_PRESS_MS - heldMs);
-      const isDeepHold = heldMs >= SLOW_PRESS_MS;
 
       releaseTimer = window.setTimeout(() => {
         el.removeAttribute('data-pressing');
         resetOrigin();
-        if (withRecoil && motionRef.current !== 'reduced' && exprRef.current !== 'essential') {
-          el.setAttribute('data-recoil', isDeepHold ? 'deep' : 'tap');
-          window.clearTimeout(recoilTimer);
-          recoilTimer = window.setTimeout(() => {
-            el.removeAttribute('data-recoil');
-          }, 340);
-        }
       }, wait);
     };
 
@@ -223,10 +209,10 @@ export function useTactilePress(
       applyOrigin(e.clientX, e.clientY);
     };
 
-    const onPointerUp = () => endPress(true);
-    const onPointerCancel = () => endPress(false);
+    const onPointerUp = () => endPress();
+    const onPointerCancel = () => endPress();
     const onPointerLeave = () => {
-      if (isPressed) endPress(false);
+      if (isPressed) endPress();
     };
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -234,12 +220,12 @@ export function useTactilePress(
       if (e.key === ' ') startPress();
       if (e.key === 'Enter') {
         startPress();
-        endPress(true);
+        endPress();
       }
     };
 
     const onKeyUp = (e: KeyboardEvent) => {
-      if (e.key === ' ') endPress(true);
+      if (e.key === ' ') endPress();
     };
 
     el.addEventListener('pointerdown', onPointerDown);
@@ -253,7 +239,6 @@ export function useTactilePress(
 
     return () => {
       window.clearTimeout(releaseTimer);
-      window.clearTimeout(recoilTimer);
       el.removeEventListener('pointerdown', onPointerDown);
       el.removeEventListener('pointermove', onPointerMove);
       el.removeEventListener('pointerup', onPointerUp);

@@ -6,6 +6,7 @@ Motion-first Mercury signature surfaces, islands, tabs, and expanding cards.
 
 ## Contents
 
+- [`DynamicIsland`](#dynamicisland) (component)
 - [`LiquidButton`](#liquidbutton) (component)
 - [`MorphingPopover`](#morphingpopover) (component)
 - [`LiquidTabs`](#liquidtabs) (component)
@@ -14,7 +15,6 @@ Motion-first Mercury signature surfaces, islands, tabs, and expanding cards.
 - [`MercuryDock`](#mercurydock) (component)
 - [`FloatingDock`](#floatingdock) (alias)
 - [`ElasticSwitch`](#elasticswitch) (component)
-- [`DynamicIsland`](#dynamicisland) (component)
 - [`SmartToastStack`](#smarttoaststack) (component)
 - [`StackedToasts`](#stackedtoasts) (alias)
 - [`LiquidSlider`](#liquidslider) (component)
@@ -22,6 +22,46 @@ Motion-first Mercury signature surfaces, islands, tabs, and expanding cards.
 - [`AnimatedNumber`](#animatednumber) (component)
 - [`AnimatedCounter`](#animatedcounter) (alias)
 - [`NumberTicker`](#numberticker) (alias)
+
+---
+
+## DynamicIsland
+
+Interactive MercuryUI DynamicIsland component in the Signature Components category.
+
+- **Kind**: `component`
+- **Source**: `packages/ui/src/signature/DynamicIsland.tsx`
+
+```tsx
+import { DynamicIsland } from '@mercuryui/ui';
+
+export function Example() {
+  return (
+    <DynamicIsland
+      state="idle"
+      title="Night Swim"
+      subtitle="1:24"
+      secondary={{ label: 'Timer', icon: '5m' }}
+      actions={<button type="button">Pause</button>}
+    />
+  );
+}
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `state` * | `DynamicIslandState` | - | - |
+| `title` * | `React.ReactNode` | - | Primary heading or title content. |
+| `subtitle` | `React.ReactNode` | - | - |
+| `actions` | `React.ReactNode` | - | - |
+| `onClick` | `() => void` | - | - |
+| `className` | `string` | - | Additional CSS class name applied to the root element. |
+| `onExpandedChange` | `(expanded: boolean) => void` | - | When provided, set state to expanded in response to opening. |
+| `secondary` | `{ label: string; icon: React.ReactNode; onClick?: () => void }` | - | A second activity that joins the main surface when it opens. |
+
+**Accessibility**: Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.
 
 ---
 
@@ -254,36 +294,6 @@ export function Example() {
 | `defaultChecked` | `boolean` | `false` | Initial uncontrolled checked state. |
 | `onCheckedChange` | `(checked: boolean) => void` | - | Callback fired when checked state changes. |
 | `aria-label` | `string` | `'Toggle switch'` | Accessible name for screen readers. |
-| `className` | `string` | - | Additional CSS class name applied to the root element. |
-
-**Accessibility**: Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.
-
----
-
-## DynamicIsland
-
-Interactive MercuryUI DynamicIsland component in the Signature Components category.
-
-- **Kind**: `component`
-- **Source**: `packages/ui/src/signature/Signature.tsx`
-
-```tsx
-import { DynamicIsland } from '@mercuryui/ui';
-
-export function Example() {
-  return <DynamicIsland state="Example" title="Example" />;
-}
-```
-
-### Props
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `state` * | `DynamicIslandState` | - | - |
-| `title` * | `React.ReactNode` | - | Primary heading or title content. |
-| `subtitle` | `React.ReactNode` | - | - |
-| `actions` | `React.ReactNode` | - | - |
-| `onClick` | `() => void` | - | - |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
 **Accessibility**: Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.

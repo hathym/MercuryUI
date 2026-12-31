@@ -31,8 +31,8 @@ export interface MotionSettings {
 
 export const defaultMotion: MotionSettings = {
   mode: 'system',
-  open: { response: 0.36, dampingRatio: 0.86 },
-  close: { response: 0.3, dampingRatio: 1 },
+  open: { response: 0.435, dampingRatio: 0.87 },
+  close: { response: 0.37, dampingRatio: 0.95 },
   timeScale: 1,
 };
 

@@ -18,6 +18,7 @@
   }
 
   .popup {
+    composes: mx-ink from global;
     box-sizing: border-box;
     position: fixed;
     z-index: calc(var(--mx-z-sheet) + 1);

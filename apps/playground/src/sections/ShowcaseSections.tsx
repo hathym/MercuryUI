@@ -275,6 +275,8 @@ export function SignatureSection({ notify }: { notify: (title: string, tone?: 'a
           <h2 className={styles.cardTitle}>Liquid actions &amp; island</h2>
           <DynamicIsland
             state={islandState}
+            onExpandedChange={open => setIslandState(open ? 'expanded' : 'idle')}
+            secondary={{ label: 'Toggle recording details', icon: <span aria-hidden="true">●</span> }}
             title={
               islandState === 'loading'
                 ? 'Exporting archive'
@@ -625,7 +627,7 @@ export function SignatureSection({ notify }: { notify: (title: string, tone?: 'a
           snapPoints={[0.42, 0.85]}
         >
           <Text tone="muted">
-            Drag the handle up or down to snap between 42% and 85% viewport height with rubber-band resistance, or use the Expand/Done buttons for non-gesture control.
+            Drag anywhere on the sheet to snap between 42% and 85% viewport height or dismiss, or use the Expand/Done buttons for non-gesture control.
           </Text>
         </FluidBottomSheet>
         <DemoUsage demoId="sec-sig-sheets" />

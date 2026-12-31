@@ -61,14 +61,10 @@
     bottom: 4px;
     left: 0;
     border-radius: var(--mx-radius-pill);
-    background: var(--mx-palette-ink);
+    background: var(--mx-color-active-bg);
     pointer-events: none;
     z-index: 0;
     transform-origin: left center;
-
-    :root[data-theme='dark'] & {
-      background: var(--mx-palette-butter);
-    }
   }
 
   .liquidTabBtn {
@@ -96,11 +92,7 @@
     }
     &:active { transform: scale(0.95); }
     &[aria-selected='true'] {
-      color: var(--mx-palette-milk);
-
-      :root[data-theme='dark'] & {
-        color: var(--mx-palette-ink);
-      }
+      color: var(--mx-color-active-text);
     }
     &:focus-visible { outline: 2px solid var(--mx-color-focus); outline-offset: -2px; }
   }
@@ -143,16 +135,10 @@
     display: grid;
     place-items: center;
     padding: var(--mx-space-4);
-    @media (prefers-reduced-motion: no-preference) {
-      animation: mxExpandBackdropIn 180ms ease-out;
-    }
-  }
-
-  @keyframes mxExpandBackdropIn {
-    from { opacity: 0; }
   }
 
   .expandModal {
+    composes: mx-ink from global;
     width: min(560px, 100%);
     max-height: min(82dvh, 680px);
     overflow-y: auto;
@@ -162,16 +148,6 @@
     box-shadow: var(--mx-elevation-5);
     padding: var(--mx-space-6);
     outline: none;
-    @media (prefers-reduced-motion: no-preference) {
-      animation: mxExpandIn 340ms var(--mx-ease-spring);
-    }
-  }
-
-  @keyframes mxExpandIn {
-    from {
-      opacity: 0;
-      transform: translate3d(var(--_from-x, 0), var(--_from-y, 12px), 0) scale(0.92);
-    }
   }
 
   /* ── FluidBottomSheet ── */
@@ -188,13 +164,11 @@
     z-index: var(--mx-z-sheet);
     background: var(--mx-color-backdrop);
     overscroll-behavior: contain;
-    transition: opacity 220ms ease-out;
-    @media (prefers-reduced-motion: no-preference) {
-      animation: mxExpandBackdropIn 180ms ease-out;
-    }
+    will-change: opacity;
   }
 
   .fluidSheet {
+    composes: mx-ink from global;
     position: fixed;
     left: 0;
     right: 0;
@@ -210,28 +184,48 @@
     flex-direction: column;
     overflow: hidden;
     overscroll-behavior: contain;
-    touch-action: none;
-    will-change: transform;
     outline: none;
-    @media (prefers-reduced-motion: no-preference) {
-      animation: mxSheetUp 360ms var(--mx-ease-spring);
+
+    &[data-dragging] {
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grabbing;
     }
 
-    &[data-motion='reduced'] {
-      animation: none;
+    &[data-dragging] .fluidHandle {
+      width: 68px;
+      background: var(--mx-color-text-muted);
     }
-  }
-
-  @keyframes mxSheetUp {
-    from { transform: translate3d(0, 100%, 0); }
   }
 
   .fluidHandleZone {
+    flex: none;
+    touch-action: none;
     display: flex;
     flex-direction: column;
     align-items: center;
     padding: 10px 16px 8px;
     cursor: grab;
+    &:active .fluidHandle { width: 68px; background: var(--mx-color-text-muted); }
+  }
+
+  .fluidHeader {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px 10px;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+  }
+
+  .fluidBody {
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 20px 24px;
   }
 
   .fluidHandle {
@@ -244,6 +238,7 @@
 
   /* ── MercuryDock ── */
   .mercuryDock {
+    composes: mx-ink from global;
     display: inline-flex;
     align-items: flex-end;
     gap: 6px;
@@ -288,13 +283,13 @@
     }
 
     &:active {
-      transform: scale(0.9, 1.08);
+      transform: scale(.965);
       transition-duration: 75ms;
     }
 
     &[data-active] {
-      background: var(--mx-palette-butter);
-      color: var(--mx-palette-ink);
+      background: var(--mx-color-accent);
+      color: var(--mx-color-accent-contrast);
     }
 
     &[data-active]::after {
@@ -304,7 +299,7 @@
       width: 5px;
       height: 5px;
       border-radius: 50%;
-      background: var(--mx-palette-ink);
+      background: var(--mx-color-accent-contrast);
     }
 
     &:focus-visible { outline: 2.5px solid var(--mx-palette-butter); outline-offset: 2px; }
@@ -350,25 +345,9 @@
     .elasticSwitch[data-pressing] & { width: 38px; }
     .elasticSwitch[aria-checked='true'] & {
       transform: translateX(26px);
-      background: var(--mx-palette-butter);
+      background: var(--mx-color-accent);
     }
     .elasticSwitch[aria-checked='true'][data-pressing] & { transform: translateX(16px); }
-  }
-
-  /* ── DynamicIsland ── */
-  .island {
-    display: inline-flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: 44px;
-    padding: 10px 18px;
-    border-radius: var(--mx-radius-2xl);
-    background: var(--mx-palette-ink);
-    color: var(--mx-palette-milk);
-    transition:
-      width 380ms var(--mx-ease-bouncy),
-      padding 260ms var(--mx-ease-out),
-      border-radius 260ms var(--mx-ease-out);
   }
 
   /* ── SmartToastStack ── */
@@ -381,6 +360,7 @@
   }
 
   .smartToast {
+    composes: mx-ink from global;
     position: relative;
     display: flex;
     align-items: center;
@@ -450,43 +430,43 @@
 
   /* ── MorphingSearch ── */
   .morphSearch {
+    composes: mx-ink from global;
     position: relative;
-    display: inline-flex;
-    flex-direction: column;
-    transition: width 320ms var(--mx-ease-out);
+    max-width: 100%;
+    overflow: hidden;
+    background: var(--mx-color-surface);
+    box-shadow: var(--mx-shadow-float);
+    font: 500 var(--mx-text-sm) var(--mx-font-sans);
+    &:focus-within { outline: 2px solid var(--mx-color-accent); outline-offset: 3px; }
+    & button, & input {
+      color: inherit;
+      font: inherit;
+      background: transparent;
+      border: none;
+      min-width: 0;
+    }
+    & button { cursor: pointer; border-radius: var(--mx-radius-pill); }
+    & button:hover { background: var(--mx-color-hover-wash); }
   }
-
-  .morphSearchTrigger {
-    appearance: none;
-    display: inline-flex;
+  .searchRow {
+    display: flex;
     align-items: center;
     gap: 8px;
-    height: var(--mx-size-control);
-    padding: 0 14px;
-    border: 0;
-    border-radius: var(--mx-radius-pill);
-    background: var(--mx-color-surface);
-    box-shadow: inset 0 0 0 1px var(--mx-color-rim);
-    color: var(--mx-color-text-muted);
-    font: inherit;
-    font-size: var(--mx-text-sm);
-    cursor: pointer;
-
-    &:hover { color: var(--mx-color-text); box-shadow: inset 0 0 0 1px var(--mx-color-rim-strong); }
-    &:focus-visible { outline: 2px solid var(--mx-color-focus); outline-offset: 2px; }
+    height: 48px;
+    padding: 0 10px 0 16px;
+    & input { flex: 1; outline: none; }
+    & input::placeholder { color: var(--mx-color-text-muted); }
+    & button { padding: 8px; }
+    & button[aria-expanded=false] { position: absolute; inset: 0 0 auto; height: 48px; }
   }
-
-  .morphSearchExpanded {
-    display: flex;
-    flex-direction: column;
-    border-radius: var(--mx-radius-xl);
-    background: var(--mx-color-surface);
-    box-shadow: var(--mx-elevation-4);
-    overflow: hidden;
-    width: min(360px, calc(100vw - 32px));
-    @media (prefers-reduced-motion: no-preference) {
-      animation: mxExpandIn 240ms var(--mx-ease-out);
-    }
+  .searchResults {
+    display: grid;
+    padding: 4px 10px 12px;
+    max-height: 260px;
+    overflow: auto;
+    transform-origin: top center;
+    & span { padding: 6px 12px; color: var(--mx-color-text-muted); font-size: 12px; }
+    & button { text-align: start; padding: 11px 12px; overflow-wrap: anywhere; }
   }
 
   /* ── AnimatedNumber ── */

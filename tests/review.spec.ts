@@ -1,5 +1,48 @@
 import { expect, test } from '@playwright/test';
 
+test('a declined drag dismissal restores the sheet until the parent accepts', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto('/tests/fixture.html#guarded-fluid');
+  const trigger = page.getByRole('button', { name: 'Open fluid sheet' });
+  await trigger.press('Enter');
+  const sheet = page.getByRole('dialog');
+  await expect(sheet).toHaveCSS('height', '336px');
+  const dragDown = async () => {
+    const box = (await sheet.boundingBox())!;
+    const x = box.x + box.width / 2;
+    await page.mouse.move(x, box.y + 10);
+    await page.mouse.down();
+    await page.mouse.move(x, box.y + 285, { steps: 10 });
+    await page.mouse.up();
+  };
+  await dragDown();
+  await expect(sheet).toContainText('Close declined');
+  await expect(sheet).toHaveCSS('height', '336px');
+  await dragDown();
+  await expect(page.locator('[role="dialog"]')).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+});
+
+test('selection pill tracks selection and resizing without ResizeObserver', async ({ page }) => {
+  await page.addInitScript(() => { Reflect.deleteProperty(window, 'ResizeObserver'); });
+  await page.goto('/tests/fixture.html#radiogroups');
+  const group = page.getByRole('radiogroup', { name: 'Range' });
+  const pill = group.locator('> span').first();
+  await group.getByRole('radio', { name: 'Day' }).press('End');
+  const month = group.getByRole('radio', { name: 'Month' });
+  await expect(month).toBeChecked();
+  const alignmentError = () => group.evaluate(el => {
+    const active = el.querySelector('[aria-checked="true"]')!.getBoundingClientRect();
+    const indicator = el.querySelector(':scope > span')!.getBoundingClientRect();
+    return Math.max(Math.abs(active.left - indicator.left), Math.abs(active.right - indicator.right));
+  });
+  await expect(pill).toBeVisible();
+  await expect.poll(alignmentError).toBeLessThan(1.5);
+  await month.evaluate(el => { el.style.minWidth = '160px'; });
+  await page.setViewportSize({ width: 600, height: 800 });
+  await expect.poll(alignmentError).toBeLessThan(1.5);
+});
+
 test('closing before the first morph frame releases the portal', async ({ page }) => {
   await page.goto('/tests/fixture.html#morph');
   await page.getByRole('button', { name: 'Open and immediately close' }).click();

@@ -11,6 +11,7 @@ import styles from './Theme.module.css';
 export type ThemeMode = 'dark' | 'light' | 'system';
 export type ResolvedTheme = 'dark' | 'light';
 export type AccentPreset =
+  | 'mint'
   | 'tangerine'
   | 'periwinkle'
   | 'butter'
@@ -35,6 +36,7 @@ export const ACCENT_PRESETS: ReadonlyArray<{
   swatchDark: string;
   swatchLight: string;
 }> = [
+  { id: 'mint', label: 'Mint', swatchDark: '#65EFBD', swatchLight: '#65EFBD' },
   { id: 'tangerine', label: 'Tangerine', swatchDark: '#FF784F', swatchLight: '#FF784F' },
   { id: 'butter', label: 'Butter', swatchDark: '#FFE58F', swatchLight: '#FFE58F' },
   { id: 'pistachio', label: 'Pistachio', swatchDark: '#E5F5BC', swatchLight: '#E5F5BC' },
@@ -42,7 +44,7 @@ export const ACCENT_PRESETS: ReadonlyArray<{
   { id: 'bubblegum', label: 'Bubblegum', swatchDark: '#FFC9D8', swatchLight: '#FFC9D8' },
   { id: 'sky', label: 'Sky', swatchDark: '#AFE4FF', swatchLight: '#AFE4FF' },
   { id: 'sage', label: 'Sage', swatchDark: '#C9DCD1', swatchLight: '#C9DCD1' },
-  { id: 'ink', label: 'Ink', swatchDark: '#FAF9F6', swatchLight: '#171717' },
+  { id: 'ink', label: 'Ink', swatchDark: '#F6F6F9', swatchLight: '#0B0B0E' },
 ];
 
 const ALL_VALID_ACCENTS: ReadonlySet<string> = new Set([
@@ -86,7 +88,7 @@ const ThemeContext = React.createContext<ThemeContextValue>({
   resolvedTheme: 'light',
   setTheme: () => {},
   toggleTheme: () => {},
-  accent: 'tangerine',
+  accent: 'mint',
   setAccent: () => {},
   customAccent: null,
   setCustomAccent: () => {},
@@ -150,7 +152,7 @@ function readStoredExpression(fallback: ExpressionLevel): ExpressionLevel {
 
 export function ThemeProvider({
   defaultTheme = 'system',
-  defaultAccent = 'tangerine',
+  defaultAccent = 'mint',
   defaultDensity = 'default',
   defaultExpression,
   defaultStyleMode = 'expressive',
@@ -210,7 +212,7 @@ export function ThemeProvider({
       root.setAttribute('data-theme', theme);
     }
 
-    if (accent === 'tangerine') {
+    if (accent === 'mint') {
       root.removeAttribute('data-accent');
     } else {
       root.setAttribute('data-accent', accent);
@@ -237,7 +239,7 @@ export function ThemeProvider({
 
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute('content', resolvedTheme === 'dark' ? '#171717' : '#FAF9F6');
+      meta.setAttribute('content', resolvedTheme === 'dark' ? '#050506' : '#F6F6F9');
     }
   }, [theme, resolvedTheme, accent, customAccent, density, expression]);
 

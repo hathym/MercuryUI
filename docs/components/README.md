@@ -1,4 +1,4 @@
-# MercuryUI v0.2.0 Component Reference
+# MercuryUI v0.3.0 Component Reference
 
 Complete API reference for all **237** exports from `@mercuryui/ui`.
 
@@ -82,7 +82,7 @@ Complete API reference for all **237** exports from `@mercuryui/ui`.
 | [`Drawer`](./overlays.md#drawer) | `component` | Overlays & Popups | `packages/ui/src/overlays/Overlays.tsx` |
 | [`DropdownMenu`](./navigation.md#dropdownmenu) | `alias` | Navigation | `packages/ui/src/navigation/Navigation.tsx` |
 | [`Dropzone`](./pickers.md#dropzone) | `component` | Pickers & Selection | `packages/ui/src/forms-advanced/Pickers.tsx` |
-| [`DynamicIsland`](./signature.md#dynamicisland) | `component` | Signature Components | `packages/ui/src/signature/Signature.tsx` |
+| [`DynamicIsland`](./signature.md#dynamicisland) | `component` | Signature Components | `packages/ui/src/signature/DynamicIsland.tsx` |
 | [`EditableText`](./forms.md#editabletext) | `component` | Forms & Inputs | `packages/ui/src/forms-advanced/FormFields.tsx` |
 | [`ElasticAccordion`](./expressive.md#elasticaccordion) | `component` | Expressive Controls | `packages/ui/src/expressive/TactileControls.tsx` |
 | [`ElasticBottomNavigation`](./experimental.md#elasticbottomnavigation) | `component` | Experimental | `packages/ui/src/experimental/ExperimentalControls.tsx` |

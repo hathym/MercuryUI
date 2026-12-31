@@ -5,7 +5,7 @@ Tactile React components with soft surfaces, spring motion, and controls that re
 ## Install
 
 ```sh
-npm install @mercuryui/ui@0.2.0
+npm install @mercuryui/ui@0.3.0
 ```
 
 Import both stylesheets once in your app entry.

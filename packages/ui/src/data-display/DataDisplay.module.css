@@ -63,10 +63,10 @@
       &:hover { background: var(--mx-color-surface-subtle); }
     }
     &[data-selected] {
-      background: var(--mx-palette-butter);
-      color: var(--mx-palette-ink);
+      background: var(--mx-color-accent);
+      color: var(--mx-color-accent-contrast);
 
-      & .td { color: var(--mx-palette-ink); }
+      & .td { color: var(--mx-color-accent-contrast); }
     }
   }
 

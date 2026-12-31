@@ -21,11 +21,11 @@ const views = {
 };
 
 const budgets = {
-  Button: [4500, 1000],
+  Button: [6200, 1650],
   Popover: [46000, 1200],
   Dialog: [34500, 1400],
-  SegmentedControl: [1900, 750],
-  Dock: [2100, 900],
+  SegmentedControl: [3200, 750],
+  Dock: [3350, 900],
   CarouselGallery: [55000, 3500],
   FilmstripGallery: [56500, 3500],
   SwipeDeck: [56000, 3500],

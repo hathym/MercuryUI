@@ -530,40 +530,172 @@ export function MorphingNotification({
   className,
 }: MorphingNotificationProps) {
   const [expanded, setExpanded] = React.useState(defaultExpanded);
+  const resolvedMotion = useResolvedMotion();
+  const hostRef = React.useRef<HTMLDivElement>(null);
+  const cardRef = React.useRef<HTMLDivElement>(null);
+  const triggerRef = React.useRef<HTMLButtonElement>(null);
+  const textRef = React.useRef<HTMLSpanElement>(null);
+  const drawerRef = React.useRef<HTMLDivElement>(null);
+  const bodyRef = React.useRef<HTMLDivElement>(null);
+  const plusVertRef = React.useRef<SVGLineElement>(null);
+  const mountedRef = React.useRef(false);
+  const expandedRef = React.useRef(expanded);
+  expandedRef.current = expanded;
+
+  const dimsRef = React.useRef({
+    room: 380,
+    compactW: 260,
+    expandedW: 360,
+    compactR: 26,
+    bodyH: 0,
+  });
+
+  const applyFrame = React.useCallback((raw: number) => {
+    const p = Math.max(0, Math.min(1, raw));
+    const overshoot = raw - p;
+    const { room, compactW, expandedW, compactR, bodyH } = dimsRef.current;
+
+    const card = cardRef.current;
+    if (card) {
+      const targetW = compactW + (expandedW - compactW) * p + overshoot * Math.min(8, expandedW - compactW);
+      const w = Math.max(compactW, Math.min(room, targetW));
+      const r = compactR + (24 - compactR) * p;
+      card.style.width = `${w.toFixed(2)}px`;
+      card.style.borderRadius = `${Math.max(16, r).toFixed(2)}px`;
+    }
+
+    const drawer = drawerRef.current;
+    if (drawer) {
+      const h = Math.max(0, bodyH * raw);
+      drawer.style.height = `${h.toFixed(2)}px`;
+      drawer.style.visibility = !expandedRef.current && p <= 0.004 ? 'hidden' : '';
+    }
+
+    const body = bodyRef.current;
+    if (body) {
+      const reveal = Math.max(0, Math.min(1, (p - 0.1) / 0.78));
+      body.style.opacity = reveal.toFixed(3);
+      body.style.transform =
+        reveal >= 0.999
+          ? ''
+          : `translate3d(0, ${((1 - reveal) * -6).toFixed(2)}px, 0) scale(${(0.97 + 0.03 * reveal).toFixed(4)})`;
+    }
+
+    const plusVert = plusVertRef.current;
+    if (plusVert) {
+      plusVert.style.transform = `scaleY(${Math.max(0, 1 - p).toFixed(3)})`;
+    }
+  }, []);
+
+  const spring = useSpringAnimation(applyFrame, { response: 0.31, dampingRatio: 0.85 });
+
+  React.useLayoutEffect(() => {
+    const measure = () => {
+      const host = hostRef.current;
+      const trigger = triggerRef.current;
+      const text = textRef.current;
+      const body = bodyRef.current;
+      if (!host || !trigger || !text) return;
+
+      const room = host.clientWidth || 380;
+      const expandedW = Math.min(380, room);
+
+      let textW = 0;
+      for (const child of Array.from(text.children)) {
+        textW = Math.max(textW, child.scrollWidth);
+      }
+      // dot (32) + gaps (20) + padding (25) + toggle icon (22) + breathing room (11)
+      const naturalW = Math.ceil(textW + 110);
+      const measuredCompactW = Math.min(expandedW, Math.max(Math.min(196, expandedW), Math.min(328, naturalW)));
+      const compactW = expandedRef.current
+        ? Math.min(expandedW, dimsRef.current.compactW)
+        : measuredCompactW;
+      const headerH = trigger.offsetHeight || 52;
+      const compactR = expandedRef.current ? dimsRef.current.compactR : Math.min(28, headerH / 2);
+
+      if (body) {
+        body.style.width = `${expandedW}px`;
+      }
+      const bodyH = body ? body.offsetHeight : 0;
+
+      dimsRef.current = { room, compactW, expandedW, compactR, bodyH };
+      applyFrame(spring.stateRef.current.value);
+    };
+
+    measure();
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(measure);
+    if (hostRef.current) ro.observe(hostRef.current);
+    if (bodyRef.current) ro.observe(bodyRef.current);
+    return () => ro.disconnect();
+  }, [applyFrame, spring, title, summary, children]);
+
+  React.useLayoutEffect(() => {
+    if (!mountedRef.current) {
+      mountedRef.current = true;
+      spring.setImmediate(expanded ? 1 : 0);
+      return;
+    }
+    if (expanded && drawerRef.current) {
+      drawerRef.current.style.visibility = '';
+    }
+    spring.animateTo(expanded ? 1 : 0);
+  }, [expanded, spring]);
 
   return (
     <div
+      ref={hostRef}
+      className={cx(styles.morphNotifHost, className)}
       data-expanded={expanded ? 'true' : 'false'}
-      className={cx(styles.morphNotif, className)}
+      data-motion={resolvedMotion}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape' && expanded) {
+          e.stopPropagation();
+          setExpanded(false);
+          triggerRef.current?.focus({ preventScroll: true });
+        }
+      }}
     >
-      <button
-        type="button"
-        aria-expanded={expanded}
-        onClick={() => setExpanded((v) => !v)}
-        className={styles.morphNotifTrigger}
+      <div
+        ref={cardRef}
+        data-expanded={expanded ? 'true' : 'false'}
+        className={styles.morphNotif}
       >
-        <span className={styles.morphNotifDot} data-tone={tone} aria-hidden="true">
-          {icon ?? <DefaultNotifIcon />}
-        </span>
-        <span style={{ flex: 1, minWidth: 0 }}>
-          <span style={{ display: 'block' }}>{title}</span>
-          {summary && !expanded && (
-            <span style={{ display: 'block', fontSize: 12, fontWeight: 500, opacity: 0.7 }}>
-              {summary}
-            </span>
-          )}
-        </span>
-        <span aria-hidden="true" style={{ fontSize: 12, opacity: 0.65, paddingInline: 4 }}>
-          {expanded ? '−' : '+'}
-        </span>
-      </button>
+        <button
+          ref={triggerRef}
+          type="button"
+          aria-expanded={expanded}
+          onClick={() => setExpanded((v) => !v)}
+          className={styles.morphNotifTrigger}
+        >
+          <span className={styles.morphNotifDot} data-tone={tone} aria-hidden="true">
+            {icon ?? <DefaultNotifIcon />}
+          </span>
+          <span ref={textRef} className={styles.morphNotifHeading}>
+            <span className={styles.morphNotifTitle}>{title}</span>
+            {summary && <span className={styles.morphNotifSummary}>{summary}</span>}
+          </span>
+          <span className={styles.morphNotifToggle} aria-hidden="true">
+            <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+              <line x1="2" y1="6" x2="10" y2="6" />
+              <line ref={plusVertRef} x1="6" y1="2" x2="6" y2="10" style={{ transformOrigin: '6px 6px' }} />
+            </svg>
+          </span>
+        </button>
 
-      {expanded && (
-        <div className={styles.morphNotifBody}>
-          {summary && <div>{summary}</div>}
-          {children}
-        </div>
-      )}
+        {children != null && (
+          <div
+            ref={drawerRef}
+            className={styles.morphNotifDrawer}
+            inert={!expanded}
+            aria-hidden={!expanded}
+          >
+            <div ref={bodyRef} className={styles.morphNotifBody}>
+              {children}
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

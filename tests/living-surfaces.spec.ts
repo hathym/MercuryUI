@@ -1,0 +1,216 @@
+import { expect, test } from '@playwright/test';
+
+test.use({ viewport: { width: 1100, height: 800 } });
+test.beforeEach(async ({ page }) => {
+  await page.goto('/tests/playground.html#components/signature');
+  await page.getByRole('button', { name: 'Morphing Popover' }).waitFor();
+});
+
+test('island grows, folds, and keeps both controls accessible', async ({page}) => {
+  const button = page.getByRole('button', {name: /Backup ready/});
+  await button.click();
+  const expanded = page.getByRole('button', {name: /Audio recording/});
+  await expect(expanded).toHaveAttribute('aria-expanded', 'true');
+  await page.getByRole('button',{name:'Save',exact:true}).click();
+  await expect(page.getByRole('button', {name:/Export complete/})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Save',exact:true})).toHaveCount(0);
+});
+
+test('ink popup is legible in a light app and restores focus', async ({page}) => {
+  const trigger = page.getByRole('button',{name:'Morphing Popover'});
+  await trigger.click();
+  const popup = page.locator('.mx-ink').filter({hasText:'Spatial continuity'}).first();
+  await expect(popup).toBeVisible();
+  await expect(popup).toHaveCSS('color','rgb(246, 246, 249)');
+  await page.keyboard.press('Escape');
+  await expect(popup).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+});
+
+test('sheet follows drag, settles at its second stop, then restores focus', async ({page}) => {
+  const trigger = page.getByRole('button',{name:'Open Fluid Sheet'});
+  await trigger.click();
+  const sheet = page.getByRole('dialog');
+  await expect(sheet).toHaveCSS('height','336px');
+  const box = (await sheet.boundingBox())!;
+  const x = box.x + box.width/2;
+  await page.mouse.move(x,box.y+10);
+  await page.mouse.down();
+  await page.mouse.move(x,box.y-225,{steps:10});
+  expect((await sheet.boundingBox())!.height).toBeGreaterThan(500);
+  await page.mouse.up();
+  await expect(sheet).toHaveCSS('height','680px');
+  await page.keyboard.press('Escape');
+  await expect(sheet).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+});
+
+test('sheet can be dragged from anywhere on its body to expand or dismiss without selecting text', async ({page}) => {
+  const trigger = page.getByRole('button',{name:'Open Fluid Sheet'});
+  await trigger.click();
+  const sheet = page.getByRole('dialog');
+  await expect(sheet).toHaveCSS('height','336px');
+
+  // Drag upward from the middle of the sheet body (well below the handle).
+  const box = (await sheet.boundingBox())!;
+  const x = box.x + box.width * 0.5;
+  const bodyY = box.y + box.height * 0.55;
+  await page.mouse.move(x, bodyY);
+  await page.mouse.down();
+  await page.mouse.move(x, bodyY - 240, { steps: 10 });
+  await page.mouse.up();
+  await expect(sheet).toHaveCSS('height','680px');
+  expect(await page.evaluate(() => window.getSelection()?.toString() ?? '')).toBe('');
+
+  // Interactive button inside sheet header still works normally.
+  await sheet.getByRole('button', { name: 'Compact' }).click();
+  await expect(sheet).toHaveCSS('height','336px');
+
+  // Drag downward from the body paragraph to dismiss the sheet cleanly.
+  const compactBox = (await sheet.boundingBox())!;
+  const startY = compactBox.y + 110;
+  await page.mouse.move(x, startY);
+  await page.mouse.down();
+  await page.mouse.move(x, startY + 260, { steps: 10 });
+  await page.mouse.up();
+  await expect(sheet).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+});
+
+test('search preserves its input, filters, selects on Enter and returns keyboard focus', async ({page}) => {
+  const trigger = page.getByRole('button',{name:/^Search Mercury/});
+  await trigger.click();
+  const input = page.getByRole('textbox',{name:/^Search Mercury/});
+  await expect(input).toBeFocused();
+  await input.fill('Dynamic');
+  await expect(page.getByRole('button',{name:'DynamicIsland',exact:true})).toBeVisible();
+  await page.keyboard.press('Enter');
+  await expect(trigger).toBeFocused();
+  await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('tangerine accent and dark-mode accent tokens resolve dynamically without leaking tangerine onto mint', async ({page}) => {
+  // Default accent is mint (no data-accent attribute); dark mode accent-soft/text must not stay tangerine.
+  const darkMint = await page.evaluate(() => {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    document.documentElement.removeAttribute('data-accent');
+    const cs = getComputedStyle(document.documentElement);
+    return {
+      accent: cs.getPropertyValue('--mx-color-accent').trim().toLowerCase(),
+      soft: cs.getPropertyValue('--mx-color-accent-soft').trim().toLowerCase(),
+      text: cs.getPropertyValue('--mx-color-accent-text').trim().toLowerCase(),
+    };
+  });
+  expect(darkMint.accent).toBe('#65efbd');
+  expect(darkMint.soft).not.toContain('ff784f');
+  expect(darkMint.text).not.toBe('#ff8e6b');
+
+  // Selecting tangerine via ThemeProvider sets data-accent="tangerine" and resolves #FF784F.
+  await page.goto('/tests/playground.html');
+  await page.getByRole('button', { name: /Tangerine object/ }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-accent', 'tangerine');
+  const tangerine = await page.evaluate(() =>
+    getComputedStyle(document.documentElement).getPropertyValue('--mx-color-accent').trim().toLowerCase(),
+  );
+  expect(tangerine).toBe('#ff784f');
+
+  // Active pill tokens inside .mx-ink use accent colors even in light mode.
+  const inkActive = await page.evaluate(() => {
+    document.documentElement.setAttribute('data-theme', 'light');
+    document.documentElement.removeAttribute('data-accent');
+    const el = document.createElement('div');
+    el.className = 'mx-ink';
+    document.body.appendChild(el);
+    const cs = getComputedStyle(el);
+    const res = {
+      bg: cs.getPropertyValue('--mx-color-active-bg').trim().toLowerCase(),
+      fg: cs.getPropertyValue('--mx-color-active-text').trim().toLowerCase(),
+    };
+    el.remove();
+    return res;
+  });
+  expect(inkActive.bg).toBe('#65efbd');
+  expect(inkActive.fg).toBe('#071a15');
+});
+
+test('MorphingNotification morphs smoothly without corner clipping, backwards width jump, or sibling shift', async ({page}) => {
+  await page.goto('/tests/playground.html');
+  const lab = page.locator('#exp-lab');
+  await lab.scrollIntoViewIfNeeded();
+
+  const trigger = lab.getByRole('button', { name: /MorphingNotification/i });
+  const card = trigger.locator('..');
+  const approve = lab.getByRole('button', { name: 'Approve' });
+
+  await expect(approve).toBeHidden();
+  const collapsedBox = (await card.boundingBox())!;
+  const collapsedTop = collapsedBox.y;
+
+  // Click to expand and sample mid-flight frames for smooth radius & anchored top edge.
+  await trigger.click();
+  const midSamples = await card.evaluate(async (el) => {
+    const out: Array<{ radius: number; top: number; width: number }> = [];
+    const frame = () => new Promise(requestAnimationFrame);
+    for (let i = 0; i < 8; i++) {
+      const r = el.getBoundingClientRect();
+      out.push({
+        radius: parseFloat(getComputedStyle(el).borderTopLeftRadius),
+        top: r.top,
+        width: r.width,
+      });
+      await frame();
+    }
+    return out;
+  });
+
+  await expect(approve).toBeVisible();
+  await expect.poll(async () => (await card.boundingBox())!.height).toBeGreaterThan(collapsedBox.height + 40);
+  const expandedBox = (await card.boundingBox())!;
+  // Expanding must grow (or keep equal on narrow screens) width and grow height without shifting top edge.
+  expect(expandedBox.width).toBeGreaterThanOrEqual(collapsedBox.width);
+  expect(Math.abs(expandedBox.y - collapsedTop)).toBeLessThan(2);
+
+  // Border-radius must never blow up to pill clipping values mid-transition.
+  for (const s of midSamples) {
+    expect(s.radius).toBeLessThanOrEqual(30);
+    expect(s.radius).toBeGreaterThanOrEqual(16);
+  }
+
+  // Hovering material="butter" Approve button must keep butter color (not turn neutral gray).
+  const beforeHover = await approve.evaluate(el => getComputedStyle(el).backgroundColor);
+  await approve.hover();
+  const onHover = await approve.evaluate(el => getComputedStyle(el).backgroundColor);
+  expect(onHover).toBe(beforeHover);
+
+  // Escape collapses smoothly via spring (not an instant snap) and returns focus to trigger.
+  await page.keyboard.press('Escape');
+  await expect(trigger).toBeFocused();
+  await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  await expect(approve).toBeHidden();
+  await expect.poll(async () => Math.abs((await card.boundingBox())!.height - collapsedBox.height)).toBeLessThan(1.5);
+  await expect.poll(async () => Math.abs((await card.boundingBox())!.width - collapsedBox.width)).toBeLessThan(1.5);
+});
+
+test('card opens from its tile, closes on Escape and can immediately reopen', async ({page}) => {
+  const trigger = page.getByRole('button',{name:/Release 4.2/});
+  await trigger.click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(trigger).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('button',{name:'Close expanded card'})).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+});
+
+test('selection pill tracks rapid keyboard changes and reduced motion',async ({page})=>{
+  const group = page.getByRole('radiogroup',{name:'Island state'});
+  await group.getByRole('radio',{name:'Idle'}).focus();
+  for (const key of ['End','Home','ArrowRight']) await page.keyboard.press(key);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.keyboard.press('ArrowRight');
+  const active = group.getByRole('radio',{name:'Success'});
+  await expect(active).toBeChecked();
+  const pill = group.locator('> span').first();
+  await expect.poll(async () => Math.abs((await active.boundingBox())!.x - (await pill.boundingBox())!.x)).toBeLessThan(1);
+});

@@ -339,7 +339,7 @@
     }
 
     &:active {
-      transform: scale(0.92, 1.07);
+      transform: scale(.97, .955);
       transition-duration: var(--mx-duration-press);
     }
 
@@ -415,7 +415,7 @@
       }
 
       &:active {
-        transform: rotate(var(--_rot, 0deg)) scale(0.92, 1.09);
+        transform: rotate(var(--_rot, 0deg)) scale(.97, .955);
         transition-duration: var(--mx-duration-press);
       }
 

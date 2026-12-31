@@ -9,7 +9,7 @@
     margin: 0;
     padding: var(--mx-space-3) var(--mx-control-px);
     border: 0;
-    border-radius: var(--mx-control-radius);
+    border-radius: var(--mx-radius-md);
     background: var(--mx-control-bg);
     color: var(--mx-color-text);
     font: inherit;

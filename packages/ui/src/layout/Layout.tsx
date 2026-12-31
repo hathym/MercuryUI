@@ -58,7 +58,7 @@ export function Surface({
       data-radius={radius}
       data-interactive={interactive ? '' : undefined}
       data-expression={expression}
-      className={cx(styles.surface, className)}
+      className={cx(styles.surface, (tone === 'ink' || tone === 'float') && 'mx-ink', className)}
       style={padding !== undefined ? { padding, ...style } : style}
     />
   );
@@ -184,7 +184,7 @@ function CardRoot({
         onPointerCancel?.(e);
         finishDrag(false);
       }}
-      className={cx(styles.surface, styles.card, className)}
+      className={cx(styles.surface, (tone === 'ink' || tone === 'float') && 'mx-ink', styles.card, className)}
       style={swipeStyle}
     />
   );

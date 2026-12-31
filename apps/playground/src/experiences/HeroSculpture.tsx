@@ -2,6 +2,7 @@ import * as React from 'react';
 import {
   useResolvedMotion,
   useTheme,
+  ACCENT_PRESETS,
   type AccentPreset,
 } from '@mercuryui/ui';
 import styles from './Experiences.module.css';
@@ -41,7 +42,8 @@ export function HeroSculpture() {
   const [pulseCount, setPulseCount] = React.useState(0);
   const dragRef = React.useRef<{ id: string; sx: number; sy: number; moved: boolean } | null>(null);
 
-  const activePiece = PIECES.find((p) => p.id === accent) ?? PIECES[0];
+  const preset = ACCENT_PRESETS.find(p => p.id === accent);
+  const activePiece = PIECES.find(p => p.id === accent) ?? { label: preset?.label ?? 'Mint', hex: preset?.swatchLight ?? '#65EFBD' };
 
   const activatePiece = (id: AccentPreset) => {
     setAccent(id);
