@@ -50,7 +50,7 @@ Exported library constant (MERCURY_VERSION).
 ```tsx
 import { MERCURY_VERSION } from '@mercuryui/ui';
 
-console.log(MERCURY_VERSION); // "0.1.0"
+console.log(MERCURY_VERSION); // "0.2.0"
 ```
 
 **Accessibility**: Respects user reduced-motion preferences when paired with MotionProvider.

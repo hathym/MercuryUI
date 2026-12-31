@@ -116,7 +116,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#components/foundations/sec-core-surfaces",
     "accessibility": "Respects user reduced-motion preferences when paired with MotionProvider.",
     "importCode": "import { MERCURY_VERSION } from '@mercuryui/ui';",
-    "usageCode": "import { MERCURY_VERSION } from '@mercuryui/ui';\n\nconsole.log(MERCURY_VERSION); // \"0.1.0\""
+    "usageCode": "import { MERCURY_VERSION } from '@mercuryui/ui';\n\nconsole.log(MERCURY_VERSION); // \"0.2.0\""
   },
   {
     "name": "Button",
@@ -3405,6 +3405,48 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "required": false,
         "defaultValue": "'ink'",
         "description": "Full-surface Mercury color material."
+      },
+      {
+        "name": "icon",
+        "type": "React.ReactNode",
+        "required": false,
+        "defaultValue": "",
+        "description": ""
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "",
+        "description": "Controlled open state."
+      },
+      {
+        "name": "defaultOpen",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": "Initial uncontrolled open state."
+      },
+      {
+        "name": "onOpenChange",
+        "type": "(open: boolean) => void",
+        "required": false,
+        "defaultValue": "",
+        "description": "Callback fired when open state changes."
+      },
+      {
+        "name": "placement",
+        "type": "MorphingFabPlacement",
+        "required": false,
+        "defaultValue": "'auto'",
+        "description": ""
+      },
+      {
+        "name": "align",
+        "type": "MorphingFabAlign",
+        "required": false,
+        "defaultValue": "'center'",
+        "description": "Alignment along the trigger edge."
       },
       {
         "name": "children",
