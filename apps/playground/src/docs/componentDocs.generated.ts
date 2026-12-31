@@ -116,7 +116,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#components/foundations/sec-core-surfaces",
     "accessibility": "Respects user reduced-motion preferences when paired with MotionProvider.",
     "importCode": "import { MERCURY_VERSION } from '@mercuryui/ui';",
-    "usageCode": "import { MERCURY_VERSION } from '@mercuryui/ui';\n\nconsole.log(MERCURY_VERSION); // \"0.3.0\""
+    "usageCode": "import { MERCURY_VERSION } from '@mercuryui/ui';\n\nconsole.log(MERCURY_VERSION); // \"0.3.1\""
   },
   {
     "name": "Button",
@@ -7495,6 +7495,13 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "required": true,
         "defaultValue": "",
         "description": "Array of items rendered by the component."
+      },
+      {
+        "name": "lineWidth",
+        "type": "number",
+        "required": false,
+        "defaultValue": "1",
+        "description": "Thickness of the vertical connector line in pixels (default 1)."
       },
       {
         "name": "className",

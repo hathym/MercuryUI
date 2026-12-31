@@ -94,9 +94,9 @@
 
     &::after {
       content: '';
-      width: 3px;
+      width: 2px;
       height: 28px;
-      border-radius: 3px;
+      border-radius: 99px;
       background: var(--mx-color-rim-strong);
       transition: background-color 140ms ease-out;
     }

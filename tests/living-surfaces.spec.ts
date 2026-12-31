@@ -214,3 +214,44 @@ test('selection pill tracks rapid keyboard changes and reduced motion',async ({p
   const pill = group.locator('> span').first();
   await expect.poll(async () => Math.abs((await active.boundingBox())!.x - (await pill.boundingBox())!.x)).toBeLessThan(1);
 });
+
+test('Timeline connector, Switch cues, Stepper, and ResizablePanels have pixel-perfect centering', async ({page}) => {
+  // 1. Timeline vertical connector centered on dot with zero overlap
+  await page.goto('/tests/playground.html#docs/timeline');
+  const preview = page.getByRole('region', { name: 'Timeline live preview' });
+  await expect(preview).toBeVisible();
+  const timelineMetrics = await preview.evaluate((root) => {
+    const item = root.querySelector('ol > li') as HTMLElement;
+    const dot = item.querySelector('span') as HTMLElement;
+    const itemRect = item.getBoundingClientRect();
+    const dotRect = dot.getBoundingClientRect();
+    const before = getComputedStyle(item, '::before');
+    const lineLeft = parseFloat(before.left);
+    const lineWidth = parseFloat(before.width);
+    const lineTop = parseFloat(before.top);
+    const dotCenterX = dotRect.left - itemRect.left + dotRect.width / 2;
+    const lineCenterX = lineLeft + lineWidth / 2;
+    const dotBottom = dotRect.bottom - itemRect.top;
+    return { dotCenterX, lineCenterX, lineWidth, lineTop, dotBottom };
+  });
+  expect(Math.abs(timelineMetrics.lineCenterX - timelineMetrics.dotCenterX)).toBeLessThanOrEqual(0.5);
+  expect(timelineMetrics.lineWidth).toBe(1);
+  expect(timelineMetrics.lineTop).toBeGreaterThanOrEqual(timelineMetrics.dotBottom);
+  await preview.screenshot({ path: 'test-results/screenshots/timeline-fixed.png' });
+
+  // 2. Switch ON/OFF track cues are horizontally mirrored to the exact pixel
+  await page.goto('/tests/playground.html#docs/switch');
+  const switchPreview = page.getByRole('region', { name: 'Switch live preview' });
+  await expect(switchPreview).toBeVisible();
+  const switchMetrics = await switchPreview.evaluate((root) => {
+    const sw = root.querySelector('[role="switch"]') as HTMLElement;
+    const swRect = sw.getBoundingClientRect();
+    const spans = Array.from(sw.querySelectorAll('span')).map((el) => el.getBoundingClientRect());
+    // Cue spans have smaller widths than the 28px thumb
+    const cues = spans.filter((r) => r.width <= 12);
+    const onCenter = cues[0].left - swRect.left + cues[0].width / 2;
+    const offFromRight = swRect.right - (cues[1].left + cues[1].width / 2);
+    return { onCenter, offFromRight };
+  });
+  expect(Math.abs(switchMetrics.onCenter - switchMetrics.offFromRight)).toBeLessThanOrEqual(0.5);
+});

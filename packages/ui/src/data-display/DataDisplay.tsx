@@ -269,9 +269,19 @@ export interface TimelineEntry {
   tone?: 'accent' | 'success' | 'warning' | 'danger' | 'neutral';
 }
 
-export function Timeline({ items, className }: { items: TimelineEntry[]; className?: string }) {
+export interface TimelineProps {
+  items: TimelineEntry[];
+  /** Thickness of the vertical connector line in pixels (default 1). */
+  lineWidth?: number;
+  className?: string;
+}
+
+export function Timeline({ items, lineWidth = 1, className }: TimelineProps) {
   return (
-    <ol className={cx(styles.timeline, className)}>
+    <ol
+      className={cx(styles.timeline, className)}
+      style={{ '--mx-timeline-line-width': `${lineWidth}px` } as React.CSSProperties}
+    >
       {items.map((item) => (
         <li key={item.id} className={styles.timelineItem}>
           <span data-tone={item.tone ?? 'accent'} className={styles.timelineDot} aria-hidden="true" />

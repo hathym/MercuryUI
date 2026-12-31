@@ -360,7 +360,7 @@ export function Stepper({
                 )}
               </span>
             </button>
-            {idx < steps.length - 1 && orientation === 'horizontal' && (
+            {idx < steps.length - 1 && (
               <span data-complete={idx < activeStep ? '' : undefined} className={styles.stepLine} aria-hidden="true" />
             )}
           </li>

@@ -364,6 +364,7 @@ export function Example() {
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `items` * | `TimelineEntry[]` | - | Array of items rendered by the component. |
+| `lineWidth` | `number` | `1` | Thickness of the vertical connector line in pixels (default 1). |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
 **Accessibility**: Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.

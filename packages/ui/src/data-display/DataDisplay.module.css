@@ -148,10 +148,11 @@
     &:not(:last-child)::before {
       content: '';
       position: absolute;
-      inset-inline-start: 9px;
-      top: 22px;
-      bottom: 2px;
-      width: 1px;
+      inset-inline-start: calc(12px - var(--mx-timeline-line-width, 1px) / 2);
+      top: 26px;
+      bottom: 0;
+      width: var(--mx-timeline-line-width, 1px);
+      border-radius: 99px;
       background: var(--mx-color-rim);
     }
   }
@@ -172,7 +173,7 @@
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: var(--mx-palette-tangerine);
+      background: var(--mx-color-accent);
     }
 
     &[data-tone='success']::after { background: var(--mx-palette-pistachio); box-shadow: 0 0 0 1.5px var(--mx-palette-ink); }

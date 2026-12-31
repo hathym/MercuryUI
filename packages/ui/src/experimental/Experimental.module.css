@@ -758,25 +758,20 @@
     }
 
     &[data-selected='true'] {
-      background: var(--mx-palette-ink);
-      color: var(--mx-palette-butter);
+      background: var(--mx-color-active-bg);
+      color: var(--mx-color-active-text);
       border-radius: 50%;
       transform: scale(1.06);
-
-      :root[data-theme='dark'] & {
-        background: var(--mx-palette-butter);
-        color: var(--mx-palette-ink);
-      }
     }
 
     &[data-marked='true']::after {
       content: '';
       position: absolute;
       bottom: 4px;
-      width: 5px;
-      height: 5px;
+      width: 4px;
+      height: 4px;
       border-radius: 99px;
-      background: var(--mx-palette-tangerine);
+      background: var(--mx-color-accent);
     }
 
     &:focus-visible {

@@ -99,7 +99,7 @@
     background: var(--mx-palette-ink);
     opacity: 0.22;
 
-    :root[data-theme='dark'] & {
+    :is(:root[data-theme='dark'], :global(.mx-ink)) & {
       background: var(--mx-palette-milk);
       opacity: 0.28;
     }
@@ -119,7 +119,7 @@
     box-shadow: 0 0 0 3px var(--mx-color-canvas);
     transition: scale 140ms ease-out, width 220ms var(--mx-ease-bouncy);
 
-    :root[data-theme='dark'] & {
+    :is(:root[data-theme='dark'], :global(.mx-ink)) & {
       background: var(--mx-palette-milk);
       color: var(--mx-palette-ink);
     }

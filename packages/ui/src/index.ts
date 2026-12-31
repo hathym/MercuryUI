@@ -382,6 +382,7 @@ export {
   type DataColumn,
   type VirtualizedListProps,
   type SwipeableListItemProps,
+  type TimelineProps,
   type TimelineEntry,
   type TreeViewProps,
   type TreeNode,
