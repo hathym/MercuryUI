@@ -243,7 +243,7 @@
     --mx-duration-fade: 170ms;
     --mx-duration-toggle: 290ms;
     --mx-duration-select: 330ms;
-    --mx-duration-popover: 360ms;
+    --mx-duration-popover: 240ms;
     --mx-duration-modal: 420ms;
     --mx-duration-morph: 480ms;
 
@@ -622,5 +622,10 @@
 
   :where(button, a, input, textarea, select, [tabindex], [role]):focus:not(:focus-visible) {
     outline: none;
+  }
+
+  /* Keep any matching-surface trigger above its budding popup and liquid neck during morph. */
+  [data-morphing]:not([data-motion]) {
+    z-index: calc(var(--mx-z-popover) + 1);
   }
 }

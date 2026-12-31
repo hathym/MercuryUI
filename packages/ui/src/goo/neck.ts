@@ -7,6 +7,13 @@ export interface Rect {
   height: number;
 }
 
+export interface CornerRadii {
+  tl: number;
+  tr: number;
+  br: number;
+  bl: number;
+}
+
 export type Side = 'top' | 'bottom' | 'left' | 'right';
 
 export interface NeckGeometry {
@@ -41,23 +48,32 @@ interface EdgeSample {
  */
 function sampleFacingEdge(
   rect: Rect,
-  rxRaw: number,
-  ryRaw: number,
+  rxLRaw: number,
+  ryLRaw: number,
+  rxRRaw: number,
+  ryRRaw: number,
   xRaw: number,
   edge: 'top' | 'bottom',
 ): EdgeSample {
   const halfW = rect.width / 2;
   const halfH = rect.height / 2;
-  const rx = clamp(rxRaw, 0, halfW);
-  const ry = clamp(ryRaw, 0, halfH);
+  const rxL = clamp(rxLRaw, 0, halfW);
+  const ryL = clamp(ryLRaw, 0, halfH);
+  const rxR = clamp(rxRRaw, 0, halfW);
+  const ryR = clamp(ryRRaw, 0, halfH);
   const cx = (rect.left + rect.right) / 2;
-  const flatHalf = Math.max(0, halfW - rx);
+  const flatL = Math.max(0, halfW - rxL);
+  const flatR = Math.max(0, halfW - rxR);
 
-  const maxOffset = flatHalf + rx * 0.88;
-  const x = clamp(xRaw, cx - maxOffset, cx + maxOffset);
+  const minX = cx - (flatL + rxL * 0.88);
+  const maxX = cx + (flatR + rxR * 0.88);
+  const x = clamp(xRaw, minX, maxX);
   const relX = x - cx;
   const absX = Math.abs(relX);
   const sgn = relX >= 0 ? 1 : -1;
+  const rx = sgn < 0 ? rxL : rxR;
+  const ry = sgn < 0 ? ryL : ryR;
+  const flatHalf = sgn < 0 ? flatL : flatR;
 
   const yEdge = edge === 'bottom' ? rect.bottom : rect.top;
   const dirY = edge === 'bottom' ? 1 : -1;
@@ -100,8 +116,7 @@ function sampleFacingEdge(
  */
 export function computeNeckGeometry(
   trigger: Rect,
-  triggerRx: number,
-  triggerRy: number,
+  triggerCorners: CornerRadii,
   popup: Rect,
   popupRx: number,
   popupRy: number,
@@ -132,13 +147,26 @@ export function computeNeckGeometry(
 
   const T = toNorm(trigger);
   const P = toNorm(popup);
-  const tRx = isHorizontal ? triggerRy : triggerRx;
-  const tRy = isHorizontal ? triggerRx : triggerRy;
+  const [tRL, tRR] =
+    side === 'bottom'
+      ? [triggerCorners.bl, triggerCorners.br]
+      : side === 'top'
+        ? [triggerCorners.tl, triggerCorners.tr]
+        : side === 'right'
+          ? [triggerCorners.tr, triggerCorners.br]
+          : [triggerCorners.tl, triggerCorners.bl];
+  const tRxL = clamp(tRL, 0, T.width / 2);
+  const tRyL = clamp(tRL, 0, T.height / 2);
+  const tRxR = clamp(tRR, 0, T.width / 2);
+  const tRyR = clamp(tRR, 0, T.height / 2);
+  const tRxMax = Math.max(tRxL, tRxR);
+  const tRyMax = Math.max(tRyL, tRyR);
   const pRx = isHorizontal ? popupRy : popupRx;
   const pRy = isHorizontal ? popupRx : popupRy;
 
-  const snapAt = 0.84;
-  const meniscusEnd = 0.95;
+  // Snap cleanly mid-flight so the droplet detaches decisively while still gliding into rest.
+  const snapAt = 0.62;
+  const meniscusEnd = 0.78;
 
   if (p <= 0.005) {
     return { path: null, bounds: null, opacity: 0, connected: true };
@@ -149,7 +177,9 @@ export function computeNeckGeometry(
   const ovR = Math.min(T.right, P.right);
   const ax = ovR > ovL ? (ovL + ovR) / 2 : (T.left + T.right) / 2;
 
-  const tMaxHalf = Math.max(4, Math.min(T.width / 2 - 1.5, Math.max(T.width / 2 - tRx, 0) + tRx * 0.84));
+  const tMaxHalfL = Math.max(4, Math.min(T.width / 2 - 1.5, Math.max(T.width / 2 - tRxL, 0) + tRxL * 0.84));
+  const tMaxHalfR = Math.max(4, Math.min(T.width / 2 - 1.5, Math.max(T.width / 2 - tRxR, 0) + tRxR * 0.84));
+  const tMaxHalf = Math.min(tMaxHalfL, tMaxHalfR);
   const pMaxHalf = Math.max(4, Math.min(P.width / 2 - 1.5, Math.max(P.width / 2 - pRx, 0) + pRx * 0.84));
   const baseHalf = Math.min(tMaxHalf, pMaxHalf);
 
@@ -181,8 +211,8 @@ export function computeNeckGeometry(
     };
   };
 
-  const tInX = clamp(ax, T.left + Math.min(tRx, T.width / 2), T.right - Math.min(tRx, T.width / 2));
-  const tInY = T.bottom - Math.min(T.height / 2, Math.max(tRy, 8));
+  const tInX = clamp(ax, T.left + Math.min(tRxMax, T.width / 2), T.right - Math.min(tRxMax, T.width / 2));
+  const tInY = T.bottom - Math.min(T.height / 2, Math.max(tRyMax, 8));
   const pInX = clamp(ax, P.left + Math.min(pRx, P.width / 2), P.right - Math.min(pRx, P.width / 2));
   const pInY = P.top + Math.min(P.height / 2, Math.max(pRy, 10));
 
@@ -193,14 +223,14 @@ export function computeNeckGeometry(
     const tuck = 0.6;
 
     // Sample the nominal facing roots first to check whether the popup has cleared T.bottom.
-    const rootSpread = Math.pow(u, 0.5);
+    const rootSpread = Math.pow(u, 0.52);
     const tHalfGap = clamp(baseHalf * lerp(0.32, 0.88, rootSpread), 5, tMaxHalf);
     const pHalfGap = clamp(baseHalf * lerp(0.28, 0.92, rootSpread), 5, pMaxHalf);
 
-    const tLCheck = sampleFacingEdge(T, tRx, tRy, ax - tHalfGap, 'bottom');
-    const tRCheck = sampleFacingEdge(T, tRx, tRy, ax + tHalfGap, 'bottom');
-    const pLCheck = sampleFacingEdge(P, pRx, pRy, ax - pHalfGap, 'top');
-    const pRCheck = sampleFacingEdge(P, pRx, pRy, ax + pHalfGap, 'top');
+    const tLCheck = sampleFacingEdge(T, tRxL, tRyL, tRxR, tRyR, ax - tHalfGap, 'bottom');
+    const tRCheck = sampleFacingEdge(T, tRxL, tRyL, tRxR, tRyR, ax + tHalfGap, 'bottom');
+    const pLCheck = sampleFacingEdge(P, pRx, pRy, pRx, pRy, ax - pHalfGap, 'top');
+    const pRCheck = sampleFacingEdge(P, pRx, pRy, pRx, pRy, ax + pHalfGap, 'top');
     const effSpan = Math.min(pLCheck.y - tLCheck.y, pRCheck.y - tRCheck.y);
 
     // Sub-phase 1a: OVERLAP (popup is peeking out from behind the trigger).
@@ -266,8 +296,8 @@ export function computeNeckGeometry(
       // Flare the trigger attach point generously outward past the popup's flank (clamped
       // cleanly onto the trigger's own curved boundary so no corners ever poke out!).
       const flare = clamp(emerge * 0.85, 8, 22);
-      const tL0 = sampleFacingEdge(T, tRx, tRy, pSideL.x - flare, 'bottom');
-      const tR0 = sampleFacingEdge(T, tRx, tRy, pSideR.x + flare, 'bottom');
+      const tL0 = sampleFacingEdge(T, tRxL, tRyL, tRxR, tRyR, pSideL.x - flare, 'bottom');
+      const tR0 = sampleFacingEdge(T, tRxL, tRyL, tRxR, tRyR, pSideR.x + flare, 'bottom');
 
       // Only draw a smooth fillet when the popup flank actually falls within trigger bounds.
       const tLx = tL0.x - tL0.nx * tuck;
@@ -275,8 +305,14 @@ export function computeNeckGeometry(
       const tRxPt = tR0.x - tR0.nx * tuck;
       const tRyPt = tR0.y - tR0.ny * tuck;
 
-      // Control points pull horizontally/tangentially from trigger into the concave corner
-      // and meet the popup flank vertically/tangentially downward.
+      // Orient the boundary tangent toward each popup flank so wider droplets flare smoothly
+      // outward from circular triggers without ever hooking backward.
+      const hLen = Math.min(flare * 0.55, 8);
+      const dirL = (pSideL.x - tLx) * tL0.tx + (pSideL.y - tLy) * tL0.ty >= 0 ? 1 : -1;
+      const dirR = (pSideR.x - tRxPt) * tR0.tx + (pSideR.y - tRyPt) * tR0.ty >= 0 ? 1 : -1;
+
+      // Control points pull tangentially from trigger into the concave fillet
+      // and meet the popup flank smoothly downward.
       const cLx = lerp(pSideL.x, tLx, 0.34);
       const cLy = Math.min(pSideL.y - 1, lerp(tLy, pSideL.y, 0.62));
       const cRx = lerp(pSideR.x, tRxPt, 0.34);
@@ -287,10 +323,10 @@ export function computeNeckGeometry(
       const d = [
         `M ${pt(tInX, tInY)}`,
         `L ${pt(tLx, tLy)}`,
-        `C ${pt(tLx + tL0.tx * Math.min(flare * 0.55, 8), tLy + tL0.ty * Math.min(flare * 0.55, 8))}, ${pt(cLx, cLy)}, ${pt(pSideL.x, pSideL.y)}`,
+        `C ${pt(tLx + tL0.tx * dirL * hLen, tLy + tL0.ty * dirL * hLen)}, ${pt(cLx, cLy)}, ${pt(pSideL.x, pSideL.y)}`,
         `L ${pt(pInX, midInY)}`,
         `L ${pt(pSideR.x, pSideR.y)}`,
-        `C ${pt(cRx, cRy)}, ${pt(tRxPt + tR0.tx * Math.min(flare * 0.55, 8), tRyPt + tR0.ty * Math.min(flare * 0.55, 8))}, ${pt(tRxPt, tRyPt)}`,
+        `C ${pt(cRx, cRy)}, ${pt(tRxPt + tR0.tx * dirR * hLen, tRyPt + tR0.ty * dirR * hLen)}, ${pt(tRxPt, tRyPt)}`,
         'Z',
       ].join(' ');
 
@@ -381,10 +417,10 @@ export function computeNeckGeometry(
     const hP = maxBump * 0.9 * bump;
     const wHalf = clamp(baseHalf * 0.32 * lerp(0.55, 1, m), 5, Math.min(tMaxHalf, pMaxHalf));
 
-    const tL0 = sampleFacingEdge(T, tRx, tRy, ax - wHalf, 'bottom');
-    const tR0 = sampleFacingEdge(T, tRx, tRy, ax + wHalf, 'bottom');
-    const pL0 = sampleFacingEdge(P, pRx, pRy, ax - wHalf, 'top');
-    const pR0 = sampleFacingEdge(P, pRx, pRy, ax + wHalf, 'top');
+    const tL0 = sampleFacingEdge(T, tRxL, tRyL, tRxR, tRyR, ax - wHalf, 'bottom');
+    const tR0 = sampleFacingEdge(T, tRxL, tRyL, tRxR, tRyR, ax + wHalf, 'bottom');
+    const pL0 = sampleFacingEdge(P, pRx, pRy, pRx, pRy, ax - wHalf, 'top');
+    const pR0 = sampleFacingEdge(P, pRx, pRy, pRx, pRy, ax + wHalf, 'top');
 
     const tTipY = Math.max(tL0.y, tR0.y) + hT;
     const pTipY = Math.min(pL0.y, pR0.y) - hP;

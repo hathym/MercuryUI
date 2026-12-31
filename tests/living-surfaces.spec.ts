@@ -437,3 +437,46 @@ test('RollingPicker sizes intrinsically without collapsing and centers band with
   expect((await drums.nth(1).boundingBox())!.width).toBeGreaterThanOrEqual(140);
   await timePreview.screenshot({ path: 'test-results/screenshots/rolling-time-picker-fixed.png' });
 });
+
+test('SplitButton dropdown skips mismatched-color neck, never overlaps button, and morphs snappily', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/tests/playground.html#components/foundations');
+  await page.evaluate(() => {
+    document.documentElement.setAttribute('data-theme', 'light');
+    document.documentElement.setAttribute('data-accent', 'tangerine');
+  });
+  const caret = page.getByRole('button', { name: 'More options' });
+  await caret.waitFor();
+  const cBox = (await caret.boundingBox())!;
+
+  await caret.click();
+  const samples = await page.evaluate(async () => {
+    const out: Array<{ top: number; hasNeck: boolean }> = [];
+    const frame = () => new Promise(requestAnimationFrame);
+    for (let i = 0; i < 8; i++) {
+      const item = Array.from(document.querySelectorAll('*')).find(
+        (el) => el.textContent === 'Deploy to Staging' && el.children.length === 0,
+      );
+      const popup = item?.closest<HTMLElement>('[data-motion]');
+      const neck = document.querySelector<SVGPathElement>('svg path[d][fill*="mx-neck"]');
+      if (popup) {
+        out.push({
+          top: Math.round(popup.getBoundingClientRect().top),
+          hasNeck: Boolean(neck && neck.getAttribute('d')),
+        });
+      }
+      await frame();
+    }
+    return out;
+  });
+
+  expect(samples.length).toBeGreaterThan(0);
+  for (const s of samples) {
+    expect(s.hasNeck).toBe(false);
+    expect(s.top).toBeGreaterThanOrEqual(cBox.y + cBox.height - 6);
+  }
+
+  // Closing removes the popup cleanly and quickly without overlapping the button.
+  await caret.click();
+  await expect(page.getByText('Deploy to Staging')).toHaveCount(0, { timeout: 1000 });
+});

@@ -1,6 +1,6 @@
 import * as React from 'react';
 import type { GooeyLayerRefs } from '../goo/GooeyLayer';
-import { computeNeckGeometry, type Rect, type Side } from '../goo/neck';
+import { computeNeckGeometry, type CornerRadii, type Rect, type Side } from '../goo/neck';
 import {
   useMotionSettings,
   useReportMorphPerformance,
@@ -37,6 +37,7 @@ interface MorphGeometryCache {
   posTransform: string;
   posTop: string;
   posLeft: string;
+  tCorners: CornerRadii;
   tRadius: number;
   pRadius: number;
   triggerBg: string;
@@ -65,7 +66,11 @@ function colorsMatch(a: string, b: string): boolean {
   const rb = parseRgb(b);
   if (!ra || !rb) return false;
   if (ra[3] < 0.92 || rb[3] < 0.92) return false;
-  return Math.max(Math.abs(ra[0] - rb[0]), Math.abs(ra[1] - rb[1]), Math.abs(ra[2] - rb[2])) <= 22;
+  const maxDiff = Math.max(Math.abs(ra[0] - rb[0]), Math.abs(ra[1] - rb[1]), Math.abs(ra[2] - rb[2]));
+  if (maxDiff > 38) return false;
+  const chromaA = Math.max(ra[0], ra[1], ra[2]) - Math.min(ra[0], ra[1], ra[2]);
+  const chromaB = Math.max(rb[0], rb[1], rb[2]) - Math.min(rb[0], rb[1], rb[2]);
+  return Math.abs(chromaA - chromaB) <= 20;
 }
 
 function readSide(el: HTMLElement): Side {
@@ -82,8 +87,27 @@ function parseRadius(el: HTMLElement, rect: Rect): number {
   return Number.isFinite(raw) ? Math.min(raw, maxR) : 0;
 }
 
+function parseCorners(el: HTMLElement, rect: Rect): CornerRadii {
+  const cs = getComputedStyle(el);
+  const maxR = Math.min(rect.width, rect.height) / 2;
+  const clampR = (val: string) => {
+    const n = parseFloat(val);
+    return Number.isFinite(n) ? Math.min(n, maxR) : 0;
+  };
+  return {
+    tl: clampR(cs.borderTopLeftRadius),
+    tr: clampR(cs.borderTopRightRadius),
+    br: clampR(cs.borderBottomRightRadius),
+    bl: clampR(cs.borderBottomLeftRadius),
+  };
+}
+
 const clamp = (v: number, min: number, max: number) => (v < min ? min : v > max ? max : v);
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+const smoothstep = (e0: number, e1: number, x: number) => {
+  const t = clamp((x - e0) / (e1 - e0), 0, 1);
+  return t * t * (3 - 2 * t);
+};
 
 /**
  * Shared state controller for any Base UI popup component (Popover, Select, Menu, Combobox)
@@ -193,7 +217,8 @@ export function useLiquidMorphPopup(
   const reportPerformance = useReportMorphPerformance();
   const rafRef = React.useRef(0);
   const cacheRef = React.useRef<MorphGeometryCache | null>(null);
-  const morphingAttrRef = React.useRef(false);
+  const popupMorphingRef = React.useRef(false);
+  const triggerMorphingRef = React.useRef(false);
   const lastRadiusRef = React.useRef<string>('');
   const openRef = React.useRef(ctx.open);
   openRef.current = ctx.open;
@@ -212,17 +237,18 @@ export function useLiquidMorphPopup(
   }, [ctx.gooRef]);
 
   const setMorphingAttr = React.useCallback(
-    (active: boolean) => {
-      if (morphingAttrRef.current === active) return;
-      morphingAttrRef.current = active;
-      const trigger = ctx.triggerRef.current;
+    (popupActive: boolean, triggerActive = popupActive) => {
       const popup = popupRef.current;
-      if (active) {
-        trigger?.setAttribute('data-morphing', '');
-        popup?.setAttribute('data-morphing', '');
-      } else {
-        trigger?.removeAttribute('data-morphing');
-        popup?.removeAttribute('data-morphing');
+      const trigger = ctx.triggerRef.current;
+      if (popupMorphingRef.current !== popupActive) {
+        popupMorphingRef.current = popupActive;
+        if (popupActive) popup?.setAttribute('data-morphing', '');
+        else popup?.removeAttribute('data-morphing');
+      }
+      if (triggerMorphingRef.current !== triggerActive) {
+        triggerMorphingRef.current = triggerActive;
+        if (triggerActive) trigger?.setAttribute('data-morphing', '');
+        else trigger?.removeAttribute('data-morphing');
       }
     },
     [ctx.triggerRef, popupRef],
@@ -256,7 +282,8 @@ export function useLiquidMorphPopup(
     }
 
     const side = readSide(positioner);
-    const tRadius = parseRadius(trigger, tRect);
+    const tCorners = parseCorners(trigger, tRect);
+    const tRadius = Math.max(tCorners.tl, tCorners.tr, tCorners.br, tCorners.bl);
     const pRadius = parseRadius(popup, pRect);
     const triggerBg = getComputedStyle(trigger).backgroundColor;
     const surfaceBg = getComputedStyle(surface).backgroundColor;
@@ -270,6 +297,7 @@ export function useLiquidMorphPopup(
       posTransform,
       posTop,
       posLeft,
+      tCorners,
       tRadius,
       pRadius,
       triggerBg,
@@ -294,15 +322,17 @@ export function useLiquidMorphPopup(
 
       if (!ctx.triggerRef.current || mode === 'reduced') {
         popup.style.transform = '';
+        popup.style.transformOrigin = '';
         popup.style.opacity = '';
         surface.style.borderRadius = '';
         if (clip) clip.style.borderRadius = '';
         lastRadiusRef.current = '';
         content.style.opacity = '';
         content.style.transform = '';
+        content.style.transformOrigin = '';
         content.style.filter = '';
         clearNeck();
-        setMorphingAttr(false);
+        setMorphingAttr(false, false);
         return;
       }
 
@@ -323,92 +353,154 @@ export function useLiquidMorphPopup(
         return;
       }
 
-      const { tRect, pRect, side, tRadius, pRadius, triggerBg, surfaceBg, sameSurface, opaquePair } = geo;
+      const { tRect, pRect, side, tCorners, tRadius, pRadius, triggerBg, surfaceBg, sameSurface } = geo;
 
       const isHoriz = side === 'left' || side === 'right';
+      const isClosing = !openRef.current;
       const tcx = tRect.left + tRect.width / 2;
       const tcy = tRect.top + tRect.height / 2;
       const pcx = pRect.left + pRect.width / 2;
       const pcy = pRect.top + pRect.height / 2;
 
-      // Interpolate the two axes independently from the trigger footprint.
-      // Let the leading edge travel first, then let the cross axis fill out.
-      const scaleEase = clamped;
+      // Anchor point on the popup's facing edge closest to the trigger center.
+      const clampEdgeX = Math.min(pRadius, pRect.width * 0.35);
+      const clampEdgeY = Math.min(pRadius, pRect.height * 0.35);
+      const ox =
+        side === 'right'
+          ? 0
+          : side === 'left'
+            ? pRect.width
+            : clamp(tcx - pRect.left, clampEdgeX, pRect.width - clampEdgeX);
+      const oy =
+        side === 'bottom'
+          ? 0
+          : side === 'top'
+            ? pRect.height
+            : clamp(tcy - pRect.top, clampEdgeY, pRect.height - clampEdgeY);
+
       const overshoot = Math.max(0, progress - 1);
       const wave = clamped * (1 - clamped);
-      const lead = mode === 'liquid' ? wave * .34 : 0;
-      const axis = (start: number, end: number, along: boolean) =>
-        lerp(clamp(start / end, .06, 1.4), 1, clamped + (along ? lead : -lead)) + overshoot * .45;
-      const sx = axis(tRect.width, pRect.width, isHoriz);
-      const sy = axis(tRect.height, pRect.height, !isHoriz);
-      const travelEase = clamped + wave * .36;
-      const tx = lerp(tcx - pcx, 0, travelEase) + (pcx - tcx) * overshoot * 0.3;
-      const ty = lerp(tcy - pcy, 0, travelEase) + (pcy - tcy) * overshoot * 0.3;
 
-      popup.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`;
-      popup.style.opacity =
-        mode === 'liquid' && sameSurface ? '1' : String(clamp(clamped / (opaquePair ? .32 : .54), 0, 1));
+      let sx: number;
+      let sy: number;
+      let tx: number;
+      let ty: number;
 
-      const maxR = Math.min(pRect.width, pRect.height) / 2;
-      const morphRadius = Math.min(
-        maxR,
-        lerp(maxR * 0.88, pRadius, clamp(scaleEase * 1.15, 0, 1)),
-      );
-      const radiusCss = clamped >= 0.995 ? '' : `${morphRadius.toFixed(1)}px`;
+      if (sameSurface) {
+        // True liquid droplet detachment from a matching-surface trigger (e.g. ink avatar -> ink menu).
+        popup.style.transformOrigin = '';
+        const lead = mode === 'liquid' ? wave * 0.16 : 0;
+        const startSx = clamp(tRect.width / pRect.width, 0.14, 1.35);
+        const startSy = clamp(tRect.height / pRect.height, 0.14, 1.35);
+        sx =
+          lerp(startSx, 1, clamp(clamped + (isHoriz ? lead : -lead * 0.5), 0, 1.12)) +
+          overshoot * (isHoriz ? 0.26 : 0.2);
+        sy =
+          lerp(startSy, 1, clamp(clamped + (!isHoriz ? lead : -lead * 0.5), 0, 1.12)) +
+          overshoot * (!isHoriz ? 0.26 : 0.2);
+
+        const travelEase = clamped + wave * 0.22;
+        tx = lerp(tcx - pcx, 0, travelEase) + (pcx - tcx) * overshoot * 0.22;
+        ty = lerp(tcy - pcy, 0, travelEase) + (pcy - tcy) * overshoot * 0.22;
+
+        popup.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`;
+        popup.style.opacity = '1';
+      } else {
+        // Crisp liquid-anchored bloom from a contrasting trigger (e.g. accent SplitButton -> ink menu):
+        // unfolds directly from the trigger's facing edge without overlapping it or drawing a color-clashing neck.
+        popup.style.transformOrigin = `${ox.toFixed(1)}px ${oy.toFixed(1)}px`;
+        const lead = mode === 'liquid' ? wave * 0.14 : 0;
+        const startSx = isHoriz ? 0.24 : 0.34;
+        const startSy = isHoriz ? 0.34 : 0.24;
+        sx =
+          lerp(startSx, 1, clamp(clamped + (isHoriz ? lead : -lead * 0.35), 0, 1.08)) +
+          overshoot * (isHoriz ? 0.22 : 0.16);
+        sy =
+          lerp(startSy, 1, clamp(clamped + (!isHoriz ? lead : -lead * 0.35), 0, 1.08)) +
+          overshoot * (!isHoriz ? 0.22 : 0.16);
+
+        const gap =
+          side === 'bottom'
+            ? Math.max(0, pRect.top - tRect.bottom)
+            : side === 'top'
+              ? Math.max(0, tRect.top - pRect.bottom)
+              : side === 'right'
+                ? Math.max(0, pRect.left - tRect.right)
+                : Math.max(0, tRect.left - pRect.right);
+        const shift = Math.min(gap, 10);
+        const travelEase = clamped + wave * 0.16;
+        const travelOffset = lerp(-shift, 0, travelEase) + shift * overshoot * 0.22;
+        tx = side === 'right' ? travelOffset : side === 'left' ? -travelOffset : 0;
+        ty = side === 'bottom' ? travelOffset : side === 'top' ? -travelOffset : 0;
+
+        popup.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`;
+        const popOp = isClosing ? smoothstep(0.02, 0.3, clamped) : smoothstep(0, 0.2, clamped);
+        popup.style.opacity = popOp >= 0.999 ? '1' : popOp.toFixed(3);
+      }
+
+      // Aspect-ratio compensated circular border-radius so corners never stretch into ovals.
+      const animW = pRect.width * sx;
+      const animH = pRect.height * sy;
+      const minAnim = Math.min(animW, animH);
+      const dropletR = sameSurface
+        ? Math.min(minAnim / 2, Math.max(tRadius, minAnim * 0.46))
+        : Math.min(minAnim / 2, Math.max(pRadius, minAnim * 0.44));
+      const visualR = Math.min(minAnim / 2, lerp(dropletR, pRadius, smoothstep(0.16, 0.92, clamped)));
+      const localRx = Math.min(pRect.width / 2, visualR / Math.max(sx, 0.08));
+      const localRy = Math.min(pRect.height / 2, visualR / Math.max(sy, 0.08));
+      const radiusCss = clamped >= 0.995 ? '' : `${localRx.toFixed(1)}px / ${localRy.toFixed(1)}px`;
       if (radiusCss !== lastRadiusRef.current) {
         lastRadiusRef.current = radiusCss;
         surface.style.borderRadius = radiusCss;
         if (clip) clip.style.borderRadius = radiusCss;
       }
 
-      // Content sharpens after the surface clears the trigger.
-      const cp = clamp((clamped - .18) / .77, 0, 1);
-      const cEased = cp * cp * (3 - 2 * cp);
-      const shiftAmt = (1 - cEased) * 4;
+      // Undistorted content clip-reveal with optical unblur (rapid dissolve on close so text never cramps).
+      const cEased = isClosing ? smoothstep(0.46, 0.94, clamped) : smoothstep(0.2, 0.84, clamped);
+      const cScale = lerp(0.93, 1, cEased);
+      const invSx = cScale / Math.max(sx, 0.35);
+      const invSy = cScale / Math.max(sy, 0.35);
+      const shiftAmt = (1 - cEased) * (isClosing ? 4 : 6);
       const cdx = side === 'right' ? -shiftAmt : side === 'left' ? shiftAmt : 0;
       const cdy = side === 'bottom' ? -shiftAmt : side === 'top' ? shiftAmt : 0;
+      content.style.transformOrigin = `${ox.toFixed(1)}px ${oy.toFixed(1)}px`;
       content.style.opacity = cEased >= 0.999 ? '' : cEased.toFixed(3);
       content.style.transform =
         clamped >= 0.999
           ? ''
-          : `translate3d(${cdx.toFixed(1)}px, ${cdy.toFixed(1)}px, 0) scale(${(Math.sqrt(sx * sy) / sx).toFixed(4)}, ${(Math.sqrt(sx * sy) / sy).toFixed(4)})`;
+          : `scale(${invSx.toFixed(4)}, ${invSy.toFixed(4)}) translate3d(${cdx.toFixed(1)}px, ${cdy.toFixed(1)}px, 0)`;
 
       if (mode === 'liquid') {
-        const bp = clamp((clamped - 0.42) / 0.52, 0, 1);
-        const blurPx = (1 - bp) * (1 - bp) * 2;
-        content.style.filter = blurPx > 0.12 ? `blur(${blurPx.toFixed(2)}px)` : '';
+        const bp = isClosing ? smoothstep(0.42, 0.95, clamped) : smoothstep(0.28, 0.92, clamped);
+        const blurPx = (1 - bp) * (1 - bp) * (isClosing ? 7.0 : 8.5);
+        content.style.filter = blurPx > 0.15 ? `blur(${blurPx.toFixed(2)}px)` : '';
       } else {
         content.style.filter = '';
       }
 
-      const animW = pRect.width * sx;
-      const animH = pRect.height * sy;
-      const animCx = pcx + tx;
-      const animCy = pcy + ty;
-      const animRect: Rect = {
-        left: animCx - animW / 2,
-        top: animCy - animH / 2,
-        right: animCx + animW / 2,
-        bottom: animCy + animH / 2,
-        width: animW,
-        height: animH,
-      };
-      const animRx = Math.min(morphRadius * sx, animW / 2);
-      const animRy = Math.min(morphRadius * sy, animH / 2);
-      const drawNeck = mode === 'liquid' && opaquePair;
-
+      const drawNeck = mode === 'liquid' && sameSurface;
       if (drawNeck) {
+        const animCx = pcx + tx;
+        const animCy = pcy + ty;
+        const animRect: Rect = {
+          left: animCx - animW / 2,
+          top: animCy - animH / 2,
+          right: animCx + animW / 2,
+          bottom: animCy + animH / 2,
+          width: animW,
+          height: animH,
+        };
         const neck = computeNeckGeometry(
           tRect,
-          tRadius,
-          tRadius,
+          tCorners,
           animRect,
-          animRx,
-          animRy,
+          visualR,
+          visualR,
           side,
           clamped,
         );
-        setMorphingAttr(neck.connected || clamped < 0.84);
+        const morphing = neck.connected || clamped < 0.62;
+        setMorphingAttr(morphing, morphing);
         const goo = ctx.gooRef.current;
         if (goo?.svg && goo.path && goo.grad && goo.stop0 && goo.stop1 && neck.path && neck.bounds) {
           const b = neck.bounds;
@@ -437,7 +529,7 @@ export function useLiquidMorphPopup(
         }
       } else {
         clearNeck();
-        setMorphingAttr(clamped < 0.84);
+        setMorphingAttr(clamped < 0.7, false);
       }
     },
     [clearNeck, clipRef, contentRef, ctx.gooRef, ctx.triggerRef, measureGeometry, popupRef, positionerRef, setMorphingAttr, surfaceRef],
@@ -450,6 +542,7 @@ export function useLiquidMorphPopup(
     const content = contentRef.current;
     if (popup) {
       popup.style.transform = '';
+      popup.style.transformOrigin = '';
       popup.style.opacity = '';
     }
     if (surface) surface.style.borderRadius = '';
@@ -458,11 +551,12 @@ export function useLiquidMorphPopup(
     if (content) {
       content.style.opacity = '';
       content.style.transform = '';
+      content.style.transformOrigin = '';
       content.style.filter = '';
     }
     cacheRef.current = null;
     clearNeck();
-    setMorphingAttr(false);
+    setMorphingAttr(false, false);
   }, [clearNeck, clipRef, contentRef, popupRef, setMorphingAttr, surfaceRef]);
 
   React.useLayoutEffect(() => {
@@ -532,7 +626,12 @@ export function useLiquidMorphPopup(
       const scale = Math.max(0.05, currentSettings.timeScale || 1);
       const dt = rawDt * scale;
       const cfg = direction === 'open' ? currentSettings.open : currentSettings.close;
-      const done = stepSpring(spring, cfg, dt);
+      let done = stepSpring(spring, cfg, dt);
+      if (!done && direction === 'close' && spring.value <= 0.01 && spring.velocity <= 0) {
+        spring.value = 0;
+        spring.velocity = 0;
+        done = true;
+      }
 
       applyFrame(spring.value, modeRef.current);
 
