@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { useTheme } from '@mercuryui/ui';
 import type { ComponentDocEntry } from '../componentDocs.generated';
 import { ACTIONS_AND_FORMS_PREVIEWS } from './actionsAndForms';
 import { EXPRESSIVE_SIGNATURE_EXP_PREVIEWS } from './expressiveSignatureExp';
@@ -47,14 +48,22 @@ class PreviewErrorBoundary extends React.Component<
 }
 
 export function ComponentLivePreview({ entry }: { entry: ComponentDocEntry }) {
+  const { resolvedTheme } = useTheme();
   const [resetKey, setResetKey] = React.useState(0);
-  const [surface, setSurface] = React.useState<'canvas' | 'ink'>('canvas');
+  const [inverted, setInverted] = React.useState(false);
 
   const renderer =
     PREVIEW_REGISTRY[entry.name] ??
     (entry.aliasOf ? PREVIEW_REGISTRY[entry.aliasOf] : undefined);
 
   if (!renderer) return null;
+
+  const contrastLabel = resolvedTheme === 'dark' ? 'Milk surface' : 'Ink surface';
+  const stageClass = inverted
+    ? resolvedTheme === 'dark'
+      ? `${styles.previewStage} ${styles.previewStageLight}`
+      : `${styles.previewStage} ${styles.previewStageInk} mx-ink`
+    : styles.previewStage;
 
   return (
     <section className={styles.sectionBlock} aria-label={`${entry.name} live preview`}>
@@ -64,10 +73,10 @@ export function ComponentLivePreview({ entry }: { entry: ComponentDocEntry }) {
           <button
             type="button"
             className={styles.previewControlBtn}
-            aria-pressed={surface === 'ink'}
-            onClick={() => setSurface((s) => (s === 'canvas' ? 'ink' : 'canvas'))}
+            aria-pressed={inverted}
+            onClick={() => setInverted((v) => !v)}
           >
-            {surface === 'ink' ? 'Canvas surface' : 'Ink surface'}
+            {inverted ? 'Default surface' : contrastLabel}
           </button>
           <button
             type="button"
@@ -80,8 +89,8 @@ export function ComponentLivePreview({ entry }: { entry: ComponentDocEntry }) {
       </div>
 
       <div
-        className={`${styles.previewStage}${surface === 'ink' ? ` ${styles.previewStageInk} mx-ink` : ''}`}
-        data-preview-surface={surface}
+        className={stageClass}
+        data-preview-surface={inverted ? (resolvedTheme === 'dark' ? 'milk' : 'ink') : 'canvas'}
       >
         <PreviewErrorBoundary name={entry.name}>
           <React.Fragment key={`${entry.slug}-${resetKey}`}>

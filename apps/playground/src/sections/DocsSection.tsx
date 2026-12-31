@@ -259,6 +259,7 @@ export function DocsSection({ activeSlug, onSelectSlug }: DocsSectionProps) {
                 type="button"
                 className={styles.navLink}
                 data-active={!activeSlug ? 'true' : undefined}
+                aria-current={!activeSlug ? 'page' : undefined}
                 onClick={() => onSelectSlug(undefined)}
               >
                 <span>Overview</span>
@@ -276,6 +277,7 @@ export function DocsSection({ activeSlug, onSelectSlug }: DocsSectionProps) {
                   type="button"
                   className={styles.navLink}
                   data-active={activeSlug === g.slug ? 'true' : undefined}
+                  aria-current={activeSlug === g.slug ? 'page' : undefined}
                   onClick={() => onSelectSlug(g.slug)}
                 >
                   <span>{g.title}</span>
@@ -297,7 +299,24 @@ export function DocsSection({ activeSlug, onSelectSlug }: DocsSectionProps) {
                       aria-expanded={open}
                       onClick={() => toggleCat(cat.id)}
                     >
-                      <span>{cat.title}</span>
+                      <span className={styles.catToggleLabel}>
+                        <svg
+                          viewBox="0 0 12 12"
+                          width="10"
+                          height="10"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.9"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className={styles.catChevron}
+                          data-open={open ? 'true' : undefined}
+                          aria-hidden="true"
+                        >
+                          <path d="M4 2.5L7.5 6L4 9.5" />
+                        </svg>
+                        <span>{cat.title}</span>
+                      </span>
                       <span className={styles.catCount}>{items.length}</span>
                     </button>
                     {open && (
@@ -308,6 +327,7 @@ export function DocsSection({ activeSlug, onSelectSlug }: DocsSectionProps) {
                             type="button"
                             className={styles.navLink}
                             data-active={activeSlug === doc.slug ? 'true' : undefined}
+                            aria-current={activeSlug === doc.slug ? 'page' : undefined}
                             onClick={() => onSelectSlug(doc.slug)}
                           >
                             <span>{doc.name}</span>
@@ -679,24 +699,20 @@ export function DocsSection({ activeSlug, onSelectSlug }: DocsSectionProps) {
               <span aria-hidden="true">/</span>
               <span>{activeComponent.categoryTitle}</span>
               <span aria-hidden="true">/</span>
-              <span>{activeComponent.name}</span>
+              <span aria-current="page" className={styles.breadcrumbCurrent}>{activeComponent.name}</span>
             </nav>
 
             <header className={styles.headerBlock}>
               <div className={styles.titleRow}>
                 <h1 className={styles.pageTitle}>{activeComponent.name}</h1>
                 <Badge tone="neutral">{activeComponent.kind}</Badge>
-                <Badge tone="neutral">v{MERCURY_VERSION}</Badge>
               </div>
               <p className={styles.lead}>{activeComponent.summary}</p>
               <div className={styles.metaRow}>
-                <span className={styles.metaPill}>{activeComponent.categoryTitle}</span>
                 <span className={styles.metaPill}>{activeComponent.sourcePath}</span>
                 {activeComponent.aliasOf && (
                   <span className={styles.metaPill}>Alias of {activeComponent.aliasOf}</span>
                 )}
-              </div>
-              <div className={styles.actionRow}>
                 <CopyButton
                   value={activeComponent.importCode}
                   label="Copy import"

@@ -116,7 +116,7 @@
     border-radius: var(--mx-radius-pill);
     background: var(--mx-palette-ink);
     color: var(--mx-palette-milk);
-    box-shadow: 0 0 0 3px var(--mx-color-canvas);
+    box-shadow: 0 0 0 2.5px var(--mx-color-surface);
     transition: scale 140ms ease-out, width 220ms var(--mx-ease-bouncy);
 
     :is(:root[data-theme='dark'], :global(.mx-ink)) & {

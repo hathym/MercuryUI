@@ -239,7 +239,7 @@ export function ThemeProvider({
 
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute('content', resolvedTheme === 'dark' ? '#050506' : '#F6F6F9');
+      meta.setAttribute('content', resolvedTheme === 'dark' ? '#08080A' : '#F6F6F9');
     }
   }, [theme, resolvedTheme, accent, customAccent, density, expression]);
 

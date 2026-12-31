@@ -165,7 +165,7 @@ export function Example() {
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `bottomOffset` | `number` | `0` | - |
+| `bottomOffset` | `number` | - | - |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 | `children` * | `React.ReactNode` | - | Component content. |
 

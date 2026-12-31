@@ -7,30 +7,72 @@
       flex-direction: column;
     }
 
-    &[data-attached] > button:not(:first-child) {
-      margin-inline-start: -1px;
+    &[data-attached] {
+      --mx-btn-hover-y: 0px;
+      --mx-btn-press-transform: none;
+    }
+
+    &[data-attached] > button {
+      position: relative;
+
+      &[data-pressing] {
+        filter: brightness(0.95);
+      }
     }
 
     &[data-attached][data-orientation='horizontal'] > button:not(:first-child) {
-      border-start-start-radius: 4px;
-      border-end-start-radius: 4px;
+      border-start-start-radius: 0;
+      border-end-start-radius: 0;
+
+      &[data-variant='outline'] {
+        margin-inline-start: -1.5px;
+      }
+
+      &:not([data-variant='outline'])::before {
+        content: '';
+        position: absolute;
+        inset-inline-start: 0;
+        inset-block: 22%;
+        width: 1px;
+        background: color-mix(in srgb, currentColor 16%, transparent);
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      &:is([data-variant='accent'], [data-variant='destructive'], [data-material])::before,
+      :is([data-variant='accent'], [data-variant='destructive'], [data-material]) + &::before {
+        display: none;
+      }
     }
 
     &[data-attached][data-orientation='horizontal'] > button:not(:last-child) {
-      border-start-end-radius: 4px;
-      border-end-end-radius: 4px;
+      border-start-end-radius: 0;
+      border-end-end-radius: 0;
     }
 
     &[data-attached][data-orientation='vertical'] > button:not(:first-child) {
-      margin-inline-start: 0;
-      margin-block-start: -1px;
-      border-start-start-radius: 4px;
-      border-start-end-radius: 4px;
+      border-start-start-radius: 0;
+      border-start-end-radius: 0;
+
+      &[data-variant='outline'] {
+        margin-block-start: -1.5px;
+      }
+
+      &:not([data-variant='outline'])::before {
+        content: '';
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline: 16%;
+        height: 1px;
+        background: color-mix(in srgb, currentColor 16%, transparent);
+        pointer-events: none;
+        z-index: 1;
+      }
     }
 
     &[data-attached][data-orientation='vertical'] > button:not(:last-child) {
-      border-end-start-radius: 4px;
-      border-end-end-radius: 4px;
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
     }
 
     &:not([data-attached]) {
@@ -44,22 +86,83 @@
   }
 
   .splitWrap {
+    --mx-btn-hover-y: 0px;
+    --mx-btn-press-transform: none;
+
     display: inline-flex;
     align-items: stretch;
-    border-radius: var(--mx-radius-button);
+    transition: transform 280ms var(--mx-ease-spring);
+
+    @media (prefers-reduced-motion: no-preference) {
+      &:has(> button[data-pressing]:not([data-morphing])) {
+        transform: scale(0.98);
+        transition-duration: 75ms;
+        transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+      }
+    }
+
+    & > button {
+      position: relative;
+
+      &[data-pressing] {
+        filter: brightness(0.95);
+      }
+
+      &:focus-visible {
+        z-index: 2;
+      }
+    }
   }
 
-  .splitMain {
-    border-start-end-radius: 4px !important;
-    border-end-end-radius: 4px !important;
-    padding-inline-end: var(--mx-space-4) !important;
+  .splitWrap > .splitMain[class] {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+    padding-inline-end: var(--mx-space-4);
   }
 
-  .splitCaret {
-    border-start-start-radius: 4px !important;
-    border-end-start-radius: 4px !important;
-    min-width: 36px !important;
-    padding: 0 10px !important;
-    margin-inline-start: 1px;
+  .splitWrap > .splitCaret[class] {
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+    min-width: 40px;
+    padding: 0 12px 0 10px;
+
+    &[data-variant='outline'] {
+      margin-inline-start: -1.5px;
+    }
+
+    &:not([data-variant='outline'])::before {
+      content: '';
+      position: absolute;
+      inset-inline-start: 0;
+      inset-block: 24%;
+      width: 1px;
+      background: color-mix(in srgb, currentColor 20%, transparent);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    & svg {
+      transition: transform 240ms var(--mx-ease-spring);
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]):not([data-popup-open]) svg {
+        transform: translateY(1.5px);
+      }
+    }
+
+    &[data-popup-open] svg {
+      transform: rotate(180deg);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      & svg {
+        transition: none;
+      }
+
+      &:hover:not([data-disabled]):not([data-popup-open]) svg {
+        transform: none;
+      }
+    }
   }
 }

@@ -23,7 +23,7 @@
     grid-column: 1 / -1;
     height: 8px;
     border-radius: var(--mx-radius-pill);
-    background: var(--mx-color-surface-highlight);
+    background: var(--mx-color-surface-interactive);
     overflow: hidden;
   }
 

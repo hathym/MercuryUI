@@ -69,12 +69,14 @@
 
     /* Stage 1: Anticipation (directional compression toward touch point) */
     &[data-pressing] {
-      transform:
+      transform: var(
+        --mx-btn-press-transform,
         perspective(420px)
-        translate3d(var(--mx-press-dx, 0px), var(--mx-press-dy, 1px), 0)
-        rotateX(var(--mx-press-rx, 0deg))
-        rotateY(var(--mx-press-ry, 0deg))
-        scale(var(--mx-squish-x, 1.045), var(--mx-squish-y, 0.925));
+          translate3d(var(--mx-press-dx, 0px), var(--mx-press-dy, 1px), 0)
+          rotateX(var(--mx-press-rx, 0deg))
+          rotateY(var(--mx-press-ry, 0deg))
+          scale(var(--mx-squish-x, 1.045), var(--mx-squish-y, 0.925))
+      );
       transition: transform 72ms cubic-bezier(0.2, 0, 0, 1);
     }
 
@@ -82,7 +84,7 @@
     @media (hover: hover) {
       &:hover:not([data-disabled]):not([data-pressing]):not([data-material]) {
         --_bg: var(--mx-color-surface-hover);
-        transform: translate3d(0, -1px, 0);
+        transform: translate3d(0, var(--mx-btn-hover-y, -1px), 0);
       }
       &[data-variant='ghost']:hover:not([data-disabled]),
       &[data-variant='quiet']:hover:not([data-disabled]) {
@@ -96,9 +98,14 @@
         --_bg: color-mix(in srgb, var(--mx-color-danger) 88%, var(--mx-palette-ink));
       }
       &[data-material]:hover:not([data-disabled]):not([data-pressing]) {
-        transform: translate3d(0, -1px, 0);
+        transform: translate3d(0, var(--mx-btn-hover-y, -1px), 0);
         filter: brightness(0.96);
       }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      --mx-btn-hover-y: 0px;
+      --mx-btn-press-transform: none;
     }
 
     &:focus-visible {

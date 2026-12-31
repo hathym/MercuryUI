@@ -39,7 +39,7 @@ Text fields, switches, sliders, checkboxes, radios, OTP, and form primitives.
 
 ## Switch
 
-Component-level expression override (essential | expressive | experimental). */ expression?: ExpressionLevel; className?: string; } /** Tactile draggable switch with stretchable thumb, track displacement reaction, magnetic endpoints, and velocity-aware snapping. Preserves full Base UI Switch accessibility, keyboard, and form behavior.
+Tactile draggable switch with stretchable thumb, track displacement reaction, magnetic endpoints, and velocity-aware snapping. Preserves full Base UI Switch accessibility, keyboard, and form behavior.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/switch/Switch.tsx`
@@ -66,7 +66,7 @@ export function Example() {
 
 ## Reactions
 
-Decorative icon; use currentColor to follow the pressed state. */ icon?: React.ReactNode; emoji?: React.ReactNode; count?: number; className?: string; } const Item = React.forwardRef<HTMLButtonElement, ReactionItemProps>(function Item( { icon, emoji, count, children, className, ...rest }, ref, ) { return ( <Toggle {...rest} ref={ref} className={cx(styles.item, className)}> {icon != null ? ( <span className={styles.icon} aria-hidden="true">{icon}</span> ) : emoji && ( <span className={styles.emoji} aria-hidden="true"> {emoji} </span> )} {children} {typeof count === 'number' && <span className={styles.count}>{count}</span>} </Toggle> ); }); /** Tactile pill bar of reaction toggles built on Base UI ToggleGroup + Toggle.
+Tactile pill bar of reaction toggles built on Base UI ToggleGroup + Toggle.
 
 - **Kind**: `compound`
 - **Source**: `packages/ui/src/reactions/Reactions.tsx`
@@ -78,9 +78,10 @@ import { Reactions } from '@mercuryui/ui';
 
 export function Example() {
   return (
-    <Reactions.Root>
-      <Reactions.Item emoji="👍" count={12} />
-      <Reactions.Item emoji="🔥" count={5} />
+    <Reactions.Root multiple defaultValue={['thumbs-up']} aria-label="Reactions">
+      <Reactions.Item value="thumbs-up" emoji="thumbs-up" count={12} />
+      <Reactions.Item value="flame" emoji="flame" count={5} />
+      <Reactions.Item value="heart" emoji="heart" count={8} />
     </Reactions.Root>
   );
 }

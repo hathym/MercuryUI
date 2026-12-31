@@ -116,7 +116,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#components/foundations/sec-core-surfaces",
     "accessibility": "Respects user reduced-motion preferences when paired with MotionProvider.",
     "importCode": "import { MERCURY_VERSION } from '@mercuryui/ui';",
-    "usageCode": "import { MERCURY_VERSION } from '@mercuryui/ui';\n\nconsole.log(MERCURY_VERSION); // \"0.3.3\""
+    "usageCode": "import { MERCURY_VERSION } from '@mercuryui/ui';\n\nconsole.log(MERCURY_VERSION); // \"0.3.4\""
   },
   {
     "name": "Button",
@@ -802,7 +802,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Forms & Inputs",
     "sourcePath": "packages/ui/src/switch/Switch.tsx",
     "aliasOf": null,
-    "summary": "Component-level expression override (essential | expressive | experimental). */ expression?: ExpressionLevel; className?: string; } /** Tactile draggable switch with stretchable thumb, track displacement reaction, magnetic endpoints, and velocity-aware snapping. Preserves full Base UI Switch accessibility, keyboard, and form behavior.",
+    "summary": "Tactile draggable switch with stretchable thumb, track displacement reaction, magnetic endpoints, and velocity-aware snapping. Preserves full Base UI Switch accessibility, keyboard, and form behavior.",
     "subParts": [],
     "extendsClause": "Omit<BaseSwitch.Root.Props, 'className'>",
     "props": [
@@ -834,7 +834,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Forms & Inputs",
     "sourcePath": "packages/ui/src/reactions/Reactions.tsx",
     "aliasOf": null,
-    "summary": "Decorative icon; use currentColor to follow the pressed state. */ icon?: React.ReactNode; emoji?: React.ReactNode; count?: number; className?: string; } const Item = React.forwardRef<HTMLButtonElement, ReactionItemProps>(function Item( { icon, emoji, count, children, className, ...rest }, ref, ) { return ( <Toggle {...rest} ref={ref} className={cx(styles.item, className)}> {icon != null ? ( <span className={styles.icon} aria-hidden=\"true\">{icon}</span> ) : emoji && ( <span className={styles.emoji} aria-hidden=\"true\"> {emoji} </span> )} {children} {typeof count === 'number' && <span className={styles.count}>{count}</span>} </Toggle> ); }); /** Tactile pill bar of reaction toggles built on Base UI ToggleGroup + Toggle.",
+    "summary": "Tactile pill bar of reaction toggles built on Base UI ToggleGroup + Toggle.",
     "subParts": [
       "Root",
       "Item"
@@ -852,7 +852,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#components/forms/sec-form-selection",
     "accessibility": "Supports keyboard navigation, visible :focus-visible rings, ARIA state attributes, and 48px minimum touch targets.",
     "importCode": "import { Reactions } from '@mercuryui/ui';",
-    "usageCode": "import { Reactions } from '@mercuryui/ui';\n\nexport function Example() {\n  return (\n    <Reactions.Root>\n      <Reactions.Item emoji=\"👍\" count={12} />\n      <Reactions.Item emoji=\"🔥\" count={5} />\n    </Reactions.Root>\n  );\n}"
+    "usageCode": "import { Reactions } from '@mercuryui/ui';\n\nexport function Example() {\n  return (\n    <Reactions.Root multiple defaultValue={['thumbs-up']} aria-label=\"Reactions\">\n      <Reactions.Item value=\"thumbs-up\" emoji=\"thumbs-up\" count={12} />\n      <Reactions.Item value=\"flame\" emoji=\"flame\" count={5} />\n      <Reactions.Item value=\"heart\" emoji=\"heart\" count={8} />\n    </Reactions.Root>\n  );\n}"
   },
   {
     "name": "Input",
@@ -1696,7 +1696,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "name": "bottomOffset",
         "type": "number",
         "required": false,
-        "defaultValue": "0",
+        "defaultValue": "",
         "description": ""
       },
       {
@@ -2054,7 +2054,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Data Display & Charts",
     "sourcePath": "packages/ui/src/charts/math.ts",
     "aliasOf": null,
-    "summary": "Mercury's calm, harmonious dark-first categorical palette (OKLCH). */ /** Chart ramp backed by semantic tokens so charts share the system palette and follow the active theme. Values are CSS var() references; apply them through `style` (not SVG presentation attributes, which reject var()).",
+    "summary": "Chart ramp backed by semantic tokens so charts share the system palette and follow the active theme. Values are CSS var() references; apply them through `style` (not SVG presentation attributes, which reject var()).",
     "subParts": [],
     "extendsClause": "",
     "props": [],
@@ -2071,7 +2071,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Media & Interactive",
     "sourcePath": "packages/ui/src/gallery/CarouselGallery.tsx",
     "aliasOf": null,
-    "summary": "Infinite loop vs rubber-band edge resistance (default: false / rubber-band). */ loop?: boolean; 'aria-label'?: string; className?: string; } type ProgressSlide = HTMLElement & { progress?: number }; /** Physics-based Swiper hero carousel with finger-linked depth scaling, stretching pill dots, keyboard navigation, and fullscreen Lightbox.",
+    "summary": "Physics-based Swiper hero carousel with finger-linked depth scaling, stretching pill dots, keyboard navigation, and fullscreen Lightbox.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -2124,7 +2124,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Media & Interactive",
     "sourcePath": "packages/ui/src/gallery/SwipeDeck.tsx",
     "aliasOf": null,
-    "summary": "Infinite loop vs rubber-band edge resistance (default: true / loop). */ loop?: boolean; 'aria-label'?: string; className?: string; } /** Physical stacked photo deck powered by Swiper EffectCards with velocity-aware drag/fling physics, optional infinite loop or rubber-band edges, and Lightbox.",
+    "summary": "Physical stacked photo deck powered by Swiper EffectCards with velocity-aware drag/fling physics, optional infinite loop or rubber-band edges, and Lightbox.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -2177,7 +2177,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Media & Interactive",
     "sourcePath": "packages/ui/src/gallery/FilmstripGallery.tsx",
     "aliasOf": null,
-    "summary": "Infinite loop vs rubber-band edge resistance (default: false / rubber-band). */ loop?: boolean; 'aria-label'?: string; className?: string; } /** Linked Swiper stage + momentum FreeMode thumbnail strip with full keyboard navigation, optional loop or rubber-band resistance, and fullscreen Lightbox.",
+    "summary": "Linked Swiper stage + momentum FreeMode thumbnail strip with full keyboard navigation, optional loop or rubber-band resistance, and fullscreen Lightbox.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -2283,7 +2283,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Media & Interactive",
     "sourcePath": "packages/ui/src/gallery/Lightbox.tsx",
     "aliasOf": null,
-    "summary": "Infinite wrap-around vs rubber-band edge resistance. */ loop?: boolean; onIndexChange: (index: number) => void; onClose: () => void; /** Stable opener to focus even if navigating the lightbox changes the active slide. */ finalFocus?: React.RefObject<HTMLElement | null>; } /** Fullscreen Swiper-powered Lightbox: - Fluid horizontal swipe with optional infinite loop or rubber-band resistance - Pinch / double-tap zoom via Swiper Zoom module - Zero-rerender vertical swipe-down-to-dismiss when not zoomed - ArrowLeft / ArrowRight / Escape keyboard support + Base UI modal focus trap",
+    "summary": "Fullscreen Swiper-powered Lightbox: - Fluid horizontal swipe with optional infinite loop or rubber-band resistance - Pinch / double-tap zoom via Swiper Zoom module - Zero-rerender vertical swipe-down-to-dismiss when not zoomed - ArrowLeft / ArrowRight / Escape keyboard support + Base UI modal focus trap",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -2460,7 +2460,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Motion, Theme & Sound",
     "sourcePath": "packages/ui/src/motion/MotionProvider.tsx",
     "aliasOf": null,
-    "summary": "Reactive resolved motion mode (tracks OS preference and per-provider performance downgrade). */ export function useResolvedMotion(): ResolvedMotion { const ctx = React.useContext(MotionContext); const osReduced = useOsReducedMotion(); if (ctx.resolvedMotion) return ctx.resolvedMotion; if (ctx.mode !== 'system') return ctx.mode; return osReduced ? 'reduced' : 'liquid'; } /** Reports morph performance to the nearest provider for per-provider downgrade. */ export function useReportMorphPerformance(): (stats: MorphStats) => void { return React.useContext(MotionContext).reportPerformance; } /** Pure-ish resolution helper for call sites outside React. Respects the current OS preference and an optional slow-morph count; components should use `useResolvedMotion()`.",
+    "summary": "Pure-ish resolution helper for call sites outside React. Respects the current OS preference and an optional slow-morph count; components should use `useResolvedMotion()`.",
     "subParts": [],
     "extendsClause": "",
     "props": [],
@@ -2579,7 +2579,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Motion, Theme & Sound",
     "sourcePath": "packages/ui/src/motion/physics.ts",
     "aliasOf": null,
-    "summary": "Shared physics-based interaction primitives for Mercury's 3-stage motion model: 1. Anticipation: immediate contact response (directional compression / lift) 2. Response: direct manipulation with elastic resistance and velocity tracking 3. Resolution: velocity-preserving settlement and recoil / export interface VelocityTracker { push: (value: number, timestamp?: number) => void; getVelocity: () => number; reset: (value?: number, timestamp?: number) => void; } /** Exponentially smoothed velocity tracker (units per second). Handles noisy touch sampling and preserves instantaneous flick velocity on release.",
+    "summary": "Exponentially smoothed velocity tracker (units per second). Handles noisy touch sampling and preserves instantaneous flick velocity on release.",
     "subParts": [],
     "extendsClause": "",
     "props": [],
@@ -2613,7 +2613,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Motion, Theme & Sound",
     "sourcePath": "packages/ui/src/motion/physics.ts",
     "aliasOf": null,
-    "summary": "Projects a resting position from an initial coordinate + velocity using natural friction. / export function projectInertia(position: number, velocity: number, deceleration = 0.996): number { const rate = Math.max(0.9, Math.min(0.999, deceleration)); return position + (velocity / 1000) * (rate / (1 - rate)) * 0.45; } /** Snaps a projected coordinate to the nearest magnetic anchor point.",
+    "summary": "Snaps a projected coordinate to the nearest magnetic anchor point.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -2645,7 +2645,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Motion, Theme & Sound",
     "sourcePath": "packages/ui/src/motion/physics.ts",
     "aliasOf": null,
-    "summary": "Snaps a projected coordinate to the nearest magnetic anchor point. / export function snapToNearest(projected: number, anchors: readonly number[]): number { if (anchors.length === 0) return projected; let best = anchors[0]; let bestDist = Math.abs(projected - best); for (let i = 1; i < anchors.length; i++) { const d = Math.abs(projected - anchors[i]); if (d < bestDist) { bestDist = d; best = anchors[i]; } } return best; } /** Clamps a coordinate to `[min, max]` while applying asymptotic rubber-band stretch beyond edges.",
+    "summary": "Clamps a coordinate to `[min, max]` while applying asymptotic rubber-band stretch beyond edges.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -2677,7 +2677,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Motion, Theme & Sound",
     "sourcePath": "packages/ui/src/motion/physics.ts",
     "aliasOf": null,
-    "summary": "Clamps a coordinate to `[min, max]` while applying asymptotic rubber-band stretch beyond edges. / export function elasticClamp( value: number, min: number, max: number, overflowLimit = 48, constant = 0.55, ): { value: number; overscroll: number } { if (value < min) { const over = rubberBand(value - min, overflowLimit, constant); return { value: min, overscroll: over }; } if (value > max) { const over = rubberBand(value - max, overflowLimit, constant); return { value: max, overscroll: over }; } return { value, overscroll: 0 }; } /** Multiplier for motion amplitude by expression level.",
+    "summary": "Multiplier for motion amplitude by expression level.",
     "subParts": [],
     "extendsClause": "",
     "props": [],
@@ -2694,7 +2694,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Motion, Theme & Sound",
     "sourcePath": "packages/ui/src/motion/physics.ts",
     "aliasOf": null,
-    "summary": "Max directional tilt in degrees on edge press (default 5). */ maxTilt?: number; /** Max directional shift in pixels toward touch point (default 3). */ maxShift?: number; /** Optional acoustic micro-sound on press (plays only when global Mercury sound is enabled). */ sound?: TactileSoundKind; /** Component-level expression override. */ expression?: ExpressionLevel; } const MIN_PRESS_MS = 95; /** Imperative, zero-rerender directional compression & press physics hook. Writes `--mx-press-x`, `--mx-press-y`, `--mx-press-dx`, `--mx-press-dy`, `--mx-press-rx`, `--mx-press-ry`, and `data-pressing` directly to the DOM.",
+    "summary": "Imperative, zero-rerender directional compression & press physics hook. Writes `--mx-press-x`, `--mx-press-y`, `--mx-press-dx`, `--mx-press-dy`, `--mx-press-rx`, `--mx-press-ry`, and `data-pressing` directly to the DOM.",
     "subParts": [],
     "extendsClause": "",
     "props": [],
@@ -2905,7 +2905,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Motion, Theme & Sound",
     "sourcePath": "packages/ui/src/theme/Theme.tsx",
     "aliasOf": null,
-    "summary": "Resolves the effective ExpressionLevel for a component: explicit component prop > nearest ExpressionScope > global ThemeProvider expression. / export function useExpression(override?: ExpressionLevel): ExpressionLevel { const scoped = React.useContext(ExpressionContext); const { expression } = React.useContext(ThemeContext); return override ?? scoped ?? expression; } export interface ExpressionScopeProps extends React.HTMLAttributes<HTMLDivElement> { level: ExpressionLevel; children: React.ReactNode; } /** Overrides Mercury's expression level (`essential` | `expressive` | `experimental`) for a subtree without duplicating component implementations.",
+    "summary": "Overrides Mercury's expression level (`essential` | `expressive` | `experimental`) for a subtree without duplicating component implementations.",
     "subParts": [],
     "extendsClause": "React.HTMLAttributes<HTMLDivElement>",
     "props": [
@@ -2979,7 +2979,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Expressive Controls",
     "sourcePath": "packages/ui/src/expressive/RollingPicker.tsx",
     "aliasOf": null,
-    "summary": "Enable 3D cylindrical drum perspective (`true` for default 520px depth, or a custom perspective distance in px). */ perspective?: boolean | number; 'aria-label'?: string; className?: string; } const ITEM_HEIGHT = 44; const CYLINDER_STEP_DEG = 28; const CYLINDER_RADIUS = Math.round(ITEM_HEIGHT / ((CYLINDER_STEP_DEG * Math.PI) / 180)); /** Physically weighted rolling drum picker. Supports pointer drag with velocity inertia, rubber-band boundaries, wheel scrubbing, step buttons, optional 3D cylindrical perspective, and full keyboard navigation (ArrowUp/Down, Home, End).",
+    "summary": "Physically weighted rolling drum picker. Supports pointer drag with velocity inertia, rubber-band boundaries, wheel scrubbing, step buttons, optional 3D cylindrical perspective, and full keyboard navigation (ArrowUp/Down, Home, End).",
     "subParts": [],
     "extendsClause": "",
     "props": [

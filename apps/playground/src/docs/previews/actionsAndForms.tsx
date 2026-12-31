@@ -131,26 +131,23 @@ function SwitchPreview() {
 }
 
 function ReactionsPreview() {
-  const [picked, setPicked] = React.useState<string[]>(['spark']);
-  const toggle = (id: string) =>
-    setPicked((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+  const [picked, setPicked] = React.useState<string[]>(['thumbs-up']);
   return (
-    <Reactions.Root aria-label="Reactions">
+    <Reactions.Root multiple value={picked} onValueChange={setPicked} aria-label="Reactions">
       {[
-        { id: 'spark', label: 'Spark', count: 14 },
+        { id: 'thumbs-up', label: 'Approve', count: 11 },
+        { id: 'flame', label: 'Momentum', count: 5 },
         { id: 'heart', label: 'Love', count: 8 },
-        { id: 'fire', label: 'Ship', count: 5 },
       ].map((r) => {
         const active = picked.includes(r.id);
         return (
           <Reactions.Item
             key={r.id}
-            pressed={active}
-            onPressedChange={() => toggle(r.id)}
+            value={r.id}
+            emoji={r.id}
+            aria-label={r.label}
             count={r.count + (active ? 1 : 0)}
-          >
-            {r.label}
-          </Reactions.Item>
+          />
         );
       })}
     </Reactions.Root>

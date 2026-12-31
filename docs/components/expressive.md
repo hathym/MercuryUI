@@ -22,7 +22,7 @@ Tactile rolling pickers, card stacks, radial gauges, orbit menus, and stickers.
 
 ## RollingPicker
 
-Enable 3D cylindrical drum perspective (`true` for default 520px depth, or a custom perspective distance in px). */ perspective?: boolean | number; 'aria-label'?: string; className?: string; } const ITEM_HEIGHT = 44; const CYLINDER_STEP_DEG = 28; const CYLINDER_RADIUS = Math.round(ITEM_HEIGHT / ((CYLINDER_STEP_DEG * Math.PI) / 180)); /** Physically weighted rolling drum picker. Supports pointer drag with velocity inertia, rubber-band boundaries, wheel scrubbing, step buttons, optional 3D cylindrical perspective, and full keyboard navigation (ArrowUp/Down, Home, End).
+Physically weighted rolling drum picker. Supports pointer drag with velocity inertia, rubber-band boundaries, wheel scrubbing, step buttons, optional 3D cylindrical perspective, and full keyboard navigation (ArrowUp/Down, Home, End).
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/expressive/RollingPicker.tsx`

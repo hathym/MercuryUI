@@ -346,6 +346,14 @@ test('EmojiPicker and ReactionBar render crisp Mercury SVG icons with zero raw e
   await expect(reactionPreview).toBeVisible();
   expect(await reactionPreview.locator('button svg').count()).toBe(3);
   await reactionPreview.screenshot({ path: 'test-results/screenshots/reaction-bar-fixed.png' });
+
+  await page.goto('/tests/playground.html#docs/reactions');
+  const reactionsPreview = page.getByRole('region', { name: 'Reactions live preview' });
+  await expect(reactionsPreview).toBeVisible();
+  expect(await reactionsPreview.locator('button svg').count()).toBe(3);
+  await expect(reactionsPreview.getByRole('button', { name: 'Approve' })).toHaveAttribute('aria-pressed', 'true');
+  await reactionsPreview.getByRole('button', { name: 'Momentum' }).click();
+  await expect(reactionsPreview.getByRole('button', { name: 'Momentum' })).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('MercuryDock has sleek compact height, no dot indicator, and gliding liquid pill with arrow-key navigation', async ({ page }) => {
@@ -438,6 +446,31 @@ test('RollingPicker sizes intrinsically without collapsing and centers band with
   await timePreview.screenshot({ path: 'test-results/screenshots/rolling-time-picker-fixed.png' });
 });
 
+test('InputGroup renders an uninterrupted full-pill focus ring above leading/trailing addons', async ({ page }) => {
+  await page.goto('/tests/playground.html#components/forms');
+  const input = page.getByRole('textbox', { name: 'Subdomain' });
+  await expect(input).toBeVisible();
+  await input.focus();
+
+  const ring = await input.evaluate((el) => {
+    const group = el.parentElement as HTMLElement;
+    const after = getComputedStyle(group, '::after');
+    return {
+      content: after.content,
+      boxShadow: after.boxShadow,
+      zIndex: after.zIndex,
+      groupShadow: getComputedStyle(group).boxShadow,
+    };
+  });
+  expect(ring.content).not.toBe('none');
+  expect(ring.boxShadow).toContain('inset');
+  expect(Number(ring.zIndex)).toBeGreaterThanOrEqual(2);
+  expect(ring.groupShadow).toBe('none');
+
+  const card = input.locator('xpath=ancestor::div[contains(@id,"sec-form")]').first();
+  await card.screenshot({ path: 'test-results/screenshots/input-group-focused.png' });
+});
+
 test('SplitButton dropdown skips mismatched-color neck, never overlaps button, and morphs snappily', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/tests/playground.html#components/foundations');
@@ -448,6 +481,26 @@ test('SplitButton dropdown skips mismatched-color neck, never overlaps button, a
   const caret = page.getByRole('button', { name: 'More options' });
   await caret.waitFor();
   const cBox = (await caret.boundingBox())!;
+
+  // Hovering either half of SplitButton keeps both halves aligned with zero vertical shift.
+  const deployBtn = page.getByRole('button', { name: 'Deploy', exact: true });
+  const beforeMain = (await deployBtn.boundingBox())!;
+  const beforeCaret = (await caret.boundingBox())!;
+  expect(Math.abs(beforeMain.y - beforeCaret.y)).toBeLessThanOrEqual(0.5);
+
+  await deployBtn.hover();
+  await page.waitForTimeout(180);
+  const hoverMain = (await deployBtn.boundingBox())!;
+  const hoverCaretAfterMain = (await caret.boundingBox())!;
+  expect(Math.abs(hoverMain.y - beforeMain.y)).toBeLessThanOrEqual(0.5);
+  expect(Math.abs(hoverMain.y - hoverCaretAfterMain.y)).toBeLessThanOrEqual(0.5);
+
+  await caret.hover();
+  await page.waitForTimeout(180);
+  const hoverCaret = (await caret.boundingBox())!;
+  const hoverMainAfterCaret = (await deployBtn.boundingBox())!;
+  expect(Math.abs(hoverCaret.y - beforeCaret.y)).toBeLessThanOrEqual(0.5);
+  expect(Math.abs(hoverCaret.y - hoverMainAfterCaret.y)).toBeLessThanOrEqual(0.5);
 
   await caret.click();
   const samples = await page.evaluate(async () => {

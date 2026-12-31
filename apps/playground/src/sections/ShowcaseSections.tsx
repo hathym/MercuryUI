@@ -726,10 +726,10 @@ export function FoundationsSection({ notify }: { notify: (title: string, tone?: 
         <div id="sec-core-type" className={styles.cardSubtle}>
           <div className={styles.cardHead}>
             <h2 className={styles.cardTitle}>Typography &amp; Field</h2>
-            <span className={styles.cardMeta}>Bricolage Grotesque + DM Sans</span>
+            <span className={styles.cardMeta}>DM Sans · Tabular numerals</span>
           </div>
-          <Heading level={1} size="heading">Display scale</Heading>
-          <Heading level={3} size="title">Type hierarchy and spacing</Heading>
+          <Heading level={3} size="heading">Display scale</Heading>
+          <Heading level={4} size="title">Type hierarchy and spacing</Heading>
           <Input
             label="Studio title"
             value={noteVal}

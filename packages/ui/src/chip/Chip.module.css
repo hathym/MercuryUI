@@ -85,7 +85,8 @@
     padding: 0 16px;
     border: 0;
     border-radius: var(--mx-radius-pill);
-    background: var(--mx-color-surface);
+    background: var(--mx-color-surface-subtle);
+    box-shadow: inset 0 0 0 1px var(--mx-color-rim);
     color: var(--mx-color-text);
     font-family: var(--mx-font-display);
     font-size: var(--mx-text-sm);
@@ -154,6 +155,7 @@
     &[data-selected] {
       background: var(--mx-palette-ink);
       color: var(--mx-palette-milk);
+      box-shadow: none;
 
       :root[data-theme='dark'] & {
         background: var(--mx-palette-butter);

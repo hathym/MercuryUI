@@ -9,6 +9,7 @@ import {
   OrbitMenu,
   SegmentedGauge,
   StickerBadge,
+  useTheme,
   type ExpressiveMaterial,
 } from '@mercuryui/ui';
 import styles from './Experiences.module.css';
@@ -51,13 +52,13 @@ function playSoftClick(enabled: boolean, pitch = 440) {
  * Expressive Touch-Responsive Control Playground ("The Tactile Studio").
  */
 export function TactilePlaygroundExperience() {
+  const { sound: soundOn, setSound: setSoundOn } = useTheme();
   const [squish, setSquish] = React.useState(68);
   const [roundness, setRoundness] = React.useState(52);
   const [tempo, setTempo] = React.useState(128);
   const [taps, setTaps] = React.useState(12);
   const [wordIdx, setWordIdx] = React.useState(0);
   const [blobColor, setBlobColor] = React.useState<ExpressiveMaterial>('tangerine');
-  const [soundOn, setSoundOn] = React.useState(false);
   const [playfulTilt, setPlayfulTilt] = React.useState(true);
   const [stamps, setStamps] = React.useState<Array<{ id: string; label: string; mat: ExpressiveMaterial }>>([
     { id: 'init-1', label: 'Soft Mass', mat: 'butter' },

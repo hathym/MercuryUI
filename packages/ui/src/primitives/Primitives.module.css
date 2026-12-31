@@ -293,7 +293,7 @@
 
   .circularTrack {
     fill: none;
-    stroke: var(--mx-color-surface-highlight);
+    stroke: var(--mx-color-surface-interactive);
   }
 
   .circularBar {

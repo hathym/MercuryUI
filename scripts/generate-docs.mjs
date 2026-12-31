@@ -282,11 +282,14 @@ function sanitizeText(str) {
  * Extract JSDoc comment immediately preceding an index in source text.
  */
 function extractPrecedingJsDoc(src, index) {
-  const before = src.slice(Math.max(0, index - 900), index);
-  const m = before.match(/\/\*\*([\s\S]*?)\*\/\s*$/);
-  if (!m) return '';
+  const before = src.slice(Math.max(0, index - 1600), index).trimEnd();
+  if (!before.endsWith('*/')) return '';
+  const start = before.lastIndexOf('/**');
+  if (start === -1) return '';
+  const body = before.slice(start + 3, -2);
+  if (body.includes('*/')) return '';
   return sanitizeText(
-    m[1]
+    body
       .split('\n')
       .map((line) => line.replace(/^\s*\*\s?/, '').trim())
       .filter((line) => line && !line.startsWith('@'))
@@ -630,7 +633,7 @@ export function Example() {
       return `import { Dock } from '@mercuryui/ui';\n\nexport function Example() {\n  return (\n    <Dock.Root aria-label="Workspace actions">\n      <Dock.Item label="Home" active>H</Dock.Item>\n      <Dock.Item label="Search">S</Dock.Item>\n    </Dock.Root>\n  );\n}`;
     }
     if (name === 'Reactions') {
-      return `import { Reactions } from '@mercuryui/ui';\n\nexport function Example() {\n  return (\n    <Reactions.Root>\n      <Reactions.Item emoji="👍" count={12} />\n      <Reactions.Item emoji="🔥" count={5} />\n    </Reactions.Root>\n  );\n}`;
+      return `import { Reactions } from '@mercuryui/ui';\n\nexport function Example() {\n  return (\n    <Reactions.Root multiple defaultValue={['thumbs-up']} aria-label="Reactions">\n      <Reactions.Item value="thumbs-up" emoji="thumbs-up" count={12} />\n      <Reactions.Item value="flame" emoji="flame" count={5} />\n      <Reactions.Item value="heart" emoji="heart" count={8} />\n    </Reactions.Root>\n  );\n}`;
     }
     const innerParts = subParts.slice(1, 4).map((p) => `      <${name}.${p} />`).join('\n');
     return `import { ${name} } from '@mercuryui/ui';\n\nexport function Example() {\n  return (\n    <${name}.${subParts[0]}>\n${innerParts || `      {/* ${name} content */}`}\n    </${name}.${subParts[0]}>\n  );\n}`;

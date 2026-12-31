@@ -52,14 +52,18 @@ export interface ToasterProps extends Omit<BaseToast.Provider.Props, 'children'>
   children: React.ReactNode;
 }
 
-export function Toaster({ bottomOffset = 0, className, children, ...rest }: ToasterProps) {
+export function Toaster({ bottomOffset, className, children, ...rest }: ToasterProps) {
   return (
     <BaseToast.Provider {...rest}>
       {children}
       <BaseToast.Portal>
         <BaseToast.Viewport
           className={cx(styles.viewport, className)}
-          style={{ ['--mx-toast-offset-bottom' as string]: `${bottomOffset}px` }}
+          style={
+            bottomOffset !== undefined
+              ? { ['--mx-toast-offset-bottom' as string]: `${bottomOffset}px` }
+              : undefined
+          }
         >
           <ToastList />
         </BaseToast.Viewport>

@@ -50,7 +50,7 @@ Exported library constant (MERCURY_VERSION).
 ```tsx
 import { MERCURY_VERSION } from '@mercuryui/ui';
 
-console.log(MERCURY_VERSION); // "0.3.3"
+console.log(MERCURY_VERSION); // "0.3.4"
 ```
 
 **Accessibility**: Respects user reduced-motion preferences when paired with MotionProvider.
@@ -178,7 +178,7 @@ import { defaultMotion } from '@mercuryui/ui';
 
 ## resolveMotion
 
-Reactive resolved motion mode (tracks OS preference and per-provider performance downgrade). */ export function useResolvedMotion(): ResolvedMotion { const ctx = React.useContext(MotionContext); const osReduced = useOsReducedMotion(); if (ctx.resolvedMotion) return ctx.resolvedMotion; if (ctx.mode !== 'system') return ctx.mode; return osReduced ? 'reduced' : 'liquid'; } /** Reports morph performance to the nearest provider for per-provider downgrade. */ export function useReportMorphPerformance(): (stats: MorphStats) => void { return React.useContext(MotionContext).reportPerformance; } /** Pure-ish resolution helper for call sites outside React. Respects the current OS preference and an optional slow-morph count; components should use `useResolvedMotion()`.
+Pure-ish resolution helper for call sites outside React. Respects the current OS preference and an optional slow-morph count; components should use `useResolvedMotion()`.
 
 - **Kind**: `utility`
 - **Source**: `packages/ui/src/motion/MotionProvider.tsx`
@@ -288,7 +288,7 @@ function Example() {
 
 ## createVelocityTracker
 
-Shared physics-based interaction primitives for Mercury's 3-stage motion model: 1. Anticipation: immediate contact response (directional compression / lift) 2. Response: direct manipulation with elastic resistance and velocity tracking 3. Resolution: velocity-preserving settlement and recoil / export interface VelocityTracker { push: (value: number, timestamp?: number) => void; getVelocity: () => number; reset: (value?: number, timestamp?: number) => void; } /** Exponentially smoothed velocity tracker (units per second). Handles noisy touch sampling and preserves instantaneous flick velocity on release.
+Exponentially smoothed velocity tracker (units per second). Handles noisy touch sampling and preserves instantaneous flick velocity on release.
 
 - **Kind**: `utility`
 - **Source**: `packages/ui/src/motion/physics.ts`
@@ -318,7 +318,7 @@ import { projectInertia } from '@mercuryui/ui';
 
 ## snapToNearest
 
-Projects a resting position from an initial coordinate + velocity using natural friction. / export function projectInertia(position: number, velocity: number, deceleration = 0.996): number { const rate = Math.max(0.9, Math.min(0.999, deceleration)); return position + (velocity / 1000) * (rate / (1 - rate)) * 0.45; } /** Snaps a projected coordinate to the nearest magnetic anchor point.
+Snaps a projected coordinate to the nearest magnetic anchor point.
 
 - **Kind**: `utility`
 - **Source**: `packages/ui/src/motion/physics.ts`
@@ -340,7 +340,7 @@ import { snapToNearest } from '@mercuryui/ui';
 
 ## elasticClamp
 
-Snaps a projected coordinate to the nearest magnetic anchor point. / export function snapToNearest(projected: number, anchors: readonly number[]): number { if (anchors.length === 0) return projected; let best = anchors[0]; let bestDist = Math.abs(projected - best); for (let i = 1; i < anchors.length; i++) { const d = Math.abs(projected - anchors[i]); if (d < bestDist) { bestDist = d; best = anchors[i]; } } return best; } /** Clamps a coordinate to `[min, max]` while applying asymptotic rubber-band stretch beyond edges.
+Clamps a coordinate to `[min, max]` while applying asymptotic rubber-band stretch beyond edges.
 
 - **Kind**: `utility`
 - **Source**: `packages/ui/src/motion/physics.ts`
@@ -362,7 +362,7 @@ import { elasticClamp } from '@mercuryui/ui';
 
 ## expressionAmplitude
 
-Clamps a coordinate to `[min, max]` while applying asymptotic rubber-band stretch beyond edges. / export function elasticClamp( value: number, min: number, max: number, overflowLimit = 48, constant = 0.55, ): { value: number; overscroll: number } { if (value < min) { const over = rubberBand(value - min, overflowLimit, constant); return { value: min, overscroll: over }; } if (value > max) { const over = rubberBand(value - max, overflowLimit, constant); return { value: max, overscroll: over }; } return { value, overscroll: 0 }; } /** Multiplier for motion amplitude by expression level.
+Multiplier for motion amplitude by expression level.
 
 - **Kind**: `utility`
 - **Source**: `packages/ui/src/motion/physics.ts`
@@ -377,7 +377,7 @@ import { expressionAmplitude } from '@mercuryui/ui';
 
 ## useTactilePress
 
-Max directional tilt in degrees on edge press (default 5). */ maxTilt?: number; /** Max directional shift in pixels toward touch point (default 3). */ maxShift?: number; /** Optional acoustic micro-sound on press (plays only when global Mercury sound is enabled). */ sound?: TactileSoundKind; /** Component-level expression override. */ expression?: ExpressionLevel; } const MIN_PRESS_MS = 95; /** Imperative, zero-rerender directional compression & press physics hook. Writes `--mx-press-x`, `--mx-press-y`, `--mx-press-dx`, `--mx-press-dy`, `--mx-press-rx`, `--mx-press-ry`, and `data-pressing` directly to the DOM.
+Imperative, zero-rerender directional compression & press physics hook. Writes `--mx-press-x`, `--mx-press-y`, `--mx-press-dx`, `--mx-press-dy`, `--mx-press-rx`, `--mx-press-ry`, and `data-pressing` directly to the DOM.
 
 - **Kind**: `hook`
 - **Source**: `packages/ui/src/motion/physics.ts`
@@ -554,7 +554,7 @@ function Example() {
 
 ## ExpressionScope
 
-Resolves the effective ExpressionLevel for a component: explicit component prop > nearest ExpressionScope > global ThemeProvider expression. / export function useExpression(override?: ExpressionLevel): ExpressionLevel { const scoped = React.useContext(ExpressionContext); const { expression } = React.useContext(ThemeContext); return override ?? scoped ?? expression; } export interface ExpressionScopeProps extends React.HTMLAttributes<HTMLDivElement> { level: ExpressionLevel; children: React.ReactNode; } /** Overrides Mercury's expression level (`essential` | `expressive` | `experimental`) for a subtree without duplicating component implementations.
+Overrides Mercury's expression level (`essential` | `expressive` | `experimental`) for a subtree without duplicating component implementations.
 
 - **Kind**: `provider`
 - **Source**: `packages/ui/src/theme/Theme.tsx`

@@ -200,7 +200,7 @@ export function ExamplesSection({
               borderRadius: 34,
               padding: 26,
               background: `var(--mx-palette-${card.material})`,
-              color: '#171717',
+              color: 'var(--mx-palette-ink)',
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
@@ -233,6 +233,7 @@ export function ExamplesSection({
   return (
     <div id="sec-examples-stage" className={styles.sectionGrid}>
       <LiquidTabs
+        className={styles.appsTabList}
         aria-label="Consumer application examples"
         value={active}
         onValueChange={(v) => setActive(v as ExampleId)}
@@ -346,88 +347,85 @@ export function ExamplesSection({
 
       {/* 02. Activity Tracker */}
       {active === 'activity' && (
-        <div className={styles.sectionGrid}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
-            <h2 style={{ fontFamily: 'var(--mx-font-display)', fontSize: 30, fontWeight: 800, margin: 0, letterSpacing: '-0.02em' }}>
-              Weekly activity
-            </h2>
-            <MagneticSegmentedControl
-              aria-label="Activity range"
-              value={actRange}
-              onValueChange={setActRange}
-              options={[
-                { value: 'week', label: 'This Week' },
-                { value: 'month', label: 'This Month' },
-              ]}
-            />
-          </div>
-
-          <div className={styles.asymGrid}>
-            <Card tone="pistachio" silhouette="editorial">
-              <Card.Body style={{ padding: 28, gap: 18 }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                  <div>
-                    <div style={{ fontSize: 13, fontWeight: 700, opacity: 0.7 }}>ACTIVE STEPS</div>
-                    <div style={{ fontFamily: 'var(--mx-font-display)', fontSize: 'clamp(44px, 6vw, 68px)', fontWeight: 800, lineHeight: 0.96, letterSpacing: '-0.03em' }}>
-                      <AnimatedNumber value={actRange === 'week' ? 54820 : 218400} />
-                    </div>
+        <div className={styles.asymGrid}>
+          <Card tone="pistachio" silhouette="editorial">
+            <Card.Body style={{ padding: 28, gap: 18 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
+                <div>
+                  <Card.Title style={{ fontSize: 22 }}>Weekly activity</Card.Title>
+                  <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.06em', opacity: 0.68, marginTop: 2 }}>
+                    ACTIVE STEPS
                   </div>
-                  <StickerBadge material="ink">+18% pace</StickerBadge>
                 </div>
-                <BarChart
-                  height={190}
-                  color="#171717"
-                  data={
-                    actRange === 'week'
-                      ? [
-                          { label: 'Mo', value: 7200 },
-                          { label: 'Tu', value: 9400 },
-                          { label: 'We', value: 6800 },
-                          { label: 'Th', value: 11200, color: '#FF784F' },
-                          { label: 'Fr', value: 8600 },
-                          { label: 'Sa', value: 10400 },
-                          { label: 'Su', value: 7900 },
-                        ]
-                      : [
-                          { label: 'W1', value: 48200 },
-                          { label: 'W2', value: 56400 },
-                          { label: 'W3', value: 61800, color: '#FF784F' },
-                          { label: 'W4', value: 52000 },
-                        ]
-                  }
-                />
-              </Card.Body>
-            </Card>
-
-            <Card tone="ink" silhouette="soft">
-              <Card.Body style={{ alignItems: 'center', justifyContent: 'space-between', padding: 28, gap: 16 }}>
-                <div style={{ width: '100%' }}>
-                  <Card.Title>Energy Ring</Card.Title>
-                  <Card.Description>Drag to tune daily movement goal</Card.Description>
-                </div>
-                <SegmentedGauge
-                  value={moveGoal}
-                  onValueChange={setMoveGoal}
-                  min={15}
-                  max={120}
-                  unit="m"
-                  label="Move"
-                  activeColor="var(--mx-palette-butter)"
-                  size={224}
-                />
-                <DonutChart
-                  size={156}
-                  thickness={20}
-                  centerLabel="Zones"
-                  data={[
-                    { id: 'walk', label: 'Walk', value: 46, color: '#E5F5BC' },
-                    { id: 'run', label: 'Run', value: 28, color: '#FF784F' },
-                    { id: 'bike', label: 'Cycle', value: 26, color: '#B8B8FF' },
+                <MagneticSegmentedControl
+                  aria-label="Activity range"
+                  value={actRange}
+                  onValueChange={setActRange}
+                  options={[
+                    { value: 'week', label: 'This Week' },
+                    { value: 'month', label: 'This Month' },
                   ]}
                 />
-              </Card.Body>
-            </Card>
-          </div>
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: 12 }}>
+                <div style={{ fontFamily: 'var(--mx-font-display)', fontSize: 'clamp(44px, 6vw, 68px)', fontWeight: 800, lineHeight: 0.96, letterSpacing: '-0.03em' }}>
+                  <AnimatedNumber value={actRange === 'week' ? 54820 : 218400} />
+                </div>
+                <StickerBadge material="ink">+18% pace</StickerBadge>
+              </div>
+              <BarChart
+                height={190}
+                color="var(--mx-palette-ink)"
+                data={
+                  actRange === 'week'
+                    ? [
+                        { label: 'Mo', value: 7200 },
+                        { label: 'Tu', value: 9400 },
+                        { label: 'We', value: 6800 },
+                        { label: 'Th', value: 11200, color: '#FF784F' },
+                        { label: 'Fr', value: 8600 },
+                        { label: 'Sa', value: 10400 },
+                        { label: 'Su', value: 7900 },
+                      ]
+                    : [
+                        { label: 'W1', value: 48200 },
+                        { label: 'W2', value: 56400 },
+                        { label: 'W3', value: 61800, color: '#FF784F' },
+                        { label: 'W4', value: 52000 },
+                      ]
+                }
+              />
+            </Card.Body>
+          </Card>
+
+          <Card tone="ink" silhouette="soft">
+            <Card.Body style={{ alignItems: 'center', justifyContent: 'space-between', padding: 28, gap: 16 }}>
+              <div style={{ width: '100%' }}>
+                <Card.Title>Energy Ring</Card.Title>
+                <Card.Description>Drag to tune daily movement goal</Card.Description>
+              </div>
+              <SegmentedGauge
+                value={moveGoal}
+                onValueChange={setMoveGoal}
+                min={15}
+                max={120}
+                unit="m"
+                label="Move"
+                activeColor="var(--mx-palette-butter)"
+                size={224}
+              />
+              <DonutChart
+                size={156}
+                thickness={20}
+                centerLabel="Zones"
+                data={[
+                  { id: 'walk', label: 'Walk', value: 46, color: '#E5F5BC' },
+                  { id: 'run', label: 'Run', value: 28, color: '#FF784F' },
+                  { id: 'bike', label: 'Cycle', value: 26, color: '#B8B8FF' },
+                ]}
+              />
+            </Card.Body>
+          </Card>
         </div>
       )}
 
@@ -463,7 +461,7 @@ export function ExamplesSection({
                       padding: '14px 16px',
                       borderRadius: 22,
                       background: h.done ? `var(--mx-palette-${h.mat})` : 'var(--mx-color-surface)',
-                      color: h.done ? '#171717' : 'var(--mx-color-text)',
+                      color: h.done ? 'var(--mx-palette-ink)' : 'var(--mx-color-text)',
                       transition: 'background-color 240ms ease-out',
                     }}
                   >

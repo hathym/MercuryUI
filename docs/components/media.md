@@ -61,7 +61,7 @@ export function Example() {
 
 ## CarouselGallery
 
-Infinite loop vs rubber-band edge resistance (default: false / rubber-band). */ loop?: boolean; 'aria-label'?: string; className?: string; } type ProgressSlide = HTMLElement & { progress?: number }; /** Physics-based Swiper hero carousel with finger-linked depth scaling, stretching pill dots, keyboard navigation, and fullscreen Lightbox.
+Physics-based Swiper hero carousel with finger-linked depth scaling, stretching pill dots, keyboard navigation, and fullscreen Lightbox.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/gallery/CarouselGallery.tsx`
@@ -90,7 +90,7 @@ export function Example() {
 
 ## SwipeDeck
 
-Infinite loop vs rubber-band edge resistance (default: true / loop). */ loop?: boolean; 'aria-label'?: string; className?: string; } /** Physical stacked photo deck powered by Swiper EffectCards with velocity-aware drag/fling physics, optional infinite loop or rubber-band edges, and Lightbox.
+Physical stacked photo deck powered by Swiper EffectCards with velocity-aware drag/fling physics, optional infinite loop or rubber-band edges, and Lightbox.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/gallery/SwipeDeck.tsx`
@@ -119,7 +119,7 @@ export function Example() {
 
 ## FilmstripGallery
 
-Infinite loop vs rubber-band edge resistance (default: false / rubber-band). */ loop?: boolean; 'aria-label'?: string; className?: string; } /** Linked Swiper stage + momentum FreeMode thumbnail strip with full keyboard navigation, optional loop or rubber-band resistance, and fullscreen Lightbox.
+Linked Swiper stage + momentum FreeMode thumbnail strip with full keyboard navigation, optional loop or rubber-band resistance, and fullscreen Lightbox.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/gallery/FilmstripGallery.tsx`
@@ -177,7 +177,7 @@ export function Example() {
 
 ## Lightbox
 
-Infinite wrap-around vs rubber-band edge resistance. */ loop?: boolean; onIndexChange: (index: number) => void; onClose: () => void; /** Stable opener to focus even if navigating the lightbox changes the active slide. */ finalFocus?: React.RefObject<HTMLElement | null>; } /** Fullscreen Swiper-powered Lightbox: - Fluid horizontal swipe with optional infinite loop or rubber-band resistance - Pinch / double-tap zoom via Swiper Zoom module - Zero-rerender vertical swipe-down-to-dismiss when not zoomed - ArrowLeft / ArrowRight / Escape keyboard support + Base UI modal focus trap
+Fullscreen Swiper-powered Lightbox: - Fluid horizontal swipe with optional infinite loop or rubber-band resistance - Pinch / double-tap zoom via Swiper Zoom module - Zero-rerender vertical swipe-down-to-dismiss when not zoomed - ArrowLeft / ArrowRight / Escape keyboard support + Base UI modal focus trap
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/gallery/Lightbox.tsx`

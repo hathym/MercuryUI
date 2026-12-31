@@ -349,12 +349,12 @@ export function Stepper({
               <span data-state={state} className={styles.stepCircle}>
                 {state === 'complete' ? '✓' : idx + 1}
               </span>
-              <span style={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
-                <span style={{ fontSize: 13, fontWeight: 540, color: state === 'upcoming' ? 'var(--mx-color-text-muted)' : 'var(--mx-color-text)' }}>
+              <span style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+                <span style={{ fontSize: 13.5, fontWeight: 650, color: state === 'upcoming' ? 'var(--mx-color-text-muted)' : 'var(--mx-color-text)' }}>
                   {step.title}
                 </span>
                 {step.description && (
-                  <span style={{ fontSize: 11, color: 'var(--mx-color-text-subtle)' }}>
+                  <span style={{ fontSize: 12, fontWeight: 450, color: 'var(--mx-color-text-subtle)' }}>
                     {step.description}
                   </span>
                 )}

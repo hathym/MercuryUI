@@ -48,8 +48,10 @@ function NavDotIcon({ kind }: { kind: 'grid' | 'play' | 'box' }) {
  */
 export function ExperimentalLabExperience({
   notify,
+  embedded = false,
 }: {
   notify: (title: string, tone?: 'accent' | 'danger') => void;
+  embedded?: boolean;
 }) {
   const { setCustomAccent, expression, setExpression } = useTheme();
   const [padVal, setPadVal] = React.useState('48');
@@ -65,11 +67,13 @@ export function ExperimentalLabExperience({
     <section id="exp-lab" className={styles.exhibit} aria-labelledby="heading-exp-lab">
       <div className={styles.exhibitHead}>
         <div>
-          <div className={styles.exhibitKicker}>
-            <span className={styles.exhibitNum}>04</span>
-            <span>Experimental Lab</span>
-          </div>
-          <h2 id="heading-exp-lab" className={styles.exhibitTitle}>
+          {!embedded && (
+            <div className={styles.exhibitKicker}>
+              <span className={styles.exhibitNum}>04</span>
+              <span>Experimental Lab</span>
+            </div>
+          )}
+          <h2 id="heading-exp-lab" className={embedded ? styles.embeddedTitle : styles.exhibitTitle}>
             Experimental controls.
           </h2>
         </div>

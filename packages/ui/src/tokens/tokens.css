@@ -178,8 +178,8 @@
     --mx-control-bg: var(--mx-color-surface-inset);
     --mx-control-bg-hover: var(--mx-color-surface-interactive);
     --mx-control-bg-focus: var(--mx-color-surface);
-    --mx-control-border: inset 0 0 0 1.5px transparent;
-    --mx-control-border-hover: inset 0 0 0 1.5px var(--mx-color-rim-strong);
+    --mx-control-border: inset 0 0 0 1px var(--mx-color-rim);
+    --mx-control-border-hover: inset 0 0 0 1px var(--mx-color-rim-strong);
     --mx-control-border-focus: inset 0 0 0 2px var(--mx-color-focus);
     --mx-control-border-invalid: inset 0 0 0 2px var(--mx-color-danger);
     --mx-control-disabled-opacity: 0.45;
@@ -369,16 +369,16 @@
   .mx-ink {
     color-scheme: dark;
 
-    --mx-color-canvas: #050506;
-    --mx-color-surface-subtle: #111114;
-    --mx-color-surface: #101013;
-    --mx-color-surface-raised: #19191E;
-    --mx-color-surface-interactive: #24242B;
-    --mx-color-surface-hover: #303038;
-    --mx-color-surface-highlight: #282830;
-    --mx-color-surface-float: color-mix(in srgb, #050506 90%, transparent);
-    --mx-color-surface-inset: #1C1C22;
-    --mx-surface-ink-card: #101013;
+    --mx-color-canvas: #08080A;
+    --mx-color-surface-subtle: #111115;
+    --mx-color-surface: #16161B;
+    --mx-color-surface-raised: #1E1E24;
+    --mx-color-surface-interactive: #23232A;
+    --mx-color-surface-hover: #2C2C35;
+    --mx-color-surface-highlight: #282832;
+    --mx-color-surface-float: color-mix(in srgb, #08080A 88%, transparent);
+    --mx-color-surface-inset: #0E0E12;
+    --mx-surface-ink-card: #121216;
 
     --mx-color-rim: oklch(0.98 0.005 90 / 0.08);
     --mx-color-rim-strong: oklch(0.98 0.005 90 / 0.16);
@@ -438,16 +438,16 @@
     :root:not([data-theme]) {
       color-scheme: dark;
 
-      --mx-color-canvas: #050506;
-      --mx-color-surface-subtle: #111114;
-      --mx-color-surface: #101013;
-      --mx-color-surface-raised: #19191E;
-      --mx-color-surface-interactive: #24242B;
-      --mx-color-surface-hover: #303038;
-      --mx-color-surface-highlight: #282830;
-      --mx-color-surface-float: color-mix(in srgb, #050506 90%, transparent);
-      --mx-color-surface-inset: #1C1C22;
-      --mx-surface-ink-card: #101013;
+      --mx-color-canvas: #08080A;
+      --mx-color-surface-subtle: #111115;
+      --mx-color-surface: #16161B;
+      --mx-color-surface-raised: #1E1E24;
+      --mx-color-surface-interactive: #23232A;
+      --mx-color-surface-hover: #2C2C35;
+      --mx-color-surface-highlight: #282832;
+      --mx-color-surface-float: color-mix(in srgb, #08080A 88%, transparent);
+      --mx-color-surface-inset: #0E0E12;
+      --mx-surface-ink-card: #121216;
 
       --mx-color-rim: oklch(0.98 0.005 90 / 0.08);
       --mx-color-rim-strong: oklch(0.98 0.005 90 / 0.16);
@@ -621,6 +621,10 @@
   }
 
   :where(button, a, input, textarea, select, [tabindex], [role]):focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  :where(h1, h2, h3, h4, h5, h6)[tabindex='-1']:focus {
     outline: none;
   }
 

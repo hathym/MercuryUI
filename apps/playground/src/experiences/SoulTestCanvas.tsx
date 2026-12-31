@@ -36,10 +36,11 @@ export function SoulTestCanvas() {
       style={{
         display: 'flex',
         flexDirection: 'column',
-        gap: 24,
-        padding: 'clamp(22px, 3vw, 34px)',
-        borderRadius: 'var(--mx-radius-2xl)',
+        gap: 20,
+        padding: 'clamp(20px, 3vw, 28px)',
+        borderRadius: 'var(--mx-radius-xl)',
         background: 'var(--mx-color-surface)',
+        boxShadow: 'inset 0 0 0 1px var(--mx-color-rim)',
       }}
     >
       <div

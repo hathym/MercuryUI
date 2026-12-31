@@ -5,7 +5,6 @@ import {
   CommandPalette,
   KineticType,
   MERCURY_VERSION,
-  MagneticDock,
   MotionProvider,
   Popover,
   SegmentedControl,
@@ -16,6 +15,7 @@ import {
   Toaster,
   useTheme,
   useToast,
+  type AccentPreset,
   type DensityMode,
   type ExpressionLevel,
   type MorphStats,
@@ -75,12 +75,14 @@ const GallerySection = React.lazy(() =>
   import('./sections/ShowcaseSections').then((m) => ({ default: m.GallerySection })),
 );
 
+const PRIMARY_NAV_ITEMS: ReadonlyArray<{ id: TopView; label: string }> = [
+  { id: 'gallery', label: 'Gallery' },
+  { id: 'library', label: 'Components' },
+  { id: 'docs', label: 'Docs' },
+  { id: 'examples', label: 'Apps' },
+];
+
 const LIBRARY_TABS: Array<{ id: LibraryTabId; label: string; subtitle: string }> = [
-  {
-    id: 'experimental',
-    label: 'Experimental',
-    subtitle: '14 experimental controls: stretch buttons, card wallets, pigment mixer, radial dials, and morphing checks.',
-  },
   {
     id: 'signature',
     label: 'Signature',
@@ -121,20 +123,30 @@ const LIBRARY_TABS: Array<{ id: LibraryTabId; label: string; subtitle: string }>
     label: 'Media & Boards',
     subtitle: 'Carousels, lightbox zoom, image comparison, split panes, drag-reorder, and boards.',
   },
+  {
+    id: 'experimental',
+    label: 'Experimental',
+    subtitle: '14 experimental controls: stretch buttons, card wallets, pigment mixer, radial dials, and morphing checks.',
+  },
 ];
 
-const PALETTE_SWATCHES = [
-  { name: 'Ink', hex: '#0B0B0E', darkText: false },
+const PALETTE_SWATCHES: ReadonlyArray<{
+  name: string;
+  hex: string;
+  darkText: boolean;
+  accentId?: AccentPreset;
+}> = [
+  { name: 'Ink', hex: '#0B0B0E', darkText: false, accentId: 'ink' },
   { name: 'Milk', hex: '#F6F6F9', darkText: true },
-  { name: 'Butter', hex: '#FFE58F', darkText: true },
-  { name: 'Pistachio', hex: '#E5F5BC', darkText: true },
+  { name: 'Butter', hex: '#FFE58F', darkText: true, accentId: 'butter' },
+  { name: 'Pistachio', hex: '#E5F5BC', darkText: true, accentId: 'pistachio' },
   { name: 'Peach', hex: '#FFD9BD', darkText: true },
-  { name: 'Bubblegum', hex: '#FFC9D8', darkText: true },
-  { name: 'Periwinkle', hex: '#B8B8FF', darkText: true },
-  { name: 'Tangerine', hex: '#FF784F', darkText: true },
-  { name: 'Sky', hex: '#AFE4FF', darkText: true },
-  { name: 'Sage', hex: '#C9DCD1', darkText: true },
-] as const;
+  { name: 'Bubblegum', hex: '#FFC9D8', darkText: true, accentId: 'bubblegum' },
+  { name: 'Periwinkle', hex: '#B8B8FF', darkText: true, accentId: 'periwinkle' },
+  { name: 'Tangerine', hex: '#FF784F', darkText: true, accentId: 'tangerine' },
+  { name: 'Sky', hex: '#AFE4FF', darkText: true, accentId: 'sky' },
+  { name: 'Sage', hex: '#C9DCD1', darkText: true, accentId: 'sage' },
+];
 
 function PlaygroundShell() {
   const toastManager = useToast();
@@ -237,6 +249,23 @@ function PlaygroundShell() {
   );
 
   const activeLibraryMeta = LIBRARY_TABS.find((t) => t.id === librarySection) ?? LIBRARY_TABS[0];
+
+  React.useEffect(() => {
+    if (route.view === 'gallery') {
+      document.title = 'MercuryUI — Tactile React Components';
+    } else if (route.view === 'library') {
+      document.title = `${activeLibraryMeta.label} · Components · MercuryUI`;
+    } else if (route.view === 'docs') {
+      const guide = DOC_GUIDES.find((g) => g.slug === route.slug);
+      document.title = guide
+        ? `${guide.title} · Docs · MercuryUI`
+        : route.slug
+          ? `${route.slug} · Docs · MercuryUI`
+          : 'Documentation · MercuryUI';
+    } else {
+      document.title = 'App Examples · MercuryUI';
+    }
+  }, [activeLibraryMeta.label, route]);
 
   const commandItems = React.useMemo(
     () => [
@@ -345,7 +374,11 @@ function PlaygroundShell() {
     <MotionProvider mode={mode} timeScale={timeScale} onStats={setStats}>
       <div className="mx-root">
         <div className={styles.galleryShell}>
-          {/* Floating Editorial Top Bar */}
+          <a href="#main-content" className={styles.skipLink}>
+            Skip to main content
+          </a>
+
+          {/* Editorial Sticky Top Bar */}
           <header ref={topBarRef} className={styles.topBar}>
             <div className={styles.topBarInner}>
               <button
@@ -368,14 +401,7 @@ function PlaygroundShell() {
               </button>
 
               <nav className={styles.modeNav} aria-label="Primary sections">
-                {(
-                  [
-                    { id: 'gallery', label: 'Gallery' },
-                    { id: 'library', label: 'Components' },
-                    { id: 'docs', label: 'Docs' },
-                    { id: 'examples', label: 'Apps' },
-                  ] as const
-                ).map((item) => (
+                {PRIMARY_NAV_ITEMS.map((item) => (
                   <button
                     key={item.id}
                     type="button"
@@ -499,13 +525,13 @@ function PlaygroundShell() {
                   </Popover.Portal>
                 </Popover.Root>
 
-                <ThemeToggle />
+                <ThemeToggle className={styles.headerThemeToggle} />
               </div>
             </div>
           </header>
 
           {/* Main Canvas */}
-          <main ref={mainRef} className={styles.canvas}>
+          <main id="main-content" ref={mainRef} className={styles.canvas}>
             {devOpen && (
               <div className={styles.devPanel} role="region" aria-label="Developer motion and viewport diagnostics">
                 <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
@@ -590,13 +616,26 @@ function PlaygroundShell() {
                     <LiveActivities />
                   </section>
 
-                  {/* The Signature Art-Directed Experiences & Experimental Lab */}
+                  {/* Gallery Section Index */}
                   <nav className={styles.posterPillRow} aria-label="Gallery experiences">
-                    {['World Clock', 'Card Stack', 'Tactile Studio', 'Experimental Lab'].map((label, index) => (
-                      <button type="button" key={label} onClick={() => jumpToAnchor(['exp-world-clock','exp-card-stack','exp-tactile-studio','exp-lab'][index])}>
-                        <span>0{index + 1}</span> {label}
-                      </button>
-                    ))}
+                    <span className={styles.posterIndexLabel}>In this gallery</span>
+                    <div className={styles.posterIndexLinks}>
+                      {[
+                        { label: 'World Clock', anchor: 'exp-world-clock' },
+                        { label: 'Card Stack', anchor: 'exp-card-stack' },
+                        { label: 'Tactile Studio', anchor: 'exp-tactile-studio' },
+                        { label: 'Experimental Lab', anchor: 'exp-lab' },
+                      ].map((item, index) => (
+                        <button
+                          type="button"
+                          key={item.anchor}
+                          onClick={() => jumpToAnchor(item.anchor)}
+                        >
+                          <span className={styles.posterIndexNum}>0{index + 1}</span>
+                          {item.label}
+                        </button>
+                      ))}
+                    </div>
                   </nav>
                   <WorldClockExperience />
                   <IllustratedStackExperience />
@@ -605,33 +644,56 @@ function PlaygroundShell() {
 
                   {/* Palette Strip Footer */}
                   <section className={styles.paletteStripSection} aria-label="Full Mercury Color System">
-                    <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'space-between', gap: 12 }}>
-                      <h2 style={{ fontFamily: 'var(--mx-font-display)', fontSize: 28, fontWeight: 750, letterSpacing: '-0.035em', margin: 0 }}>
-                        The Ten Mercury Materials
-                      </h2>
+                    <div className={styles.paletteStripHead}>
+                      <div>
+                        <h2 className={styles.paletteStripTitle}>The Ten Mercury Materials</h2>
+                        <p className={styles.paletteStripSub}>
+                          Drag a tethered piece or select a swatch to tint the live theme.
+                        </p>
+                      </div>
                       <Button variant="neutral" size="sm" onClick={() => setView('library')}>
-                        Open Full Component Library →
+                        Explore Components →
                       </Button>
                     </div>
-                    <HeroSculpture />
-                    <div className={styles.tenSwatches}>
-                      {PALETTE_SWATCHES.map((sw) => (
-                        <div
-                          key={sw.name}
-                          className={styles.tenSwatchChip}
-                          style={{
-                            background: sw.hex,
-                            color: sw.darkText ? '#0B0B0E' : '#F6F6F9',
-                          }}
-                        >
-                          <span style={{ fontFamily: 'var(--mx-font-display)', fontWeight: 750, fontSize: 15 }}>
-                            {sw.name}
-                          </span>
-                          <span style={{ fontFamily: 'var(--mx-font-mono)', fontSize: 11.5, opacity: 0.75 }}>
-                            {sw.hex}
-                          </span>
-                        </div>
-                      ))}
+                    <div className={styles.paletteShowcaseGrid}>
+                      <HeroSculpture />
+                      <div className={styles.tenSwatches} role="group" aria-label="Mercury material swatches">
+                        {PALETTE_SWATCHES.map((sw) => {
+                          const isSelected = Boolean(sw.accentId && accent === sw.accentId);
+                          if (sw.accentId) {
+                            return (
+                              <button
+                                key={sw.name}
+                                type="button"
+                                className={styles.tenSwatchChip}
+                                data-interactive="true"
+                                aria-pressed={isSelected}
+                                onClick={() => setAccent(sw.accentId!)}
+                                style={{
+                                  background: sw.hex,
+                                  color: sw.darkText ? '#0B0B0E' : '#F6F6F9',
+                                }}
+                              >
+                                <span className={styles.tenSwatchName}>{sw.name}</span>
+                                <span className={styles.tenSwatchHex}>{sw.hex}</span>
+                              </button>
+                            );
+                          }
+                          return (
+                            <div
+                              key={sw.name}
+                              className={styles.tenSwatchChip}
+                              style={{
+                                background: sw.hex,
+                                color: sw.darkText ? '#0B0B0E' : '#F6F6F9',
+                              }}
+                            >
+                              <span className={styles.tenSwatchName}>{sw.name}</span>
+                              <span className={styles.tenSwatchHex}>{sw.hex}</span>
+                            </div>
+                          );
+                        })}
+                      </div>
                     </div>
                   </section>
                 </div>
@@ -665,8 +727,8 @@ function PlaygroundShell() {
                     {LIBRARY_TABS.map(({ id }) => (
                       <Tabs.Panel key={id} value={id} className={styles.categoryPanel}>
                         {librarySection === id && (
-                          <React.Suspense fallback={<div role="status">Loading components.</div>}>
-                            {id === 'experimental' && <ExperimentalLabExperience notify={notify} />}
+                          <React.Suspense fallback={<div role="status" className={styles.loadingStatus}>Loading components…</div>}>
+                            {id === 'experimental' && <ExperimentalLabExperience notify={notify} embedded />}
                             {id === 'signature' && <SignatureSection notify={notify} />}
                             {id === 'foundations' && <FoundationsSection notify={notify} />}
                             {id === 'popups' && <PopupsSection notify={notify} />}
@@ -687,7 +749,7 @@ function PlaygroundShell() {
                   {/* Documentation */}
               {view === 'docs' && (
                 <div className={styles.libraryFlow}>
-                  <React.Suspense fallback={<div role="status">Loading documentation.</div>}>
+                  <React.Suspense fallback={<div role="status" className={styles.loadingStatus}>Loading documentation…</div>}>
                     <DocsSection
                       activeSlug={route.view === 'docs' ? route.slug : undefined}
                       onSelectSlug={setDocSlug}
@@ -709,11 +771,7 @@ function PlaygroundShell() {
                     </div>
                   </div>
                   <React.Suspense
-                    fallback={
-                      <div style={{ padding: 48, textAlign: 'center', fontFamily: 'var(--mx-font-display)', fontWeight: 700, opacity: 0.6 }}>
-                        Loading apps…
-                      </div>
-                    }
+                    fallback={<div role="status" className={styles.loadingStatus}>Loading apps…</div>}
                   >
                     <ExamplesSection
                       activeTab={exampleTab}
@@ -727,20 +785,23 @@ function PlaygroundShell() {
             </div>
           </main>
 
-          {/* Mobile Floating Magnetic Dock */}
-          <div className={styles.dockWrap}>
-            <MagneticDock
-              aria-label="Quick navigation"
-              value={view}
-              onValueChange={(next) => setView(next as TopView)}
-              items={[
-                { id: 'gallery', label: 'Gallery' },
-                { id: 'library', label: 'Library' },
-                { id: 'docs', label: 'Docs' },
-                { id: 'examples', label: 'Apps' },
-              ]}
-            />
-          </div>
+          {/* Mobile Primary Navigation Bar */}
+          <nav className={styles.mobileNav} aria-label="Quick navigation">
+            <div className={styles.mobileNavInner}>
+              {PRIMARY_NAV_ITEMS.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  data-active={view === item.id ? 'true' : undefined}
+                  aria-current={view === item.id ? 'page' : undefined}
+                  className={styles.mobileNavBtn}
+                  onClick={() => setView(item.id)}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+          </nav>
         </div>
 
         <CommandPalette open={cmdOpen} onOpenChange={setCmdOpen} items={commandItems} />
@@ -752,7 +813,7 @@ function PlaygroundShell() {
 export function App() {
   return (
     <ThemeProvider defaultTheme="light" defaultAccent="mint">
-      <Toaster bottomOffset={96}>
+      <Toaster className={styles.toasterViewport}>
         <PlaygroundShell />
       </Toaster>
     </ThemeProvider>

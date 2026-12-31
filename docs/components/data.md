@@ -203,7 +203,7 @@ export function Example() {
 
 ## CHART_PALETTE
 
-Mercury's calm, harmonious dark-first categorical palette (OKLCH). */ /** Chart ramp backed by semantic tokens so charts share the system palette and follow the active theme. Values are CSS var() references; apply them through `style` (not SVG presentation attributes, which reject var()).
+Chart ramp backed by semantic tokens so charts share the system palette and follow the active theme. Values are CSS var() references; apply them through `style` (not SVG presentation attributes, which reject var()).
 
 - **Kind**: `constant`
 - **Source**: `packages/ui/src/charts/math.ts`
