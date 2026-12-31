@@ -580,37 +580,111 @@
     }
   }
 
-  /* 7. MorphingFab (Circular Action -> Expanded Panel) */
+  /* 7. MorphingFab (Pill Action -> Expanded Liquid Surface) */
   .morphFabShell {
     position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    max-width: 100%;
+
+    &[data-align='start'] {
+      justify-content: flex-start;
+    }
+
+    &[data-align='end'] {
+      justify-content: flex-end;
+    }
+
+    &[data-overlay] {
+      z-index: var(--mx-z-popover);
+    }
   }
 
   .morphFabSurface {
     position: relative;
     background: var(--_mat-bg, var(--mx-palette-ink));
     color: var(--_mat-fg, var(--mx-palette-milk));
-    border-radius: 36px;
+    border-radius: var(--mx-radius-pill);
     overflow: hidden;
+    box-shadow: var(--mx-elevation-0);
     transition:
-      width 420ms var(--mx-ease-bouncy),
-      height 420ms var(--mx-ease-bouncy),
-      border-radius 360ms var(--mx-ease-out),
+      scale 340ms var(--mx-ease-bouncy),
+      box-shadow 260ms var(--mx-ease-out),
       background-color 200ms ease-out;
+
+    &[data-overlay] {
+      position: absolute;
+      contain: layout style;
+      transition:
+        box-shadow 260ms var(--mx-ease-out),
+        background-color 200ms ease-out;
+    }
+
+    &[data-overlay][data-open='true'] {
+      box-shadow: var(--mx-shadow-float);
+    }
+
+    &[data-overlay='up'] {
+      bottom: 0;
+    }
+
+    &[data-overlay='down'] {
+      top: 0;
+    }
+
+    &[data-overlay][data-align='center'] {
+      left: 50%;
+      translate: -50% 0;
+    }
+
+    &[data-overlay][data-align='start'] {
+      left: 0;
+    }
+
+    &[data-overlay][data-align='end'] {
+      right: 0;
+    }
+
+    &[data-morphing] {
+      will-change: width, height, border-radius;
+      transition:
+        box-shadow 260ms var(--mx-ease-out),
+        background-color 200ms ease-out;
+    }
+
+    &[data-open='false']:not([data-morphing]):not([data-overlay]) {
+      @media (hover: hover) {
+        &:hover {
+          scale: 1.03;
+        }
+      }
+
+      &:has(.morphFabTrigger:active) {
+        scale: 0.95 1.045;
+        transition-duration: var(--mx-duration-press);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: background-color 140ms ease-out;
+      &:hover,
+      &:has(.morphFabTrigger:active) {
+        scale: none;
+      }
+    }
   }
 
   .morphFabTrigger {
     appearance: none;
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
-    width: 100%;
-    height: 100%;
-    min-width: 64px;
-    min-height: 64px;
+    width: max-content;
+    min-width: 60px;
+    min-height: 60px;
     padding: 0 22px;
     border: 0;
     background: transparent;
@@ -618,7 +692,37 @@
     font-family: var(--mx-font-display);
     font-size: 16px;
     font-weight: 700;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
     cursor: pointer;
+
+    .morphFabSurface[data-morphing] &,
+    .morphFabSurface[data-settled='open'] & {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      will-change: transform, opacity;
+    }
+
+    .morphFabSurface[data-overlay='up'][data-morphing] &,
+    .morphFabSurface[data-overlay='up'][data-settled='open'] & {
+      top: auto;
+      bottom: 0;
+    }
+
+    .morphFabSurface[data-align='start'][data-morphing] &,
+    .morphFabSurface[data-align='start'][data-settled='open'] & {
+      left: 0;
+      transform: none;
+    }
+
+    .morphFabSurface[data-align='end'][data-morphing] &,
+    .morphFabSurface[data-align='end'][data-settled='open'] & {
+      left: auto;
+      right: 0;
+      transform: none;
+    }
 
     &:focus-visible {
       outline: 2.5px solid var(--mx-color-focus);
@@ -627,12 +731,106 @@
     }
   }
 
+  .morphFabIcon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    will-change: transform;
+  }
+
+  .morphFabLabel {
+    line-height: 1;
+  }
+
   .morphFabPanel {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
     padding: 18px;
     display: flex;
     flex-direction: column;
     gap: 12px;
-    min-width: 248px;
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+
+    .morphFabSurface[data-align='start'] & {
+      left: 0;
+      transform: none;
+    }
+
+    .morphFabSurface[data-align='end'] & {
+      left: auto;
+      right: 0;
+      transform: none;
+    }
+
+    .morphFabSurface[data-settled='open'] & {
+      position: relative;
+      top: auto;
+      left: auto;
+      right: auto;
+      transform: none;
+      opacity: 1;
+      pointer-events: auto;
+      will-change: auto;
+    }
+  }
+
+  .morphFabPanelHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .morphFabPanelTitle {
+    font-family: var(--mx-font-display);
+    font-weight: 750;
+    font-size: 16px;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .morphFabClose {
+    appearance: none;
+    width: 34px;
+    height: 34px;
+    flex: none;
+    border: 0;
+    border-radius: var(--mx-radius-pill);
+    background: color-mix(in srgb, currentColor 13%, transparent);
+    color: inherit;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition:
+      background-color 150ms ease-out,
+      transform 280ms var(--mx-ease-bouncy);
+
+    @media (hover: hover) {
+      &:hover {
+        background: color-mix(in srgb, currentColor 20%, transparent);
+        transform: scale(1.07);
+      }
+    }
+
+    &:active {
+      transform: scale(0.88);
+      transition-duration: var(--mx-duration-press);
+    }
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+  }
+
+  .morphFabPanelBody {
+    display: block;
   }
 
   /* ── 8. SegmentedGauge (Scrubbable Radial Pill Dial) ── */

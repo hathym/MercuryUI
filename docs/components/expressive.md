@@ -228,6 +228,12 @@ export function Example() {
 | --- | --- | --- | --- |
 | `label` * | `string` | - | Visible or accessible label. |
 | `material` | `ExpressiveMaterial` | `'ink'` | Full-surface Mercury color material. |
+| `icon` | `React.ReactNode` | - | - |
+| `open` | `boolean` | - | Controlled open state. |
+| `defaultOpen` | `boolean` | `false` | Initial uncontrolled open state. |
+| `onOpenChange` | `(open: boolean) => void` | - | Callback fired when open state changes. |
+| `placement` | `MorphingFabPlacement` | `'auto'` | - |
+| `align` | `MorphingFabAlign` | `'center'` | Alignment along the trigger edge. |
 | `children` * | `(close: () => void) => React.ReactNode` | - | Component content. |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 

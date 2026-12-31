@@ -166,6 +166,8 @@ export {
   type OrbitMenuProps,
   type OrbitMenuItem,
   type MorphingFabProps,
+  type MorphingFabPlacement,
+  type MorphingFabAlign,
   type SegmentedGaugeProps,
   type ElasticAccordionProps,
   type ElasticAccordionItem,
