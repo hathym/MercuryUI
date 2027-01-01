@@ -190,7 +190,7 @@ export default function Example() {
 
 Guides and generated API docs for all 246 exports live in [`docs/`](./docs):
 
-- [Getting Started](./docs/getting-started.md): workspace setup, CSS cascade layers, and root providers
+- [Getting Started](./docs/getting-started.md): npm and workspace setups, CSS cascade layers, and root providers
 - [Theming & Expression](./docs/theming-and-expression.md): light/dark polarity, the 10 palette materials, accent presets, and expression levels
 - [Motion & Sound](./docs/motion-and-sound.md): analytical spring presets, tactile physics hooks, reduced motion, and Web Audio cues
 - [Accessibility](./docs/accessibility.md): Base UI primitives, keyboard navigation, touch targets, and contrast

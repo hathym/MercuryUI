@@ -36,6 +36,8 @@ export function DataTable<T extends { id: string | number }>({
   className,
 }: DataTableProps<T>) {
   const [sort, setSort] = React.useState<{ key: string; dir: 'asc' | 'desc' } | null>(null);
+  const [focusedRowId, setFocusedRowId] = React.useState<string | number | null>(null);
+  const rowRefs = React.useRef<Map<string | number, HTMLTableRowElement>>(new Map());
 
   const sorted = React.useMemo(() => {
     if (!sort) return data;
@@ -62,17 +64,31 @@ export function DataTable<T extends { id: string | number }>({
   };
 
   const isSelectable = selectedId !== undefined;
+  const activeRowId =
+    focusedRowId !== null && sorted.some((r) => r.id === focusedRowId)
+      ? focusedRowId
+      : selectedId !== null && selectedId !== undefined && sorted.some((r) => r.id === selectedId)
+        ? selectedId
+        : sorted[0]?.id ?? null;
+
+  const focusRowAt = (index: number) => {
+    const next = sorted[Math.max(0, Math.min(sorted.length - 1, index))];
+    if (!next) return;
+    setFocusedRowId(next.id);
+    rowRefs.current.get(next.id)?.focus();
+  };
 
   return (
     <div className={cx(styles.tableWrap, className)}>
       <table className={styles.table} role={isSelectable ? 'grid' : undefined}>
         <thead>
-          <tr>
+          <tr role={isSelectable ? 'row' : undefined}>
             {columns.map((col) => {
               const activeSort = sort?.key === col.key ? sort.dir : undefined;
               return (
                 <th
                   key={col.key}
+                  role={isSelectable ? 'columnheader' : undefined}
                   className={styles.th}
                   style={{ textAlign: col.align ?? 'start' }}
                   aria-sort={
@@ -102,19 +118,30 @@ export function DataTable<T extends { id: string | number }>({
         </thead>
         <tbody>
           {sorted.length === 0 ? (
-            <tr>
-              <td colSpan={columns.length} className={styles.td} style={{ textAlign: 'center', color: 'var(--mx-color-text-subtle)', padding: 24 }}>
+            <tr role={isSelectable ? 'row' : undefined}>
+              <td
+                role={isSelectable ? 'gridcell' : undefined}
+                colSpan={columns.length}
+                className={styles.td}
+                style={{ textAlign: 'center', color: 'var(--mx-color-text-subtle)', padding: 24 }}
+              >
                 {emptyText}
               </td>
             </tr>
           ) : (
-            sorted.map((row) => (
+            sorted.map((row, rowIndex) => (
               <tr
                 key={row.id}
+                ref={(el) => {
+                  if (el) rowRefs.current.set(row.id, el);
+                  else rowRefs.current.delete(row.id);
+                }}
+                role={isSelectable ? 'row' : undefined}
                 aria-selected={isSelectable ? selectedId === row.id : undefined}
                 data-selected={selectedId === row.id ? '' : undefined}
                 data-interactive={onRowClick ? '' : undefined}
-                tabIndex={onRowClick ? 0 : undefined}
+                tabIndex={onRowClick ? (row.id === activeRowId ? 0 : -1) : undefined}
+                onFocus={onRowClick ? () => setFocusedRowId(row.id) : undefined}
                 onClick={
                   onRowClick
                     ? (e) => {
@@ -122,6 +149,7 @@ export function DataTable<T extends { id: string | number }>({
                         if (target && target !== e.currentTarget && target.closest('button, a, input, select, textarea, [role="button"], [role="link"]')) {
                           return;
                         }
+                        setFocusedRowId(row.id);
                         onRowClick(row);
                       }
                     : undefined
@@ -133,6 +161,18 @@ export function DataTable<T extends { id: string | number }>({
                         if (e.key === 'Enter' || e.key === ' ') {
                           e.preventDefault();
                           onRowClick(row);
+                        } else if (e.key === 'ArrowDown') {
+                          e.preventDefault();
+                          focusRowAt(rowIndex + 1);
+                        } else if (e.key === 'ArrowUp') {
+                          e.preventDefault();
+                          focusRowAt(rowIndex - 1);
+                        } else if (e.key === 'Home') {
+                          e.preventDefault();
+                          focusRowAt(0);
+                        } else if (e.key === 'End') {
+                          e.preventDefault();
+                          focusRowAt(sorted.length - 1);
                         }
                       }
                     : undefined
@@ -141,7 +181,12 @@ export function DataTable<T extends { id: string | number }>({
                 className={styles.tr}
               >
                 {columns.map((col) => (
-                  <td key={col.key} className={styles.td} style={{ textAlign: col.align ?? 'start' }}>
+                  <td
+                    key={col.key}
+                    role={isSelectable ? 'gridcell' : undefined}
+                    className={styles.td}
+                    style={{ textAlign: col.align ?? 'start' }}
+                  >
                     {col.render ? col.render(row) : String(row[col.key] ?? '')}
                   </td>
                 ))}

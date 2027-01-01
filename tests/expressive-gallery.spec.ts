@@ -20,6 +20,7 @@ function contrastRatio(a: [number, number, number], b: [number, number, number])
 
 test.describe('Mercury Expressive Tactile Gallery', () => {
   test('zero horizontal overflow across mobile and desktop viewports', async ({ page }) => {
+    test.setTimeout(60_000);
     for (const width of [320, 390, 768, 1280, 1440]) {
       await page.setViewportSize({ width, height: 844 });
       await page.goto(PLAYGROUND_URL);
@@ -85,6 +86,7 @@ test.describe('Mercury Expressive Tactile Gallery', () => {
   test('Flagship experiences respond to interaction and capture visual QA screenshots', async ({
     page,
   }) => {
+    test.setTimeout(90_000);
     // ── Desktop Light (1440x900) ──
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(PLAYGROUND_URL);

@@ -27,6 +27,10 @@ try {
       throw new Error(`Missing required export "${key}" in release package.json`);
     }
   }
+  if (existsSync(join(pkgDir, 'package.json.js'))) {
+    throw new Error('Tarball leak regression: private workspace package.json.js must not be published.');
+  }
+
   for (const rel of [
     'index.js',
     'experimental/index.js',

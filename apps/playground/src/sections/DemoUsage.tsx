@@ -23,7 +23,6 @@ createRoot(document.getElementById('root')!).render(
 const NPM_BOOTSTRAP = `import { createRoot } from 'react-dom/client';
 import { MotionProvider, ThemeProvider, Toaster } from '@mercuryui/ui';
 import '@mercuryui/ui/tokens.css';
-import '@mercuryui/ui/styles.css';
 import Example from './Example';
 
 createRoot(document.getElementById('root')!).render(
@@ -46,7 +45,7 @@ export function WorkspaceSetup() {
         <p>Save a demo’s JSX as <code>Example.tsx</code> next to your app entry and initialize Mercury there.</p>
         <CopyButton label="Copy app setup" value={WORKSPACE_BOOTSTRAP} />
         <pre><CodeHighlight code={WORKSPACE_BOOTSTRAP} language="tsx" /></pre>
-        <p><strong>Using npm instead?</strong> Install <code>@mercuryui/ui</code> and import <strong>both</strong> <code>tokens.css</code> and <code>styles.css</code>:</p>
+        <p><strong>Using npm instead?</strong> Install <code>@mercuryui/ui</code> and import <code>@mercuryui/ui/tokens.css</code> (component CSS is auto-imported per module; <code>@mercuryui/ui/styles.css</code> is optional if you need a single combined stylesheet):</p>
         <CopyButton label="Copy npm setup" value={NPM_BOOTSTRAP} />
         <pre><CodeHighlight code={NPM_BOOTSTRAP} language="tsx" /></pre>
       </div>

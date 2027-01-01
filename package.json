@@ -13,6 +13,7 @@
     "dev": "npm run dev -w playground",
     "build": "npm run build -w playground",
     "typecheck": "tsc --noEmit",
+    "test:unit": "node scripts/run-unit-tests.mjs",
     "test": "playwright test",
     "docs:generate": "node scripts/generate-docs.mjs",
     "check:size": "node scripts/check-size.mjs",

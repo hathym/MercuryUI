@@ -14,29 +14,6 @@
     <link rel="icon" type="image/png" href="/mercury-logo.png" />
     <link rel="apple-touch-icon" href="/mercury-logo.png" />
     <title>MercuryUI</title>
-    <script>
-      (function () {
-        try {
-          var r = document.documentElement;
-          var t = localStorage.getItem('mx-theme');
-          if (t === 'dark' || t === 'light') r.setAttribute('data-theme', t);
-          var a = localStorage.getItem('mx-accent');
-          if (a && a !== 'mint') r.setAttribute('data-accent', a);
-          var ca = localStorage.getItem('mx-custom-accent');
-          if (ca) r.style.setProperty('--mx-color-accent', ca);
-          var d = localStorage.getItem('mx-density');
-          if (d === 'compact' || d === 'comfortable') r.setAttribute('data-density', d);
-          var e = localStorage.getItem('mx-expression');
-          if (e === 'essential' || e === 'expressive' || e === 'experimental') {
-            r.setAttribute('data-expression', e);
-            if (e === 'essential') r.setAttribute('data-style', 'restrained');
-          }
-          var dark = t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
-          var m = document.querySelector('meta[name="theme-color"]');
-          if (m) m.setAttribute('content', dark ? '#08080A' : '#F6F6F9');
-        } catch (err) {}
-      })();
-    </script>
   </head>
   <body>
     <div id="root"></div>

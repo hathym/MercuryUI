@@ -19,6 +19,14 @@ const dependencyNames = [
   ...Object.keys(metadata.peerDependencies),
 ];
 
+const versionSource = await readFile(join(source, 'version.ts'), 'utf8');
+const versionMatch = versionSource.match(/MERCURY_VERSION\s*=\s*['"]([^'"]+)['"]/);
+if (!versionMatch || versionMatch[1] !== metadata.version) {
+  throw new Error(
+    `packages/ui/src/version.ts (${versionMatch?.[1] ?? 'missing'}) does not match packages/ui/package.json (${metadata.version}).`,
+  );
+}
+
 await build({
   configFile: false,
   root: ui,
@@ -139,6 +147,10 @@ await Promise.all([
   writeFile(join(staging, 'THIRD-PARTY-NOTICES'), `Swiper styles are included in styles.css and gallery/swiper.css.\n\n${swiperLicense}`),
   writeFile(join(declarations, 'css.d.ts'), 'export {};\n'),
 ]);
+
+if (existsSync(join(staging, 'package.json.js'))) {
+  throw new Error('Private workspace package.json.js leaked into release output.');
+}
 
 const topLevelEntries = (await readdir(staging))
   .filter((name) => !['types', 'tokens.css', 'styles.css', 'package.json', 'README.md', 'LICENSE', 'NOTICE', 'THIRD-PARTY-NOTICES'].includes(name));

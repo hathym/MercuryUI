@@ -196,7 +196,9 @@ function PersistenceCase() {
     <div style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: 16 }}>
       <output data-testid="persist-sound">{String(sound)}</output>
       <output data-testid="persist-custom-accent">{customAccent ?? 'none'}</output>
-      <output data-testid="init-script-len">{getMercuryThemeInitScript().length}</output>
+      <script type="text/plain" data-testid="init-script-source">
+        {getMercuryThemeInitScript({ defaultTheme: 'system' })}
+      </script>
       <button type="button" onClick={() => setSound(true)}>Enable sound</button>
       <button type="button" onClick={() => setCustomAccent('#ff00aa')}>Set custom accent</button>
       <button type="button" onClick={() => setAccent('butter')}>Use butter preset</button>

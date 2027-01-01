@@ -445,7 +445,7 @@ export const LAYOUT_AND_DATA_PREVIEWS: PreviewRegistry = {
   ActivityFeed: () => (
     <Timeline
       items={[
-        { id: '1', title: 'v0.3.0 published', description: 'All 237 exports verified', time: '5m ago', tone: 'success' },
+        { id: '1', title: 'v0.4.3 published', description: 'All 246 exports verified', time: '5m ago', tone: 'success' },
         { id: '2', title: 'Docs reworked', description: 'Inline live previews on every page', time: 'Now', tone: 'accent' },
       ]}
     />

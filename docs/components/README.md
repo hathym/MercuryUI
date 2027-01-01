@@ -156,7 +156,7 @@ Complete API reference for all **246** exports from `@mercuryui/ui`.
 | [`Menubar`](./navigation.md#menubar) | `component` | Navigation | `packages/ui/src/navigation/Navigation.tsx` |
 | [`MERCURY_MARK_PATH`](./layout.md#mercury_mark_path) | `constant` | Layout & Typography | `packages/ui/src/primitives/MercuryMark.tsx` |
 | [`MERCURY_THEME_INIT_SCRIPT`](./system.md#mercury_theme_init_script) | `constant` | Motion, Theme & Sound | `packages/ui/src/theme/initScript.tsx` |
-| [`MERCURY_VERSION`](./system.md#mercury_version) | `constant` | Motion, Theme & Sound | `packages/ui/src/index.ts` |
+| [`MERCURY_VERSION`](./system.md#mercury_version) | `constant` | Motion, Theme & Sound | `packages/ui/src/version.ts` |
 | [`MercuryDock`](./signature.md#mercurydock) | `component` | Signature Components | `packages/ui/src/signature/Signature.tsx` |
 | [`MercuryMark`](./layout.md#mercurymark) | `component` | Layout & Typography | `packages/ui/src/primitives/MercuryMark.tsx` |
 | [`MercuryThemeScript`](./system.md#mercurythemescript) | `component` | Motion, Theme & Sound | `packages/ui/src/theme/initScript.tsx` |

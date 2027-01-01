@@ -82,7 +82,7 @@ Creates subtle pointer attraction within a bounded radius, respecting reduced mo
 
 MercuryUI includes a zero-asset Web Audio synthesizer (`packages/ui/src/motion/sound.ts`) that generates subtle tactile clicks, pops, snaps, and ticks with optional mobile `navigator.vibrate` haptics.
 
-Sound is **off by default** and never plays until explicitly enabled by the user or application:
+Sound is **off by default** and never plays until explicitly enabled by the user or application. The preference is persisted under `localStorage['mx-sound']` (`'1'` / `'0'`) and restored automatically on load (`isMercurySoundEnabled()` / `useTheme().sound`):
 
 ```tsx
 import { playTactile, useTheme } from '@mercuryui/ui';

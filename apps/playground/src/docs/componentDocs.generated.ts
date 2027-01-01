@@ -107,7 +107,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "kind": "constant",
     "category": "system",
     "categoryTitle": "Motion, Theme & Sound",
-    "sourcePath": "packages/ui/src/index.ts",
+    "sourcePath": "packages/ui/src/version.ts",
     "aliasOf": null,
     "summary": "Exported library constant (MERCURY_VERSION).",
     "subParts": [],

@@ -181,7 +181,7 @@ export const Scene1Opener: React.FC = () => {
           {[
             { label: 'React 19', material: 'butter' as const, rot: -2.2, p: pill1 },
             { label: 'Base UI primitives', material: 'periwinkle' as const, rot: 1.6, p: pill2 },
-            { label: '237 exports', material: 'pistachio' as const, rot: -1.4, p: pill3 },
+            { label: '246 exports', material: 'pistachio' as const, rot: -1.4, p: pill3 },
           ].map((item) => (
             <div
               key={item.label}

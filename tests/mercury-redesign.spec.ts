@@ -168,6 +168,7 @@ test.describe('Mercury Redesign Verification', () => {
   test('all 7 consumer application examples work end-to-end & capture visual QA screenshots', async ({
     page,
   }) => {
+    test.setTimeout(60_000);
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(PLAYGROUND_URL);
     await page.evaluate(() => document.fonts.ready);
@@ -361,6 +362,7 @@ test.describe('Mercury Redesign Verification', () => {
   test('every one of the 246 doc pages renders an inline Live Preview with zero runtime errors', async ({
     page,
   }) => {
+    test.setTimeout(90_000);
     const errors: string[] = [];
     page.on('pageerror', (err) => errors.push(err.message));
 

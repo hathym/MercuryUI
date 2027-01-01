@@ -74,7 +74,7 @@ export const Scene2TactileControls: React.FC = () => {
     islandSub = undefined;
   } else if (frame >= 255) {
     islandState = 'expanded';
-    islandTitle = '237 exports live';
+    islandTitle = '246 exports live';
     islandSub = 'Analytical springs · WCAG AA+';
   }
 

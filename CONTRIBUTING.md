@@ -14,7 +14,7 @@ npm ci
 npm run dev
 ```
 
-Inside this repository, `@mercuryui/ui` resolves directly to `packages/ui/src`. External apps install `@mercuryui/ui` from npm and must import **both** `@mercuryui/ui/tokens.css` and `@mercuryui/ui/styles.css`.
+Inside this repository, `@mercuryui/ui` resolves directly to `packages/ui/src`. External apps install `@mercuryui/ui` from npm and import `@mercuryui/ui/tokens.css` (component CSS is auto-imported per module for tree-shaking; `@mercuryui/ui/styles.css` remains available as an optional combined bundle).
 
 ## Checks Before Opening a PR
 

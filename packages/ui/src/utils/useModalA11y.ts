@@ -30,6 +30,7 @@ let savedScroll: {
 function isFocusableVisible(el: HTMLElement): boolean {
   if (el.hidden || el.getAttribute('aria-hidden') === 'true') return false;
   if (el.hasAttribute('disabled') || el.getAttribute('aria-disabled') === 'true') return false;
+  if (el.tabIndex < 0) return false;
   if (el.closest('[inert]')) return false;
   return el.getClientRects().length > 0;
 }

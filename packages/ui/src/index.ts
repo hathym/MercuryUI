@@ -1,6 +1,4 @@
-import pkg from '../package.json';
-
-export const MERCURY_VERSION: string = pkg.version;
+export { MERCURY_VERSION } from './version';
 
 /* ── Existing Core & Refined Exports ── */
 export {

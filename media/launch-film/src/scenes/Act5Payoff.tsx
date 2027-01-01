@@ -142,7 +142,7 @@ export const Act5Payoff: React.FC = () => {
                     transform: `translateY(${(1 - installPop) * 10}px)`,
                   }}
                 >
-                  ✓ installed @mercuryui/ui · 237 components, hooks &amp; utilities
+                  ✓ installed @mercuryui/ui · 246 components, hooks &amp; utilities
                 </div>
 
                 {/* Clean 3-line JSX Provider Snippet */}
@@ -206,7 +206,7 @@ export const Act5Payoff: React.FC = () => {
                   }}
                 />
                 <span className="film-title" style={{ fontSize: 34, letterSpacing: '-0.025em' }}>
-                  237 components
+                  246 components
                 </span>
                 <span style={{ color: '#616270', fontSize: 28 }}>·</span>
                 <span className="film-title" style={{ fontSize: 34, color: '#FFE58F', letterSpacing: '-0.025em' }}>

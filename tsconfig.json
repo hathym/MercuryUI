@@ -18,5 +18,6 @@
       "@mercuryui/ui/tokens.css": ["./packages/ui/src/tokens/tokens.css"]
     }
   },
-  "include": ["packages/ui/src", "apps/playground/src", "tests"]
+  "include": ["packages/ui/src", "apps/playground/src", "tests"],
+  "exclude": ["tests/unit"]
 }

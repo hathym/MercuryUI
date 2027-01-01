@@ -48,7 +48,7 @@ Providers, spring physics, tactile press hooks, expression scopes, and Web Audio
 Exported library constant (MERCURY_VERSION).
 
 - **Kind**: `constant`
-- **Source**: `packages/ui/src/index.ts`
+- **Source**: `packages/ui/src/version.ts`
 
 ```tsx
 import { MERCURY_VERSION } from '@mercuryui/ui';

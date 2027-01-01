@@ -13,6 +13,7 @@ jobs:
       - run: npm run docs:generate
       - run: git diff --exit-code docs/components apps/playground/src/docs/componentDocs.generated.ts
       - run: npm run typecheck
+      - run: npm run test:unit
       - run: npm run build
       - run: npm run check:size
       - run: npm run pack:release --workspace @mercuryui/ui

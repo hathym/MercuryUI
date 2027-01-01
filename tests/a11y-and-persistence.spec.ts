@@ -48,25 +48,38 @@ test('Calendar implements APG grid semantics, roving tabIndex, arrow navigation,
   await expect(page.getByTestId('cal-value')).toHaveText('2028-2-1');
 });
 
-test('DataTable exposes grid selection state and keyboard row activation without hijacking nested buttons', async ({
+test('DataTable exposes grid semantics, roving tabIndex, arrow navigation, and nested button isolation', async ({
   page,
 }) => {
   await page.goto('/tests/fixture.html#a11y');
   const grid = page.getByRole('grid').nth(1);
   const rows = grid.locator('tbody tr');
 
+  await expect(grid.getByRole('columnheader')).toHaveCount(2);
+  await expect(grid.getByRole('gridcell')).toHaveCount(6);
+  await expect(rows.nth(0)).toHaveAttribute('role', 'row');
   await expect(rows.nth(0)).toHaveAttribute('aria-selected', 'true');
   await expect(rows.nth(1)).toHaveAttribute('aria-selected', 'false');
 
-  await rows.nth(1).focus();
+  // Exactly one row is a tab stop (roving tabindex).
+  await expect(grid.locator('tbody tr[tabindex="0"]')).toHaveCount(1);
+  await expect(grid.locator('tbody tr[tabindex="-1"]')).toHaveCount(2);
+
+  await rows.nth(0).focus();
+  await page.keyboard.press('ArrowDown');
+  await expect(rows.nth(1)).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.getByTestId('table-selected')).toHaveText('b');
   await expect(rows.nth(1)).toHaveAttribute('aria-selected', 'true');
 
-  await rows.nth(2).focus();
+  await page.keyboard.press('End');
+  await expect(rows.nth(2)).toBeFocused();
   await page.keyboard.press('Space');
   await expect(page.getByTestId('table-selected')).toHaveText('c');
   await expect(rows.nth(2)).toHaveAttribute('aria-selected', 'true');
+
+  await page.keyboard.press('Home');
+  await expect(rows.nth(0)).toBeFocused();
 
   // Pressing Enter on a nested button activates the button, not the row handler.
   await rows.nth(0).getByRole('button', { name: 'Inspect Alpha' }).press('Enter');
@@ -128,6 +141,34 @@ test('sound preference, custom accent, and init script helper persist and restor
   expect(await page.evaluate(() => localStorage.getItem('mx-custom-accent'))).toBeNull();
   expect(await page.evaluate(() => localStorage.getItem('mx-accent'))).toBe('butter');
 
-  // Init script helper returns non-empty executable JS.
-  expect(Number(await page.getByTestId('init-script-len').textContent())).toBeGreaterThan(200);
+  // Execute the real exported pre-paint script against stored preferences and assert DOM state.
+  const applied = await page.evaluate(() => {
+    const code = document.querySelector('[data-testid="init-script-source"]')?.textContent ?? '';
+    const r = document.documentElement;
+    r.removeAttribute('data-theme');
+    r.removeAttribute('data-accent');
+    r.removeAttribute('data-density');
+    r.removeAttribute('data-expression');
+    r.style.removeProperty('--mx-color-accent');
+    localStorage.setItem('mx-theme', 'dark');
+    localStorage.setItem('mx-accent', 'sky');
+    localStorage.setItem('mx-custom-accent', '#abcdef');
+    localStorage.setItem('mx-density', 'compact');
+    localStorage.setItem('mx-expression', 'experimental');
+    new Function(code)();
+    return {
+      theme: r.getAttribute('data-theme'),
+      accent: r.getAttribute('data-accent'),
+      customAccent: r.style.getPropertyValue('--mx-color-accent'),
+      density: r.getAttribute('data-density'),
+      expression: r.getAttribute('data-expression'),
+    };
+  });
+  expect(applied).toEqual({
+    theme: 'dark',
+    accent: 'sky',
+    customAccent: '#abcdef',
+    density: 'compact',
+    expression: 'experimental',
+  });
 });
