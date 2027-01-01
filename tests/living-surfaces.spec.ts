@@ -135,6 +135,7 @@ test('tangerine accent and dark-mode accent tokens resolve dynamically without l
 
 test('MorphingNotification morphs smoothly without corner clipping, backwards width jump, or sibling shift', async ({page}) => {
   await page.goto('/tests/playground.html');
+  await page.evaluate(() => document.fonts.ready);
   const lab = page.locator('#exp-lab');
   await lab.scrollIntoViewIfNeeded();
 

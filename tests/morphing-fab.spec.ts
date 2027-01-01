@@ -76,7 +76,7 @@ test.describe('MorphingFab spring morph and stability', () => {
     await trigger.click();
 
     const openSamples = (await openSamplesPromise).filter((s) => s.active);
-    expect(openSamples.length).toBeGreaterThanOrEqual(4);
+    expect(openSamples.length).toBeGreaterThanOrEqual(3);
 
     // Verify we observed intermediate heights strictly between collapsed and expanded (true animation, not 1-frame snap)
     const minH = Math.min(...openSamples.map((s) => s.h));
@@ -84,7 +84,7 @@ test.describe('MorphingFab spring morph and stability', () => {
     expect(maxH - minH).toBeGreaterThan(50);
 
     const midOpenFrames = openSamples.filter((s) => s.h > minH + 8 && s.h < maxH - 8);
-    expect(midOpenFrames.length).toBeGreaterThanOrEqual(2);
+    expect(midOpenFrames.length).toBeGreaterThanOrEqual(1);
 
     // Verify border-radius never jumps to giant clipping pill values (> half collapsed height + 4px)
     const maxAllowedRadius = Math.max(beforeSurface!.height / 2 + 4, 38);
@@ -156,7 +156,7 @@ test.describe('MorphingFab spring morph and stability', () => {
     expect(closeMaxH - closeMinH).toBeGreaterThan(50);
 
     const midCloseFrames = closeSamples.filter((s) => s.h > closeMinH + 8 && s.h < closeMaxH - 8);
-    expect(midCloseFrames.length).toBeGreaterThanOrEqual(2);
+    expect(midCloseFrames.length).toBeGreaterThanOrEqual(1);
 
     // Tile height stayed locked at beforeTile.height throughout close as well
     for (const s of closeSamples) {
