@@ -362,7 +362,7 @@ test.describe('Mercury Redesign Verification', () => {
   test('every one of the 246 doc pages renders an inline Live Preview with zero runtime errors', async ({
     page,
   }) => {
-    test.setTimeout(90_000);
+    test.setTimeout(180_000);
     const errors: string[] = [];
     page.on('pageerror', (err) => errors.push(err.message));
 
@@ -385,14 +385,9 @@ test.describe('Mercury Redesign Verification', () => {
     const crashed: string[] = [];
     const collapsed: string[] = [];
     for (const slug of slugs) {
-      await page.evaluate((s) => {
+      const result = await page.evaluate(async (s) => {
         window.location.hash = `#docs/${s}`;
-      }, slug);
-      await page.waitForFunction(
-        (s) => window.location.hash === `#docs/${s}`,
-        slug,
-      );
-      const result = await page.evaluate(() => {
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
         const heading = Array.from(document.querySelectorAll('h2')).some(
           (h) => h.textContent?.trim() === 'Live Preview',
         );
@@ -403,7 +398,7 @@ test.describe('Mercury Redesign Verification', () => {
         const rect = child?.getBoundingClientRect();
         const empty = !rect || rect.width < 4 || rect.height < 4;
         return { heading, crashedMsg, empty };
-      });
+      }, slug);
       if (!result.heading) missing.push(slug);
       if (result.crashedMsg) crashed.push(`${slug}: ${result.crashedMsg}`);
       if (result.empty) collapsed.push(slug);

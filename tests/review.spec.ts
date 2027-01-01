@@ -148,6 +148,8 @@ test('signed charts draw negatives below zero, positives above, and zero bars fl
 });
 
 test('chart marks and gradient stops resolve theme colors', async ({ page }) => {
+  // Disable .barRect's 160ms fill transition so theme token swaps settle synchronously.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/tests/fixture.html#charts');
   const chart = page.getByRole('img', { name: 'Line chart' });
   const bars = page.getByRole('img', { name: 'Bar chart' }).locator('rect[rx]');

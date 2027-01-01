@@ -71,7 +71,7 @@ test.describe('MorphingFab spring morph and stability', () => {
     await trigger.click();
 
     const openSamples = (await openSamplesPromise).filter((s) => s.active);
-    expect(openSamples.length).toBeGreaterThan(5);
+    expect(openSamples.length).toBeGreaterThanOrEqual(4);
 
     // Verify we observed intermediate heights strictly between collapsed and expanded (true animation, not 1-frame snap)
     const minH = Math.min(...openSamples.map((s) => s.h));

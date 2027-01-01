@@ -143,8 +143,10 @@ test('MorphingNotification morphs smoothly without corner clipping, backwards wi
   const approve = lab.getByRole('button', { name: 'Approve' });
 
   await expect(approve).toBeHidden();
+  const docTop = (loc: typeof card) =>
+    loc.evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
   const collapsedBox = (await card.boundingBox())!;
-  const collapsedTop = collapsedBox.y;
+  const collapsedTop = await docTop(card);
 
   // Click to expand and sample mid-flight frames for smooth radius & anchored top edge.
   await trigger.click();
@@ -166,9 +168,10 @@ test('MorphingNotification morphs smoothly without corner clipping, backwards wi
   await expect(approve).toBeVisible();
   await expect.poll(async () => (await card.boundingBox())!.height).toBeGreaterThan(collapsedBox.height + 40);
   const expandedBox = (await card.boundingBox())!;
+  const expandedTop = await docTop(card);
   // Expanding must grow (or keep equal on narrow screens) width and grow height without shifting top edge.
   expect(expandedBox.width).toBeGreaterThanOrEqual(collapsedBox.width);
-  expect(Math.abs(expandedBox.y - collapsedTop)).toBeLessThan(2);
+  expect(Math.abs(expandedTop - collapsedTop)).toBeLessThan(2);
 
   // Border-radius must never blow up to pill clipping values mid-transition.
   for (const s of midSamples) {
@@ -484,23 +487,25 @@ test('SplitButton dropdown skips mismatched-color neck, never overlaps button, a
 
   // Hovering either half of SplitButton keeps both halves aligned with zero vertical shift.
   const deployBtn = page.getByRole('button', { name: 'Deploy', exact: true });
-  const beforeMain = (await deployBtn.boundingBox())!;
-  const beforeCaret = (await caret.boundingBox())!;
-  expect(Math.abs(beforeMain.y - beforeCaret.y)).toBeLessThanOrEqual(0.5);
+  const docY = (loc: typeof deployBtn) =>
+    loc.evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
+  const beforeMainY = await docY(deployBtn);
+  const beforeCaretY = await docY(caret);
+  expect(Math.abs(beforeMainY - beforeCaretY)).toBeLessThanOrEqual(0.5);
 
   await deployBtn.hover();
   await page.waitForTimeout(180);
-  const hoverMain = (await deployBtn.boundingBox())!;
-  const hoverCaretAfterMain = (await caret.boundingBox())!;
-  expect(Math.abs(hoverMain.y - beforeMain.y)).toBeLessThanOrEqual(0.5);
-  expect(Math.abs(hoverMain.y - hoverCaretAfterMain.y)).toBeLessThanOrEqual(0.5);
+  const hoverMainY = await docY(deployBtn);
+  const hoverCaretAfterMainY = await docY(caret);
+  expect(Math.abs(hoverMainY - beforeMainY)).toBeLessThanOrEqual(0.5);
+  expect(Math.abs(hoverMainY - hoverCaretAfterMainY)).toBeLessThanOrEqual(0.5);
 
   await caret.hover();
   await page.waitForTimeout(180);
-  const hoverCaret = (await caret.boundingBox())!;
-  const hoverMainAfterCaret = (await deployBtn.boundingBox())!;
-  expect(Math.abs(hoverCaret.y - beforeCaret.y)).toBeLessThanOrEqual(0.5);
-  expect(Math.abs(hoverCaret.y - hoverMainAfterCaret.y)).toBeLessThanOrEqual(0.5);
+  const hoverCaretY = await docY(caret);
+  const hoverMainAfterCaretY = await docY(deployBtn);
+  expect(Math.abs(hoverCaretY - beforeCaretY)).toBeLessThanOrEqual(0.5);
+  expect(Math.abs(hoverCaretY - hoverMainAfterCaretY)).toBeLessThanOrEqual(0.5);
 
   await caret.click();
   const samples = await page.evaluate(async () => {

@@ -642,6 +642,20 @@ export function MorphingNotification({
     spring.animateTo(expanded ? 1 : 0);
   }, [expanded, spring]);
 
+  React.useEffect(() => {
+    if (!expanded) return;
+    const onDocKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || e.defaultPrevented) return;
+      const active = document.activeElement;
+      if (active && active !== document.body && !hostRef.current?.contains(active)) return;
+      e.stopPropagation();
+      setExpanded(false);
+      triggerRef.current?.focus({ preventScroll: true });
+    };
+    document.addEventListener('keydown', onDocKeyDown);
+    return () => document.removeEventListener('keydown', onDocKeyDown);
+  }, [expanded]);
+
   return (
     <div
       ref={hostRef}
