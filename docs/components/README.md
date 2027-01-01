@@ -1,4 +1,4 @@
-# MercuryUI v0.4.0 Component Reference
+# MercuryUI v0.4.1 Component Reference
 
 Complete API reference for all **243** exports from `@mercuryui/ui`.
 

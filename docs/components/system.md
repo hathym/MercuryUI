@@ -50,7 +50,7 @@ Exported library constant (MERCURY_VERSION).
 ```tsx
 import { MERCURY_VERSION } from '@mercuryui/ui';
 
-console.log(MERCURY_VERSION); // "0.4.0"
+console.log(MERCURY_VERSION); // "0.4.1"
 ```
 
 **Accessibility**: Respects user reduced-motion preferences when paired with MotionProvider.
@@ -288,7 +288,7 @@ function Example() {
 
 ## createVelocityTracker
 
-Exponentially smoothed velocity tracker (units per second). Handles noisy touch sampling and preserves instantaneous flick velocity on release.
+Velocity in units/s, with smoothing specified per 60 Hz frame regardless of input rate.
 
 - **Kind**: `utility`
 - **Source**: `packages/ui/src/motion/physics.ts`

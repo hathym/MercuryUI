@@ -232,7 +232,7 @@ To regenerate docs and deploy the playground to Cloudflare Workers Static Assets
 npm run deploy
 ```
 
-To build `@mercuryui/ui` and write a publishable tarball at the repository root (for `0.4.0`, `mercuryui-ui-0.4.0.tgz`):
+To build `@mercuryui/ui` and write a publishable tarball at the repository root (for `0.4.1`, `mercuryui-ui-0.4.1.tgz`):
 
 ```sh
 npm run pack:release --workspace @mercuryui/ui

@@ -116,7 +116,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#components/foundations/sec-core-surfaces",
     "accessibility": "Respects user reduced-motion preferences when paired with MotionProvider.",
     "importCode": "import { MERCURY_VERSION } from '@mercuryui/ui';",
-    "usageCode": "import { MERCURY_VERSION } from '@mercuryui/ui';\n\nconsole.log(MERCURY_VERSION); // \"0.4.0\""
+    "usageCode": "import { MERCURY_VERSION } from '@mercuryui/ui';\n\nconsole.log(MERCURY_VERSION); // \"0.4.1\""
   },
   {
     "name": "Button",
@@ -2787,7 +2787,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Motion, Theme & Sound",
     "sourcePath": "packages/ui/src/motion/physics.ts",
     "aliasOf": null,
-    "summary": "Exponentially smoothed velocity tracker (units per second). Handles noisy touch sampling and preserves instantaneous flick velocity on release.",
+    "summary": "Velocity in units/s, with smoothing specified per 60 Hz frame regardless of input rate.",
     "subParts": [],
     "extendsClause": "",
     "props": [],
