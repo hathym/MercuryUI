@@ -148,6 +148,9 @@ const manifest = {
   version: metadata.version,
   description: 'Liquid, tactile React components built on Base UI.',
   license: metadata.license,
+  repository: metadata.repository,
+  homepage: metadata.homepage,
+  bugs: metadata.bugs,
   type: 'module',
   types: './types/index.d.ts',
   exports: {

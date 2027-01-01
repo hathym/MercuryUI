@@ -5,6 +5,15 @@
   "license": "Apache-2.0",
   "type": "module",
   "description": "Liquid, tactile React components on Base UI. Internal workspace package consumed as source.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hathym/MercuryUI.git",
+    "directory": "packages/ui"
+  },
+  "homepage": "https://github.com/hathym/MercuryUI#readme",
+  "bugs": {
+    "url": "https://github.com/hathym/MercuryUI/issues"
+  },
   "exports": {
     ".": "./src/index.ts",
     "./experimental": "./src/experimental/index.ts",
