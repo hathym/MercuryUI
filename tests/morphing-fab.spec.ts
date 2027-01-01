@@ -172,9 +172,10 @@ test.describe('MorphingFab spring morph and stability', () => {
       }
     }
 
-    // Focus returned to trigger button after close button click
+    // Focus returned to trigger button after close button click and close spring settled
     await expect(trigger).toBeFocused();
     await expect(closeBtn).toHaveCount(0);
+    await expect(surface).not.toHaveAttribute('data-morphing');
 
     // Verify pill landed back at its exact original resting coordinates within its tile (zero drift)
     const afterTile = await tile.boundingBox();

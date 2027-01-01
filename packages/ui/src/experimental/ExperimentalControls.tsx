@@ -623,12 +623,23 @@ export function MorphingNotification({
       applyFrame(spring.stateRef.current.value);
     };
 
+    let cancelled = false;
     measure();
-    if (typeof ResizeObserver === 'undefined') return;
+    document.fonts?.ready?.then(() => {
+      if (!cancelled) measure();
+    });
+    if (typeof ResizeObserver === 'undefined') {
+      return () => {
+        cancelled = true;
+      };
+    }
     const ro = new ResizeObserver(measure);
     if (hostRef.current) ro.observe(hostRef.current);
     if (bodyRef.current) ro.observe(bodyRef.current);
-    return () => ro.disconnect();
+    return () => {
+      cancelled = true;
+      ro.disconnect();
+    };
   }, [applyFrame, spring, title, summary, children]);
 
   React.useLayoutEffect(() => {
