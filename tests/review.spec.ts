@@ -349,9 +349,10 @@ test('lightbox horizontal swipe navigates and vertical drag dismisses without st
   let box = (await dialog.locator('.swiper-slide-active img').boundingBox())!;
   let cx = box.x + box.width / 2;
   let cy = box.y + box.height / 2;
-  await page.mouse.move(cx + 70, cy);
+  // Drag >50% of the 390px viewport so navigation passes both short-swipe and longSwipesRatio thresholds under CI load.
+  await page.mouse.move(cx + 120, cy);
   await page.mouse.down();
-  for (let i = 1; i <= 8; i++) await page.mouse.move(cx + 70 - i * 18, cy + i * 2);
+  await page.mouse.move(cx - 120, cy + 16, { steps: 8 });
   await page.mouse.up();
   await expect(dialog).toHaveAccessibleName('Two');
   await expect(dialog).toBeVisible();

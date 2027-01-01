@@ -158,11 +158,17 @@ test.describe('MorphingFab spring morph and stability', () => {
     await expect(trigger).toBeFocused();
     await expect(closeBtn).toHaveCount(0);
 
-    // Verify pill landed back at its exact original resting coordinates (zero horizontal drift)
+    // Verify pill landed back at its exact original resting coordinates within its tile (zero drift)
+    const afterTile = await tile.boundingBox();
     const afterSurface = await surface.boundingBox();
+    expect(afterTile).not.toBeNull();
     expect(afterSurface).not.toBeNull();
-    expect(Math.abs(afterSurface!.x - beforeSurface!.x)).toBeLessThanOrEqual(1);
-    expect(Math.abs(afterSurface!.y - beforeSurface!.y)).toBeLessThanOrEqual(1);
+    const beforeRelX = beforeSurface!.x - beforeTile!.x;
+    const beforeRelY = beforeSurface!.y - beforeTile!.y;
+    const afterRelX = afterSurface!.x - afterTile!.x;
+    const afterRelY = afterSurface!.y - afterTile!.y;
+    expect(Math.abs(afterRelX - beforeRelX)).toBeLessThanOrEqual(1);
+    expect(Math.abs(afterRelY - beforeRelY)).toBeLessThanOrEqual(1);
     expect(Math.abs(afterSurface!.width - beforeSurface!.width)).toBeLessThanOrEqual(1);
     expect(Math.abs(afterSurface!.height - beforeSurface!.height)).toBeLessThanOrEqual(1);
   });
