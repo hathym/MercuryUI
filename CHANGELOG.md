@@ -2,7 +2,7 @@
 
 Notable changes to `@mercuryui/ui` are documented here. Releases follow Semantic Versioning.
 
-## Unreleased
+## 0.4.4
 
 ### Added
 - Unit tests (`npm run test:unit`) covering analytical springs (`stepSpring`, `rubberBand`, `MOTION_SPRINGS`) and the toast store (`createToaster`).

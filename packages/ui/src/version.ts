@@ -1,1 +1,1 @@
-export const MERCURY_VERSION = '0.4.3';
+export const MERCURY_VERSION = '0.4.4';
