@@ -57,7 +57,7 @@ Surfaces use ten flat matte materials (Ink, Milk, Butter, Pistachio, Peach, Bubb
 
 ## What’s inside
 
-`@mercuryui/ui` exports **237** components, hooks, and utilities across 13 categories:
+`@mercuryui/ui` exports **243** components, hooks, and utilities across 13 categories:
 
 | Area | Highlights | Reference |
 | --- | --- | --- |
@@ -103,6 +103,7 @@ createRoot(document.getElementById('root')!).render(
 Exported entry points:
 
 - `@mercuryui/ui`: components, providers, hooks, and physics/sound utilities
+- `@mercuryui/ui/experimental`: dedicated subpath for the 14 experimental controls (also re-exported from `@mercuryui/ui` for compatibility)
 - `@mercuryui/ui/tokens.css`: palette, typography, spacing, motion tokens, and `@layer` order
 - `@mercuryui/ui/styles.css`: compiled component styles (including bundled Swiper styles)
 
@@ -188,7 +189,7 @@ export default function Example() {
 
 ## Documentation
 
-Guides and generated API docs for all 237 exports live in [`docs/`](./docs):
+Guides and generated API docs for all 243 exports live in [`docs/`](./docs):
 
 - [Getting Started](./docs/getting-started.md): workspace setup, CSS cascade layers, and root providers
 - [Theming & Expression](./docs/theming-and-expression.md): light/dark polarity, the 10 palette materials, accent presets, and expression levels
@@ -222,15 +223,25 @@ npm run docs:generate
 npm run typecheck
 npm run build
 npm run check:size
+npm run pack:release --workspace @mercuryui/ui
+npm run smoke:release --workspace @mercuryui/ui
 npx playwright install chromium webkit
 npm test
 ```
 
-To regenerate docs and deploy the playground to Cloudflare Workers Static Assets (configured in [`apps/playground/cloudflare.config.ts`](./apps/playground/cloudflare.config.ts)):
+To regenerate docs and deploy the playground to Cloudflare Workers Static Assets (the primary production deployment, configured in [`apps/playground/cloudflare.config.ts`](./apps/playground/cloudflare.config.ts)):
 
 ```sh
 npm run deploy
 ```
+
+[`.github/workflows/pages.yml`](./.github/workflows/pages.yml) is kept as a manual-only (`workflow_dispatch`) GitHub Pages mirror so pushes to `main` do not maintain two competing live URLs.
+
+## Project Policies
+
+- [Changelog](./CHANGELOG.md)
+- [Contributing](./CONTRIBUTING.md)
+- [Security Policy](./SECURITY.md)
 
 To build `@mercuryui/ui` and write a publishable tarball at the repository root (for `0.4.1`, `mercuryui-ui-0.4.1.tgz`):
 

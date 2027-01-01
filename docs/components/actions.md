@@ -34,18 +34,18 @@ export function Example() {
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `variant` | `ButtonVariant` | - | Visual style variant. |
-| `shape` | `ButtonShape` | - | - |
+| `shape` | `ButtonShape` | - | Surface silhouette or corner geometry. |
 | `size` | `ButtonSize` | - | Visual size scale. |
-| `radius` | `ButtonRadius` | - | - |
-| `loading` | `boolean` | - | - |
+| `radius` | `ButtonRadius` | - | Border radius token override. |
+| `loading` | `boolean` | - | Displays a loading indicator and disables activation. |
 | `status` | `ButtonState` | - | Fluid interactive state machine: idle -> loading -> success. |
-| `loadingLabel` | `React.ReactNode` | - | - |
-| `successLabel` | `React.ReactNode` | - | - |
+| `loadingLabel` | `React.ReactNode` | - | Accessible or visible label shown while loading. |
+| `successLabel` | `React.ReactNode` | - | Label shown when status is "success". |
 | `material` | `ExpressiveMaterial` | - | Full-surface Mercury material override (butter, pistachio, peach, bubblegum, periwinkle, tangerine, sky, sage, ink). |
 | `expression` | `ExpressionLevel` | - | Component-level expression override (essential \| expressive \| experimental). |
-| `leftIcon` | `React.ReactNode` | - | - |
-| `rightIcon` | `React.ReactNode` | - | - |
-| `fullWidth` | `boolean` | - | - |
+| `leftIcon` | `React.ReactNode` | - | Leading icon rendered before the label. |
+| `rightIcon` | `React.ReactNode` | - | Trailing icon rendered after the label. |
+| `fullWidth` | `boolean` | - | Stretches the control to fill its container width. |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 | `ref` | `React.Ref<HTMLButtonElement>` | - | Forwarded DOM ref. |
 
@@ -99,8 +99,8 @@ export function Example() {
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `attached` | `boolean` | `true` | - |
-| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | - |
+| `attached` | `boolean` | `true` | Joins child controls into a single connected bar. |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Layout axis ("horizontal" or "vertical"). |
 
 **Accessibility**: Supports Enter and Space activation, aria-busy loading semantics, and reduced-motion fallbacks.
 
@@ -126,11 +126,11 @@ export function Example() {
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `label` * | `React.ReactNode` | - | Visible or accessible label. |
-| `onClick` * | `() => void` | - | - |
+| `onClick` * | `() => void` | - | Click event handler. |
 | `options` * | `SplitButtonOption[]` | - | List of selectable option items. |
 | `variant` | `ButtonProps['variant']` | `'primary'` | Visual style variant. |
 | `size` | `ButtonProps['size']` | `'md'` | Visual size scale. |
-| `loading` | `boolean` | `false` | - |
+| `loading` | `boolean` | `false` | Displays a loading indicator and disables activation. |
 | `disabled` | `boolean` | `false` | Disables interaction and applies disabled styling. |
 | `menuLabel` | `string` | `'More options'` | - |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |

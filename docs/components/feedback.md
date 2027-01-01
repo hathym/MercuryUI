@@ -113,9 +113,9 @@ export function Example() {
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `width` | `number \| string` | `'100%'` | - |
-| `height` | `number \| string` | `16` | - |
-| `shape` | `'rounded' \| 'pill' \| 'circle'` | `'rounded'` | - |
+| `width` | `number \| string` | `'100%'` | Container width in pixels or CSS length. |
+| `height` | `number \| string` | `16` | Container height in pixels or CSS length. |
+| `shape` | `'rounded' \| 'pill' \| 'circle'` | `'rounded'` | Surface silhouette or corner geometry. |
 
 **Accessibility**: Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.
 
@@ -140,10 +140,10 @@ export function Example() {
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `icon` | `React.ReactNode` | - | - |
+| `icon` | `React.ReactNode` | - | Icon element displayed alongside content. |
 | `title` * | `React.ReactNode` | - | Primary heading or title content. |
 | `description` | `React.ReactNode` | - | Supporting secondary text. |
-| `action` | `React.ReactNode` | - | - |
+| `action` | `React.ReactNode` | - | Action button or element rendered in the component. |
 | `headingLevel` | `2 \| 3 \| 4 \| 5 \| 6` | `3` | Heading level for the title so empty states fit the surrounding document outline. |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
@@ -300,7 +300,7 @@ import { toastSpringEasing } from '@mercuryui/ui';
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `easing` * | `string` | - | - |
-| `duration` * | `number` | - | - |
+| `duration` * | `number` | - | Animation or display duration in milliseconds. |
 
 **Accessibility**: Respects user reduced-motion preferences when paired with MotionProvider.
 
@@ -344,8 +344,8 @@ export function Example() {
 | `tone` | `'neutral' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'info'` | Semantic or material surface tone. |
 | `title` | `React.ReactNode` | - | Primary heading or title content. |
 | `description` | `React.ReactNode` | - | Supporting secondary text. |
-| `action` | `React.ReactNode` | - | - |
-| `onDismiss` | `() => void` | - | - |
+| `action` | `React.ReactNode` | - | Action button or element rendered in the component. |
+| `onDismiss` | `() => void` | - | Callback fired when dismissed. |
 
 **Accessibility**: Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.
 
@@ -372,8 +372,8 @@ export function Example() {
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `tone` | `'neutral' \| 'accent' \| 'warning'` | `'accent'` | Semantic or material surface tone. |
-| `action` | `React.ReactNode` | - | - |
-| `onDismiss` | `() => void` | - | - |
+| `action` | `React.ReactNode` | - | Action button or element rendered in the component. |
+| `onDismiss` | `() => void` | - | Callback fired when dismissed. |
 
 **Accessibility**: Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.
 
@@ -428,7 +428,7 @@ export function Example() {
 | `message` * | `React.ReactNode` | - | - |
 | `actionLabel` | `string` | - | - |
 | `onAction` | `() => void` | - | - |
-| `onClose` | `() => void` | - | - |
+| `onClose` | `() => void` | - | Callback fired when closed. |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
 **Accessibility**: Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.
@@ -473,7 +473,7 @@ export function Example() {
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `loading` * | `boolean` | - | - |
+| `loading` * | `boolean` | - | Displays a loading indicator and disables activation. |
 | `label` | `string` | `'Loading…'` | Visible or accessible label. |
 | `children` * | `React.ReactNode` | - | Component content. |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
@@ -539,7 +539,7 @@ export function Example() {
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `trigger` * | `React.ReactElement` | - | - |
+| `trigger` * | `React.ReactElement` | - | Trigger element that opens the overlay. |
 | `title` * | `string` | - | Primary heading or title content. |
 | `description` | `string` | - | Supporting secondary text. |
 | `confirmLabel` | `string` | `'Confirm'` | - |
@@ -600,7 +600,7 @@ export function Example() {
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `status` | `'online' \| 'reconnecting' \| 'offline'` | - | - |
+| `status` | `'online' \| 'reconnecting' \| 'offline'` | - | Visual/interactive state indicator. |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
 **Accessibility**: Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.
@@ -708,7 +708,7 @@ function Example() {
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `status` | `'online' \| 'reconnecting' \| 'offline'` | - | - |
+| `status` | `'online' \| 'reconnecting' \| 'offline'` | - | Visual/interactive state indicator. |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
 **Accessibility**: Respects user reduced-motion preferences when paired with MotionProvider.

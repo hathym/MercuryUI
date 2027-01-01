@@ -10,7 +10,8 @@ Interactive overlays, menus, tabs, selects, comboboxes, dialogs, sliders, switch
 
 - **Actions (`Button`, `IconButton`, `SplitButton`, `StretchableButton`)**: Activate with `Enter` or `Space`. Loading states set `aria-busy="true"` and announce status changes.
 - **Navigation (`Tabs`, `VerticalTabs`, `SegmentedControl`, `Menubar`, `ElasticBottomNavigation`)**: Roving `tabindex` with `ArrowLeft`/`ArrowRight` (or `ArrowUp`/`ArrowDown`), `Home`, and `End`.
-- **Overlays (`Dialog`, `AlertDialog`, `Drawer`, `BottomSheet`, `FluidBottomSheet`, `CommandPalette`, `ExpandableCard`)**: Trap keyboard focus inside the active surface, apply `inert` to background content, lock body scroll without layout shift, dismiss on `Escape`, and restore focus to the trigger on close.
+- **Overlays (`Dialog`, `AlertDialog`, `Drawer`, `BottomSheet`, `FluidBottomSheet`, `CommandPalette`, `ExpandableCard`)**: Trap keyboard focus inside the active surface, apply `inert` to background content, lock body scroll without layout shift, dismiss on `Escape`, and restore focus to the trigger on close. `CommandPalette` pairs a `role="combobox"` input with `aria-activedescendant`, `aria-controls`, and grouped `role="listbox"` options.
+- **Data & Pickers (`DataTable`, `TreeView`, `Calendar`, `ImageZoom`)**: Clickable `DataTable` rows activate via `Enter` or `Space`. `TreeView` uses roving `tabIndex` with `ArrowUp`/`ArrowDown`/`ArrowLeft`/`ArrowRight`/`Home`/`End`. `Calendar` labels every day with its full date and shifts months when selecting adjacent-month overflow dates. `ImageZoom` supports `Enter`/`Space`/`Escape` with clean center-origin fallback.
 - **Gestural & Data Controls (`InteractiveRadialDial`, `RollingPicker`, `CardStack`, `SwipeableCardWallet`, `LineChart`, `BarChart`, `ImageComparison`)**: Every drag or scrub gesture has a keyboard alternative (Arrow keys, PageUp/PageDown, or explicit buttons).
 
 ## Touch Targets & Visible Focus
@@ -23,7 +24,7 @@ Interactive overlays, menus, tabs, selects, comboboxes, dialogs, sliders, switch
 
 All token pairings are audited for WCAG AA+ contrast in both Light and Dark themes:
 
-- Standard canvas text meets AAA (`#171717` on `#FAF9F6` and `#FAF9F6` on `#171717`).
+- Standard canvas text meets AAA (`#0B0B0E` on `#F6F6F9` in Light mode and `#F6F6F9` on `#08080A` in Dark mode).
 - Secondary and muted copy meets AA+ (`>= 4.5:1`) in both themes.
 - All pastel `Surface` and `Card` materials (`butter`, `pistachio`, `peach`, `bubblegum`, `periwinkle`, `tangerine`, `sky`, `sage`, `milk`) enforce Ink text polarity locally so light-on-light text cannot occur even when the page is in Dark mode.
 - `tone="ink"` enforces Milk text polarity locally so dark-on-dark text cannot occur even when the page is in Light mode.

@@ -7,7 +7,7 @@ MercuryUI separates **theme polarity** (light/dark), **accent color**, **density
 `ThemeProvider` accepts `defaultTheme="light" | "dark" | "system"` and writes `data-theme="light"` or `data-theme="dark"` to `document.documentElement`.
 
 - **Light (Milk & Ink)**: Cool neutral canvas (`#F6F6F9`) with deep ink typography (`#0B0B0E`).
-- **Dark (Ink & Luminous Color-Block)**: Matte obsidian canvas (`#050506`) with milk text (`#F6F6F9`) and high-contrast color-blocked cards.
+- **Dark (Ink & Luminous Color-Block)**: Matte obsidian canvas (`#08080A`) with milk text (`#F6F6F9`) and high-contrast color-blocked cards.
 
 Use `useTheme()` or `<ThemeToggle />` to switch themes at runtime:
 
@@ -50,7 +50,39 @@ MercuryUI defaults to mint. The nine presets in `ACCENT_PRESETS` are
 
 `mint`, `tangerine`, `butter`, `pistachio`, `periwinkle`, `bubblegum`, `sky`, `sage`, and `ink`.
 
-You can also set any valid CSS color dynamically using `setCustomAccent('#6D6DF2')` from `useTheme()`.
+You can also set any valid CSS color dynamically using `setCustomAccent('#6D6DF2')` from `useTheme()`. Custom accents are persisted under `localStorage['mx-custom-accent']` and cleared when switching back to a preset via `setAccent()`.
+
+## Persisted Preferences & Pre-Paint Script
+
+`ThemeProvider` persists theme (`mx-theme`), accent (`mx-accent`), custom accent (`mx-custom-accent`), density (`mx-density`), and expression (`mx-expression`) to `localStorage`, restoring them inside `useLayoutEffect`. Opt-in sound cues are persisted under `mx-sound`.
+
+To avoid a flash of the default theme before React mounts, inline a tiny script in your document `<head>`:
+
+```html
+<script>
+  (function () {
+    try {
+      var r = document.documentElement;
+      var t = localStorage.getItem('mx-theme');
+      if (t === 'dark' || t === 'light') r.setAttribute('data-theme', t);
+      var a = localStorage.getItem('mx-accent');
+      if (a && a !== 'mint') r.setAttribute('data-accent', a);
+      var ca = localStorage.getItem('mx-custom-accent');
+      if (ca) r.style.setProperty('--mx-color-accent', ca);
+      var d = localStorage.getItem('mx-density');
+      if (d === 'compact' || d === 'comfortable') r.setAttribute('data-density', d);
+      var e = localStorage.getItem('mx-expression');
+      if (e === 'essential' || e === 'expressive' || e === 'experimental') {
+        r.setAttribute('data-expression', e);
+        if (e === 'essential') r.setAttribute('data-style', 'restrained');
+      }
+      var dark = t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', dark ? '#08080A' : '#F6F6F9');
+    } catch (err) {}
+  })();
+</script>
+```
 
 ## Three Levels of Expression
 

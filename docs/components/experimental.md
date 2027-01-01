@@ -217,10 +217,10 @@ export function Example() {
 | --- | --- | --- | --- |
 | `title` * | `React.ReactNode` | - | Primary heading or title content. |
 | `summary` | `React.ReactNode` | - | - |
-| `icon` | `React.ReactNode` | - | - |
+| `icon` | `React.ReactNode` | - | Icon element displayed alongside content. |
 | `tone` | `'tangerine' \| 'butter' \| 'pistachio' \| 'periwinkle' \| 'bubblegum'` | `'tangerine'` | Semantic or material surface tone. |
 | `children` | `React.ReactNode` | - | Component content. |
-| `defaultExpanded` | `boolean` | `false` | - |
+| `defaultExpanded` | `boolean` | `false` | Initially expanded node IDs. |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
 **Accessibility**: Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.
@@ -250,7 +250,7 @@ export function Example() {
 | `onValueChange` * | `(next: string) => void` | - | Callback fired when the value changes. |
 | `onConfirm` | `(value: string) => void` | - | - |
 | `prefix` | `string` | `'$'` | - |
-| `maxLength` | `number` | `7` | - |
+| `maxLength` | `number` | `7` | Maximum allowed character count. |
 | `allowDecimal` | `boolean` | `true` | - |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 

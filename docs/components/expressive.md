@@ -141,9 +141,9 @@ export function Example() {
 | --- | --- | --- | --- |
 | `children` * | `React.ReactNode` | - | Component content. |
 | `material` | `ExpressiveMaterial` | `'butter'` | Full-surface Mercury color material. |
-| `shape` | `'pill' \| 'ticket' \| 'blob'` | `'pill'` | - |
+| `shape` | `'pill' \| 'ticket' \| 'blob'` | `'pill'` | Surface silhouette or corner geometry. |
 | `rotate` | `number` | `0` | - |
-| `onClick` | `() => void` | - | - |
+| `onClick` | `() => void` | - | Click event handler. |
 | `pressed` | `boolean` | - | - |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
@@ -200,7 +200,7 @@ export function Example() {
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `items` * | `OrbitMenuItem[]` | - | Array of items rendered by the component. |
-| `radius` | `number` | `84` | - |
+| `radius` | `number` | `84` | Border radius token override. |
 | `label` | `string` | `'Toggle orbit menu'` | Visible or accessible label. |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
@@ -229,11 +229,11 @@ export function Example() {
 | --- | --- | --- | --- |
 | `label` * | `string` | - | Visible or accessible label. |
 | `material` | `ExpressiveMaterial` | `'ink'` | Full-surface Mercury color material. |
-| `icon` | `React.ReactNode` | - | - |
+| `icon` | `React.ReactNode` | - | Icon element displayed alongside content. |
 | `open` | `boolean` | - | Controlled open state. |
 | `defaultOpen` | `boolean` | `false` | Initial uncontrolled open state. |
 | `onOpenChange` | `(open: boolean) => void` | - | Callback fired when open state changes. |
-| `placement` | `MorphingFabPlacement` | `'auto'` | - |
+| `placement` | `MorphingFabPlacement` | `'auto'` | Preferred placement relative to the anchor. |
 | `align` | `MorphingFabAlign` | `'center'` | Alignment along the trigger edge. |
 | `children` * | `(close: () => void) => React.ReactNode` | - | Component content. |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |

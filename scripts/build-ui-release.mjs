@@ -24,15 +24,23 @@ await build({
   build: {
     outDir: staging,
     emptyOutDir: false,
+    cssCodeSplit: false,
     lib: {
-      entry: join(source, 'index.ts'),
+      entry: {
+        index: join(source, 'index.ts'),
+        'experimental/index': join(source, 'experimental', 'index.ts'),
+      },
       formats: ['es'],
-      fileName: () => 'index.js',
       cssFileName: 'styles',
     },
     rolldownOptions: {
       external: (id) => dependencyNames.some((name) => id === name || id.startsWith(`${name}/`)),
-      output: { banner: "'use client';" },
+      output: {
+        preserveModules: true,
+        preserveModulesRoot: source,
+        entryFileNames: '[name].js',
+        banner: "'use client';",
+      },
     },
   },
 });
@@ -74,6 +82,9 @@ await Promise.all([
   writeFile(join(declarations, 'css.d.ts'), 'export {};\n'),
 ]);
 
+const topLevelEntries = (await readdir(staging))
+  .filter((name) => !['types', 'tokens.css', 'styles.css', 'package.json', 'README.md', 'LICENSE', 'NOTICE', 'THIRD-PARTY-NOTICES'].includes(name));
+
 const manifest = {
   name: metadata.name,
   version: metadata.version,
@@ -86,10 +97,14 @@ const manifest = {
       types: './types/index.d.ts',
       import: './index.js',
     },
+    './experimental': {
+      types: './types/experimental/index.d.ts',
+      import: './experimental/index.js',
+    },
     './tokens.css': { types: './types/css.d.ts', default: './tokens.css' },
     './styles.css': { types: './types/css.d.ts', default: './styles.css' },
   },
-  files: ['index.js', 'types', 'tokens.css', 'styles.css', 'NOTICE', 'THIRD-PARTY-NOTICES'],
+  files: [...topLevelEntries, 'types', 'tokens.css', 'styles.css', 'NOTICE', 'THIRD-PARTY-NOTICES'],
   sideEffects: metadata.sideEffects,
   peerDependencies: metadata.peerDependencies,
   dependencies: metadata.dependencies,

@@ -20,16 +20,35 @@ createRoot(document.getElementById('root')!).render(
   </ThemeProvider>,
 );`;
 
+const NPM_BOOTSTRAP = `import { createRoot } from 'react-dom/client';
+import { MotionProvider, ThemeProvider, Toaster } from '@mercuryui/ui';
+import '@mercuryui/ui/tokens.css';
+import '@mercuryui/ui/styles.css';
+import Example from './Example';
+
+createRoot(document.getElementById('root')!).render(
+  <ThemeProvider defaultTheme="system">
+    <MotionProvider>
+      <Toaster>
+        <Example />
+      </Toaster>
+    </MotionProvider>
+  </ThemeProvider>,
+);`;
+
 export function WorkspaceSetup() {
   return (
     <details className={styles.setup} id="workspace-setup">
       <summary>Workspace setup</summary>
       <div className={styles.body}>
-        <p>In this repository, add <code>"@mercuryui/ui": "*"</code> to your app’s dependencies. Use React and React DOM 19 and a bundler that handles TypeScript and CSS Modules.</p>
+        <p><strong>In-repo workspace:</strong> add <code>"@mercuryui/ui": "*"</code> to your app’s dependencies. Use React and React DOM 19 and a bundler that handles TypeScript and CSS Modules.</p>
         <p>Run <code>npm install</code> from the repository root. Start the playground with <code>npm run dev</code>.</p>
         <p>Save a demo’s JSX as <code>Example.tsx</code> next to your app entry and initialize Mercury there.</p>
         <CopyButton label="Copy app setup" value={WORKSPACE_BOOTSTRAP} />
         <pre><CodeHighlight code={WORKSPACE_BOOTSTRAP} language="tsx" /></pre>
+        <p><strong>Using npm instead?</strong> Install <code>@mercuryui/ui</code> and import <strong>both</strong> <code>tokens.css</code> and <code>styles.css</code>:</p>
+        <CopyButton label="Copy npm setup" value={NPM_BOOTSTRAP} />
+        <pre><CodeHighlight code={NPM_BOOTSTRAP} language="tsx" /></pre>
       </div>
     </details>
   );

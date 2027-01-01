@@ -83,6 +83,7 @@ export function CommandPalette({
 }: CommandPaletteProps) {
   const [query, setQuery] = React.useState('');
   const [activeIdx, setActiveIdx] = React.useState(0);
+  const listboxId = React.useId();
   const inputRef = React.useRef<HTMLInputElement>(null);
   const layerRef = React.useRef<HTMLDivElement>(null);
   const dialogRef = React.useRef<HTMLDivElement>(null);
@@ -168,6 +169,11 @@ export function CommandPalette({
           <input
             ref={inputRef}
             type="text"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded={open}
+            aria-controls={listboxId}
+            aria-activedescendant={flat[clampedIdx] ? `${listboxId}-opt-${clampedIdx}` : undefined}
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
@@ -180,44 +186,51 @@ export function CommandPalette({
           <kbd className={styles.cmdShortcut}>Esc</kbd>
         </div>
 
-        <div className={styles.cmdList} role="listbox">
+        <div id={listboxId} className={styles.cmdList} role="listbox" aria-label={title}>
           {flat.length === 0 ? (
             <div style={{ padding: '28px 16px', textAlign: 'center', fontSize: 13, color: 'var(--mx-color-text-subtle)' }}>
               {emptyText}
             </div>
           ) : (
-            grouped.map(([groupName, groupItems]) => (
-              <div key={groupName}>
-                <div className={styles.cmdGroupLabel}>{groupName}</div>
-                {groupItems.map((item) => {
-                  const idx = flat.indexOf(item);
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      role="option"
-                      aria-selected={idx === clampedIdx}
-                      data-active={idx === clampedIdx ? '' : undefined}
-                      onMouseEnter={() => setActiveIdx(idx)}
-                      onClick={() => {
-                        item.onSelect();
-                        onOpenChange(false);
-                      }}
-                      className={styles.cmdItem}
-                    >
-                      {item.icon}
-                      <span className={styles.cmdItemText}>
-                        <span className={styles.cmdItemLabel}>{item.label}</span>
-                        {item.description && (
-                          <span className={styles.cmdItemDesc}>{item.description}</span>
-                        )}
-                      </span>
-                      {item.shortcut && <kbd className={styles.cmdShortcut}>{item.shortcut}</kbd>}
-                    </button>
-                  );
-                })}
-              </div>
-            ))
+            grouped.map(([groupName, groupItems], groupIndex) => {
+              const groupLabelId = `${listboxId}-group-${groupIndex}`;
+              return (
+                <div key={groupName} role="group" aria-labelledby={groupLabelId}>
+                  <div id={groupLabelId} role="presentation" className={styles.cmdGroupLabel}>
+                    {groupName}
+                  </div>
+                  {groupItems.map((item) => {
+                    const idx = flat.indexOf(item);
+                    return (
+                      <button
+                        key={item.id}
+                        id={`${listboxId}-opt-${idx}`}
+                        type="button"
+                        tabIndex={-1}
+                        role="option"
+                        aria-selected={idx === clampedIdx}
+                        data-active={idx === clampedIdx ? '' : undefined}
+                        onMouseEnter={() => setActiveIdx(idx)}
+                        onClick={() => {
+                          item.onSelect();
+                          onOpenChange(false);
+                        }}
+                        className={styles.cmdItem}
+                      >
+                        {item.icon}
+                        <span className={styles.cmdItemText}>
+                          <span className={styles.cmdItemLabel}>{item.label}</span>
+                          {item.description && (
+                            <span className={styles.cmdItemDesc}>{item.description}</span>
+                          )}
+                        </span>
+                        {item.shortcut && <kbd className={styles.cmdShortcut}>{item.shortcut}</kbd>}
+                      </button>
+                    );
+                  })}
+                </div>
+              );
+            })
           )}
         </div>
 

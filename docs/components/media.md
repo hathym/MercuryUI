@@ -198,7 +198,7 @@ export function Example() {
 | `index` * | `number \| null` | - | - |
 | `loop` | `boolean` | `false` | Infinite wrap-around vs rubber-band edge resistance. |
 | `onIndexChange` * | `(index: number) => void` | - | - |
-| `onClose` * | `() => void` | - | - |
+| `onClose` * | `() => void` | - | Callback fired when closed. |
 | `finalFocus` | `React.RefObject<HTMLElement \| null>` | - | Stable opener to focus even if navigating the lightbox changes the active slide. |
 
 **Accessibility**: Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.
@@ -300,9 +300,9 @@ export function Example() {
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `src` * | `string` | - | - |
-| `alt` * | `string` | - | - |
-| `scale` | `number` | `2.1` | - |
+| `src` * | `string` | - | Source URL of the media asset. |
+| `alt` * | `string` | - | Alternative text describing the image. |
+| `scale` | `number` | `2.1` | Zoom scale multiplier. |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
 **Accessibility**: Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.
@@ -333,7 +333,7 @@ export function Example() {
 | `beforeAlt` | `string` | `'Before'` | - |
 | `afterAlt` | `string` | `'After'` | - |
 | `initialPosition` | `number` | `50` | - |
-| `height` | `number` | `240` | - |
+| `height` | `number` | `240` | Container height in pixels or CSS length. |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
 **Accessibility**: Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.
@@ -364,7 +364,7 @@ export function Example() {
 | `defaultRatio` | `number` | `42` | - |
 | `minRatio` | `number` | `20` | - |
 | `maxRatio` | `number` | `80` | - |
-| `height` | `number` | `220` | - |
+| `height` | `number` | `220` | Container height in pixels or CSS length. |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
 **Accessibility**: Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.
@@ -482,7 +482,7 @@ export function Example() {
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `columns` * | `KanbanColumn[]` | - | - |
+| `columns` * | `KanbanColumn[]` | - | Column definitions for table or grid layout. |
 | `onMoveCard` * | `(cardId: string, fromColId: string, toColId: string) => void` | - | - |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
@@ -555,7 +555,7 @@ export function Example() {
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `onSelect` * | `(emoji: string) => void` | - | - |
+| `onSelect` * | `(emoji: string) => void` | - | Callback fired when an item or date is selected. |
 | `value` | `string` | - | Controlled value. |
 | `items` | `EmojiOption[]` | `DEFAULT_EMOJI_OPTIONS` | Array of items rendered by the component. |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
@@ -612,7 +612,7 @@ export function Example() {
 | --- | --- | --- | --- |
 | `url` * | `string` | - | - |
 | `title` | `string` | `'Share'` | Primary heading or title content. |
-| `trigger` * | `React.ReactElement` | - | - |
+| `trigger` * | `React.ReactElement` | - | Trigger element that opens the overlay. |
 | `onShare` | `(channel: string) => void` | - | - |
 
 **Accessibility**: Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.

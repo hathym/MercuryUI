@@ -221,12 +221,36 @@ function toSlug(name) {
     .toLowerCase();
 }
 
-function resolveModuleFile(relImport) {
-  const base = path.join(UI_SRC, relImport);
-  for (const ext of ['.tsx', '.ts', '/index.tsx', '/index.ts']) {
-    if (fs.existsSync(base + ext)) return base + ext;
+function resolveModuleFile(relImport, fromDir = UI_SRC) {
+  const base = path.join(fromDir, relImport);
+  for (const ext of ['', '.tsx', '.ts', '/index.tsx', '/index.ts']) {
+    if (fs.existsSync(base + ext) && fs.statSync(base + ext).isFile()) return base + ext;
   }
   return null;
+}
+
+function followReexport(file, sourceName, depth = 0) {
+  if (!file || depth > 4) return file;
+  const src = fs.readFileSync(file, 'utf8');
+  const re = /export\s*\{([\s\S]*?)\}\s*from\s*'([^']+)'/g;
+  let m;
+  while ((m = re.exec(src)) !== null) {
+    const items = m[1]
+      .split(',')
+      .map((s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*/g, '').trim())
+      .filter(Boolean);
+    for (const item of items) {
+      if (item.startsWith('type ')) continue;
+      const asMatch = item.match(/^(\w+)\s+as\s+(\w+)$/);
+      const expName = asMatch ? asMatch[2] : item;
+      const targetName = asMatch ? asMatch[1] : item;
+      if (expName === sourceName) {
+        const nextFile = resolveModuleFile(m[2], path.dirname(file));
+        return followReexport(nextFile, targetName, depth + 1);
+      }
+    }
+  }
+  return file;
 }
 
 /**
@@ -248,7 +272,7 @@ function parseIndexExports() {
   while ((m = re.exec(src)) !== null) {
     const block = m[1];
     const relImport = m[2];
-    const file = resolveModuleFile(relImport);
+    const initialFile = resolveModuleFile(relImport);
     const items = block
       .split(',')
       .map((s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*/g, '').trim())
@@ -265,7 +289,7 @@ function parseIndexExports() {
         name: exportName,
         sourceName,
         relImport,
-        file,
+        file: followReexport(initialFile, sourceName),
         aliasOf: asMatch ? sourceName : null,
       });
     }
@@ -444,6 +468,58 @@ function defaultPropDescription(name) {
     side: 'Preferred placement side relative to the trigger.',
     align: 'Alignment along the trigger edge.',
     'aria-label': 'Accessible name for screen readers.',
+    shape: 'Surface silhouette or corner geometry.',
+    radius: 'Border radius token override.',
+    loading: 'Displays a loading indicator and disables activation.',
+    loadingLabel: 'Accessible or visible label shown while loading.',
+    successLabel: 'Label shown when status is "success".',
+    leftIcon: 'Leading icon rendered before the label.',
+    rightIcon: 'Trailing icon rendered after the label.',
+    fullWidth: 'Stretches the control to fill its container width.',
+    attached: 'Joins child controls into a single connected bar.',
+    orientation: 'Layout axis ("horizontal" or "vertical").',
+    getItemKey: 'Returns a stable React key for each virtualized item.',
+    overscan: 'Extra rows rendered outside the viewport to reduce flicker.',
+    itemHeight: 'Fixed height in pixels for each row.',
+    height: 'Container height in pixels or CSS length.',
+    width: 'Container width in pixels or CSS length.',
+    emptyText: 'Fallback copy rendered when no items match.',
+    selectedId: 'ID of the currently selected row or node.',
+    onRowClick: 'Callback fired when a row is activated via click or keyboard.',
+    onSelect: 'Callback fired when an item or date is selected.',
+    nodes: 'Hierarchical tree data rendered by the component.',
+    defaultExpanded: 'Initially expanded node IDs.',
+    columns: 'Column definitions for table or grid layout.',
+    data: 'Dataset array rendered by the component.',
+    renderItem: 'Render function for each item.',
+    icon: 'Icon element displayed alongside content.',
+    badge: 'Optional badge or count indicator.',
+    shortcut: 'Keyboard shortcut hint label.',
+    src: 'Source URL of the media asset.',
+    alt: 'Alternative text describing the image.',
+    scale: 'Zoom scale multiplier.',
+    duration: 'Animation or display duration in milliseconds.',
+    position: 'Viewport anchor position.',
+    placement: 'Preferred placement relative to the anchor.',
+    readOnly: 'Prevents user edits while keeping content readable.',
+    required: 'Marks the field as required for form submission.',
+    autoFocus: 'Focuses the element automatically on mount.',
+    id: 'HTML element id.',
+    name: 'Form field name attribute.',
+    maxLength: 'Maximum allowed character count.',
+    onClick: 'Click event handler.',
+    onDismiss: 'Callback fired when dismissed.',
+    onClose: 'Callback fired when closed.',
+    onClear: 'Callback fired when cleared.',
+    clearable: 'Shows a clear button when the field has a value.',
+    error: 'Validation error message.',
+    helperText: 'Supporting guidance text displayed below the control.',
+    hint: 'Contextual helper or validation message.',
+    status: 'Visual/interactive state indicator.',
+    swatches: 'Preset color swatch values.',
+    range: 'Selected start and end date range tuple.',
+    trigger: 'Trigger element that opens the overlay.',
+    action: 'Action button or element rendered in the component.',
   };
   return map[name] ?? '';
 }
@@ -844,7 +920,19 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = ${JSON.stringify(docs, null, 
     fs.writeFileSync(path.join(OUT_DOCS_DIR, `${cat.id}.md`), md.join('\n'), 'utf8');
   }
 
-  indexLines.push('', '## Alphabetical Index', '', '| Export | Kind | Category | Source |', '| --- | --- | --- | --- |');
+  indexLines.push(
+    '',
+    '## Experimental Subpath & Aliases',
+    '',
+    '- **Experimental controls**: The 14 experimental components are available from `@mercuryui/ui/experimental` and remain re-exported from `@mercuryui/ui` for backwards compatibility.',
+    '- **Aliases**: Convenience aliases (marked `alias` in the table below, such as `Carousel` → `CarouselGallery`, `Sheet` → `BottomSheet`, `SpotlightSearch` → `CommandPalette`, `SortableTable` → `DataTable`, `ActivityFeed` → `Timeline`, `TextArea` → `Textarea`, `NumberInput` → `NumberField`, `OTPInput` → `OTPField`, `PasswordInput` → `PasswordField`, `FloatingDock` → `MercuryDock`, `StackedToasts` → `SmartToastStack`, `AnimatedCounter`/`NumberTicker` → `AnimatedNumber`) are retained for compatibility. Prefer the canonical export names in new code.',
+    '- **Input vs. TextField**: `Input` wraps `@base-ui/react/input` (recommended for new forms). `TextField` is a lightweight native `<input>` wrapper with prefix/suffix/clearable slots.',
+    '',
+    '## Alphabetical Index',
+    '',
+    '| Export | Kind | Category | Source |',
+    '| --- | --- | --- | --- |',
+  );
   for (const d of [...docs].sort((a, b) => a.name.localeCompare(b.name))) {
     indexLines.push(`| [\`${d.name}\`](./${d.category}.md#${d.name.toLowerCase()}) | \`${d.kind}\` | ${d.categoryTitle} | \`${d.sourcePath}\` |`);
   }

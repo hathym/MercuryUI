@@ -26,10 +26,9 @@ export function ImageZoom({ src, alt, scale = 2.1, className }: ImageZoomProps) 
   const [zoomed, setZoomed] = React.useState(false);
   const [origin, setOrigin] = React.useState('50% 50%');
 
-  const updateOrigin = (e: React.PointerEvent<HTMLDivElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - r.left) / r.width) * 100;
-    const y = ((e.clientY - r.top) / r.height) * 100;
+  const updateOrigin = (clientX: number, clientY: number, rect: DOMRect) => {
+    const x = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+    const y = Math.max(0, Math.min(100, ((clientY - rect.top) / rect.height) * 100));
     setOrigin(`${x.toFixed(1)}% ${y.toFixed(1)}%`);
   };
 
@@ -42,18 +41,28 @@ export function ImageZoom({ src, alt, scale = 2.1, className }: ImageZoomProps) 
       data-zoomed={zoomed ? '' : undefined}
       className={cx(styles.zoomStage, className)}
       onClick={(e) => {
-        updateOrigin(e as unknown as React.PointerEvent<HTMLDivElement>);
+        if (e.detail > 0) {
+          updateOrigin(e.clientX, e.clientY, e.currentTarget.getBoundingClientRect());
+        } else if (!zoomed) {
+          setOrigin('50% 50%');
+        }
         setZoomed((z) => !z);
       }}
       onPointerMove={(e) => {
-        if (zoomed) updateOrigin(e);
+        if (zoomed) updateOrigin(e.clientX, e.clientY, e.currentTarget.getBoundingClientRect());
       }}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          setZoomed((z) => !z);
+          setZoomed((z) => {
+            if (!z) setOrigin('50% 50%');
+            return !z;
+          });
         }
-        if (e.key === 'Escape') setZoomed(false);
+        if (e.key === 'Escape') {
+          setZoomed(false);
+          setOrigin('50% 50%');
+        }
       }}
     >
       <img

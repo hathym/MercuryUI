@@ -274,7 +274,7 @@ export function Example() {
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `trigger` * | `React.ReactElement` | - | - |
+| `trigger` * | `React.ReactElement` | - | Trigger element that opens the overlay. |
 | `children` * | `React.ReactNode` | - | Component content. |
 | `side` | `'top' \| 'bottom' \| 'left' \| 'right'` | `'bottom'` | Preferred placement side relative to the trigger. |
 
@@ -305,7 +305,7 @@ export function Example() {
 | `onOpenChange` * | `(open: boolean) => void` | - | Callback fired when open state changes. |
 | `items` * | `CommandItem[]` | - | Array of items rendered by the component. |
 | `placeholder` | `string` | `'Search commands` | Placeholder text shown when empty. |
-| `emptyText` | `string` | `'No matching commands.'` | - |
+| `emptyText` | `string` | `'No matching commands.'` | Fallback copy rendered when no items match. |
 | `title` | `string` | `'Command palette'` | Primary heading or title content. |
 
 **Accessibility**: Manages focus trapping, Escape key dismissal, scroll locking, and focus restoration to the trigger element.

@@ -509,12 +509,12 @@ export function Calendar({ value, range, onSelect, className }: CalendarProps) {
   };
 
   return (
-    <div className={cx(styles.calendar, className)} role="application" aria-label="Calendar">
+    <div className={cx(styles.calendar, className)} role="group" aria-label="Calendar">
       <div className={styles.calHeader}>
         <button type="button" onClick={() => shiftMonth(-1)} aria-label="Previous month" className={styles.calNavBtn}>
           ‹
         </button>
-        <span className={styles.calMonth}>
+        <span className={styles.calMonth} aria-live="polite">
           {MONTHS[viewMonth]} {viewYear}
         </span>
         <button type="button" onClick={() => shiftMonth(1)} aria-label="Next month" className={styles.calNavBtn}>
@@ -523,7 +523,7 @@ export function Calendar({ value, range, onSelect, className }: CalendarProps) {
       </div>
       <div className={styles.calGrid}>
         {WEEKDAYS.map((w) => (
-          <span key={w} className={styles.calWeekday}>{w}</span>
+          <span key={w} className={styles.calWeekday} aria-hidden="true">{w}</span>
         ))}
         {cells.map(({ date, outside }) => {
           const isToday = sameDay(date, today);
@@ -534,16 +534,24 @@ export function Calendar({ value, range, onSelect, className }: CalendarProps) {
             range?.[1] &&
             date.getTime() > range[0].getTime() &&
             date.getTime() < range[1].getTime();
+          const fullLabel = `${MONTHS[date.getMonth()]} ${date.getDate()}, ${date.getFullYear()}${isToday ? ' (today)' : ''}`;
           return (
             <button
               key={date.toISOString()}
               type="button"
+              aria-label={fullLabel}
               aria-pressed={isSelected}
               data-outside={outside ? '' : undefined}
               data-today={isToday ? '' : undefined}
               data-selected={isSelected ? '' : undefined}
               data-in-range={inRange ? '' : undefined}
-              onClick={() => onSelect?.(date)}
+              onClick={() => {
+                if (outside) {
+                  setViewYear(date.getFullYear());
+                  setViewMonth(date.getMonth());
+                }
+                onSelect?.(date);
+              }}
               className={styles.calDay}
             >
               {date.getDate()}

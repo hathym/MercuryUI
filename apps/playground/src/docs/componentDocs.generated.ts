@@ -142,7 +142,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "ButtonShape",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Surface silhouette or corner geometry."
       },
       {
         "name": "size",
@@ -156,14 +156,14 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "ButtonRadius",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Border radius token override."
       },
       {
         "name": "loading",
         "type": "boolean",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Displays a loading indicator and disables activation."
       },
       {
         "name": "status",
@@ -177,14 +177,14 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "React.ReactNode",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Accessible or visible label shown while loading."
       },
       {
         "name": "successLabel",
         "type": "React.ReactNode",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Label shown when status is \"success\"."
       },
       {
         "name": "material",
@@ -205,21 +205,21 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "React.ReactNode",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Leading icon rendered before the label."
       },
       {
         "name": "rightIcon",
         "type": "React.ReactNode",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Trailing icon rendered after the label."
       },
       {
         "name": "fullWidth",
         "type": "boolean",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Stretches the control to fill its container width."
       },
       {
         "name": "className",
@@ -283,14 +283,14 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "boolean",
         "required": false,
         "defaultValue": "true",
-        "description": ""
+        "description": "Joins child controls into a single connected bar."
       },
       {
         "name": "orientation",
         "type": "'horizontal' | 'vertical'",
         "required": false,
         "defaultValue": "'horizontal'",
-        "description": ""
+        "description": "Layout axis (\"horizontal\" or \"vertical\")."
       }
     ],
     "demoRoute": "#components/foundations/sec-core-buttons",
@@ -322,7 +322,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "() => void",
         "required": true,
         "defaultValue": "",
-        "description": ""
+        "description": "Click event handler."
       },
       {
         "name": "options",
@@ -350,7 +350,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "boolean",
         "required": false,
         "defaultValue": "false",
-        "description": ""
+        "description": "Displays a loading indicator and disables activation."
       },
       {
         "name": "disabled",
@@ -871,7 +871,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "'rounded' | 'pill'",
         "required": false,
         "defaultValue": "'rounded'",
-        "description": ""
+        "description": "Surface silhouette or corner geometry."
       },
       {
         "name": "label",
@@ -892,7 +892,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "() => void",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Callback fired when cleared."
       },
       {
         "name": "showCount",
@@ -1373,21 +1373,21 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "string",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Source URL of the media asset."
       },
       {
         "name": "alt",
         "type": "string",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Alternative text describing the image."
       },
       {
         "name": "name",
         "type": "string",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Form field name attribute."
       },
       {
         "name": "fallback",
@@ -1486,7 +1486,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "() => void",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Click event handler."
       },
       {
         "name": "onRemove",
@@ -1598,21 +1598,21 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "number | string",
         "required": false,
         "defaultValue": "'100%'",
-        "description": ""
+        "description": "Container width in pixels or CSS length."
       },
       {
         "name": "height",
         "type": "number | string",
         "required": false,
         "defaultValue": "16",
-        "description": ""
+        "description": "Container height in pixels or CSS length."
       },
       {
         "name": "shape",
         "type": "'rounded' | 'pill' | 'circle'",
         "required": false,
         "defaultValue": "'rounded'",
-        "description": ""
+        "description": "Surface silhouette or corner geometry."
       }
     ],
     "demoRoute": "#components/foundations/sec-core-surfaces",
@@ -1637,7 +1637,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "React.ReactNode",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Icon element displayed alongside content."
       },
       {
         "name": "title",
@@ -1658,7 +1658,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "React.ReactNode",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Action button or element rendered in the component."
       },
       {
         "name": "headingLevel",
@@ -1919,7 +1919,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "number",
         "required": true,
         "defaultValue": "",
-        "description": ""
+        "description": "Animation or display duration in milliseconds."
       }
     ],
     "demoRoute": "#components/feedback/sec-fb-alerts",
@@ -1982,7 +1982,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "number",
         "required": false,
         "defaultValue": "200",
-        "description": ""
+        "description": "Container height in pixels or CSS length."
       },
       {
         "name": "color",
@@ -2049,14 +2049,14 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "BarChartDatum[]",
         "required": true,
         "defaultValue": "",
-        "description": ""
+        "description": "Dataset array rendered by the component."
       },
       {
         "name": "height",
         "type": "number",
         "required": false,
         "defaultValue": "200",
-        "description": ""
+        "description": "Container height in pixels or CSS length."
       },
       {
         "name": "color",
@@ -2070,7 +2070,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "number",
         "required": false,
         "defaultValue": "8",
-        "description": ""
+        "description": "Border radius token override."
       },
       {
         "name": "showGrid",
@@ -2130,7 +2130,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "DonutDatum[]",
         "required": true,
         "defaultValue": "",
-        "description": ""
+        "description": "Dataset array rendered by the component."
       },
       {
         "name": "size",
@@ -2197,21 +2197,21 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "number[]",
         "required": true,
         "defaultValue": "",
-        "description": ""
+        "description": "Dataset array rendered by the component."
       },
       {
         "name": "width",
         "type": "number",
         "required": false,
         "defaultValue": "88",
-        "description": ""
+        "description": "Container width in pixels or CSS length."
       },
       {
         "name": "height",
         "type": "number",
         "required": false,
         "defaultValue": "28",
-        "description": ""
+        "description": "Container height in pixels or CSS length."
       },
       {
         "name": "color",
@@ -2528,7 +2528,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "() => void",
         "required": true,
         "defaultValue": "",
-        "description": ""
+        "description": "Callback fired when closed."
       },
       {
         "name": "finalFocus",
@@ -3460,7 +3460,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "'pill' | 'ticket' | 'blob'",
         "required": false,
         "defaultValue": "'pill'",
-        "description": ""
+        "description": "Surface silhouette or corner geometry."
       },
       {
         "name": "rotate",
@@ -3474,7 +3474,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "() => void",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Click event handler."
       },
       {
         "name": "pressed",
@@ -3573,7 +3573,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "number",
         "required": false,
         "defaultValue": "84",
-        "description": ""
+        "description": "Border radius token override."
       },
       {
         "name": "label",
@@ -3626,7 +3626,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "React.ReactNode",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Icon element displayed alongside content."
       },
       {
         "name": "open",
@@ -3654,7 +3654,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "MorphingFabPlacement",
         "required": false,
         "defaultValue": "'auto'",
-        "description": ""
+        "description": "Preferred placement relative to the anchor."
       },
       {
         "name": "align",
@@ -4127,7 +4127,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "'horizontal' | 'vertical'",
         "required": false,
         "defaultValue": "'horizontal'",
-        "description": ""
+        "description": "Layout axis (\"horizontal\" or \"vertical\")."
       },
       {
         "name": "label",
@@ -4212,7 +4212,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "React.ReactNode",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Icon element displayed alongside content."
       },
       {
         "name": "onRemove",
@@ -4452,7 +4452,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "RadiusToken",
         "required": false,
         "defaultValue": "'lg'",
-        "description": ""
+        "description": "Border radius token override."
       },
       {
         "name": "padding",
@@ -4519,7 +4519,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "() => void",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Callback fired when dismissed."
       },
       {
         "name": "stackable",
@@ -4611,7 +4611,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "number | string",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Column definitions for table or grid layout."
       },
       {
         "name": "minColumnWidth",
@@ -4696,7 +4696,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "RadiusToken",
         "required": false,
         "defaultValue": "'md'",
-        "description": ""
+        "description": "Border radius token override."
       }
     ],
     "demoRoute": "#components/foundations/sec-core-surfaces",
@@ -4735,28 +4735,28 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "boolean",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Marks the field as required for form submission."
       },
       {
         "name": "helperText",
         "type": "React.ReactNode",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Supporting guidance text displayed below the control."
       },
       {
         "name": "error",
         "type": "React.ReactNode",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Validation error message."
       },
       {
         "name": "action",
         "type": "React.ReactNode",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Action button or element rendered in the component."
       }
     ],
     "demoRoute": "#components/forms/sec-form-text",
@@ -4813,14 +4813,14 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "React.ReactNode",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Supporting guidance text displayed below the control."
       },
       {
         "name": "error",
         "type": "React.ReactNode",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Validation error message."
       },
       {
         "name": "prefix",
@@ -4841,14 +4841,14 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "boolean",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Shows a clear button when the field has a value."
       },
       {
         "name": "onClear",
         "type": "() => void",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Callback fired when cleared."
       },
       {
         "name": "size",
@@ -4887,7 +4887,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "string",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Keyboard shortcut hint label."
       },
       {
         "name": "onSearch",
@@ -5067,7 +5067,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "'vertical' | 'horizontal'",
         "required": false,
         "defaultValue": "'vertical'",
-        "description": ""
+        "description": "Layout axis (\"horizontal\" or \"vertical\")."
       },
       {
         "name": "aria-label",
@@ -5589,7 +5589,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "boolean",
         "required": false,
         "defaultValue": "false",
-        "description": ""
+        "description": "Prevents user edits while keeping content readable."
       },
       {
         "name": "aria-label",
@@ -5649,7 +5649,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "string[]",
         "required": false,
         "defaultValue": "DEFAULT_SWATCHES",
-        "description": ""
+        "description": "Preset color swatch values."
       },
       {
         "name": "className",
@@ -5688,14 +5688,14 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "[Date | null, Date | null]",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Selected start and end date range tuple."
       },
       {
         "name": "onSelect",
         "type": "(date: Date) => void",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Callback fired when an item or date is selected."
       },
       {
         "name": "className",
@@ -6219,7 +6219,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "(id: string) => void",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Callback fired when an item or date is selected."
       },
       {
         "name": "collapsed",
@@ -6388,7 +6388,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "'horizontal' | 'vertical'",
         "required": false,
         "defaultValue": "'horizontal'",
-        "description": ""
+        "description": "Layout axis (\"horizontal\" or \"vertical\")."
       },
       {
         "name": "className",
@@ -6515,7 +6515,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "React.ReactElement",
         "required": true,
         "defaultValue": "",
-        "description": ""
+        "description": "Trigger element that opens the overlay."
       },
       {
         "name": "children",
@@ -6582,7 +6582,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "string",
         "required": false,
         "defaultValue": "'No matching commands.'",
-        "description": ""
+        "description": "Fallback copy rendered when no items match."
       },
       {
         "name": "title",
@@ -6934,14 +6934,14 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "React.ReactNode",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Action button or element rendered in the component."
       },
       {
         "name": "onDismiss",
         "type": "() => void",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Callback fired when dismissed."
       }
     ],
     "demoRoute": "#components/feedback/sec-fb-alerts",
@@ -6973,14 +6973,14 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "React.ReactNode",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Action button or element rendered in the component."
       },
       {
         "name": "onDismiss",
         "type": "() => void",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Callback fired when dismissed."
       }
     ],
     "demoRoute": "#components/feedback/sec-fb-alerts",
@@ -7058,7 +7058,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "() => void",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Callback fired when closed."
       },
       {
         "name": "className",
@@ -7107,7 +7107,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "boolean",
         "required": true,
         "defaultValue": "",
-        "description": ""
+        "description": "Displays a loading indicator and disables activation."
       },
       {
         "name": "label",
@@ -7187,7 +7187,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "React.ReactElement",
         "required": true,
         "defaultValue": "",
-        "description": ""
+        "description": "Trigger element that opens the overlay."
       },
       {
         "name": "title",
@@ -7314,7 +7314,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "'online' | 'reconnecting' | 'offline'",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Visual/interactive state indicator."
       },
       {
         "name": "className",
@@ -7463,7 +7463,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "'online' | 'reconnecting' | 'offline'",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Visual/interactive state indicator."
       },
       {
         "name": "className",
@@ -7495,35 +7495,35 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "T[]",
         "required": true,
         "defaultValue": "",
-        "description": ""
+        "description": "Dataset array rendered by the component."
       },
       {
         "name": "columns",
         "type": "DataColumn<T>[]",
         "required": true,
         "defaultValue": "",
-        "description": ""
+        "description": "Column definitions for table or grid layout."
       },
       {
         "name": "emptyText",
         "type": "string",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Fallback copy rendered when no items match."
       },
       {
         "name": "selectedId",
         "type": "string | number | null",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "ID of the currently selected row or node."
       },
       {
         "name": "onRowClick",
         "type": "(row: T) => void",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Callback fired when a row is activated via click or keyboard."
       },
       {
         "name": "className",
@@ -7579,28 +7579,35 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "number",
         "required": true,
         "defaultValue": "",
-        "description": ""
+        "description": "Fixed height in pixels for each row."
       },
       {
         "name": "height",
         "type": "number",
         "required": true,
         "defaultValue": "",
-        "description": ""
+        "description": "Container height in pixels or CSS length."
       },
       {
         "name": "overscan",
         "type": "number",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Extra rows rendered outside the viewport to reduce flicker."
+      },
+      {
+        "name": "getItemKey",
+        "type": "(item: T, index: number) => React.Key",
+        "required": false,
+        "defaultValue": "",
+        "description": "Stable key extractor for rows. Defaults to `item.id` when present, otherwise the row index."
       },
       {
         "name": "renderItem",
         "type": "(item: T, index: number) => React.ReactNode",
         "required": true,
         "defaultValue": "",
-        "description": ""
+        "description": "Render function for each item."
       },
       {
         "name": "className",
@@ -7765,28 +7772,28 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "TreeNode[]",
         "required": true,
         "defaultValue": "",
-        "description": ""
+        "description": "Hierarchical tree data rendered by the component."
       },
       {
         "name": "selectedId",
         "type": "string",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "ID of the currently selected row or node."
       },
       {
         "name": "onSelect",
         "type": "(node: TreeNode) => void",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Callback fired when an item or date is selected."
       },
       {
         "name": "defaultExpanded",
         "type": "string[]",
         "required": false,
         "defaultValue": "[]",
-        "description": ""
+        "description": "Initially expanded node IDs."
       },
       {
         "name": "className",
@@ -8018,7 +8025,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "number",
         "required": false,
         "defaultValue": "7",
-        "description": ""
+        "description": "Column definitions for table or grid layout."
       },
       {
         "name": "ariaLabel",
@@ -8228,21 +8235,21 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "string",
         "required": true,
         "defaultValue": "",
-        "description": ""
+        "description": "Source URL of the media asset."
       },
       {
         "name": "alt",
         "type": "string",
         "required": true,
         "defaultValue": "",
-        "description": ""
+        "description": "Alternative text describing the image."
       },
       {
         "name": "scale",
         "type": "number",
         "required": false,
         "defaultValue": "2.1",
-        "description": ""
+        "description": "Zoom scale multiplier."
       },
       {
         "name": "className",
@@ -8309,7 +8316,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "number",
         "required": false,
         "defaultValue": "240",
-        "description": ""
+        "description": "Container height in pixels or CSS length."
       },
       {
         "name": "className",
@@ -8376,7 +8383,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "number",
         "required": false,
         "defaultValue": "220",
-        "description": ""
+        "description": "Container height in pixels or CSS length."
       },
       {
         "name": "className",
@@ -8520,7 +8527,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "KanbanColumn[]",
         "required": true,
         "defaultValue": "",
-        "description": ""
+        "description": "Column definitions for table or grid layout."
       },
       {
         "name": "onMoveCard",
@@ -8615,7 +8622,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "(emoji: string) => void",
         "required": true,
         "defaultValue": "",
-        "description": ""
+        "description": "Callback fired when an item or date is selected."
       },
       {
         "name": "value",
@@ -8714,7 +8721,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "React.ReactElement",
         "required": true,
         "defaultValue": "",
-        "description": ""
+        "description": "Trigger element that opens the overlay."
       },
       {
         "name": "onShare",
@@ -8774,7 +8781,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "() => void",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Click event handler."
       },
       {
         "name": "className",
@@ -8820,21 +8827,21 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "LiquidButtonState",
         "required": false,
         "defaultValue": "'idle'",
-        "description": ""
+        "description": "Visual/interactive state indicator."
       },
       {
         "name": "loadingLabel",
         "type": "React.ReactNode",
         "required": false,
         "defaultValue": "'Working…'",
-        "description": ""
+        "description": "Accessible or visible label shown while loading."
       },
       {
         "name": "successLabel",
         "type": "React.ReactNode",
         "required": false,
         "defaultValue": "'Done'",
-        "description": ""
+        "description": "Label shown when status is \"success\"."
       },
       {
         "name": "errorLabel",
@@ -8866,7 +8873,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "React.ReactElement",
         "required": true,
         "defaultValue": "",
-        "description": ""
+        "description": "Trigger element that opens the overlay."
       },
       {
         "name": "title",
@@ -9113,7 +9120,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "(id: string) => void",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Callback fired when an item or date is selected."
       },
       {
         "name": "magnify",
@@ -9173,7 +9180,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "(id: string) => void",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Callback fired when an item or date is selected."
       },
       {
         "name": "magnify",
@@ -9272,7 +9279,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "(id: string) => void",
         "required": true,
         "defaultValue": "",
-        "description": ""
+        "description": "Callback fired when dismissed."
       },
       {
         "name": "className",
@@ -9416,7 +9423,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "(value: string) => void",
         "required": true,
         "defaultValue": "",
-        "description": ""
+        "description": "Callback fired when an item or date is selected."
       },
       {
         "name": "placeholder",
@@ -9867,7 +9874,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "React.ReactNode",
         "required": false,
         "defaultValue": "",
-        "description": ""
+        "description": "Icon element displayed alongside content."
       },
       {
         "name": "tone",
@@ -9888,7 +9895,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "boolean",
         "required": false,
         "defaultValue": "false",
-        "description": ""
+        "description": "Initially expanded node IDs."
       },
       {
         "name": "className",
@@ -9948,7 +9955,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "number",
         "required": false,
         "defaultValue": "7",
-        "description": ""
+        "description": "Maximum allowed character count."
       },
       {
         "name": "allowDecimal",

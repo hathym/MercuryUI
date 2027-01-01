@@ -80,6 +80,7 @@ interface ThemeContextValue {
 
 const STORAGE_KEY = 'mx-theme';
 const ACCENT_STORAGE_KEY = 'mx-accent';
+const CUSTOM_ACCENT_STORAGE_KEY = 'mx-custom-accent';
 const DENSITY_STORAGE_KEY = 'mx-density';
 const EXPRESSION_STORAGE_KEY = 'mx-expression';
 
@@ -124,6 +125,17 @@ function readStoredAccent(fallback: AccentPreset): AccentPreset {
     // Ignore storage access errors.
   }
   return fallback;
+}
+
+function readStoredCustomAccent(): string | null {
+  if (typeof localStorage === 'undefined') return null;
+  try {
+    const raw = localStorage.getItem(CUSTOM_ACCENT_STORAGE_KEY);
+    return raw && raw.trim() ? raw.trim() : null;
+  } catch {
+    // Ignore storage access errors.
+  }
+  return null;
 }
 
 function readStoredDensity(fallback: DensityMode): DensityMode {
@@ -188,6 +200,8 @@ export function ThemeProvider({
     setThemeState((prev) => (prev === storedTheme ? prev : storedTheme));
     const storedAccent = readStoredAccent(defaultAccent);
     setAccentState((prev) => (prev === storedAccent ? prev : storedAccent));
+    const storedCustomAccent = readStoredCustomAccent();
+    setCustomAccentState((prev) => (prev === storedCustomAccent ? prev : storedCustomAccent));
     const storedDensity = readStoredDensity(defaultDensity);
     setDensityState((prev) => (prev === storedDensity ? prev : storedDensity));
     const storedExpression = readStoredExpression(initialExpression);
@@ -260,6 +274,7 @@ export function ThemeProvider({
     setCustomAccentState(null);
     setAccentState(next);
     try {
+      localStorage.removeItem(CUSTOM_ACCENT_STORAGE_KEY);
       localStorage.setItem(ACCENT_STORAGE_KEY, next);
     } catch {
       // Ignore storage errors.
@@ -268,6 +283,15 @@ export function ThemeProvider({
 
   const setCustomAccent = React.useCallback((color: string | null) => {
     setCustomAccentState(color);
+    try {
+      if (color) {
+        localStorage.setItem(CUSTOM_ACCENT_STORAGE_KEY, color);
+      } else {
+        localStorage.removeItem(CUSTOM_ACCENT_STORAGE_KEY);
+      }
+    } catch {
+      // Ignore storage errors.
+    }
   }, []);
 
   const setDensity = React.useCallback((next: DensityMode) => {

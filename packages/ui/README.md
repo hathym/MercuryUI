@@ -15,6 +15,8 @@ import '@mercuryui/ui/tokens.css';
 import '@mercuryui/ui/styles.css';
 ```
 
+Published JS is emitted as tree-shakeable ESM modules. Experimental controls are also available from `@mercuryui/ui/experimental`.
+
 ## Try a morphing popover
 
 ```tsx

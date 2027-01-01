@@ -444,7 +444,7 @@ test.describe('Playground review fixes', () => {
   test('search opens the Popover deep link and focuses its heading', async ({ page }) => {
     await page.goto(playground);
     await page.getByRole('button', { name: 'Open command palette' }).click();
-    await page.getByRole('dialog', { name: 'Command palette' }).getByRole('textbox').fill('Popover');
+    await page.getByRole('dialog', { name: 'Command palette' }).getByRole('combobox').fill('Popover');
     await page.keyboard.press('Enter');
     const heading = page.getByRole('heading', { name: 'Popover', exact: true });
     await expect(heading).toBeFocused();

@@ -117,10 +117,10 @@ export function Example() {
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `shape` | `'rounded' \| 'pill'` | `'rounded'` | - |
+| `shape` | `'rounded' \| 'pill'` | `'rounded'` | Surface silhouette or corner geometry. |
 | `label` | `string` | - | Animated floating/lifting label integrated into the tactile field. |
 | `clearable` | `boolean` | `false` | Natural clear button that emerges when the input has content. |
-| `onClear` | `() => void` | - | - |
+| `onClear` | `() => void` | - | Callback fired when cleared. |
 | `showCount` | `boolean` | `false` | Kinetic character counter (uses `maxLength` when provided). |
 | `status` | `'default' \| 'error' \| 'success' \| 'warning'` | `'default'` | Friendly contextual validation state. |
 | `hint` | `string` | - | Contextual validation or helper copy below the field. |
@@ -409,10 +409,10 @@ export function Example() {
 | --- | --- | --- | --- |
 | `label` | `React.ReactNode` | - | Visible or accessible label. |
 | `htmlFor` | `string` | - | - |
-| `required` | `boolean` | - | - |
-| `helperText` | `React.ReactNode` | - | - |
-| `error` | `React.ReactNode` | - | - |
-| `action` | `React.ReactNode` | - | - |
+| `required` | `boolean` | - | Marks the field as required for form submission. |
+| `helperText` | `React.ReactNode` | - | Supporting guidance text displayed below the control. |
+| `error` | `React.ReactNode` | - | Validation error message. |
+| `action` | `React.ReactNode` | - | Action button or element rendered in the component. |
 
 **Accessibility**: Supports keyboard navigation, visible :focus-visible rings, ARIA state attributes, and 48px minimum touch targets.
 
@@ -465,12 +465,12 @@ export function Example() {
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `label` | `React.ReactNode` | - | Visible or accessible label. |
-| `helperText` | `React.ReactNode` | - | - |
-| `error` | `React.ReactNode` | - | - |
+| `helperText` | `React.ReactNode` | - | Supporting guidance text displayed below the control. |
+| `error` | `React.ReactNode` | - | Validation error message. |
 | `prefix` | `React.ReactNode` | - | - |
 | `suffix` | `React.ReactNode` | - | - |
-| `clearable` | `boolean` | - | - |
-| `onClear` | `() => void` | - | - |
+| `clearable` | `boolean` | - | Shows a clear button when the field has a value. |
+| `onClear` | `() => void` | - | Callback fired when cleared. |
 | `size` | `'sm' \| 'md'` | `'md'` | Visual size scale. |
 | `pill` | `boolean` | `false` | - |
 
@@ -498,7 +498,7 @@ export function Example() {
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `shortcut` | `string` | - | - |
+| `shortcut` | `string` | - | Keyboard shortcut hint label. |
 | `onSearch` | `(value: string) => void` | - | - |
 
 **Accessibility**: Supports keyboard navigation, visible :focus-visible rings, ARIA state attributes, and 48px minimum touch targets.
@@ -589,7 +589,7 @@ export function Example() {
 | `value` | `string[]` | - | Controlled value. |
 | `defaultValue` | `string[]` | `[]` | Initial uncontrolled value. |
 | `onValueChange` | `(value: string[]) => void` | - | Callback fired when the value changes. |
-| `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` | - |
+| `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` | Layout axis ("horizontal" or "vertical"). |
 | `aria-label` | `string` | - | Accessible name for screen readers. |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 

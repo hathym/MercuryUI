@@ -3,7 +3,8 @@ import { gzipSync } from 'node:zlib';
 import { build, normalizePath } from 'vite';
 
 // Compare like-for-like production clients, including the same React DOM and tokens.
-// Budgets are incremental gzip bytes (JS / CSS), not the playground bundle size.
+// Budgets are incremental source tree-shaking gzip bytes (JS / CSS); the published npm
+// package tree-shaking and tarball exports are verified by `smoke:release`.
 const views = {
   Button: "h(Button, null, 'Open')",
   Popover: `h(Popover.Root, null, h(Popover.Trigger, null, 'Open'), h(Popover.Portal, null,
@@ -18,6 +19,14 @@ const views = {
   LineChart: 'h(LineChart, { data: [] })',
   BarChart: 'h(BarChart, { data: [] })',
   DonutChart: 'h(DonutChart, { data: [] })',
+  LiquidButton: "h(LiquidButton, null, 'Save')",
+  DynamicIsland: "h(DynamicIsland, { state: 'idle', title: 'Now Playing' })",
+  Toaster: "h(Toaster, null, h('div', null, 'App'))",
+  StretchableButton: "h(StretchableButton, null, 'Pull')",
+  Input: "h(Input, { placeholder: 'Name' })",
+  Switch: "h(Switch, { 'aria-label': 'Toggle' })",
+  Checkbox: "h(Checkbox, { 'aria-label': 'Check' })",
+  Slider: "h(Slider, { defaultValue: 50, 'aria-label': 'Volume' })",
 };
 
 const budgets = {
@@ -32,6 +41,14 @@ const budgets = {
   LineChart: [3800, 1750],
   BarChart: [2800, 1750],
   DonutChart: [2300, 1750],
+  LiquidButton: [7600, 5800],
+  DynamicIsland: [4500, 950],
+  Toaster: [11600, 4050],
+  StretchableButton: [3600, 3600],
+  Input: [5500, 1400],
+  Switch: [8700, 950],
+  Checkbox: [10600, 800],
+  Slider: [14400, 950],
 };
 
 async function measure(component) {

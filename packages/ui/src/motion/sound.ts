@@ -7,7 +7,20 @@
 
 export type TactileSoundKind = 'tap' | 'pop' | 'snap' | 'tick' | 'chime' | 'thud';
 
-let soundEnabled = false;
+const SOUND_STORAGE_KEY = 'mx-sound';
+
+function readStoredSoundEnabled(): boolean {
+  try {
+    if (typeof localStorage !== 'undefined') {
+      return localStorage.getItem(SOUND_STORAGE_KEY) === '1';
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return false;
+}
+
+let soundEnabled = readStoredSoundEnabled();
 let sharedCtx: AudioContext | null = null;
 const listeners = new Set<() => void>();
 
@@ -20,7 +33,7 @@ export function setMercurySoundEnabled(enabled: boolean): void {
   soundEnabled = enabled;
   try {
     if (typeof localStorage !== 'undefined') {
-      localStorage.setItem('mx-sound', enabled ? '1' : '0');
+      localStorage.setItem(SOUND_STORAGE_KEY, enabled ? '1' : '0');
     }
   } catch {
     // ignore storage errors

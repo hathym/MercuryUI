@@ -50,9 +50,9 @@ export function Example() {
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `src` | `string` | - | - |
-| `alt` | `string` | - | - |
-| `name` | `string` | - | - |
+| `src` | `string` | - | Source URL of the media asset. |
+| `alt` | `string` | - | Alternative text describing the image. |
+| `name` | `string` | - | Form field name attribute. |
 | `fallback` | `string` | - | - |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Visual size scale. |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
@@ -111,7 +111,7 @@ export function Example() {
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `selected` | `boolean` | - | - |
-| `onClick` | `() => void` | - | - |
+| `onClick` | `() => void` | - | Click event handler. |
 | `onRemove` | `() => void` | - | - |
 | `removeLabel` | `string` | - | Accessible label for the remove button when the chip is also selectable via `onClick`. |
 
@@ -271,7 +271,7 @@ export function Example() {
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | - |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Layout axis ("horizontal" or "vertical"). |
 | `label` | `React.ReactNode` | - | Visible or accessible label. |
 | `inset` | `boolean` | - | - |
 
@@ -328,7 +328,7 @@ export function Example() {
 | --- | --- | --- | --- |
 | `tone` | `'neutral' \| 'accent' \| 'success' \| 'warning' \| 'danger' \| 'info'` | `'neutral'` | Semantic or material surface tone. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Visual size scale. |
-| `icon` | `React.ReactNode` | - | - |
+| `icon` | `React.ReactNode` | - | Icon element displayed alongside content. |
 | `onRemove` | `() => void` | - | - |
 | `removeLabel` | `string` | `'Remove tag'` | - |
 
@@ -487,7 +487,7 @@ export function Example() {
 | `as` | `'div' \| 'section' \| 'article' \| 'aside' \| 'main' \| 'header' \| 'footer'` | `'div'` | - |
 | `tone` | `SurfaceTone` | `'surface'` | Semantic or material surface tone. |
 | `elevation` | `ElevationLevel` | `1` | - |
-| `radius` | `RadiusToken` | `'lg'` | - |
+| `radius` | `RadiusToken` | `'lg'` | Border radius token override. |
 | `padding` | `number \| string` | - | - |
 | `interactive` | `boolean` | - | - |
 | `expression` | `ExpressionLevel` | - | Component-level expression override (essential, expressive, or experimental). |
@@ -526,7 +526,7 @@ export function Example() {
 | --- | --- | --- | --- |
 | `silhouette` | `CardSilhouette` | - | Distinctive Mercury card silhouette. |
 | `dismissible` | `boolean` | - | Enable horizontal grab & swipe-to-dismiss physics. |
-| `onDismiss` | `() => void` | - | - |
+| `onDismiss` | `() => void` | - | Callback fired when dismissed. |
 | `stackable` | `boolean` | - | Visual stacked offset cue for overlapping deck compositions. |
 | `ref` | `React.Ref<HTMLDivElement>` | - | Forwarded DOM ref. |
 
@@ -584,7 +584,7 @@ export function Example() {
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `columns` | `number \| string` | - | - |
+| `columns` | `number \| string` | - | Column definitions for table or grid layout. |
 | `minColumnWidth` | `string` | - | - |
 | `gap` | `number \| string` | - | - |
 | `align` | `React.CSSProperties['alignItems']` | - | Alignment along the trigger edge. |
@@ -641,6 +641,6 @@ export function Example() {
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `ratio` | `number` | `16 / 9` | - |
-| `radius` | `RadiusToken` | `'md'` | - |
+| `radius` | `RadiusToken` | `'md'` | Border radius token override. |
 
 **Accessibility**: Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.

@@ -253,7 +253,7 @@ export function Example() {
 | --- | --- | --- | --- |
 | `sections` * | `SidebarSection[]` | - | - |
 | `activeId` | `string` | - | - |
-| `onSelect` | `(id: string) => void` | - | - |
+| `onSelect` | `(id: string) => void` | - | Callback fired when an item or date is selected. |
 | `collapsed` | `boolean` | `false` | - |
 | `header` | `React.ReactNode` | - | - |
 | `footer` | `React.ReactNode` | - | - |
@@ -358,7 +358,7 @@ export function Example() {
 | `steps` * | `StepperStep[]` | - | - |
 | `activeStep` * | `number` | - | - |
 | `onStepClick` | `(index: number) => void` | - | - |
-| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | - |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Layout axis ("horizontal" or "vertical"). |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
 **Accessibility**: Implements roving keyboard focus (Arrow keys, Home, End) and semantic ARIA landmarks or tablist roles.

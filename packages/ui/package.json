@@ -7,11 +7,13 @@
   "description": "Liquid, tactile React components on Base UI. Internal workspace package consumed as source.",
   "exports": {
     ".": "./src/index.ts",
+    "./experimental": "./src/experimental/index.ts",
     "./tokens.css": "./src/tokens/tokens.css"
   },
   "scripts": {
     "build:release": "node ../../scripts/build-ui-release.mjs",
-    "pack:release": "node ../../scripts/build-ui-release.mjs --pack"
+    "pack:release": "node ../../scripts/build-ui-release.mjs --pack",
+    "smoke:release": "node ../../scripts/smoke-test-release.mjs"
   },
   "sideEffects": [
     "**/*.css"

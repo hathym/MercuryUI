@@ -93,7 +93,7 @@ export function Example() {
 | `data` | `LineChartDatum[]` | - | Single series shorthand. |
 | `series` | `LineChartSeries[]` | - | Multi-series mode (overrides `data`). Series are aligned by datum label. |
 | `variant` | `'area' \| 'line'` | `'area'` | Visual style variant. |
-| `height` | `number` | `200` | - |
+| `height` | `number` | `200` | Container height in pixels or CSS length. |
 | `color` | `string` | `CHART_PALETTE[0]` | - |
 | `showGrid` | `boolean` | `true` | - |
 | `showAxes` | `boolean` | `true` | - |
@@ -124,10 +124,10 @@ export function Example() {
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `data` * | `BarChartDatum[]` | - | - |
-| `height` | `number` | `200` | - |
+| `data` * | `BarChartDatum[]` | - | Dataset array rendered by the component. |
+| `height` | `number` | `200` | Container height in pixels or CSS length. |
 | `color` | `string` | `CHART_PALETTE[0]` | - |
-| `radius` | `number` | `8` | - |
+| `radius` | `number` | `8` | Border radius token override. |
 | `showGrid` | `boolean` | `true` | - |
 | `showAxes` | `boolean` | `true` | - |
 | `formatValue` | `(value: number) => string` | `formatCompact` | - |
@@ -157,7 +157,7 @@ export function Example() {
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `data` * | `DonutDatum[]` | - | - |
+| `data` * | `DonutDatum[]` | - | Dataset array rendered by the component. |
 | `size` | `number` | `168` | Visual size scale. |
 | `thickness` | `number` | `18` | - |
 | `centerLabel` | `string` | `'Total'` | - |
@@ -188,9 +188,9 @@ export function Example() {
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `data` * | `number[]` | - | - |
-| `width` | `number` | `88` | - |
-| `height` | `number` | `28` | - |
+| `data` * | `number[]` | - | Dataset array rendered by the component. |
+| `width` | `number` | `88` | Container width in pixels or CSS length. |
+| `height` | `number` | `28` | Container height in pixels or CSS length. |
 | `color` | `string` | `CHART_PALETTE[0]` | - |
 | `showFill` | `boolean` | `true` | - |
 | `showEndDot` | `boolean` | `true` | - |
@@ -235,11 +235,11 @@ export function Example() {
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `data` * | `T[]` | - | - |
-| `columns` * | `DataColumn<T>[]` | - | - |
-| `emptyText` | `string` | - | - |
-| `selectedId` | `string \| number \| null` | - | - |
-| `onRowClick` | `(row: T) => void` | - | - |
+| `data` * | `T[]` | - | Dataset array rendered by the component. |
+| `columns` * | `DataColumn<T>[]` | - | Column definitions for table or grid layout. |
+| `emptyText` | `string` | - | Fallback copy rendered when no items match. |
+| `selectedId` | `string \| number \| null` | - | ID of the currently selected row or node. |
+| `onRowClick` | `(row: T) => void` | - | Callback fired when a row is activated via click or keyboard. |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
 **Accessibility**: Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.
@@ -285,10 +285,11 @@ export function Example() {
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `items` * | `T[]` | - | Array of items rendered by the component. |
-| `itemHeight` * | `number` | - | - |
-| `height` * | `number` | - | - |
-| `overscan` | `number` | - | - |
-| `renderItem` * | `(item: T, index: number) => React.ReactNode` | - | - |
+| `itemHeight` * | `number` | - | Fixed height in pixels for each row. |
+| `height` * | `number` | - | Container height in pixels or CSS length. |
+| `overscan` | `number` | - | Extra rows rendered outside the viewport to reduce flicker. |
+| `getItemKey` | `(item: T, index: number) => React.Key` | - | Stable key extractor for rows. Defaults to `item.id` when present, otherwise the row index. |
+| `renderItem` * | `(item: T, index: number) => React.ReactNode` | - | Render function for each item. |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
 **Accessibility**: Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.
@@ -409,10 +410,10 @@ export function Example() {
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `nodes` * | `TreeNode[]` | - | - |
-| `selectedId` | `string` | - | - |
-| `onSelect` | `(node: TreeNode) => void` | - | - |
-| `defaultExpanded` | `string[]` | `[]` | - |
+| `nodes` * | `TreeNode[]` | - | Hierarchical tree data rendered by the component. |
+| `selectedId` | `string` | - | ID of the currently selected row or node. |
+| `onSelect` | `(node: TreeNode) => void` | - | Callback fired when an item or date is selected. |
+| `defaultExpanded` | `string[]` | `[]` | Initially expanded node IDs. |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
 **Accessibility**: Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.
@@ -564,7 +565,7 @@ export function Example() {
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `values` * | `number[]` | - | - |
-| `columns` | `number` | `7` | - |
+| `columns` | `number` | `7` | Column definitions for table or grid layout. |
 | `ariaLabel` | `string` | `'Activity heatmap'` | - |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 

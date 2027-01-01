@@ -490,7 +490,7 @@ export {
   type AnimatedNumberProps,
 } from './signature/Signature';
 
-/* ── Experimental Mercury Craft Components ── */
+/* ── Experimental Mercury Craft Components (also available via `@mercuryui/ui/experimental`) ── */
 export {
   StretchableButton,
   MorphingCheckbox,
@@ -499,6 +499,13 @@ export {
   MagneticSegmentedControl,
   ElasticBottomNavigation,
   MorphingNotification,
+  ElasticNumberPad,
+  RollingTimePicker,
+  KineticCalendar,
+  InteractiveRadialDial,
+  SwipeableCardWallet,
+  PullToReveal,
+  DraggableColorMixer,
   type StretchableButtonProps,
   type MorphingCheckboxProps,
   type LiquidProgressProps,
@@ -509,15 +516,6 @@ export {
   type ElasticBottomNavigationProps,
   type ElasticBottomNavItem,
   type MorphingNotificationProps,
-} from './experimental/ExperimentalControls';
-export {
-  ElasticNumberPad,
-  RollingTimePicker,
-  KineticCalendar,
-  InteractiveRadialDial,
-  SwipeableCardWallet,
-  PullToReveal,
-  DraggableColorMixer,
   type ElasticNumberPadProps,
   type RollingTimePickerProps,
   type KineticCalendarProps,
@@ -526,4 +524,4 @@ export {
   type WalletCardItem,
   type PullToRevealProps,
   type DraggableColorMixerProps,
-} from './experimental/ExperimentalPickers';
+} from './experimental/index';

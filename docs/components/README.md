@@ -20,6 +20,12 @@ Complete API reference for all **243** exports from `@mercuryui/ui`.
 | [Experimental](./experimental.md) | 14 | Fourteen experimental tactile controls including wallets, mixers, pads, and dials. |
 | [Motion, Theme & Sound](./system.md) | 31 | Providers, spring physics, tactile press hooks, expression scopes, and Web Audio cues. |
 
+## Experimental Subpath & Aliases
+
+- **Experimental controls**: The 14 experimental components are available from `@mercuryui/ui/experimental` and remain re-exported from `@mercuryui/ui` for backwards compatibility.
+- **Aliases**: Convenience aliases (marked `alias` in the table below, such as `Carousel` → `CarouselGallery`, `Sheet` → `BottomSheet`, `SpotlightSearch` → `CommandPalette`, `SortableTable` → `DataTable`, `ActivityFeed` → `Timeline`, `TextArea` → `Textarea`, `NumberInput` → `NumberField`, `OTPInput` → `OTPField`, `PasswordInput` → `PasswordField`, `FloatingDock` → `MercuryDock`, `StackedToasts` → `SmartToastStack`, `AnimatedCounter`/`NumberTicker` → `AnimatedNumber`) are retained for compatibility. Prefer the canonical export names in new code.
+- **Input vs. TextField**: `Input` wraps `@base-ui/react/input` (recommended for new forms). `TextField` is a lightweight native `<input>` wrapper with prefix/suffix/clearable slots.
+
 ## Alphabetical Index
 
 | Export | Kind | Category | Source |

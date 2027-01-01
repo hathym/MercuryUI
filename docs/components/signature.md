@@ -56,7 +56,7 @@ export function Example() {
 | `title` * | `React.ReactNode` | - | Primary heading or title content. |
 | `subtitle` | `React.ReactNode` | - | - |
 | `actions` | `React.ReactNode` | - | - |
-| `onClick` | `() => void` | - | - |
+| `onClick` | `() => void` | - | Click event handler. |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 | `onExpandedChange` | `(expanded: boolean) => void` | - | When provided, set state to expanded in response to opening. |
 | `secondary` | `{ label: string; icon: React.ReactNode; onClick?: () => void }` | - | A second activity that joins the main surface when it opens. |
@@ -85,9 +85,9 @@ export function Example() {
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `status` | `LiquidButtonState` | `'idle'` | - |
-| `loadingLabel` | `React.ReactNode` | `'Working…'` | - |
-| `successLabel` | `React.ReactNode` | `'Done'` | - |
+| `status` | `LiquidButtonState` | `'idle'` | Visual/interactive state indicator. |
+| `loadingLabel` | `React.ReactNode` | `'Working…'` | Accessible or visible label shown while loading. |
+| `successLabel` | `React.ReactNode` | `'Done'` | Label shown when status is "success". |
 | `errorLabel` | `React.ReactNode` | `'Retry'` | - |
 
 **Accessibility**: Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.
@@ -113,7 +113,7 @@ export function Example() {
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `trigger` * | `React.ReactElement` | - | - |
+| `trigger` * | `React.ReactElement` | - | Trigger element that opens the overlay. |
 | `title` | `React.ReactNode` | - | Primary heading or title content. |
 | `description` | `React.ReactNode` | - | Supporting secondary text. |
 | `children` * | `React.ReactNode` | - | Component content. |
@@ -234,7 +234,7 @@ export function Example() {
 | `items` * | `MercuryDockItem[]` | - | Array of items rendered by the component. |
 | `activeId` | `string` | - | - |
 | `defaultActiveId` | `string` | - | - |
-| `onSelect` | `(id: string) => void` | - | - |
+| `onSelect` | `(id: string) => void` | - | Callback fired when an item or date is selected. |
 | `magnify` | `boolean` | `true` | - |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
@@ -265,7 +265,7 @@ export function Example() {
 | `items` * | `MercuryDockItem[]` | - | Array of items rendered by the component. |
 | `activeId` | `string` | - | - |
 | `defaultActiveId` | `string` | - | - |
-| `onSelect` | `(id: string) => void` | - | - |
+| `onSelect` | `(id: string) => void` | - | Callback fired when an item or date is selected. |
 | `magnify` | `boolean` | `true` | - |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
@@ -322,7 +322,7 @@ export function Example() {
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `items` * | `SmartToastItem[]` | - | Array of items rendered by the component. |
-| `onDismiss` * | `(id: string) => void` | - | - |
+| `onDismiss` * | `(id: string) => void` | - | Callback fired when dismissed. |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
 **Accessibility**: Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.
@@ -402,7 +402,7 @@ export function Example() {
 | --- | --- | --- | --- |
 | `suggestions` * | `string[]` | - | - |
 | `recents` | `string[]` | `[]` | - |
-| `onSelect` * | `(value: string) => void` | - | - |
+| `onSelect` * | `(value: string) => void` | - | Callback fired when an item or date is selected. |
 | `placeholder` | `string` | `'Search Mercury…'` | Placeholder text shown when empty. |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 

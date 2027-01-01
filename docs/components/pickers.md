@@ -209,7 +209,7 @@ export function Example() {
 | `defaultValue` | `number` | `0` | Initial uncontrolled value. |
 | `onValueChange` | `(value: number) => void` | - | Callback fired when the value changes. |
 | `max` | `number` | `5` | Maximum numeric value. |
-| `readOnly` | `boolean` | `false` | - |
+| `readOnly` | `boolean` | `false` | Prevents user edits while keeping content readable. |
 | `aria-label` | `string` | `'Rating'` | Accessible name for screen readers. |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
@@ -239,7 +239,7 @@ export function Example() {
 | `value` | `string` | - | Controlled value. |
 | `defaultValue` | `string` | `'#73c6f5'` | Initial uncontrolled value. |
 | `onValueChange` | `(hex: string) => void` | - | Callback fired when the value changes. |
-| `swatches` | `string[]` | `DEFAULT_SWATCHES` | - |
+| `swatches` | `string[]` | `DEFAULT_SWATCHES` | Preset color swatch values. |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
 **Accessibility**: Supports keyboard navigation, visible :focus-visible rings, ARIA state attributes, and 48px minimum touch targets.
@@ -266,8 +266,8 @@ export function Example() {
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `value` | `Date \| null` | - | Controlled value. |
-| `range` | `[Date \| null, Date \| null]` | - | - |
-| `onSelect` | `(date: Date) => void` | - | - |
+| `range` | `[Date \| null, Date \| null]` | - | Selected start and end date range tuple. |
+| `onSelect` | `(date: Date) => void` | - | Callback fired when an item or date is selected. |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
 **Accessibility**: Supports keyboard navigation, visible :focus-visible rings, ARIA state attributes, and 48px minimum touch targets.

@@ -1,8 +1,8 @@
-name: Deploy Playground & Docs
+name: Deploy Playground & Docs (Manual GitHub Pages Mirror)
 
+# Primary production deployment is Cloudflare Workers (`npm run deploy`).
+# Keep GitHub Pages manual-only so pushes to main do not maintain two competing live URLs.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

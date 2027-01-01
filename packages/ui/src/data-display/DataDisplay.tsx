@@ -110,7 +110,20 @@ export function DataTable<T extends { id: string | number }>({
               <tr
                 key={row.id}
                 data-selected={selectedId === row.id ? '' : undefined}
+                data-interactive={onRowClick ? '' : undefined}
+                tabIndex={onRowClick ? 0 : undefined}
                 onClick={onRowClick ? () => onRowClick(row) : undefined}
+                onKeyDown={
+                  onRowClick
+                    ? (e) => {
+                        if (e.target !== e.currentTarget) return;
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          onRowClick(row);
+                        }
+                      }
+                    : undefined
+                }
                 style={onRowClick ? { cursor: 'pointer' } : undefined}
                 className={styles.tr}
               >
@@ -136,6 +149,8 @@ export interface VirtualizedListProps<T> {
   itemHeight: number;
   height: number;
   overscan?: number;
+  /** Stable key extractor for rows. Defaults to `item.id` when present, otherwise the row index. */
+  getItemKey?: (item: T, index: number) => React.Key;
   renderItem: (item: T, index: number) => React.ReactNode;
   className?: string;
 }
@@ -145,19 +160,47 @@ export function VirtualizedList<T>({
   itemHeight,
   height,
   overscan = 4,
+  getItemKey,
   renderItem,
   className,
 }: VirtualizedListProps<T>) {
   const [scrollTop, setScrollTop] = React.useState(0);
+  const rafRef = React.useRef<number | null>(null);
+  const pendingScrollRef = React.useRef(0);
+
+  React.useEffect(() => {
+    return () => {
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
+
+  const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
+    pendingScrollRef.current = e.currentTarget.scrollTop;
+    if (rafRef.current !== null) return;
+    rafRef.current = requestAnimationFrame(() => {
+      rafRef.current = null;
+      setScrollTop(pendingScrollRef.current);
+    });
+  };
+
   const totalHeight = items.length * itemHeight;
   const start = Math.max(0, Math.floor(scrollTop / itemHeight) - overscan);
   const end = Math.min(items.length, Math.ceil((scrollTop + height) / itemHeight) + overscan);
+
+  const resolveKey = (item: T, index: number): React.Key => {
+    if (getItemKey) return getItemKey(item, index);
+    if (item && typeof item === 'object' && 'id' in item) {
+      const id = (item as { id?: unknown }).id;
+      if (typeof id === 'string' || typeof id === 'number') return id;
+    }
+    return index;
+  };
 
   return (
     <div
       className={cx(styles.virtContainer, className)}
       style={{ height }}
-      onScroll={(e) => setScrollTop(e.currentTarget.scrollTop)}
+      onScroll={handleScroll}
       role="list"
     >
       <div style={{ height: totalHeight, position: 'relative' }}>
@@ -165,7 +208,7 @@ export function VirtualizedList<T>({
           const index = start + i;
           return (
             <div
-              key={index}
+              key={resolveKey(item, index)}
               role="listitem"
               style={{
                 position: 'absolute',
@@ -330,6 +373,32 @@ export function TreeView({
   className,
 }: TreeViewProps) {
   const [expanded, setExpanded] = React.useState<Set<string>>(() => new Set(defaultExpanded));
+  const [focusedId, setFocusedId] = React.useState<string | null>(selectedId ?? nodes[0]?.id ?? null);
+  const buttonRefs = React.useRef<Map<string, HTMLButtonElement>>(new Map());
+
+  const flatVisible = React.useMemo(() => {
+    const out: Array<{ node: TreeNode; parentId: string | null }> = [];
+    const walk = (list: TreeNode[], parentId: string | null) => {
+      for (const n of list) {
+        out.push({ node: n, parentId });
+        if (n.children?.length && expanded.has(n.id)) {
+          walk(n.children, n.id);
+        }
+      }
+    };
+    walk(nodes, null);
+    return out;
+  }, [nodes, expanded]);
+
+  const activeFocusId =
+    focusedId && flatVisible.some((entry) => entry.node.id === focusedId)
+      ? focusedId
+      : flatVisible[0]?.node.id ?? null;
+
+  const focusNode = (id: string) => {
+    setFocusedId(id);
+    requestAnimationFrame(() => buttonRefs.current.get(id)?.focus());
+  };
 
   const toggle = (id: string) => {
     setExpanded((prev) => {
@@ -340,19 +409,80 @@ export function TreeView({
     });
   };
 
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, node: TreeNode) => {
+    const idx = flatVisible.findIndex((entry) => entry.node.id === node.id);
+    if (idx === -1) return;
+    const hasChildren = Boolean(node.children?.length);
+    const isOpen = expanded.has(node.id);
+
+    switch (e.key) {
+      case 'ArrowDown': {
+        e.preventDefault();
+        const next = flatVisible[idx + 1];
+        if (next) focusNode(next.node.id);
+        break;
+      }
+      case 'ArrowUp': {
+        e.preventDefault();
+        const prev = flatVisible[idx - 1];
+        if (prev) focusNode(prev.node.id);
+        break;
+      }
+      case 'ArrowRight': {
+        e.preventDefault();
+        if (hasChildren && !isOpen) {
+          toggle(node.id);
+        } else if (hasChildren && isOpen && node.children?.[0]) {
+          focusNode(node.children[0].id);
+        }
+        break;
+      }
+      case 'ArrowLeft': {
+        e.preventDefault();
+        if (hasChildren && isOpen) {
+          toggle(node.id);
+        } else {
+          const parentId = flatVisible[idx].parentId;
+          if (parentId) focusNode(parentId);
+        }
+        break;
+      }
+      case 'Home': {
+        e.preventDefault();
+        if (flatVisible[0]) focusNode(flatVisible[0].node.id);
+        break;
+      }
+      case 'End': {
+        e.preventDefault();
+        const last = flatVisible[flatVisible.length - 1];
+        if (last) focusNode(last.node.id);
+        break;
+      }
+    }
+  };
+
   const renderNodes = (list: TreeNode[], depth: number) => (
     <ul role={depth === 0 ? 'tree' : 'group'} className={styles.treeList}>
       {list.map((node) => {
         const hasChildren = Boolean(node.children?.length);
         const isOpen = expanded.has(node.id);
+        const isFocusable = node.id === activeFocusId;
         return (
           <li key={node.id} role="treeitem" aria-expanded={hasChildren ? isOpen : undefined} aria-selected={selectedId === node.id}>
             <button
+              ref={(el) => {
+                if (el) buttonRefs.current.set(node.id, el);
+                else buttonRefs.current.delete(node.id);
+              }}
               type="button"
+              tabIndex={isFocusable ? 0 : -1}
               data-selected={selectedId === node.id ? '' : undefined}
               className={styles.treeRow}
               style={{ paddingInlineStart: 10 + depth * 16 }}
+              onFocus={() => setFocusedId(node.id)}
+              onKeyDown={(e) => handleKeyDown(e, node)}
               onClick={() => {
+                setFocusedId(node.id);
                 if (hasChildren) toggle(node.id);
                 onSelect?.(node);
               }}
