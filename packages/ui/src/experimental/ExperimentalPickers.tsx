@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { RollingPicker, type ExpressiveMaterial } from '../expressive/RollingPicker';
 import { SegmentedGauge } from '../expressive/TactileControls';
-import { createVelocityTracker } from '../motion/physics';
+import { projectInertia, createVelocityTracker } from '../motion/physics';
 import { rubberBand } from '../motion/spring';
 import { cx } from '../utils/refs';
 import styles from './Experimental.module.css';
@@ -313,9 +313,21 @@ export function SwipeableCardWallet({
 
   const [dragX, setDragX] = React.useState(0);
   const [dragging, setDragging] = React.useState(false);
-  const dragRef = React.useRef<{ active: boolean; startX: number; vel: ReturnType<typeof createVelocityTracker> }>({
+  const dragRef = React.useRef<{
+    active: boolean;
+    pointerId: number;
+    startX: number;
+    x: number;
+    moved: boolean;
+    suppressClick: boolean;
+    vel: ReturnType<typeof createVelocityTracker>;
+  }>({
     active: false,
+    pointerId: -1,
     startX: 0,
+    x: 0,
+    moved: false,
+    suppressClick: false,
     vel: createVelocityTracker(0.7),
   });
 
@@ -323,6 +335,26 @@ export function SwipeableCardWallet({
     const wrapped = ((idx % cards.length) + cards.length) % cards.length;
     setInnerIdx(wrapped);
     if (cards[wrapped]) onActiveChange?.(cards[wrapped].id);
+  };
+
+  const finishDrag = (e: React.PointerEvent, commit: boolean) => {
+    const d = dragRef.current;
+    if (!d.active || d.pointerId !== e.pointerId) return;
+    d.active = false;
+    setDragging(false);
+    if (commit && d.moved) {
+      d.suppressClick = true;
+      window.setTimeout(() => {
+        d.suppressClick = false;
+      }, 60);
+      const vx = d.vel.getVelocity(e.timeStamp);
+      const projected = projectInertia(d.x, vx);
+      if (Math.abs(projected) > 76) {
+        cycleTo(activeIdx + (projected < 0 ? 1 : -1));
+      }
+    }
+    d.x = 0;
+    setDragX(0);
   };
 
   return (
@@ -353,15 +385,22 @@ export function SwipeableCardWallet({
               transition: isFront && dragging ? 'none' : undefined,
             }}
             onClick={() => {
-              if (Math.abs(dragX) < 8) {
-                cycleTo(isFront ? activeIdx + 1 : i);
+              if (isFront && dragRef.current.suppressClick) {
+                dragRef.current.suppressClick = false;
+                return;
               }
+              cycleTo(isFront ? activeIdx + 1 : i);
             }}
             onPointerDown={(e) => {
-              if (!isFront || e.button !== 0) return;
-              dragRef.current.active = true;
-              dragRef.current.startX = e.clientX;
-              dragRef.current.vel.reset(e.clientX, e.timeStamp);
+              const d = dragRef.current;
+              if (!isFront || e.button !== 0 || d.active) return;
+              d.active = true;
+              d.pointerId = e.pointerId;
+              d.startX = e.clientX;
+              d.x = 0;
+              d.moved = false;
+              d.suppressClick = false;
+              d.vel.reset(0, e.timeStamp);
               setDragging(true);
               try {
                 e.currentTarget.setPointerCapture(e.pointerId);
@@ -370,25 +409,26 @@ export function SwipeableCardWallet({
               }
             }}
             onPointerMove={(e) => {
-              if (!isFront || !dragRef.current.active) return;
-              const dx = e.clientX - dragRef.current.startX;
-              dragRef.current.vel.push(e.clientX, e.timeStamp);
-              setDragX(rubberBand(dx, 240, 0.72));
+              const d = dragRef.current;
+              if (!isFront || !d.active || d.pointerId !== e.pointerId) return;
+              const dx = e.clientX - d.startX;
+              if (Math.abs(dx) > 4) d.moved = true;
+              const x = rubberBand(dx, 240, 0.72);
+              d.x = x;
+              d.vel.push(x, e.timeStamp);
+              setDragX(x);
             }}
-            onPointerUp={() => {
-              if (!isFront || !dragRef.current.active) return;
-              dragRef.current.active = false;
-              setDragging(false);
-              const vx = dragRef.current.vel.getVelocity();
-              if (Math.abs(dragX) > 76 || Math.abs(vx) > 580) {
-                cycleTo(activeIdx + (dragX < 0 ? 1 : -1));
-              }
-              setDragX(0);
+            onPointerUp={(e) => {
+              if (!isFront) return;
+              finishDrag(e, true);
             }}
-            onPointerCancel={() => {
-              dragRef.current.active = false;
-              setDragging(false);
-              setDragX(0);
+            onPointerCancel={(e) => {
+              if (!isFront) return;
+              finishDrag(e, false);
+            }}
+            onLostPointerCapture={(e) => {
+              if (!isFront) return;
+              finishDrag(e, false);
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>

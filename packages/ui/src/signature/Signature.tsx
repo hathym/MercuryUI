@@ -1,3 +1,4 @@
+import { createVelocityTracker, type VelocityTracker } from '../motion/physics';
 import * as React from 'react';
 import { createPortal } from 'react-dom';
 import { Button, type ButtonProps } from '../button/Button';
@@ -391,8 +392,7 @@ export function FluidBottomSheet({
     startY: number;
     origin: number;
     last: number;
-    at: number;
-    velocity: number;
+    tracker: VelocityTracker;
     active: boolean;
     scrollEl: HTMLElement | null;
   } | null>(null);
@@ -462,7 +462,7 @@ export function FluidBottomSheet({
     dragRef.current = null;
     sheetRef.current?.removeAttribute('data-dragging');
     if (!d.active) return;
-    const velocity = cancel || e.timeStamp - d.at > 90 ? 0 : d.velocity;
+    const velocity = cancel ? 0 : Math.max(-1800, Math.min(1800, -d.tracker.getVelocity(e.timeStamp)));
     const projected = cancel ? target : d.origin + d.startY - d.last + velocity * .16;
     const next = snapPoints.reduce((best, point, index) =>
       Math.abs(point * viewport - projected) < Math.abs((snapPoints[best] ?? .5) * viewport - projected) ? index : best, snapIndex);
@@ -517,6 +517,8 @@ export function FluidBottomSheet({
             if (e.clientX >= sr.left + scrollEl.clientWidth) return;
           }
 
+          const tracker = createVelocityTracker();
+          tracker.reset(e.clientY, e.timeStamp);
           if (fromHandle) {
             // Keep native selection drags from stealing pointer capture in WebKit.
             e.preventDefault();
@@ -528,8 +530,7 @@ export function FluidBottomSheet({
               startY: e.clientY,
               origin: spring.stateRef.current.value,
               last: e.clientY,
-              at: e.timeStamp,
-              velocity: 0,
+              tracker,
               active: true,
               scrollEl: null,
             };
@@ -548,8 +549,7 @@ export function FluidBottomSheet({
             startY: e.clientY,
             origin: spring.stateRef.current.value,
             last: e.clientY,
-            at: e.timeStamp,
-            velocity: 0,
+            tracker,
             active: false,
             scrollEl,
           };
@@ -579,7 +579,7 @@ export function FluidBottomSheet({
             d.active = true;
             d.startY = e.clientY;
             d.last = e.clientY;
-            d.at = e.timeStamp;
+            d.tracker.reset(e.clientY, e.timeStamp);
             d.origin = spring.stateRef.current.value;
             window.getSelection()?.removeAllRanges();
             spring.stop();
@@ -591,10 +591,8 @@ export function FluidBottomSheet({
             }
           }
 
-          const speed = (d.last - e.clientY) * 1000 / Math.max(8, e.timeStamp - d.at);
-          d.velocity = Math.max(-1800, Math.min(1800, speed));
+          d.tracker.push(e.clientY, e.timeStamp);
           d.last = e.clientY;
-          d.at = e.timeStamp;
           const limit = viewport * (snapPoints.at(-1) ?? .5);
           const raw = d.origin + d.startY - d.last;
           if (resolvedMotion !== 'reduced')

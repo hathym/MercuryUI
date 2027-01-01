@@ -1,0 +1,52 @@
+{
+  "tap": {
+    "file": "tap.wav",
+    "hitMs": 2,
+    "durationMs": 130
+  },
+  "squish": {
+    "file": "squish.wav",
+    "hitMs": 8,
+    "durationMs": 220
+  },
+  "snap": {
+    "file": "snap.wav",
+    "hitMs": 1.5,
+    "durationMs": 150
+  },
+  "tick": {
+    "file": "tick.wav",
+    "hitMs": 1.5,
+    "durationMs": 80
+  },
+  "whoosh": {
+    "file": "whoosh.wav",
+    "hitMs": 360,
+    "durationMs": 750
+  },
+  "chime": {
+    "file": "chime.wav",
+    "hitMs": 6,
+    "durationMs": 2100
+  },
+  "tension": {
+    "file": "tension.wav",
+    "hitMs": 0,
+    "durationMs": 1600
+  },
+  "key": {
+    "file": "key.wav",
+    "hitMs": 1.5,
+    "durationMs": 45
+  },
+  "thud": {
+    "file": "thud.wav",
+    "hitMs": 3,
+    "durationMs": 320
+  },
+  "bloom": {
+    "file": "bloom.wav",
+    "hitMs": 5,
+    "durationMs": 340
+  }
+}

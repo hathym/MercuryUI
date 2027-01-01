@@ -1,0 +1,35 @@
+{
+  "name": "mercuryui-launch-film",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "30-second, beat-locked MercuryUI launch film (Remotion, 60 fps).",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "vendor:ui": "node scripts/vendor-ui.mjs",
+    "audio": "node scripts/generate-music.mjs && node scripts/generate-sfx.mjs && node scripts/mix-master.mjs",
+    "music": "node scripts/generate-music.mjs",
+    "sfx": "node scripts/generate-sfx.mjs",
+    "mix": "node scripts/mix-master.mjs",
+    "typecheck": "tsc --noEmit",
+    "still": "remotion still src/index.ts LaunchVideo16x9",
+    "render": "remotion render src/index.ts LaunchVideo16x9 out/mercuryui-launch-16x9.mp4 --codec=h264 --crf=16 --pixel-format=yuv420p",
+    "render:square": "remotion render src/index.ts LaunchVideoSquare out/mercuryui-launch-square.mp4 --codec=h264 --crf=16 --pixel-format=yuv420p"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource/dm-mono": "^5.2.7",
+    "@mercuryui/ui": "file:vendor/mercuryui-ui",
+    "@remotion/cli": "4.0.551",
+    "@remotion/media-utils": "4.0.551",
+    "@remotion/motion-blur": "4.0.551",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "4.0.551"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,3 +1,4 @@
+import { createVelocityTracker, type VelocityTracker } from '../motion/physics';
 import * as React from 'react';
 import { useResolvedMotion } from '../motion/MotionProvider';
 import { rubberBand } from '../motion/spring';
@@ -147,7 +148,7 @@ export function DynamicIsland({
   const x = width + gap + 22;
   const y = 24 + 10 * p;
   const reveal = clamp((p - .23) / .77);
-  const drag = React.useRef<{ id: number; start: number; origin: number; moved: boolean; at: number; last: number; speed: number } | null>(null);
+  const drag = React.useRef<{ id: number; start: number; origin: number; moved: boolean; last: number; tracker: VelocityTracker } | null>(null);
   const suppress = React.useRef(false);
 
   function release(e: React.PointerEvent, cancel = false) {
@@ -157,7 +158,7 @@ export function DynamicIsland({
     press(false);
     if (!d.moved) return;
     suppress.current = true;
-    const velocity = e.timeStamp - d.at < 85 && !cancel ? d.speed : 0;
+    const velocity = cancel ? 0 : Math.max(-3, Math.min(3, d.tracker.getVelocity(e.timeStamp)));
     const next = cancel ? open : d.last + velocity * .12 > .5;
     if (next !== open) change(next);
     unfold.animateTo(+(controlled || onClick ? open : next), { velocity });
@@ -191,8 +192,10 @@ export function DynamicIsland({
               suppress.current = false;
               press(true);
               e.currentTarget.setPointerCapture(e.pointerId);
+              const tracker = createVelocityTracker();
+              tracker.reset(p, e.timeStamp);
               drag.current = { id: e.pointerId, start: e.clientY, origin: p, moved: false,
-                last: p, at: e.timeStamp, speed: 0 };
+                last: p, tracker };
             }}
             onPointerMove={e => {
               const d = drag.current;
@@ -202,8 +205,7 @@ export function DynamicIsland({
               d.moved = true;
               const raw = d.origin + delta / Math.max(72, size.extra + 20);
               const value = clamp(raw) + rubberBand(raw - clamp(raw), .13);
-              d.speed = Math.max(-3, Math.min(3, (value - d.last) * 1000 / Math.max(8, e.timeStamp - d.at)));
-              d.at = e.timeStamp;
+              d.tracker.push(value, e.timeStamp);
               d.last = value;
               if (mode !== 'reduced') unfold.setImmediate(value);
             }}

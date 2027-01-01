@@ -1,3 +1,4 @@
+import { createVelocityTracker, projectInertia, type VelocityTracker } from '../motion/physics';
 import * as React from 'react';
 import { useResolvedMotion } from '../motion/MotionProvider';
 import { MOTION_SPRINGS, rubberBand } from '../motion/spring';
@@ -81,9 +82,7 @@ export function RollingPicker({
     pointerId: number;
     startY: number;
     startPos: number;
-    lastY: number;
-    lastTime: number;
-    velocityItems: number;
+    velocity: VelocityTracker;
   } | null>(null);
 
   const spring = useSpringAnimation((pos) => {
@@ -129,25 +128,28 @@ export function RollingPicker({
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if ((e.target as HTMLElement).closest('button')) return;
-    if (e.button !== 0) return;
-    e.currentTarget.setPointerCapture(e.pointerId);
+    if (e.button !== 0 || dragRef.current?.active) return;
+    spring.stop();
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // Ignore synthetic events without an active pointer.
+    }
     const currentPos = spring.stateRef.current.value;
+    const velocity = createVelocityTracker();
+    velocity.reset(currentPos, e.timeStamp);
     dragRef.current = {
       active: true,
       pointerId: e.pointerId,
       startY: e.clientY,
       startPos: currentPos,
-      lastY: e.clientY,
-      lastTime: performance.now(),
-      velocityItems: 0,
+      velocity,
     };
   };
 
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const d = dragRef.current;
     if (!d || !d.active || d.pointerId !== e.pointerId) return;
-    const now = performance.now();
-    const dt = Math.max(0.008, (now - d.lastTime) / 1000);
     const dy = e.clientY - d.startY;
     const deltaItems = -dy / ITEM_HEIGHT;
     const raw = d.startPos + deltaItems;
@@ -160,13 +162,8 @@ export function RollingPicker({
       }
     }
 
-    const instVel = -(e.clientY - d.lastY) / ITEM_HEIGHT / dt;
-    d.velocityItems = d.velocityItems * 0.55 + instVel * 0.45;
-    d.lastY = e.clientY;
-    d.lastTime = now;
-
+    d.velocity.push(pos, e.timeStamp);
     spring.setImmediate(pos);
-    setVisualIndex(pos);
   };
 
   const endDrag = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -174,8 +171,12 @@ export function RollingPicker({
     if (!d || !d.active || d.pointerId !== e.pointerId) return;
     d.active = false;
     const current = spring.stateRef.current.value;
-    const projected = current + Math.max(-4, Math.min(4, d.velocityItems * 0.14));
-    commitIndex(projected, d.velocityItems);
+    if (e.type !== 'pointerup') {
+      spring.animateTo(activeIndex, { velocity: 0 });
+      return;
+    }
+    const velocity = Math.max(-36, Math.min(36, d.velocity.getVelocity(e.timeStamp)));
+    commitIndex(projectInertia(current, velocity), velocity);
   };
 
   const onWheel = (e: React.WheelEvent<HTMLDivElement>) => {
@@ -222,6 +223,7 @@ export function RollingPicker({
       onPointerMove={onPointerMove}
       onPointerUp={endDrag}
       onPointerCancel={endDrag}
+      onLostPointerCapture={endDrag}
       onWheel={onWheel}
       onKeyDown={onKeyDown}
       className={cx(styles.rollingRoot, material && MATERIAL_CLASS[material], className)}

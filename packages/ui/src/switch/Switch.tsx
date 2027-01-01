@@ -142,7 +142,7 @@ export const Switch = React.forwardRef<HTMLElement, SwitchProps>(function Switch
     el.style.setProperty('--mx-sw-track-x', `${trackShift.toFixed(2)}px`);
   };
 
-  const finishDrag = (clientX: number, commit: boolean) => {
+  const finishDrag = (clientX: number, commit: boolean, timestamp?: number) => {
     const d = dragRef.current;
     if (!d.active) return;
     d.active = false;
@@ -151,7 +151,7 @@ export const Switch = React.forwardRef<HTMLElement, SwitchProps>(function Switch
 
     if (moved && commit) {
       const dx = clientX - d.startX;
-      const vx = d.velocity.getVelocity();
+      const vx = d.velocity.getVelocity(timestamp);
       const base = d.startChecked ? d.travel : 0;
       // Velocity-aware magnetic snapping: fast flicks commit even below 50%
       const projected = base + dx + vx * 0.045;
@@ -170,7 +170,7 @@ export const Switch = React.forwardRef<HTMLElement, SwitchProps>(function Switch
 
   const handlePointerUp: NonNullable<BaseSwitch.Root.Props['onPointerUp']> = (e) => {
     onPointerUp?.(e);
-    finishDrag(e.clientX, true);
+    finishDrag(e.clientX, true, e.timeStamp);
   };
 
   const handlePointerCancel: NonNullable<BaseSwitch.Root.Props['onPointerCancel']> = (e) => {

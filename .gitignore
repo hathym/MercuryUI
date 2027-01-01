@@ -3,7 +3,7 @@ node_modules/
 
 # Build output
 dist/
-video/out/
+media/*/out/
 *.tsbuildinfo
 
 # Tooling / cache

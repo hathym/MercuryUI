@@ -1,0 +1,64 @@
+@import '@fontsource-variable/dm-sans';
+@import '@fontsource/dm-mono/400.css';
+@import '@fontsource/dm-mono/500.css';
+@import '@mercuryui/ui/tokens.css';
+@import '@mercuryui/ui/styles.css';
+
+/*
+ * Deterministic rendering guard: nothing in this film may be driven by wall-clock CSS.
+ * Every transition / keyframe animation is disabled so Mercury's own CSS can't desync
+ * between frames; all motion comes from useCurrentFrame() (analytical springs).
+ */
+*,
+*::before,
+*::after {
+  transition: none !important;
+  animation: none !important;
+  caret-color: transparent;
+}
+
+:root {
+  --film-mono: 'DM Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #0b0b0e;
+  font-family: var(--mx-font-sans);
+  font-feature-settings: 'tnum' 1, 'ss01' 0;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.film-display {
+  font-family: var(--mx-font-sans);
+  letter-spacing: var(--mx-tracking-monument);
+  font-weight: 700;
+  line-height: 0.95;
+}
+
+.film-title {
+  font-family: var(--mx-font-sans);
+  letter-spacing: var(--mx-tracking-display);
+  font-weight: 650;
+  line-height: 1;
+}
+
+.film-mono {
+  font-family: var(--film-mono);
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* In the film the real LiquidTabs get fixed-width tabs so cursor + foley geometry is exact. */
+.film-tabs [role='tab'] {
+  width: 140px;
+  justify-content: center;
+}

@@ -1,3 +1,4 @@
+import { createVelocityTracker, type VelocityTracker } from '../motion/physics';
 import * as React from 'react';
 import { createPortal } from 'react-dom';
 import { Tooltip as BaseTooltip } from '@base-ui/react/tooltip';
@@ -379,9 +380,7 @@ function FluidBottomSheetInline({
     id: number;
     startX: number;
     startY: number;
-    lastY: number;
-    lastT: number;
-    vy: number;
+    tracker: VelocityTracker;
     active: boolean;
     scrollEl: HTMLElement | null;
   } | null>(null);
@@ -407,26 +406,28 @@ function FluidBottomSheetInline({
   const heightVh = Math.round(activeSnap * 100);
   const backdropAlpha = Math.max(0.18, 1 - Math.max(0, dragY) / 380);
 
-  const finishDrag = (cancel = false) => {
+  const finishDrag = (e: React.PointerEvent) => {
     const d = dragRef.current;
+    if (!d || d.id !== e.pointerId) return;
     dragRef.current = null;
-    if (!d || !d.active) {
+    if (!d.active) {
       setDragging(false);
       return;
     }
     setDragging(false);
-    if (cancel) {
+    if (e.type !== 'pointerup') {
       setDragY(0);
       return;
     }
-    if (dragY > 110 || d.vy > 750) {
-      if (snapIdx > 0 && dragY < 220 && d.vy < 1300) {
+    const vy = d.tracker.getVelocity(e.timeStamp);
+    if (dragY > 110 || vy > 750) {
+      if (snapIdx > 0 && dragY < 220 && vy < 1300) {
         setSnapIdx((i) => Math.max(0, i - 1));
         setDragY(0);
       } else {
         onOpenChange(false);
       }
-    } else if ((dragY < -24 || d.vy < -550) && snapIdx < snapPoints.length - 1) {
+    } else if ((dragY < -24 || vy < -550) && snapIdx < snapPoints.length - 1) {
       setSnapIdx((i) => Math.min(snapPoints.length - 1, i + 1));
       setDragY(0);
     } else {
@@ -472,6 +473,8 @@ function FluidBottomSheetInline({
             if (e.clientX >= sr.left + scrollEl.clientWidth) return;
           }
 
+          const tracker = createVelocityTracker();
+          tracker.reset(e.clientY, e.timeStamp);
           if (fromHandle) {
             e.preventDefault();
             sheetRef.current?.setPointerCapture(e.pointerId);
@@ -480,9 +483,7 @@ function FluidBottomSheetInline({
               id: e.pointerId,
               startX: e.clientX,
               startY: e.clientY,
-              lastY: e.clientY,
-              lastT: e.timeStamp,
-              vy: 0,
+              tracker,
               active: true,
               scrollEl: null,
             };
@@ -497,9 +498,7 @@ function FluidBottomSheetInline({
             id: e.pointerId,
             startX: e.clientX,
             startY: e.clientY,
-            lastY: e.clientY,
-            lastT: e.timeStamp,
-            vy: 0,
+            tracker,
             active: false,
             scrollEl,
           };
@@ -527,8 +526,7 @@ function FluidBottomSheetInline({
             }
             d.active = true;
             d.startY = e.clientY;
-            d.lastY = e.clientY;
-            d.lastT = e.timeStamp;
+            d.tracker.reset(e.clientY, e.timeStamp);
             window.getSelection()?.removeAllRanges();
             setDragging(true);
             try {
@@ -537,17 +535,14 @@ function FluidBottomSheetInline({
               // ignore
             }
           }
-          const dt = Math.max(0.001, (e.timeStamp - d.lastT) / 1000);
-          d.vy = (e.clientY - d.lastY) / dt;
-          d.lastY = e.clientY;
-          d.lastT = e.timeStamp;
+          d.tracker.push(e.clientY, e.timeStamp);
           const raw = e.clientY - d.startY;
           const damped = raw < 0 ? -Math.min(54, Math.abs(raw) * 0.28) : raw;
           setDragY(damped);
         }}
-        onPointerUp={() => finishDrag(false)}
-        onPointerCancel={() => finishDrag(true)}
-        onLostPointerCapture={() => finishDrag(true)}
+        onPointerUp={finishDrag}
+        onPointerCancel={finishDrag}
+        onLostPointerCapture={finishDrag}
       >
         <div
           ref={handleRef}

@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { createVelocityTracker, useTactilePress } from '../motion/physics';
+import { projectInertia, createVelocityTracker, useTactilePress } from '../motion/physics';
 import { rubberBand } from '../motion/spring';
 import { useResolvedMotion } from '../motion/MotionProvider';
 import type { ExpressionLevel } from '../theme/Theme';
@@ -92,6 +92,7 @@ function CardRoot({
   onPointerMove,
   onPointerUp,
   onPointerCancel,
+  onLostPointerCapture,
   ref,
   ...rest
 }: CardProps) {
@@ -105,20 +106,30 @@ function CardRoot({
   const [dismissed, setDismissed] = React.useState(false);
   const dragRef = React.useRef<{
     active: boolean;
+    pointerId: number;
     startX: number;
+    x: number;
+    moved: boolean;
     velocity: ReturnType<typeof createVelocityTracker>;
   }>({
     active: false,
+    pointerId: -1,
     startX: 0,
+    x: 0,
+    moved: false,
     velocity: createVelocityTracker(0.7),
   });
 
   const handlePointerDown = (e: React.PointerEvent<HTMLElement>) => {
     onPointerDown?.(e);
-    if (!dismissible || e.button !== 0) return;
-    dragRef.current.active = true;
-    dragRef.current.startX = e.clientX;
-    dragRef.current.velocity.reset(e.clientX, e.timeStamp);
+    const d = dragRef.current;
+    if (!dismissible || e.button !== 0 || d.active) return;
+    d.active = true;
+    d.pointerId = e.pointerId;
+    d.startX = e.clientX;
+    d.x = 0;
+    d.moved = false;
+    d.velocity.reset(0, e.timeStamp);
     setDragging(true);
     try {
       e.currentTarget.setPointerCapture(e.pointerId);
@@ -129,19 +140,26 @@ function CardRoot({
 
   const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
     onPointerMove?.(e);
-    if (!dragRef.current.active) return;
-    const dx = e.clientX - dragRef.current.startX;
-    dragRef.current.velocity.push(e.clientX, e.timeStamp);
-    setDragX(rubberBand(dx, 260, 0.72));
+    const d = dragRef.current;
+    if (!d.active || d.pointerId !== e.pointerId) return;
+    const dx = e.clientX - d.startX;
+    if (Math.abs(dx) > 4) d.moved = true;
+    const x = rubberBand(dx, 260, 0.72);
+    d.x = x;
+    d.velocity.push(x, e.timeStamp);
+    setDragX(x);
   };
 
-  const finishDrag = (commit: boolean) => {
-    if (!dragRef.current.active) return;
-    dragRef.current.active = false;
+  const finishDrag = (e: React.PointerEvent<HTMLElement>, commit: boolean) => {
+    const d = dragRef.current;
+    if (!d.active || d.pointerId !== e.pointerId) return;
+    d.active = false;
     setDragging(false);
-    const vx = dragRef.current.velocity.getVelocity();
-    if (commit && (Math.abs(dragX) > 100 || Math.abs(vx) > 650)) {
-      const dir = dragX >= 0 ? 1 : -1;
+    const vx = d.velocity.getVelocity(e.timeStamp);
+    const projected = projectInertia(d.x, vx);
+    d.x = 0;
+    if (commit && d.moved && Math.abs(projected) > 100) {
+      const dir = projected >= 0 ? 1 : -1;
       setDragX(dir * 420);
       setDismissed(true);
       window.setTimeout(() => onDismiss?.(), resolvedMotion === 'reduced' ? 40 : 260);
@@ -178,11 +196,15 @@ function CardRoot({
       onPointerMove={handlePointerMove}
       onPointerUp={(e) => {
         onPointerUp?.(e);
-        finishDrag(true);
+        finishDrag(e, true);
       }}
       onPointerCancel={(e) => {
         onPointerCancel?.(e);
-        finishDrag(false);
+        finishDrag(e, false);
+      }}
+      onLostPointerCapture={(e) => {
+        onLostPointerCapture?.(e);
+        finishDrag(e, false);
       }}
       className={cx(styles.surface, (tone === 'ink' || tone === 'float') && 'mx-ink', styles.card, className)}
       style={swipeStyle}

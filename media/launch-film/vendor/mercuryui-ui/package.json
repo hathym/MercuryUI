@@ -1,0 +1,45 @@
+{
+  "name": "@mercuryui/ui",
+  "version": "0.4.0",
+  "description": "Liquid, tactile React components built on Base UI.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./index.js"
+    },
+    "./tokens.css": {
+      "types": "./types/css.d.ts",
+      "default": "./tokens.css"
+    },
+    "./styles.css": {
+      "types": "./types/css.d.ts",
+      "default": "./styles.css"
+    }
+  },
+  "files": [
+    "index.js",
+    "types",
+    "tokens.css",
+    "styles.css",
+    "NOTICE",
+    "THIRD-PARTY-NOTICES"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "dependencies": {
+    "@base-ui/react": "1.10.0",
+    "swiper": "^14.5.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

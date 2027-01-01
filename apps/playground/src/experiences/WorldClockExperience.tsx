@@ -127,13 +127,30 @@ export function WorldClockExperience() {
   const [isLive, setIsLive] = React.useState(true);
   const [nowDate, setNowDate] = React.useState(() => new Date());
   const [offsetDeltaMin, setOffsetDeltaMin] = React.useState(0);
+  const [draggingArc, setDraggingArc] = React.useState(false);
   const arcRef = React.useRef<SVGSVGElement>(null);
-  const draggingArcRef = React.useRef(false);
+  const arcDragRef = React.useRef<{
+    pointerId: number;
+    left: number;
+    width: number;
+    pendingX: number | null;
+    rafId: number;
+  } | null>(null);
 
   React.useEffect(() => {
+    if (!isLive) return;
     const id = window.setInterval(() => setNowDate(new Date()), 1000);
     return () => window.clearInterval(id);
-  }, []);
+  }, [isLive]);
+
+  React.useEffect(
+    () => () => {
+      if (arcDragRef.current?.rafId) {
+        cancelAnimationFrame(arcDragRef.current.rafId);
+      }
+    },
+    [],
+  );
 
   const baseUtcMin = nowDate.getUTCHours() * 60 + nowDate.getUTCMinutes();
   const effectiveUtcMin = baseUtcMin + (isLive ? 0 : offsetDeltaMin);
@@ -150,7 +167,7 @@ export function WorldClockExperience() {
       if (diff > 720) diff -= 1440;
       if (diff < -720) diff += 1440;
       setIsLive(false);
-      setOffsetDeltaMin(diff);
+      setOffsetDeltaMin((prev) => (prev === diff ? prev : diff));
     },
     [activeCity.offsetMinutes, baseUtcMin],
   );
@@ -163,13 +180,21 @@ export function WorldClockExperience() {
     setActiveCityTime(activeTime.hours * 60 + Number(val));
   };
 
-  const scrubSolarArc = (clientX: number) => {
-    const svg = arcRef.current;
-    if (!svg) return;
-    const rect = svg.getBoundingClientRect();
-    const t = Math.max(0, Math.min(1, (clientX - rect.left) / Math.max(1, rect.width)));
-    setActiveCityTime(Math.round(t * 1439));
-  };
+  const applySolarArcX = React.useCallback(
+    (clientX: number, left: number, width: number) => {
+      const t = Math.max(0, Math.min(1, (clientX - left) / Math.max(1, width)));
+      setActiveCityTime(Math.round(t * 1439));
+    },
+    [setActiveCityTime],
+  );
+
+  const endArcDrag = React.useCallback((pointerId?: number) => {
+    const drag = arcDragRef.current;
+    if (!drag || (pointerId !== undefined && drag.pointerId !== pointerId)) return;
+    if (drag.rafId) cancelAnimationFrame(drag.rafId);
+    arcDragRef.current = null;
+    setDraggingArc(false);
+  }, []);
 
   const formatDisplayHour = (h24: number) => {
     if (use24h) return pad2(h24);
@@ -205,6 +230,7 @@ export function WorldClockExperience() {
         {/* Monumental Color-Blocked Hero Clock */}
         <div
           className={styles.clockHero}
+          data-dragging={draggingArc ? 'true' : undefined}
           style={
             {
               background: sky.bg,
@@ -218,9 +244,9 @@ export function WorldClockExperience() {
               <span className={styles.clockCityCode}>
                 <span className={styles.clockCityCodeInner}>{activeCity.code}</span>
               </span>
-              <div>
+              <div className={styles.clockCityText}>
                 <div className={styles.clockCityName}>{activeCity.name}</div>
-                <div style={{ fontSize: 13, fontWeight: 600, opacity: 0.72 }}>
+                <div className={styles.clockCitySub}>
                   {sky.label} · UTC{activeCity.offsetMinutes >= 0 ? '+' : ''}
                   {activeCity.offsetMinutes / 60}
                 </div>
@@ -243,6 +269,7 @@ export function WorldClockExperience() {
                 aria-pressed={isLive}
                 className={styles.clockPillBtn}
                 onClick={() => {
+                  setNowDate(new Date());
                   setIsLive(true);
                   setOffsetDeltaMin(0);
                 }}
@@ -254,7 +281,7 @@ export function WorldClockExperience() {
 
           {/* Monumental Expressive Numerals */}
           <div className={styles.clockDigitsStage}>
-            <div className={styles.clockDigits} aria-live="polite">
+            <div className={styles.clockDigits} aria-live={draggingArc ? 'off' : 'polite'}>
               <span>{formatDisplayHour(activeTime.hours)}</span>
               <span className={styles.clockColon}>:</span>
               <span>{pad2(activeTime.mins)}</span>
@@ -279,21 +306,49 @@ export function WorldClockExperience() {
               aria-valuenow={activeTime.totalMins}
               aria-valuetext={`${pad2(activeTime.hours)}:${pad2(activeTime.mins)}`}
               onPointerDown={(e) => {
-                if (e.button !== 0) return;
-                e.currentTarget.setPointerCapture(e.pointerId);
-                draggingArcRef.current = true;
-                scrubSolarArc(e.clientX);
+                if (e.button !== 0 || arcDragRef.current) return;
+                const rect = e.currentTarget.getBoundingClientRect();
+                try {
+                  e.currentTarget.setPointerCapture(e.pointerId);
+                } catch {
+                  // Ignore synthetic events without an active pointer.
+                }
+                arcDragRef.current = {
+                  pointerId: e.pointerId,
+                  left: rect.left,
+                  width: rect.width,
+                  pendingX: null,
+                  rafId: 0,
+                };
+                setDraggingArc(true);
+                applySolarArcX(e.clientX, rect.left, rect.width);
               }}
               onPointerMove={(e) => {
-                if (!draggingArcRef.current) return;
-                scrubSolarArc(e.clientX);
+                const drag = arcDragRef.current;
+                if (!drag || drag.pointerId !== e.pointerId) return;
+                drag.pendingX = e.clientX;
+                if (!drag.rafId) {
+                  drag.rafId = requestAnimationFrame(() => {
+                    const current = arcDragRef.current;
+                    if (!current) return;
+                    current.rafId = 0;
+                    if (current.pendingX !== null) {
+                      const nextX = current.pendingX;
+                      current.pendingX = null;
+                      applySolarArcX(nextX, current.left, current.width);
+                    }
+                  });
+                }
               }}
-              onPointerUp={() => {
-                draggingArcRef.current = false;
+              onPointerUp={(e) => {
+                const drag = arcDragRef.current;
+                if (drag && drag.pointerId === e.pointerId && drag.pendingX !== null) {
+                  applySolarArcX(drag.pendingX, drag.left, drag.width);
+                }
+                endArcDrag(e.pointerId);
               }}
-              onPointerCancel={() => {
-                draggingArcRef.current = false;
-              }}
+              onPointerCancel={(e) => endArcDrag(e.pointerId)}
+              onLostPointerCapture={(e) => endArcDrag(e.pointerId)}
               onKeyDown={(e) => {
                 if (e.key === 'ArrowRight') {
                   e.preventDefault();
@@ -412,6 +467,7 @@ export function WorldClockExperience() {
               material="ink"
               rotate={2}
               onClick={() => {
+                setNowDate(new Date());
                 setIsLive(true);
                 setOffsetDeltaMin(0);
               }}

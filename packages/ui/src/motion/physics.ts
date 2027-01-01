@@ -13,15 +13,15 @@ import { useExpression, type ExpressionLevel } from '../theme/Theme';
 
 export interface VelocityTracker {
   push: (value: number, timestamp?: number) => void;
-  getVelocity: () => number;
+  getVelocity: (timestamp?: number) => number;
   reset: (value?: number, timestamp?: number) => void;
 }
 
 /**
- * Exponentially smoothed velocity tracker (units per second).
- * Handles noisy touch sampling and preserves instantaneous flick velocity on release.
+ * Velocity in units/s, with smoothing specified per 60 Hz frame regardless of input rate.
  */
 export function createVelocityTracker(smoothing = 0.72): VelocityTracker {
+  const retention = 1 - Math.max(0, Math.min(1, smoothing));
   let lastVal = 0;
   let lastTime = 0;
   let velocity = 0;
@@ -36,18 +36,22 @@ export function createVelocityTracker(smoothing = 0.72): VelocityTracker {
         initialized = true;
         return;
       }
-      const dt = (timestamp - lastTime) / 1000;
-      if (dt > 0.002 && dt < 0.2) {
-        const instant = (value - lastVal) / dt;
-        velocity = velocity * (1 - smoothing) + instant * smoothing;
-      } else if (dt >= 0.2) {
+      const elapsed = timestamp - lastTime;
+      // Accumulate coalesced samples instead of dividing by near-zero intervals.
+      if (elapsed < 4) return;
+      if (elapsed >= 200) {
         velocity = 0;
+      } else {
+        const weight = 1 - retention ** (elapsed / (1000 / 60));
+        velocity += ((value - lastVal) * 1000 / elapsed - velocity) * weight;
       }
       lastVal = value;
       lastTime = timestamp;
     },
-    getVelocity() {
-      return velocity;
+    getVelocity(timestamp = lastTime) {
+      // Allow one frame for release, then fade a stationary hold to rest.
+      const age = Math.max(0, timestamp - lastTime - 24);
+      return velocity * Math.max(0, 1 - age / 72) ** 2;
     },
     reset(value = 0, timestamp = performance.now()) {
       lastVal = value;

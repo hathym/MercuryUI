@@ -43,28 +43,28 @@ export function LiquidRange({
   const [dragging, setDragging] = React.useState(false);
   const [overdrag, setOverdrag] = React.useState(0);
   const [velTilt, setVelTilt] = React.useState(0);
-  const lastXRef = React.useRef(0);
+  const dragRef = React.useRef<{
+    pointerId: number;
+    lastX: number;
+    left: number;
+    width: number;
+  } | null>(null);
 
   const overSpring = useSpringAnimation((v) => setOverdrag(v), MOTION_SPRINGS.elastic);
   const tiltSpring = useSpringAnimation((v) => setVelTilt(v), MOTION_SPRINGS.squish);
 
   const ratio = max > min ? Math.max(0, Math.min(1, (value - min) / (max - min))) : 0;
 
-  const updateFromClientX = (clientX: number) => {
-    const track = trackRef.current;
-    if (!track) return;
-    const rect = track.getBoundingClientRect();
-    const raw = (clientX - rect.left) / Math.max(1, rect.width);
+  const updateFromClientX = (clientX: number, left: number, width: number) => {
+    const raw = (clientX - left) / Math.max(1, width);
 
     if (raw < 0) {
       const stretch = rubberBand(raw * 110, 26, 0.6);
       overSpring.setImmediate(stretch);
-      setOverdrag(stretch);
     } else if (raw > 1) {
       const stretch = rubberBand((raw - 1) * 110, 26, 0.6);
       overSpring.setImmediate(stretch);
-      setOverdrag(stretch);
-    } else if (overdrag !== 0) {
+    } else if (overSpring.stateRef.current.value !== 0 || overSpring.stateRef.current.target !== 0) {
       overSpring.animateTo(0);
     }
 
@@ -75,24 +75,39 @@ export function LiquidRange({
   };
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.button !== 0) return;
-    e.currentTarget.setPointerCapture(e.pointerId);
-    lastXRef.current = e.clientX;
+    if (e.button !== 0 || dragRef.current) return;
+    const track = trackRef.current;
+    if (!track) return;
+    const rect = track.getBoundingClientRect();
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // Ignore synthetic events without an active pointer.
+    }
+    dragRef.current = {
+      pointerId: e.pointerId,
+      lastX: e.clientX,
+      left: rect.left,
+      width: rect.width,
+    };
     setDragging(true);
-    updateFromClientX(e.clientX);
+    updateFromClientX(e.clientX, rect.left, rect.width);
   };
 
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!dragging) return;
-    const dx = e.clientX - lastXRef.current;
-    lastXRef.current = e.clientX;
+    const drag = dragRef.current;
+    if (!drag || drag.pointerId !== e.pointerId) return;
+    const dx = e.clientX - drag.lastX;
+    drag.lastX = e.clientX;
     const targetTilt = Math.max(-14, Math.min(14, dx * 0.9));
     tiltSpring.animateTo(targetTilt);
-    updateFromClientX(e.clientX);
+    updateFromClientX(e.clientX, drag.left, drag.width);
   };
 
-  const endDrag = () => {
-    if (!dragging) return;
+  const endDrag = (e: React.PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    if (!drag || drag.pointerId !== e.pointerId) return;
+    dragRef.current = null;
     setDragging(false);
     overSpring.animateTo(0);
     tiltSpring.animateTo(0);
@@ -142,6 +157,7 @@ export function LiquidRange({
         onPointerMove={onPointerMove}
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
+        onLostPointerCapture={endDrag}
         onKeyDown={onKeyDown}
         className={styles.liquidRangeTrack}
         style={

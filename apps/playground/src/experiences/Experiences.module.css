@@ -90,30 +90,55 @@
 .clockHero {
   position: relative;
   border-radius: var(--mx-radius-2xl);
-  padding: clamp(24px, 3.6vw, 40px);
+  padding: clamp(20px, 3.6vw, 40px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 28px;
+  gap: 24px;
   overflow: hidden;
-  transition: background-color 420ms var(--mx-ease-out), color 260ms ease-out;
+  contain: layout style paint;
+  transition: background-color 280ms var(--mx-ease-out), color 280ms var(--mx-ease-out);
   min-height: 390px;
+
+  &[data-dragging='true'] {
+    transition: none;
+  }
 }
 
 .clockTopRow {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
   position: relative;
   z-index: 2;
+
+  @media (min-width: 640px) {
+    flex-direction: row;
+    align-items: center;
+  }
 }
 
 .clockCityMeta {
   display: flex;
   align-items: center;
   gap: 12px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.clockCityText {
+  min-width: 0;
+}
+
+.clockCitySub {
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.72;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .clockCityCode {
@@ -189,19 +214,23 @@
   z-index: 2;
   display: flex;
   align-items: baseline;
-  gap: 6px;
-  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: nowrap;
+  min-width: 0;
 }
 
 .clockDigits {
   font-family: var(--mx-font-display);
-  font-size: clamp(68px, 11.5vw, 134px);
+  font-size: clamp(44px, 13vw, 134px);
   font-weight: 800;
   letter-spacing: -0.055em;
   line-height: 0.88;
   font-variant-numeric: tabular-nums;
   display: inline-flex;
   align-items: baseline;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .clockColon {
@@ -213,24 +242,26 @@
 
 .clockMeridiem {
   font-family: var(--mx-font-display);
-  font-size: clamp(20px, 2.8vw, 30px);
+  font-size: clamp(16px, 2.8vw, 30px);
   font-weight: 800;
   letter-spacing: -0.02em;
-  margin-inline-start: 6px;
+  margin-inline-start: 4px;
   opacity: 0.78;
 }
 
 .clockSeconds {
   font-family: var(--mx-font-display);
-  font-size: 15px;
+  font-size: clamp(13px, 2.8vw, 15px);
   font-weight: 750;
   font-variant-numeric: tabular-nums;
-  padding: 5px 11px;
+  padding: 5px 10px;
   border-radius: 999px;
   background: oklch(0.14 0.01 80 / 0.1);
   margin-inline-start: auto;
   align-self: flex-end;
-  margin-bottom: 10px;
+  margin-bottom: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* Interactive Celestial Arc */
@@ -269,6 +300,7 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 20px;
+  contain: layout style;
 }
 
 .pickerDrums {
@@ -288,6 +320,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
+  contain: layout style;
 
   @media (min-width: 640px) {
     grid-template-columns: repeat(3, minmax(0, 1fr));

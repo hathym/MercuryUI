@@ -292,7 +292,7 @@ export function IllustratedStackExperience() {
                     {currentCard.springSpec}
                   </div>
                   <p style={{ margin: '6px 0 0', fontSize: 13.5, opacity: 0.78 }}>
-                    Torque bias flips dynamically between top-half and bottom-half grabs.
+                    Grab near an edge for more tilt. Pause before releasing to stop the fling.
                   </p>
                 </div>
               </>

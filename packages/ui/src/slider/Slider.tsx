@@ -48,6 +48,7 @@ export const Slider = React.forwardRef<HTMLDivElement, SliderProps>(function Sli
   const resolvedMotion = useResolvedMotion();
   const expr = useExpression(expression);
   const trackWrapRef = React.useRef<HTMLDivElement>(null);
+  const trackBoundsRef = React.useRef<{ left: number; right: number; width: number } | null>(null);
   const [dragging, setDragging] = React.useState(false);
   const [innerVal, setInnerVal] = React.useState<number | readonly number[]>(
     defaultValue ?? min,
@@ -67,8 +68,8 @@ export const Slider = React.forwardRef<HTMLDivElement, SliderProps>(function Sli
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!dragging || resolvedMotion === 'reduced' || expr === 'essential') return;
     const el = trackWrapRef.current;
-    if (!el) return;
-    const r = el.getBoundingClientRect();
+    const r = trackBoundsRef.current;
+    if (!el || !r) return;
     let over = 0;
     if (e.clientX < r.left) over = rubberBand(e.clientX - r.left, 24, 0.45);
     else if (e.clientX > r.right) over = rubberBand(e.clientX - r.right, 24, 0.45);
@@ -82,6 +83,7 @@ export const Slider = React.forwardRef<HTMLDivElement, SliderProps>(function Sli
   };
 
   const resetElastic = () => {
+    trackBoundsRef.current = null;
     setDragging(false);
     const el = trackWrapRef.current;
     if (!el) return;
@@ -116,11 +118,15 @@ export const Slider = React.forwardRef<HTMLDivElement, SliderProps>(function Sli
         ref={trackWrapRef}
         className={styles.elasticWrap}
         onPointerDown={(e) => {
-          if (e.button === 0) setDragging(true);
+          if (e.button !== 0) return;
+          const r = trackWrapRef.current?.getBoundingClientRect();
+          if (r) trackBoundsRef.current = { left: r.left, right: r.right, width: r.width };
+          setDragging(true);
         }}
         onPointerMove={handlePointerMove}
         onPointerUp={resetElastic}
         onPointerCancel={resetElastic}
+        onLostPointerCapture={resetElastic}
       >
         <BaseSlider.Control className={styles.control}>
           <BaseSlider.Track className={styles.track}>

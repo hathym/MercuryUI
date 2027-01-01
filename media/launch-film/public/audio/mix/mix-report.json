@@ -1,0 +1,95 @@
+{
+  "source": "music-generated.wav",
+  "durationSeconds": 60,
+  "samples": 2880000,
+  "cueCount": 151,
+  "integratedLufs": -14,
+  "lraLu": 4,
+  "truePeakDbtp": -1.6,
+  "musicGainDb": -0.5,
+  "sfxGainDb": -5,
+  "sampleCuesHead": [
+    {
+      "frame": 0,
+      "kind": "snap",
+      "targetSample": 0,
+      "startSample": -77,
+      "pan": -0.19,
+      "note": "tangerine orb snaps in"
+    },
+    {
+      "frame": 58,
+      "kind": "whoosh",
+      "targetSample": 46400,
+      "startSample": 31374,
+      "pan": 0.19,
+      "note": "butter sweep"
+    },
+    {
+      "frame": 58,
+      "kind": "snap",
+      "targetSample": 46400,
+      "startSample": 46328,
+      "pan": 0.19,
+      "note": "butter capsule snaps in"
+    },
+    {
+      "frame": 116,
+      "kind": "snap",
+      "targetSample": 92800,
+      "startSample": 92733,
+      "pan": -0.17,
+      "note": "periwinkle petal snaps in"
+    },
+    {
+      "frame": 174,
+      "kind": "whoosh",
+      "targetSample": 139200,
+      "startSample": 124800,
+      "pan": 0.18,
+      "note": "pistachio sweep"
+    }
+  ],
+  "sampleCuesTail": [
+    {
+      "frame": 3315,
+      "kind": "tap",
+      "targetSample": 2652000,
+      "startSample": 2651904,
+      "pan": -0.06,
+      "note": "snippet line 3"
+    },
+    {
+      "frame": 3405,
+      "kind": "whoosh",
+      "targetSample": 2724000,
+      "startSample": 2705811,
+      "pan": 0,
+      "note": "code collapses into badge bar"
+    },
+    {
+      "frame": 3419,
+      "kind": "snap",
+      "targetSample": 2735200,
+      "startSample": 2735120,
+      "pan": 0,
+      "note": "237 components badge locks"
+    },
+    {
+      "frame": 3469,
+      "kind": "whoosh",
+      "targetSample": 2775200,
+      "startSample": 2754127,
+      "pan": 0,
+      "note": "Ink -> Milk radial wipe"
+    },
+    {
+      "frame": 3493,
+      "kind": "chime",
+      "targetSample": 2794400,
+      "startSample": 2794112,
+      "pan": 0,
+      "note": "MercuryUI lockup resolve"
+    }
+  ]
+}

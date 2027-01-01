@@ -317,7 +317,8 @@
     border-radius: var(--mx-radius-2xl);
     overflow: hidden;
     will-change: transform, opacity;
-    transform-origin: 50% 60%;
+    transform-origin: center;
+    user-select: none;
 
     &[data-top='true'] {
       cursor: grab;
