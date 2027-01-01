@@ -1,17 +1,23 @@
 import { StrictMode, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
+  Calendar,
   CarouselGallery,
   Combobox,
+  DataTable,
   Dialog,
   FilmstripGallery,
   FluidBottomSheet,
+  getMercuryThemeInitScript,
+  ImageZoom,
   MasonryGallery,
   MotionProvider,
   SwipeDeck,
   ThemeProvider,
   toast,
   Toaster,
+  TreeView,
+  useTheme,
   useToast,
 } from '@mercuryui/ui';
 import '@mercuryui/ui/tokens.css';
@@ -126,6 +132,86 @@ const looping = view.endsWith('-loop');
 const galleryKey = looping ? view.slice(0, -'-loop'.length) : view;
 const Gallery = galleries[galleryKey];
 const galleryProps = looping ? { images, loop: true } : { images };
+function A11yCase() {
+  const [date, setDate] = useState<Date | null>(new Date(2027, 0, 15));
+  const [selectedRow, setSelectedRow] = useState<string>('a');
+  const [nestedClicks, setNestedClicks] = useState(0);
+  const [selectedNode, setSelectedNode] = useState<string>('root');
+
+  const rows = [
+    { id: 'a', name: 'Alpha' },
+    { id: 'b', name: 'Beta' },
+    { id: 'c', name: 'Gamma' },
+  ];
+  const nodes = [
+    {
+      id: 'root',
+      label: 'Design',
+      children: [
+        { id: 'tokens', label: 'Tokens' },
+        { id: 'motion', label: 'Motion' },
+      ],
+    },
+    { id: 'docs', label: 'Docs' },
+  ];
+
+  return (
+    <div style={{ display: 'grid', gap: 24, padding: 16 }}>
+      <Calendar value={date} onSelect={setDate} />
+      <output data-testid="cal-value">
+        {date ? `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}` : 'none'}
+      </output>
+
+      <DataTable
+        data={rows}
+        selectedId={selectedRow}
+        onRowClick={(row) => setSelectedRow(row.id)}
+        columns={[
+          { key: 'name', header: 'Name' },
+          {
+            key: 'id',
+            header: 'Action',
+            render: (row) => (
+              <button type="button" onClick={() => setNestedClicks((n) => n + 1)}>
+                Inspect {row.name}
+              </button>
+            ),
+          },
+        ]}
+      />
+      <output data-testid="table-selected">{selectedRow}</output>
+      <output data-testid="table-nested">{nestedClicks}</output>
+
+      <TreeView nodes={nodes} selectedId={selectedNode} onSelect={(n) => setSelectedNode(n.id)} />
+      <output data-testid="tree-selected">{selectedNode}</output>
+
+      <ImageZoom src={images[0].src} alt="Sample preview" />
+    </div>
+  );
+}
+
+function PersistenceCase() {
+  const { customAccent, setCustomAccent, setAccent, sound, setSound } = useTheme();
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: 16 }}>
+      <output data-testid="persist-sound">{String(sound)}</output>
+      <output data-testid="persist-custom-accent">{customAccent ?? 'none'}</output>
+      <output data-testid="init-script-len">{getMercuryThemeInitScript().length}</output>
+      <button type="button" onClick={() => setSound(true)}>Enable sound</button>
+      <button type="button" onClick={() => setCustomAccent('#ff00aa')}>Set custom accent</button>
+      <button type="button" onClick={() => setAccent('butter')}>Use butter preset</button>
+    </div>
+  );
+}
+
+function PersistenceRoot() {
+  return (
+    <ThemeProvider defaultTheme="system">
+      <PersistenceCase />
+    </ThemeProvider>
+  );
+}
+
 const cases: Record<string, (() => React.JSX.Element) | undefined> = {
   'guarded-fluid': GuardedFluidSheet,
   combobox: ComboCase,
@@ -139,6 +225,8 @@ const cases: Record<string, (() => React.JSX.Element) | undefined> = {
   theme: ThemeCase,
   'empty-galleries': EmptyGalleryCase,
   toast: ToastCase,
+  a11y: A11yCase,
+  persistence: PersistenceRoot,
 };
 const Case = cases[view];
 createRoot(document.getElementById('root')!).render(

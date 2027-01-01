@@ -57,7 +57,7 @@ Surfaces use ten flat matte materials (Ink, Milk, Butter, Pistachio, Peach, Bubb
 
 ## What’s inside
 
-`@mercuryui/ui` exports **243** components, hooks, and utilities across 13 categories:
+`@mercuryui/ui` exports **246** components, hooks, and utilities across 13 categories:
 
 | Area | Highlights | Reference |
 | --- | --- | --- |
@@ -82,13 +82,12 @@ npm install @mercuryui/ui
 
 The published package is ESM-only with TypeScript declarations and a `'use client'` directive. `@base-ui/react` and `swiper` are installed as dependencies.
 
-Import **both** stylesheets once in your app entry (`tokens.css` before `styles.css` so the CSS cascade layers register before component rules), then wrap your app with `ThemeProvider` and `MotionProvider`:
+Import `@mercuryui/ui/tokens.css` once in your app entry (component CSS is auto-imported per module so unused components and Swiper styles are tree-shaken; `@mercuryui/ui/styles.css` remains available if you prefer a single combined stylesheet), then wrap your app with `ThemeProvider` and `MotionProvider`:
 
 ```tsx
 import { createRoot } from 'react-dom/client';
 import { MotionProvider, ThemeProvider } from '@mercuryui/ui';
 import '@mercuryui/ui/tokens.css';
-import '@mercuryui/ui/styles.css';
 import App from './App';
 
 createRoot(document.getElementById('root')!).render(
@@ -105,7 +104,7 @@ Exported entry points:
 - `@mercuryui/ui`: components, providers, hooks, and physics/sound utilities
 - `@mercuryui/ui/experimental`: dedicated subpath for the 14 experimental controls (also re-exported from `@mercuryui/ui` for compatibility)
 - `@mercuryui/ui/tokens.css`: palette, typography, spacing, motion tokens, and `@layer` order
-- `@mercuryui/ui/styles.css`: compiled component styles (including bundled Swiper styles)
+- `@mercuryui/ui/styles.css`: optional combined stylesheet (individual module CSS is auto-imported by JS)
 
 ## Examples
 
@@ -189,7 +188,7 @@ export default function Example() {
 
 ## Documentation
 
-Guides and generated API docs for all 243 exports live in [`docs/`](./docs):
+Guides and generated API docs for all 246 exports live in [`docs/`](./docs):
 
 - [Getting Started](./docs/getting-started.md): workspace setup, CSS cascade layers, and root providers
 - [Theming & Expression](./docs/theming-and-expression.md): light/dark polarity, the 10 palette materials, accent presets, and expression levels

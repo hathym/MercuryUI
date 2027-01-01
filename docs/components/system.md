@@ -37,6 +37,9 @@ Providers, spring physics, tactile press hooks, expression scopes, and Web Audio
 - [`ExpressionScope`](#expressionscope) (provider)
 - [`ThemeToggle`](#themetoggle) (component)
 - [`ACCENT_PRESETS`](#accent_presets) (constant)
+- [`getMercuryThemeInitScript`](#getmercurythemeinitscript) (utility)
+- [`MERCURY_THEME_INIT_SCRIPT`](#mercury_theme_init_script) (constant)
+- [`MercuryThemeScript`](#mercurythemescript) (component)
 
 ---
 
@@ -616,3 +619,52 @@ import { ACCENT_PRESETS } from '@mercuryui/ui';
 ```
 
 **Accessibility**: Respects user reduced-motion preferences when paired with MotionProvider.
+
+---
+
+## getMercuryThemeInitScript
+
+Generates an inline script body that applies persisted MercuryUI theme, accent, custom accent, density, expression, and `theme-color` meta values before first paint. Safe to inject in `<head>` during SSR or static HTML builds so returning users do not see a flash of the default theme before `ThemeProvider` runs `useLayoutEffect`.
+
+- **Kind**: `utility`
+- **Source**: `packages/ui/src/theme/initScript.tsx`
+
+```tsx
+import { getMercuryThemeInitScript } from '@mercuryui/ui';
+```
+
+**Accessibility**: Respects user reduced-motion preferences when paired with MotionProvider.
+
+---
+
+## MERCURY_THEME_INIT_SCRIPT
+
+Default inline theme bootstrap script using MercuryUI's standard defaults.
+
+- **Kind**: `constant`
+- **Source**: `packages/ui/src/theme/initScript.tsx`
+
+```tsx
+import { MERCURY_THEME_INIT_SCRIPT } from '@mercuryui/ui';
+```
+
+**Accessibility**: Respects user reduced-motion preferences when paired with MotionProvider.
+
+---
+
+## MercuryThemeScript
+
+Convenience React component that renders the inline pre-paint theme script inside `<head>`.
+
+- **Kind**: `component`
+- **Source**: `packages/ui/src/theme/initScript.tsx`
+
+```tsx
+import { MercuryThemeScript } from '@mercuryui/ui';
+
+export function Example() {
+  return <MercuryThemeScript />;
+}
+```
+
+**Accessibility**: Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.

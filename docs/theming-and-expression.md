@@ -56,32 +56,31 @@ You can also set any valid CSS color dynamically using `setCustomAccent('#6D6DF2
 
 `ThemeProvider` persists theme (`mx-theme`), accent (`mx-accent`), custom accent (`mx-custom-accent`), density (`mx-density`), and expression (`mx-expression`) to `localStorage`, restoring them inside `useLayoutEffect`. Opt-in sound cues are persisted under `mx-sound`.
 
-To avoid a flash of the default theme before React mounts, inline a tiny script in your document `<head>`:
+To avoid a flash of the default theme before React mounts, render the exported `<MercuryThemeScript />` component inside `<head>` (or inject `getMercuryThemeInitScript()` / `MERCURY_THEME_INIT_SCRIPT` during SSR/HTML generation):
 
-```html
-<script>
-  (function () {
-    try {
-      var r = document.documentElement;
-      var t = localStorage.getItem('mx-theme');
-      if (t === 'dark' || t === 'light') r.setAttribute('data-theme', t);
-      var a = localStorage.getItem('mx-accent');
-      if (a && a !== 'mint') r.setAttribute('data-accent', a);
-      var ca = localStorage.getItem('mx-custom-accent');
-      if (ca) r.style.setProperty('--mx-color-accent', ca);
-      var d = localStorage.getItem('mx-density');
-      if (d === 'compact' || d === 'comfortable') r.setAttribute('data-density', d);
-      var e = localStorage.getItem('mx-expression');
-      if (e === 'essential' || e === 'expressive' || e === 'experimental') {
-        r.setAttribute('data-expression', e);
-        if (e === 'essential') r.setAttribute('data-style', 'restrained');
-      }
-      var dark = t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
-      var m = document.querySelector('meta[name="theme-color"]');
-      if (m) m.setAttribute('content', dark ? '#08080A' : '#F6F6F9');
-    } catch (err) {}
-  })();
-</script>
+```tsx
+import { MercuryThemeScript } from '@mercuryui/ui';
+
+export function DocumentHead() {
+  return (
+    <head>
+      <MercuryThemeScript
+        defaultTheme="system"
+        defaultAccent="mint"
+        defaultDensity="default"
+        defaultExpression="expressive"
+      />
+    </head>
+  );
+}
+```
+
+Or as a plain string (e.g., in Vite/Express HTML templates):
+
+```ts
+import { getMercuryThemeInitScript } from '@mercuryui/ui';
+
+const inlineScript = getMercuryThemeInitScript({ defaultTheme: 'system' });
 ```
 
 ## Three Levels of Expression

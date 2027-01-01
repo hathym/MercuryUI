@@ -61,9 +61,11 @@ export function DataTable<T extends { id: string | number }>({
     );
   };
 
+  const isSelectable = selectedId !== undefined;
+
   return (
     <div className={cx(styles.tableWrap, className)}>
-      <table className={styles.table}>
+      <table className={styles.table} role={isSelectable ? 'grid' : undefined}>
         <thead>
           <tr>
             {columns.map((col) => {
@@ -109,6 +111,7 @@ export function DataTable<T extends { id: string | number }>({
             sorted.map((row) => (
               <tr
                 key={row.id}
+                aria-selected={isSelectable ? selectedId === row.id : undefined}
                 data-selected={selectedId === row.id ? '' : undefined}
                 data-interactive={onRowClick ? '' : undefined}
                 tabIndex={onRowClick ? 0 : undefined}

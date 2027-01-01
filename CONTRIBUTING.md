@@ -30,6 +30,10 @@ npm run smoke:release --workspace @mercuryui/ui
 npm test
 ```
 
+## Releasing
+
+Pushing a version tag matching `v*` (for example `v0.4.3`) triggers [`.github/workflows/publish.yml`](./.github/workflows/publish.yml), which verifies that the tag matches `packages/ui/package.json`, runs all checks and tarball smoke tests, and publishes to npm with `--provenance` (requiring the `NPM_TOKEN` repository secret in the `npm` environment). Use `workflow_dispatch` with `dry_run: true` to test the release pipeline without publishing.
+
 ## API Surface & Aliases
 
 - Core, Base UI-backed primitives are exported from `@mercuryui/ui`.

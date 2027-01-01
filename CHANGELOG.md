@@ -5,6 +5,10 @@ Notable changes to `@mercuryui/ui` are documented here. Releases follow Semantic
 ## Unreleased
 
 ### Added
+- Per-module CSS splitting in the published package (`cssCodeSplit: true`) with side-effect CSS imports so unused component and Swiper styles tree-shake automatically (`@mercuryui/ui/styles.css` remains available as an optional combined bundle).
+- Library-exported theme pre-paint helpers: `MercuryThemeScript`, `getMercuryThemeInitScript()`, and `MERCURY_THEME_INIT_SCRIPT`.
+- Automated tag-based npm publish workflow (`.github/workflows/publish.yml`) with version/tag check, docs drift check, size check, tarball smoke test, and OIDC `--provenance` publishing (plus `workflow_dispatch` `dry_run` support).
+- Comprehensive Playwright accessibility & persistence suite (`tests/a11y-and-persistence.spec.ts`) covering `Calendar`, `DataTable`, `TreeView`, `ImageZoom`, `sound.ts`, `customAccent`, and `getMercuryThemeInitScript()`.
 - Dedicated `@mercuryui/ui/experimental` subpath export for the 14 experimental controls (retained on the root entry for compatibility).
 - `VirtualizedList` `getItemKey` prop (defaulting to `item.id` when available) and `requestAnimationFrame`-throttled scroll updates.
 - Tarball release smoke test (`npm run smoke:release --workspace @mercuryui/ui`) wired into CI alongside `docs:generate` drift checks and `pack:release`.

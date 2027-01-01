@@ -358,7 +358,7 @@ test.describe('Mercury Redesign Verification', () => {
     expect(overflow).toBeLessThanOrEqual(1);
   });
 
-  test('every one of the 243 doc pages renders an inline Live Preview with zero runtime errors', async ({
+  test('every one of the 246 doc pages renders an inline Live Preview with zero runtime errors', async ({
     page,
   }) => {
     const errors: string[] = [];
@@ -377,7 +377,7 @@ test.describe('Mercury Redesign Verification', () => {
         .map((o) => o.value)
         .filter((v) => !guideSlugs.has(v));
     });
-    expect(slugs.length).toBeGreaterThanOrEqual(243);
+    expect(slugs.length).toBeGreaterThanOrEqual(246);
 
     const missing: string[] = [];
     const crashed: string[] = [];

@@ -1,0 +1,75 @@
+name: Publish @mercuryui/ui
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      dist_tag:
+        description: npm dist-tag to publish under (e.g. latest or next)
+        required: false
+        default: latest
+        type: choice
+        options:
+          - latest
+          - next
+      dry_run:
+        description: Build, verify, and run npm publish --dry-run without publishing
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: publish-npm
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          registry-url: 'https://registry.npmjs.org'
+
+      - run: npm ci
+
+      - name: Verify package version matches tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          PKG_VERSION="$(node -p "require('./packages/ui/package.json').version")"
+          if [ "$TAG_VERSION" != "$PKG_VERSION" ]; then
+            echo "Tag version ($TAG_VERSION) does not match packages/ui/package.json version ($PKG_VERSION)."
+            exit 1
+          fi
+
+      - run: npm run docs:generate
+      - run: git diff --exit-code docs/components apps/playground/src/docs/componentDocs.generated.ts
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm run check:size
+      - run: npm run pack:release --workspace @mercuryui/ui
+      - run: npm run smoke:release --workspace @mercuryui/ui
+
+      - name: Publish tarball to npm
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          DIST_TAG: ${{ inputs.dist_tag || (contains(github.ref_name, '-') && 'next' || 'latest') }}
+          DRY_RUN: ${{ inputs.dry_run || false }}
+        run: |
+          PKG_VERSION="$(node -p "require('./packages/ui/package.json').version")"
+          TARBALL="mercuryui-ui-${PKG_VERSION}.tgz"
+          ARGS=(publish "$TARBALL" --access public --provenance --tag "$DIST_TAG" --registry=https://registry.npmjs.org)
+          if [ "$DRY_RUN" = "true" ]; then
+            ARGS+=(--dry-run)
+          fi
+          npm "${ARGS[@]}"

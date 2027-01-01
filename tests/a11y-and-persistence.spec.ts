@@ -1,0 +1,132 @@
+import { expect, test } from '@playwright/test';
+
+test('Calendar implements APG grid semantics, roving tabIndex, arrow navigation, and overflow month shift', async ({
+  page,
+}) => {
+  await page.goto('/tests/fixture.html#a11y');
+  const grid = page.getByRole('grid', { name: 'January 2027' });
+  await expect(grid).toBeVisible();
+  await expect(grid.getByRole('columnheader', { name: 'Sunday' })).toBeVisible();
+  await expect(grid.getByRole('row')).toHaveCount(7); // 1 header + 6 weeks
+
+  // Exactly one day button is a tab stop (roving tabindex).
+  await expect(grid.locator('button[tabindex="0"]')).toHaveCount(1);
+  await expect(grid.locator('button[tabindex="-1"]')).toHaveCount(41);
+
+  const jan15 = page.getByRole('button', { name: /January 15, 2027/ });
+  await expect(jan15).toHaveAttribute('tabindex', '0');
+  await expect(jan15).toHaveAttribute('aria-pressed', 'true');
+  await jan15.focus();
+
+  // Arrow navigation within month
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByRole('button', { name: /January 16, 2027/ })).toBeFocused();
+  await page.keyboard.press('ArrowDown');
+  await expect(page.getByRole('button', { name: /January 23, 2027/ })).toBeFocused();
+  await page.keyboard.press('Home');
+  await expect(page.getByRole('button', { name: /January 17, 2027/ })).toBeFocused();
+  await page.keyboard.press('End');
+  await expect(page.getByRole('button', { name: /January 23, 2027/ })).toBeFocused();
+
+  // PageDown shifts month and keeps focus on the matching day.
+  await page.keyboard.press('PageDown');
+  await expect(page.getByRole('grid', { name: 'February 2027' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /February 23, 2027/ })).toBeFocused();
+
+  // Shift+PageDown shifts year.
+  await page.keyboard.press('Shift+PageDown');
+  await expect(page.getByRole('grid', { name: 'February 2028' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /February 23, 2028/ })).toBeFocused();
+
+  // PageUp returns to January 2028.
+  await page.keyboard.press('PageUp');
+  await expect(page.getByRole('grid', { name: 'January 2028' })).toBeVisible();
+
+  // Clicking an outside-month overflow date shifts the displayed month and selects it.
+  await page.getByRole('button', { name: /February 1, 2028/ }).click();
+  await expect(page.getByRole('grid', { name: 'February 2028' })).toBeVisible();
+  await expect(page.getByTestId('cal-value')).toHaveText('2028-2-1');
+});
+
+test('DataTable exposes grid selection state and keyboard row activation without hijacking nested buttons', async ({
+  page,
+}) => {
+  await page.goto('/tests/fixture.html#a11y');
+  const grid = page.getByRole('grid').nth(1);
+  const rows = grid.locator('tbody tr');
+
+  await expect(rows.nth(0)).toHaveAttribute('aria-selected', 'true');
+  await expect(rows.nth(1)).toHaveAttribute('aria-selected', 'false');
+
+  await rows.nth(1).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByTestId('table-selected')).toHaveText('b');
+  await expect(rows.nth(1)).toHaveAttribute('aria-selected', 'true');
+
+  await rows.nth(2).focus();
+  await page.keyboard.press('Space');
+  await expect(page.getByTestId('table-selected')).toHaveText('c');
+  await expect(rows.nth(2)).toHaveAttribute('aria-selected', 'true');
+
+  // Pressing Enter on a nested button activates the button, not the row handler.
+  await rows.nth(0).getByRole('button', { name: 'Inspect Alpha' }).press('Enter');
+  await expect(page.getByTestId('table-nested')).toHaveText('1');
+  await expect(page.getByTestId('table-selected')).toHaveText('c');
+});
+
+test('TreeView implements roving tabindex and full arrow-key navigation', async ({ page }) => {
+  await page.goto('/tests/fixture.html#a11y');
+  const tree = page.getByRole('tree');
+  await expect(tree.locator('button[tabindex="0"]')).toHaveCount(1);
+
+  const design = tree.getByRole('button', { name: 'Design' });
+  await design.focus();
+  await page.keyboard.press('ArrowRight'); // expands Design
+  await expect(tree.getByRole('button', { name: 'Tokens' })).toBeVisible();
+  await page.keyboard.press('ArrowRight'); // moves into first child
+  await expect(tree.getByRole('button', { name: 'Tokens' })).toBeFocused();
+  await page.keyboard.press('ArrowDown');
+  await expect(tree.getByRole('button', { name: 'Motion' })).toBeFocused();
+  await page.keyboard.press('End');
+  await expect(tree.getByRole('button', { name: 'Docs' })).toBeFocused();
+  await page.keyboard.press('Home');
+  await expect(design).toBeFocused();
+  await page.keyboard.press('ArrowLeft'); // collapses Design
+  await expect(tree.getByRole('button', { name: 'Tokens' })).toHaveCount(0);
+});
+
+test('ImageZoom toggles zoom with keyboard using center origin and resets on Escape', async ({ page }) => {
+  await page.goto('/tests/fixture.html#a11y');
+  const zoom = page.getByRole('button', { name: 'Zoom in Sample preview' });
+  const img = zoom.locator('img');
+  await zoom.focus();
+  await page.keyboard.press('Enter');
+  await expect(zoom).toHaveAttribute('aria-pressed', 'true');
+  await expect(img).toHaveCSS('transform-origin', /\d+(\.\d+)?px \d+(\.\d+)?px/);
+  expect(await img.evaluate((el) => el.style.transformOrigin)).toBe('50% 50%');
+
+  await page.keyboard.press('Escape');
+  await expect(zoom).toHaveAttribute('aria-pressed', 'false');
+});
+
+test('sound preference, custom accent, and init script helper persist and restore cleanly', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('mx-sound', '1');
+    localStorage.setItem('mx-custom-accent', '#123456');
+  });
+  await page.goto('/tests/fixture.html#persistence');
+  await expect(page.getByTestId('persist-sound')).toHaveText('true');
+  await expect(page.getByTestId('persist-custom-accent')).toHaveText('#123456');
+  expect(await page.evaluate(() => document.documentElement.style.getPropertyValue('--mx-color-accent'))).toBe('#123456');
+
+  // Switching to a preset clears persisted custom accent.
+  await page.getByRole('button', { name: 'Use butter preset' }).click();
+  await expect(page.getByTestId('persist-custom-accent')).toHaveText('none');
+  expect(await page.evaluate(() => localStorage.getItem('mx-custom-accent'))).toBeNull();
+  expect(await page.evaluate(() => localStorage.getItem('mx-accent'))).toBe('butter');
+
+  // Init script helper returns non-empty executable JS.
+  expect(Number(await page.getByTestId('init-script-len').textContent())).toBeGreaterThan(200);
+});

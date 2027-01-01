@@ -172,6 +172,12 @@ export {
   type ExpressionLevel,
   type ExpressionScopeProps,
 } from './theme/Theme';
+export {
+  getMercuryThemeInitScript,
+  MERCURY_THEME_INIT_SCRIPT,
+  MercuryThemeScript,
+  type MercuryThemeInitScriptOptions,
+} from './theme/initScript';
 
 /* ── Expressive Tactile Signature Primitives ── */
 export {

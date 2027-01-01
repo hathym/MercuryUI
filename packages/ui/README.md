@@ -8,14 +8,15 @@ Tactile React components with soft surfaces, spring motion, and controls that re
 npm install @mercuryui/ui@0.4.2
 ```
 
-Import both stylesheets once in your app entry.
+Import `@mercuryui/ui/tokens.css` once in your app entry. Component CSS is imported automatically per module so bundlers tree-shake unused styles (and `@mercuryui/ui/styles.css` remains available as a combined bundle).
 
 ```tsx
 import '@mercuryui/ui/tokens.css';
-import '@mercuryui/ui/styles.css';
 ```
 
-Published JS is emitted as tree-shakeable ESM modules. Experimental controls are also available from `@mercuryui/ui/experimental`.
+To prevent a first-paint theme flash in SSR/static HTML, render `<MercuryThemeScript />` or inject `getMercuryThemeInitScript()` inside `<head>`.
+
+Published JS and CSS are emitted as tree-shakeable modules. Experimental controls are also available from `@mercuryui/ui/experimental`.
 
 ## Try a morphing popover
 

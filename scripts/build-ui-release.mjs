@@ -1,7 +1,8 @@
 import { execFileSync } from 'node:child_process';
-import { copyFile, mkdir, mkdtemp, readFile, readdir, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { copyFile, mkdir, mkdtemp, readFile, readdir, rename, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
-import { dirname, extname, join } from 'node:path';
+import { basename, dirname, extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'vite';
 
@@ -24,14 +25,13 @@ await build({
   build: {
     outDir: staging,
     emptyOutDir: false,
-    cssCodeSplit: false,
+    cssCodeSplit: true,
     lib: {
       entry: {
         index: join(source, 'index.ts'),
         'experimental/index': join(source, 'experimental', 'index.ts'),
       },
       formats: ['es'],
-      cssFileName: 'styles',
     },
     rolldownOptions: {
       external: (id) => dependencyNames.some((name) => id === name || id.startsWith(`${name}/`)),
@@ -44,6 +44,64 @@ await build({
     },
   },
 });
+
+// Rename pre-compiled *.module.css files to *.css so consumer bundlers do NOT re-process
+// them as CSS Modules (which would double-hash selectors or drop bare side-effect imports),
+// and attach the import directly to each sibling *.module.css.js class map module.
+const allStaged = (await readdir(staging, { recursive: true })).map((name) => name.replaceAll('\\', '/'));
+const rawCssFiles = allStaged.filter((name) => name.endsWith('.css')).sort();
+const cssFiles = [];
+
+for (const cssRel of rawCssFiles) {
+  if (!cssRel.endsWith('.module.css')) {
+    cssFiles.push(cssRel);
+    continue;
+  }
+  const plainRel = cssRel.replace(/\.module\.css$/, '.css');
+  await rename(join(staging, cssRel), join(staging, plainRel));
+  cssFiles.push(plainRel);
+
+  const jsPath = join(staging, `${cssRel}.js`);
+  if (!existsSync(jsPath)) continue;
+  const content = await readFile(jsPath, 'utf8');
+  const importLine = `import "./${basename(plainRel)}";\n`;
+  if (!content.includes(importLine)) {
+    const updated = content.startsWith("'use client';\n") || content.startsWith('"use client";\n')
+      ? content.replace(/^(['"]use client['"];\r?\n)/, `$1${importLine}`)
+      : `${importLine}${content}`;
+    await writeFile(jsPath, updated);
+  }
+}
+cssFiles.sort();
+
+// Re-attach non-module side-effect CSS imports (e.g. gallery/swiper.css) stripped during lib build.
+const srcFiles = (await readdir(source, { recursive: true })).map((name) => name.replaceAll('\\', '/'));
+for (const srcRel of srcFiles) {
+  if (!/\.(ts|tsx)$/.test(srcRel)) continue;
+  const srcText = await readFile(join(source, srcRel), 'utf8');
+  const cssImports = [...srcText.matchAll(/^import\s+['"](\.\.?\/[^'"]+\.css)['"];/gm)].map((m) => m[1]);
+  if (cssImports.length === 0) continue;
+  const jsPath = join(staging, srcRel.replace(/\.(ts|tsx)$/, '.js'));
+  if (!existsSync(jsPath)) continue;
+  let content = await readFile(jsPath, 'utf8');
+  const linesToAdd = cssImports
+    .filter((spec) => existsSync(join(dirname(jsPath), spec)) && !content.includes(`"${spec}"`) && !content.includes(`'${spec}'`))
+    .map((spec) => `import "${spec}";\n`)
+    .join('');
+  if (linesToAdd) {
+    content = content.replace(/^\/\*\s*empty css\s*\*\/\r?\n/gm, '');
+    content = /^['"]use client['"];\r?\n/.test(content)
+      ? content.replace(/^(['"]use client['"];\r?\n)/, `$1${linesToAdd}`)
+      : `${linesToAdd}${content}`;
+    await writeFile(jsPath, content);
+  }
+}
+
+// Also emit a combined styles.css for backwards compatibility with consumers importing `@mercuryui/ui/styles.css`.
+const combinedCss = (
+  await Promise.all(cssFiles.map((cssRel) => readFile(join(staging, cssRel), 'utf8')))
+).join('\n');
+await writeFile(join(staging, 'styles.css'), combinedCss);
 
 const tsc = join(dirname(require.resolve('typescript/package.json')), 'bin', 'tsc');
 const declarations = join(staging, 'types');
@@ -78,7 +136,7 @@ await Promise.all([
   copyFile(join(ui, 'README.md'), join(staging, 'README.md')),
   copyFile(join(workspace, 'LICENSE'), join(staging, 'LICENSE')),
   copyFile(join(workspace, 'NOTICE'), join(staging, 'NOTICE')),
-  writeFile(join(staging, 'THIRD-PARTY-NOTICES'), `Swiper styles are included in styles.css.\n\n${swiperLicense}`),
+  writeFile(join(staging, 'THIRD-PARTY-NOTICES'), `Swiper styles are included in styles.css and gallery/swiper.css.\n\n${swiperLicense}`),
   writeFile(join(declarations, 'css.d.ts'), 'export {};\n'),
 ]);
 
@@ -112,7 +170,7 @@ const manifest = {
 };
 
 await writeFile(join(staging, 'package.json'), `${JSON.stringify(manifest, null, 2)}\n`);
-console.log(`Release package: ${staging}`);
+console.log(`Release package: ${staging} (${cssFiles.length} split CSS modules + combined styles.css)`);
 
 if (process.argv.includes('--pack')) {
   const npm = process.env.npm_execpath;

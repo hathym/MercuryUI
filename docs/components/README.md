@@ -1,6 +1,6 @@
 # MercuryUI v0.4.2 Component Reference
 
-Complete API reference for all **243** exports from `@mercuryui/ui`.
+Complete API reference for all **246** exports from `@mercuryui/ui`.
 
 ## Categories
 
@@ -18,7 +18,7 @@ Complete API reference for all **243** exports from `@mercuryui/ui`.
 | [Signature Components](./signature.md) | 16 | Motion-first Mercury signature surfaces, islands, tabs, and expanding cards. |
 | [Expressive Controls](./expressive.md) | 11 | Tactile rolling pickers, card stacks, radial gauges, orbit menus, and stickers. |
 | [Experimental](./experimental.md) | 14 | Fourteen experimental tactile controls including wallets, mixers, pads, and dials. |
-| [Motion, Theme & Sound](./system.md) | 31 | Providers, spring physics, tactile press hooks, expression scopes, and Web Audio cues. |
+| [Motion, Theme & Sound](./system.md) | 34 | Providers, spring physics, tactile press hooks, expression scopes, and Web Audio cues. |
 
 ## Experimental Subpath & Aliases
 
@@ -116,6 +116,7 @@ Complete API reference for all **243** exports from `@mercuryui/ui`.
 | [`FormField`](./forms.md#formfield) | `component` | Forms & Inputs | `packages/ui/src/forms-advanced/FormFields.tsx` |
 | [`FullscreenDialog`](./overlays.md#fullscreendialog) | `component` | Overlays & Popups | `packages/ui/src/overlays/Overlays.tsx` |
 | [`Gauge`](./data.md#gauge) | `component` | Data Display & Charts | `packages/ui/src/data-display/DataDisplay.tsx` |
+| [`getMercuryThemeInitScript`](./system.md#getmercurythemeinitscript) | `utility` | Motion, Theme & Sound | `packages/ui/src/theme/initScript.tsx` |
 | [`GlidingHighlight`](./system.md#glidinghighlight) | `component` | Motion, Theme & Sound | `packages/ui/src/highlight/GlidingHighlight.tsx` |
 | [`GooeyLayer`](./system.md#gooeylayer) | `component` | Motion, Theme & Sound | `packages/ui/src/goo/GooeyLayer.tsx` |
 | [`Grid`](./layout.md#grid) | `component` | Layout & Typography | `packages/ui/src/layout/Layout.tsx` |
@@ -154,9 +155,11 @@ Complete API reference for all **243** exports from `@mercuryui/ui`.
 | [`Menu`](./overlays.md#menu) | `compound` | Overlays & Popups | `packages/ui/src/menu/Menu.tsx` |
 | [`Menubar`](./navigation.md#menubar) | `component` | Navigation | `packages/ui/src/navigation/Navigation.tsx` |
 | [`MERCURY_MARK_PATH`](./layout.md#mercury_mark_path) | `constant` | Layout & Typography | `packages/ui/src/primitives/MercuryMark.tsx` |
+| [`MERCURY_THEME_INIT_SCRIPT`](./system.md#mercury_theme_init_script) | `constant` | Motion, Theme & Sound | `packages/ui/src/theme/initScript.tsx` |
 | [`MERCURY_VERSION`](./system.md#mercury_version) | `constant` | Motion, Theme & Sound | `packages/ui/src/index.ts` |
 | [`MercuryDock`](./signature.md#mercurydock) | `component` | Signature Components | `packages/ui/src/signature/Signature.tsx` |
 | [`MercuryMark`](./layout.md#mercurymark) | `component` | Layout & Typography | `packages/ui/src/primitives/MercuryMark.tsx` |
+| [`MercuryThemeScript`](./system.md#mercurythemescript) | `component` | Motion, Theme & Sound | `packages/ui/src/theme/initScript.tsx` |
 | [`Meter`](./feedback.md#meter) | `component` | Feedback & Status | `packages/ui/src/meter/Meter.tsx` |
 | [`MorphingCheckbox`](./experimental.md#morphingcheckbox) | `component` | Experimental | `packages/ui/src/experimental/ExperimentalControls.tsx` |
 | [`MorphingFab`](./expressive.md#morphingfab) | `component` | Expressive Controls | `packages/ui/src/expressive/TactileControls.tsx` |

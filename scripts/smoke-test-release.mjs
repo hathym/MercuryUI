@@ -27,7 +27,16 @@ try {
       throw new Error(`Missing required export "${key}" in release package.json`);
     }
   }
-  for (const rel of ['index.js', 'experimental/index.js', 'tokens.css', 'styles.css', 'types/index.d.ts', 'types/experimental/index.d.ts']) {
+  for (const rel of [
+    'index.js',
+    'experimental/index.js',
+    'button/Button.css',
+    'gallery/swiper.css',
+    'tokens.css',
+    'styles.css',
+    'types/index.d.ts',
+    'types/experimental/index.d.ts',
+  ]) {
     if (!existsSync(join(pkgDir, rel))) {
       throw new Error(`Missing expected release artifact "${rel}"`);
     }
@@ -63,11 +72,19 @@ try {
   }
 
   const base = await buildVirtual(`
+    import '@mercuryui/ui/tokens.css';
     import { createRoot } from 'react-dom/client';
     import { createElement as h } from 'react';
     createRoot(document.body).render(h('button', null, 'Open'));
   `);
-  const consumer = await buildVirtual(`
+  const btnAutoCss = await buildVirtual(`
+    import '@mercuryui/ui/tokens.css';
+    import { createRoot } from 'react-dom/client';
+    import { createElement as h } from 'react';
+    import { Button } from '@mercuryui/ui';
+    createRoot(document.body).render(h(Button, null, 'Open'));
+  `);
+  const btnLegacyCss = await buildVirtual(`
     import '@mercuryui/ui/tokens.css';
     import '@mercuryui/ui/styles.css';
     import { createRoot } from 'react-dom/client';
@@ -75,9 +92,15 @@ try {
     import { Button } from '@mercuryui/ui';
     createRoot(document.body).render(h(Button, null, 'Open'));
   `);
+  const gallery = await buildVirtual(`
+    import '@mercuryui/ui/tokens.css';
+    import { createRoot } from 'react-dom/client';
+    import { createElement as h } from 'react';
+    import { CarouselGallery } from '@mercuryui/ui';
+    createRoot(document.body).render(h(CarouselGallery, { images: [] }));
+  `);
   const experimental = await buildVirtual(`
     import '@mercuryui/ui/tokens.css';
-    import '@mercuryui/ui/styles.css';
     import { createRoot } from 'react-dom/client';
     import { createElement as h } from 'react';
     import { StretchableButton } from '@mercuryui/ui/experimental';
@@ -86,28 +109,52 @@ try {
 
   const jsGzip = (out) => out.filter((f) => f.type === 'chunk').reduce((n, f) => n + gzipSync(f.code).length, 0);
   const cssGzip = (out) => out.filter((f) => f.type === 'asset' && f.fileName.endsWith('.css')).reduce((n, f) => n + gzipSync(f.source).length, 0);
+  const cssText = (out) => out.filter((f) => f.type === 'asset' && f.fileName.endsWith('.css')).map((f) => String(f.source)).join('\n');
 
-  const btnDeltaJs = jsGzip(consumer) - jsGzip(base);
-  const btnCss = cssGzip(consumer);
+  const btnDeltaJs = jsGzip(btnAutoCss) - jsGzip(base);
+  const btnDeltaCss = cssGzip(btnAutoCss) - cssGzip(base);
+  const btnLegacyCssTotal = cssGzip(btnLegacyCss);
+  const galleryCssDelta = cssGzip(gallery) - cssGzip(base);
   const expDeltaJs = jsGzip(experimental) - jsGzip(base);
-  const consumerCode = consumer.filter((f) => f.type === 'chunk').map((f) => f.code).join('\n');
+  const expDeltaCss = cssGzip(experimental) - cssGzip(base);
 
-  console.log(`Published Button delta: +${btnDeltaJs} JS / ${btnCss} CSS gzip bytes`);
-  console.log(`Published @mercuryui/ui/experimental StretchableButton delta: +${expDeltaJs} JS gzip bytes`);
+  const btnCode = btnAutoCss.filter((f) => f.type === 'chunk').map((f) => f.code).join('\n');
+  const btnCss = cssText(btnAutoCss);
+  const galleryCss = cssText(gallery);
 
-  if (/swiper/i.test(consumerCode)) {
-    throw new Error('Tree-shaking regression: importing Button from published package pulled in Swiper.');
+  console.log(`Published Button (auto CSS) delta: +${btnDeltaJs} JS / +${btnDeltaCss} CSS gzip bytes`);
+  console.log(`Published Button (legacy styles.css) total CSS: ${btnLegacyCssTotal} gzip bytes`);
+  console.log(`Published CarouselGallery delta CSS: +${galleryCssDelta} gzip bytes`);
+  console.log(`Published @mercuryui/ui/experimental StretchableButton delta: +${expDeltaJs} JS / +${expDeltaCss} CSS gzip bytes`);
+
+  if (/swiper/i.test(btnCode)) {
+    throw new Error('Tree-shaking regression: importing Button from published package pulled in Swiper JS.');
+  }
+  if (/\.swiper\b/i.test(btnCss)) {
+    throw new Error('CSS tree-shaking regression: importing Button pulled in Swiper CSS.');
   }
   if (btnDeltaJs > 12000) {
     throw new Error(`Tree-shaking regression: published Button JS delta ${btnDeltaJs} gzip bytes exceeds 12000 limit.`);
   }
-  if (btnCss <= 0) {
-    throw new Error('Published styles.css / tokens.css produced empty CSS output.');
+  if (btnDeltaCss <= 0 || btnDeltaCss > 4000) {
+    throw new Error(`CSS tree-shaking regression: published Button CSS delta ${btnDeltaCss} gzip bytes out of bounds (1..4000).`);
+  }
+  if (!btnCss.includes('._button_') || !btnCode.includes('_button_')) {
+    throw new Error('CSS Module integrity regression: Button class hash mismatch between JS and CSS.');
+  }
+  if (!/\.swiper\b/i.test(galleryCss)) {
+    throw new Error('CarouselGallery did not pull in Swiper CSS when split CSS is enabled.');
+  }
+  if (btnLegacyCssTotal <= btnDeltaCss) {
+    throw new Error('Legacy @mercuryui/ui/styles.css appears empty or incomplete.');
   }
 
   const dts = readFileSync(join(pkgDir, 'types', 'index.d.ts'), 'utf8');
   if (!dts.includes('./experimental/index.js')) {
     throw new Error('Release declaration index.d.ts does not reference ./experimental/index.js');
+  }
+  if (!dts.includes('getMercuryThemeInitScript') && !dts.includes('./theme/Theme.js')) {
+    throw new Error('Release declaration index.d.ts is missing theme exports.');
   }
 
   console.log('Release tarball smoke test passed.');

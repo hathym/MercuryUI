@@ -257,9 +257,20 @@
   }
 
   .calGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .calRow {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
     gap: 2px;
+  }
+
+  .calCell {
+    display: flex;
+    justify-content: center;
   }
 
   .calWeekday {

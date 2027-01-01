@@ -14,7 +14,7 @@ MercuryUI (`@mercuryui/ui`) is a React 19 component library built on `@base-ui/r
 
 | Model | Package specifier | Stylesheets to import |
 | --- | --- | --- |
-| **npm package** (external apps) | `@mercuryui/ui` from npm | **Both** `@mercuryui/ui/tokens.css` and `@mercuryui/ui/styles.css` |
+| **npm package** (external apps) | `@mercuryui/ui` from npm | `@mercuryui/ui/tokens.css` (component CSS is auto-imported per module for tree-shaking; `@mercuryui/ui/styles.css` remains available as a combined bundle) |
 | **Workspace source** (apps inside this monorepo) | `"@mercuryui/ui": "*"` | `@mercuryui/ui/tokens.css` only (your bundler compiles source CSS Modules) |
 
 Experimental controls are also available from the dedicated subpath `@mercuryui/ui/experimental` (they remain re-exported from `@mercuryui/ui` for backwards compatibility).
@@ -27,11 +27,10 @@ Experimental controls are also available from the dedicated subpath `@mercuryui/
 npm install @mercuryui/ui
 ```
 
-2. Import **both** stylesheets once at the top of your application entry point (`tokens.css` before `styles.css` so cascade layers register before component rules):
+2. Import `@mercuryui/ui/tokens.css` once at the top of your application entry point (component CSS is imported automatically per module so unused components and Swiper styles are tree-shaken; you can also import `@mercuryui/ui/styles.css` if your tooling needs a single combined stylesheet):
 
 ```tsx
 import '@mercuryui/ui/tokens.css';
-import '@mercuryui/ui/styles.css';
 ```
 
 3. Wrap your app with `ThemeProvider`, `MotionProvider`, and `Toaster` (if you use `toast()` / `useToast()`):
@@ -44,7 +43,6 @@ import {
   Toaster,
 } from '@mercuryui/ui';
 import '@mercuryui/ui/tokens.css';
-import '@mercuryui/ui/styles.css';
 import { App } from './App';
 
 createRoot(document.getElementById('root')!).render(
@@ -101,7 +99,7 @@ Every component stylesheet lives inside `mx.components`. Application styles plac
 
 ## Avoiding First-Paint Theme Flash
 
-`ThemeProvider` restores `localStorage` preferences (`mx-theme`, `mx-accent`, `mx-custom-accent`, `mx-density`, `mx-expression`) inside `useLayoutEffect`. To avoid a flash of the default theme on static/SSR pages, add a tiny inline script in `<head>` before your app bundle loads (see [Theming & Expression](./theming-and-expression.md#persisted-preferences--pre-paint-script)).
+`ThemeProvider` restores `localStorage` preferences (`mx-theme`, `mx-accent`, `mx-custom-accent`, `mx-density`, `mx-expression`) inside `useLayoutEffect`. To avoid a flash of the default theme on static/SSR pages, render the exported `<MercuryThemeScript />` component (or inject `getMercuryThemeInitScript()`) inside `<head>` before your app bundle loads (see [Theming & Expression](./theming-and-expression.md#persisted-preferences--pre-paint-script)).
 
 ## Provider Summary
 

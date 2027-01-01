@@ -466,11 +466,16 @@ export function ColorPicker({
 
 /* ── Calendar ── */
 const WEEKDAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+const WEEKDAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 function sameDay(a: Date | null | undefined, b: Date | null | undefined): boolean {
   if (!a || !b) return false;
   return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+}
+
+function dateKey(d: Date): string {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
 export interface CalendarProps {
@@ -485,6 +490,11 @@ export function Calendar({ value, range, onSelect, className }: CalendarProps) {
   const anchor = value ?? range?.[0] ?? today;
   const [viewYear, setViewYear] = React.useState(anchor.getFullYear());
   const [viewMonth, setViewMonth] = React.useState(anchor.getMonth());
+  const [focusedDate, setFocusedDate] = React.useState<Date>(
+    () => new Date(anchor.getFullYear(), anchor.getMonth(), anchor.getDate()),
+  );
+  const cellRefs = React.useRef<Map<string, HTMLButtonElement>>(new Map());
+  const pendingFocusKey = React.useRef<string | null>(null);
 
   const firstDay = new Date(viewYear, viewMonth, 1).getDay();
   const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
@@ -502,10 +512,96 @@ export function Calendar({ value, range, onSelect, className }: CalendarProps) {
     cells.push({ date: new Date(viewYear, viewMonth + 1, nextDay), outside: true });
   }
 
+  const weeks: Array<Array<{ date: Date; outside: boolean }>> = [];
+  for (let i = 0; i < cells.length; i += 7) {
+    weeks.push(cells.slice(i, i + 7));
+  }
+
+  // Pick a single roving tab stop visible in the grid.
+  const focusedKey = React.useMemo(() => {
+    const visibleKeys = new Set(cells.map((c) => dateKey(c.date)));
+    const candidate = dateKey(focusedDate);
+    if (visibleKeys.has(candidate)) return candidate;
+    if (value && visibleKeys.has(dateKey(value))) return dateKey(value);
+    if (sameDay(today, new Date(viewYear, viewMonth, today.getDate())) && visibleKeys.has(dateKey(today))) {
+      return dateKey(today);
+    }
+    return dateKey(new Date(viewYear, viewMonth, 1));
+  }, [cells, focusedDate, value, today, viewYear, viewMonth]);
+
+  React.useLayoutEffect(() => {
+    const target = pendingFocusKey.current;
+    if (!target) return;
+    const btn = cellRefs.current.get(target);
+    if (btn) {
+      pendingFocusKey.current = null;
+      btn.focus();
+    }
+  });
+
   const shiftMonth = (delta: number) => {
     const d = new Date(viewYear, viewMonth + delta, 1);
     setViewYear(d.getFullYear());
     setViewMonth(d.getMonth());
+    setFocusedDate(d);
+  };
+
+  const moveFocusTo = (target: Date) => {
+    const normalized = new Date(target.getFullYear(), target.getMonth(), target.getDate());
+    const key = dateKey(normalized);
+    setFocusedDate(normalized);
+    if (normalized.getFullYear() !== viewYear || normalized.getMonth() !== viewMonth) {
+      pendingFocusKey.current = key;
+      setViewYear(normalized.getFullYear());
+      setViewMonth(normalized.getMonth());
+    } else {
+      cellRefs.current.get(key)?.focus();
+    }
+  };
+
+  const handleDayKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, date: Date) => {
+    switch (e.key) {
+      case 'ArrowLeft':
+        e.preventDefault();
+        moveFocusTo(new Date(date.getFullYear(), date.getMonth(), date.getDate() - 1));
+        break;
+      case 'ArrowRight':
+        e.preventDefault();
+        moveFocusTo(new Date(date.getFullYear(), date.getMonth(), date.getDate() + 1));
+        break;
+      case 'ArrowUp':
+        e.preventDefault();
+        moveFocusTo(new Date(date.getFullYear(), date.getMonth(), date.getDate() - 7));
+        break;
+      case 'ArrowDown':
+        e.preventDefault();
+        moveFocusTo(new Date(date.getFullYear(), date.getMonth(), date.getDate() + 7));
+        break;
+      case 'Home':
+        e.preventDefault();
+        moveFocusTo(new Date(date.getFullYear(), date.getMonth(), date.getDate() - date.getDay()));
+        break;
+      case 'End':
+        e.preventDefault();
+        moveFocusTo(new Date(date.getFullYear(), date.getMonth(), date.getDate() + (6 - date.getDay())));
+        break;
+      case 'PageUp': {
+        e.preventDefault();
+        const yearDelta = e.shiftKey ? -1 : 0;
+        const monthDelta = e.shiftKey ? 0 : -1;
+        const maxDay = new Date(date.getFullYear() + yearDelta, date.getMonth() + monthDelta + 1, 0).getDate();
+        moveFocusTo(new Date(date.getFullYear() + yearDelta, date.getMonth() + monthDelta, Math.min(date.getDate(), maxDay)));
+        break;
+      }
+      case 'PageDown': {
+        e.preventDefault();
+        const yearDelta = e.shiftKey ? 1 : 0;
+        const monthDelta = e.shiftKey ? 0 : 1;
+        const maxDay = new Date(date.getFullYear() + yearDelta, date.getMonth() + monthDelta + 1, 0).getDate();
+        moveFocusTo(new Date(date.getFullYear() + yearDelta, date.getMonth() + monthDelta, Math.min(date.getDate(), maxDay)));
+        break;
+      }
+    }
   };
 
   return (
@@ -521,43 +617,62 @@ export function Calendar({ value, range, onSelect, className }: CalendarProps) {
           ›
         </button>
       </div>
-      <div className={styles.calGrid}>
-        {WEEKDAYS.map((w) => (
-          <span key={w} className={styles.calWeekday} aria-hidden="true">{w}</span>
+      <div className={styles.calGrid} role="grid" aria-label={`${MONTHS[viewMonth]} ${viewYear}`}>
+        <div className={styles.calRow} role="row">
+          {WEEKDAYS.map((w, idx) => (
+            <span key={w} role="columnheader" aria-label={WEEKDAY_NAMES[idx]} className={styles.calWeekday}>
+              {w}
+            </span>
+          ))}
+        </div>
+        {weeks.map((week, weekIdx) => (
+          <div key={weekIdx} className={styles.calRow} role="row">
+            {week.map(({ date, outside }) => {
+              const key = dateKey(date);
+              const isToday = sameDay(date, today);
+              const isSelected =
+                sameDay(date, value) || sameDay(date, range?.[0]) || sameDay(date, range?.[1]);
+              const inRange =
+                range?.[0] &&
+                range?.[1] &&
+                date.getTime() > range[0].getTime() &&
+                date.getTime() < range[1].getTime();
+              const isTabStop = key === focusedKey;
+              const fullLabel = `${MONTHS[date.getMonth()]} ${date.getDate()}, ${date.getFullYear()}${isToday ? ' (today)' : ''}`;
+              return (
+                <div key={key} role="gridcell" aria-selected={isSelected || undefined} className={styles.calCell}>
+                  <button
+                    ref={(el) => {
+                      if (el) cellRefs.current.set(key, el);
+                      else cellRefs.current.delete(key);
+                    }}
+                    type="button"
+                    tabIndex={isTabStop ? 0 : -1}
+                    aria-label={fullLabel}
+                    aria-pressed={isSelected}
+                    data-outside={outside ? '' : undefined}
+                    data-today={isToday ? '' : undefined}
+                    data-selected={isSelected ? '' : undefined}
+                    data-in-range={inRange ? '' : undefined}
+                    onFocus={() => setFocusedDate(date)}
+                    onKeyDown={(e) => handleDayKeyDown(e, date)}
+                    onClick={() => {
+                      setFocusedDate(date);
+                      if (outside) {
+                        setViewYear(date.getFullYear());
+                        setViewMonth(date.getMonth());
+                      }
+                      onSelect?.(date);
+                    }}
+                    className={styles.calDay}
+                  >
+                    {date.getDate()}
+                  </button>
+                </div>
+              );
+            })}
+          </div>
         ))}
-        {cells.map(({ date, outside }) => {
-          const isToday = sameDay(date, today);
-          const isSelected =
-            sameDay(date, value) || sameDay(date, range?.[0]) || sameDay(date, range?.[1]);
-          const inRange =
-            range?.[0] &&
-            range?.[1] &&
-            date.getTime() > range[0].getTime() &&
-            date.getTime() < range[1].getTime();
-          const fullLabel = `${MONTHS[date.getMonth()]} ${date.getDate()}, ${date.getFullYear()}${isToday ? ' (today)' : ''}`;
-          return (
-            <button
-              key={date.toISOString()}
-              type="button"
-              aria-label={fullLabel}
-              aria-pressed={isSelected}
-              data-outside={outside ? '' : undefined}
-              data-today={isToday ? '' : undefined}
-              data-selected={isSelected ? '' : undefined}
-              data-in-range={inRange ? '' : undefined}
-              onClick={() => {
-                if (outside) {
-                  setViewYear(date.getFullYear());
-                  setViewMonth(date.getMonth());
-                }
-                onSelect?.(date);
-              }}
-              className={styles.calDay}
-            >
-              {date.getDate()}
-            </button>
-          );
-        })}
       </div>
     </div>
   );
