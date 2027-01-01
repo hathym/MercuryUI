@@ -97,16 +97,17 @@ test('TreeView implements roving tabindex and full arrow-key navigation', async 
 
 test('ImageZoom toggles zoom with keyboard using center origin and resets on Escape', async ({ page }) => {
   await page.goto('/tests/fixture.html#a11y');
-  const zoom = page.getByRole('button', { name: 'Zoom in Sample preview' });
-  const img = zoom.locator('img');
-  await zoom.focus();
+  const zoomIn = page.getByRole('button', { name: 'Zoom in Sample preview' });
+  await zoomIn.focus();
   await page.keyboard.press('Enter');
-  await expect(zoom).toHaveAttribute('aria-pressed', 'true');
-  await expect(img).toHaveCSS('transform-origin', /\d+(\.\d+)?px \d+(\.\d+)?px/);
+
+  const zoomOut = page.getByRole('button', { name: 'Zoom out Sample preview' });
+  await expect(zoomOut).toHaveAttribute('aria-pressed', 'true');
+  const img = zoomOut.locator('img');
   expect(await img.evaluate((el) => el.style.transformOrigin)).toBe('50% 50%');
 
   await page.keyboard.press('Escape');
-  await expect(zoom).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.getByRole('button', { name: 'Zoom in Sample preview' })).toHaveAttribute('aria-pressed', 'false');
 });
 
 test('sound preference, custom accent, and init script helper persist and restore cleanly', async ({

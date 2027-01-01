@@ -115,7 +115,17 @@ export function DataTable<T extends { id: string | number }>({
                 data-selected={selectedId === row.id ? '' : undefined}
                 data-interactive={onRowClick ? '' : undefined}
                 tabIndex={onRowClick ? 0 : undefined}
-                onClick={onRowClick ? () => onRowClick(row) : undefined}
+                onClick={
+                  onRowClick
+                    ? (e) => {
+                        const target = e.target as HTMLElement | null;
+                        if (target && target !== e.currentTarget && target.closest('button, a, input, select, textarea, [role="button"], [role="link"]')) {
+                          return;
+                        }
+                        onRowClick(row);
+                      }
+                    : undefined
+                }
                 onKeyDown={
                   onRowClick
                     ? (e) => {

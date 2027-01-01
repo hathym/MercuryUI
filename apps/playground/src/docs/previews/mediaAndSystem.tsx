@@ -13,6 +13,7 @@ import {
   ExpressionScope,
   FilmstripGallery,
   FloatingToolbar,
+  getMercuryThemeInitScript,
   GlidingHighlight,
   GooeyLayer,
   ImageComparison,
@@ -21,7 +22,9 @@ import {
   KanbanBoard,
   Lightbox,
   MasonryGallery,
+  MERCURY_THEME_INIT_SCRIPT,
   MERCURY_VERSION,
+  MercuryThemeScript,
   MOTION_DURATIONS,
   MOTION_EASING,
   MOTION_SPRINGS,
@@ -569,6 +572,25 @@ export const MEDIA_AND_SYSTEM_PREVIEWS: PreviewRegistry = {
     </div>
   ),
   ThemeToggle: () => <ThemeToggle />,
+  getMercuryThemeInitScript: () => (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 6, width: 'min(520px, 100%)' }}>
+      <Badge tone="accent">Pre-paint script ({getMercuryThemeInitScript().length} chars)</Badge>
+      <PreviewNote>Injects stored theme, accent, custom accent, density, and expression before first paint.</PreviewNote>
+    </div>
+  ),
+  MERCURY_THEME_INIT_SCRIPT: () => (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 6, width: 'min(520px, 100%)' }}>
+      <Badge tone="neutral">Default script ({MERCURY_THEME_INIT_SCRIPT.length} chars)</Badge>
+      <PreviewNote>Ready-to-inline string using default MercuryUI theme options.</PreviewNote>
+    </div>
+  ),
+  MercuryThemeScript: () => (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 6, width: 'min(520px, 100%)' }}>
+      <Badge tone="accent">{'<MercuryThemeScript />'}</Badge>
+      <PreviewNote>Render inside {'<head>'} for SSR/static apps to eliminate first-paint theme flashes.</PreviewNote>
+      {false && <MercuryThemeScript defaultTheme="system" />}
+    </div>
+  ),
   ACCENT_PRESETS: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
       {ACCENT_PRESETS.map((p) => (
