@@ -484,6 +484,7 @@ test('SplitButton dropdown skips mismatched-color neck, never overlaps button, a
   });
   const caret = page.getByRole('button', { name: 'More options' });
   await caret.waitFor();
+  await page.evaluate(() => document.fonts.ready);
   const cBox = (await caret.boundingBox())!;
 
   // Hovering either half of SplitButton keeps both halves aligned with zero vertical shift.

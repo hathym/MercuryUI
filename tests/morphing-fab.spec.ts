@@ -126,7 +126,7 @@ test.describe('MorphingFab spring morph and stability', () => {
             const rect = el.getBoundingClientRect();
             const cs = getComputedStyle(el);
             const morphing = el.hasAttribute('data-morphing');
-            const closing = el.getAttribute('data-open') !== 'true' || morphing;
+            const closing = el.getAttribute('data-open') !== 'true';
             if (closing && closeStart === null) closeStart = now;
             samples.push({
               t: Math.round(now - (closeStart ?? created)),

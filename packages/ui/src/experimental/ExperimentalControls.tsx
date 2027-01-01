@@ -607,11 +607,12 @@ export function MorphingNotification({
       // dot (32) + gaps (20) + padding (25) + toggle icon (22) + breathing room (11)
       const naturalW = Math.ceil(textW + 110);
       const measuredCompactW = Math.min(expandedW, Math.max(Math.min(196, expandedW), Math.min(328, naturalW)));
-      const compactW = expandedRef.current
-        ? Math.min(expandedW, dimsRef.current.compactW)
-        : measuredCompactW;
+      const settledCollapsed = !expandedRef.current && spring.stateRef.current.value <= 0.01;
+      const compactW = settledCollapsed
+        ? measuredCompactW
+        : Math.min(expandedW, dimsRef.current.compactW);
       const headerH = trigger.offsetHeight || 52;
-      const compactR = expandedRef.current ? dimsRef.current.compactR : Math.min(28, headerH / 2);
+      const compactR = settledCollapsed ? Math.min(28, headerH / 2) : dimsRef.current.compactR;
 
       if (body) {
         body.style.width = `${expandedW}px`;
