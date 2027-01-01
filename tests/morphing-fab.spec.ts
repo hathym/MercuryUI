@@ -121,7 +121,7 @@ test.describe('MorphingFab spring morph and stability', () => {
           }> = [];
           const created = performance.now();
           let closeStart: number | null = null;
-          const sample = () => {
+          const record = () => {
             const now = performance.now();
             const rect = el.getBoundingClientRect();
             const cs = getComputedStyle(el);
@@ -136,14 +136,20 @@ test.describe('MorphingFab spring morph and stability', () => {
               tileH: Math.round(tileEl.getBoundingClientRect().height * 10) / 10,
               morphing,
             });
+            return now;
+          };
+          const sample = () => {
+            const now = record();
             const done =
-              (closeStart !== null && now - closeStart >= 460) || now - created >= 2500;
+              (closeStart !== null && now - closeStart >= 520) || now - created >= 2500;
             if (!done) {
               requestAnimationFrame(sample);
             } else {
               resolve(samples);
             }
           };
+          // Capture the settled expanded frame synchronously before closeBtn.click() fires.
+          record();
           requestAnimationFrame(sample);
         }),
     );
