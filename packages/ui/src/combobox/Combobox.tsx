@@ -89,10 +89,13 @@ function Root<Value, Multiple extends boolean | undefined = false>(
 function InputControl({
   placeholder = 'Search…',
   className,
+  'aria-label': ariaLabel,
+  ...rest
 }: {
   placeholder?: string;
   className?: string;
-}) {
+  'aria-label'?: string;
+} & Omit<React.ComponentProps<typeof BaseCombobox.Input>, 'placeholder' | 'className'>) {
   const ctx = useMorphContext('InputControl');
   const anchorRef = React.useContext(AnchorContext);
   const merged = useMergedRefs<HTMLElement>(
@@ -101,7 +104,12 @@ function InputControl({
   );
   return (
     <div ref={merged as React.Ref<HTMLDivElement>} className={cx(styles.inputWrap, className)}>
-      <BaseCombobox.Input placeholder={placeholder} className={styles.input} />
+      <BaseCombobox.Input
+        {...rest}
+        placeholder={placeholder}
+        aria-label={ariaLabel ?? (rest['aria-labelledby'] || rest.id ? undefined : placeholder)}
+        className={styles.input}
+      />
       <BaseCombobox.Trigger aria-label="Toggle options" className={styles.triggerBtn}>
         <ChevronIcon />
       </BaseCombobox.Trigger>
@@ -221,3 +229,5 @@ export const Combobox = {
   Item,
   Empty,
 };
+
+export type ComboboxInputControlProps = React.ComponentProps<typeof InputControl>;

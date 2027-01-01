@@ -128,10 +128,16 @@ export function CommandPalette({
     return Array.from(map.entries());
   }, [filtered]);
 
-  if (!open || typeof document === 'undefined') return null;
-
   const flat = grouped.flatMap(([, list]) => list);
   const clampedIdx = Math.min(activeIdx, Math.max(0, flat.length - 1));
+
+  React.useEffect(() => {
+    if (!open) return;
+    const el = document.getElementById(`${listboxId}-opt-${clampedIdx}`);
+    el?.scrollIntoView({ block: 'nearest' });
+  }, [open, clampedIdx, listboxId]);
+
+  if (!open || typeof document === 'undefined') return null;
 
   return createPortal(
     <div
@@ -154,6 +160,12 @@ export function CommandPalette({
           } else if (e.key === 'ArrowUp') {
             e.preventDefault();
             setActiveIdx((i) => (flat.length ? (i - 1 + flat.length) % flat.length : 0));
+          } else if (e.key === 'Home' && !query) {
+            e.preventDefault();
+            setActiveIdx(0);
+          } else if (e.key === 'End' && !query) {
+            e.preventDefault();
+            setActiveIdx(Math.max(0, flat.length - 1));
           } else if (e.key === 'Enter' && flat[clampedIdx]) {
             e.preventDefault();
             flat[clampedIdx].onSelect();
@@ -180,7 +192,7 @@ export function CommandPalette({
               setActiveIdx(0);
             }}
             placeholder={placeholder}
-            aria-label={placeholder}
+            aria-label={title === 'Command palette' ? 'Search commands' : `Search ${title}`}
             className={styles.cmdInput}
           />
           <kbd className={styles.cmdShortcut}>Esc</kbd>
@@ -188,7 +200,10 @@ export function CommandPalette({
 
         <div id={listboxId} className={styles.cmdList} role="listbox" aria-label={title}>
           {flat.length === 0 ? (
-            <div style={{ padding: '28px 16px', textAlign: 'center', fontSize: 13, color: 'var(--mx-color-text-subtle)' }}>
+            <div
+              role="status"
+              style={{ padding: '28px 16px', textAlign: 'center', fontSize: 13, color: 'var(--mx-color-text-subtle)' }}
+            >
               {emptyText}
             </div>
           ) : (
@@ -386,6 +401,7 @@ function FluidBottomSheetInline({
   const layerRef = React.useRef<HTMLDivElement>(null);
   const sheetRef = React.useRef<HTMLDivElement>(null);
   const handleRef = React.useRef<HTMLDivElement>(null);
+  const didDragRef = React.useRef(false);
   const [snapIdx, setSnapIdx] = React.useState(initialSnap);
   const [dragY, setDragY] = React.useState(0);
   const [dragging, setDragging] = React.useState(false);
@@ -395,6 +411,7 @@ function FluidBottomSheetInline({
     startY: number;
     tracker: VelocityTracker;
     active: boolean;
+    fromHandle: boolean;
     scrollEl: HTMLElement | null;
   } | null>(null);
 
@@ -427,7 +444,21 @@ function FluidBottomSheetInline({
       setDragging(false);
       return;
     }
+    const moved = Math.hypot(e.clientX - d.startX, e.clientY - d.startY) >= 5;
+    if (d.fromHandle) {
+      didDragRef.current = true;
+      requestAnimationFrame(() => {
+        didDragRef.current = false;
+      });
+    }
     setDragging(false);
+    if (!moved) {
+      setDragY(0);
+      if (e.type === 'pointerup' && d.fromHandle && snapPoints.length >= 2) {
+        setSnapIdx((i) => (i + 1) % snapPoints.length);
+      }
+      return;
+    }
     if (e.type !== 'pointerup') {
       setDragY(0);
       return;
@@ -498,6 +529,7 @@ function FluidBottomSheetInline({
               startY: e.clientY,
               tracker,
               active: true,
+              fromHandle: true,
               scrollEl: null,
             };
             return;
@@ -513,6 +545,7 @@ function FluidBottomSheetInline({
             startY: e.clientY,
             tracker,
             active: false,
+            fromHandle: false,
             scrollEl,
           };
         }}
@@ -567,15 +600,54 @@ function FluidBottomSheetInline({
             touchAction: 'none',
           }}
         >
-          <span
-            style={{
-              width: dragging ? 72 : 52,
-              height: 6,
-              borderRadius: 999,
-              background: dragging ? 'var(--mx-color-accent)' : 'var(--mx-color-handle)',
-              transition: 'width 260ms var(--mx-ease-bouncy), background-color 180ms ease-out',
-            }}
-          />
+          {snapPoints.length > 1 ? (
+            <button
+              type="button"
+              aria-label="Resize sheet"
+              onPointerDown={() => {
+                didDragRef.current = false;
+              }}
+              onClick={() => {
+                if (didDragRef.current) {
+                  didDragRef.current = false;
+                  return;
+                }
+                setSnapIdx((i) => (i + 1) % snapPoints.length);
+                setDragY(0);
+              }}
+              style={{
+                appearance: 'none',
+                border: 0,
+                padding: 8,
+                background: 'transparent',
+                cursor: 'pointer',
+              }}
+            >
+              <span
+                aria-hidden="true"
+                style={{
+                  display: 'block',
+                  width: dragging ? 72 : 52,
+                  height: 6,
+                  borderRadius: 999,
+                  background: dragging ? 'var(--mx-color-accent)' : 'var(--mx-color-handle)',
+                  transition: 'width 260ms var(--mx-ease-bouncy), background-color 180ms ease-out',
+                }}
+              />
+            </button>
+          ) : (
+            <span
+              aria-hidden="true"
+              style={{
+                display: 'block',
+                width: dragging ? 72 : 52,
+                height: 6,
+                borderRadius: 999,
+                background: dragging ? 'var(--mx-color-accent)' : 'var(--mx-color-handle)',
+                transition: 'width 260ms var(--mx-ease-bouncy), background-color 180ms ease-out',
+              }}
+            />
+          )}
         </div>
         <div className={styles.drawerHead} style={{ touchAction: 'none', userSelect: 'none', cursor: dragging ? 'grabbing' : 'grab' }}>
           <div>

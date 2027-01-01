@@ -14,7 +14,8 @@
     "build": "npm run build -w playground",
     "typecheck": "tsc --noEmit",
     "test:unit": "node scripts/run-unit-tests.mjs",
-    "test": "playwright test",
+    "test": "npm run test:unit && playwright test",
+    "check": "npm run docs:generate && git diff --exit-code docs/components apps/playground/src/docs/componentDocs.generated.ts && npm run typecheck && npm run test:unit && npm run build && npm run check:size && npm run pack:release --workspace @mercuryui/ui && npm run smoke:release --workspace @mercuryui/ui && npm test",
     "docs:generate": "node scripts/generate-docs.mjs",
     "check:size": "node scripts/check-size.mjs",
     "deploy": "npm run docs:generate && npm run deploy -w playground"

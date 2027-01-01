@@ -42,7 +42,7 @@
     &[data-tone='secondary'],
     &[data-tone='muted'] { color: var(--mx-color-text-muted); }
     &[data-tone='subtle'] { color: var(--mx-color-text-subtle); }
-    &[data-tone='accent'] { color: var(--mx-color-accent); }
+    &[data-tone='accent'] { color: var(--mx-color-accent-text); }
     &[data-tone='success'] { color: var(--mx-color-success); }
     &[data-tone='warning'] { color: var(--mx-color-warning); }
     &[data-tone='danger'] { color: var(--mx-color-danger); }
@@ -260,7 +260,7 @@
     color: var(--mx-color-text);
     flex: none;
 
-    &[data-tone='accent'] { color: var(--mx-color-accent); }
+    &[data-tone='accent'] { color: var(--mx-color-accent-text); }
     &[data-tone='muted'] { color: var(--mx-color-text-muted); }
 
     &[data-size='xs'] { width: 14px; height: 14px; border-width: 1.75px; }
@@ -283,7 +283,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: var(--mx-color-accent);
+    color: var(--mx-color-accent-text);
 
     &[data-tone='success'] { color: var(--mx-color-success); }
     &[data-tone='warning'] { color: var(--mx-color-warning); }

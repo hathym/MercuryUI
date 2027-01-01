@@ -35,7 +35,7 @@ Pointer-following rubber-band button that physically stretches toward your finge
 import { StretchableButton } from '@mercuryui/ui';
 
 export function Example() {
-  return <StretchableButton>Example</StretchableButton>;
+  return <StretchableButton>Stretchable Button</StretchableButton>;
 }
 ```
 
@@ -53,7 +53,7 @@ export function Example() {
 
 ## MorphingCheckbox
 
-Interactive MercuryUI MorphingCheckbox component in the Experimental category.
+MorphingCheckbox is a MercuryUI experimental component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/experimental/ExperimentalControls.tsx`
@@ -83,7 +83,7 @@ export function Example() {
 
 ## LiquidProgress
 
-Interactive MercuryUI LiquidProgress component in the Experimental category.
+LiquidProgress is a MercuryUI experimental component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/experimental/ExperimentalControls.tsx`
@@ -112,7 +112,7 @@ export function Example() {
 
 ## StickerReactions
 
-Interactive MercuryUI StickerReactions component in the Experimental category.
+StickerReactions is a MercuryUI experimental component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/experimental/ExperimentalControls.tsx`
@@ -139,7 +139,7 @@ export function Example() {
 
 ## MagneticSegmentedControl
 
-Interactive MercuryUI MagneticSegmentedControl component in the Experimental category.
+MagneticSegmentedControl is a MercuryUI experimental component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/experimental/ExperimentalControls.tsx`
@@ -169,7 +169,7 @@ export function Example() {
 
 ## ElasticBottomNavigation
 
-Interactive MercuryUI ElasticBottomNavigation component in the Experimental category.
+ElasticBottomNavigation is a MercuryUI experimental component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/experimental/ExperimentalControls.tsx`
@@ -178,7 +178,7 @@ Interactive MercuryUI ElasticBottomNavigation component in the Experimental cate
 import { ElasticBottomNavigation } from '@mercuryui/ui';
 
 export function Example() {
-  return <ElasticBottomNavigation items={[]} value="Example" onValueChange={() => {}} />;
+  return <ElasticBottomNavigation items={[]} value="Elastic Bottom Navigation" onValueChange={() => {}} />;
 }
 ```
 
@@ -198,7 +198,7 @@ export function Example() {
 
 ## MorphingNotification
 
-Interactive MercuryUI MorphingNotification component in the Experimental category.
+MorphingNotification is a MercuryUI experimental component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/experimental/ExperimentalControls.tsx`
@@ -207,7 +207,7 @@ Interactive MercuryUI MorphingNotification component in the Experimental categor
 import { MorphingNotification } from '@mercuryui/ui';
 
 export function Example() {
-  return <MorphingNotification title="Example">Example</MorphingNotification>;
+  return <MorphingNotification title="Morphing Notification">Morphing Notification</MorphingNotification>;
 }
 ```
 
@@ -229,7 +229,7 @@ export function Example() {
 
 ## ElasticNumberPad
 
-Interactive MercuryUI ElasticNumberPad component in the Experimental category.
+ElasticNumberPad is a MercuryUI experimental component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/experimental/ExperimentalPickers.tsx`
@@ -238,7 +238,7 @@ Interactive MercuryUI ElasticNumberPad component in the Experimental category.
 import { ElasticNumberPad } from '@mercuryui/ui';
 
 export function Example() {
-  return <ElasticNumberPad value="Example" onValueChange={() => {}} />;
+  return <ElasticNumberPad value="Elastic Number Pad" onValueChange={() => {}} />;
 }
 ```
 
@@ -260,7 +260,7 @@ export function Example() {
 
 ## RollingTimePicker
 
-Interactive MercuryUI RollingTimePicker component in the Experimental category.
+RollingTimePicker is a MercuryUI experimental component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/experimental/ExperimentalPickers.tsx`
@@ -290,7 +290,7 @@ export function Example() {
 
 ## KineticCalendar
 
-Interactive MercuryUI KineticCalendar component in the Experimental category.
+KineticCalendar is a MercuryUI experimental component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/experimental/ExperimentalPickers.tsx`
@@ -321,7 +321,7 @@ export function Example() {
 Rotary dial built on SegmentedGauge with discrete detents and central readout.
 
 - **Kind**: `component`
-- **Source**: `packages/ui/src/experimental/ExperimentalPickers.tsx`
+- **Source**: `packages/ui/src/experimental/InteractiveRadialDial.tsx`
 
 ```tsx
 import { InteractiveRadialDial } from '@mercuryui/ui';
@@ -351,7 +351,7 @@ export function Example() {
 
 ## SwipeableCardWallet
 
-Interactive MercuryUI SwipeableCardWallet component in the Experimental category.
+SwipeableCardWallet is a MercuryUI experimental component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/experimental/ExperimentalPickers.tsx`
@@ -379,7 +379,7 @@ export function Example() {
 
 ## PullToReveal
 
-Interactive MercuryUI PullToReveal component in the Experimental category.
+PullToReveal is a MercuryUI experimental component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/experimental/ExperimentalPickers.tsx`
@@ -388,7 +388,7 @@ Interactive MercuryUI PullToReveal component in the Experimental category.
 import { PullToReveal } from '@mercuryui/ui';
 
 export function Example() {
-  return <PullToReveal revealContent="Example">Example</PullToReveal>;
+  return <PullToReveal revealContent="Pull To Reveal">Pull To Reveal</PullToReveal>;
 }
 ```
 
@@ -407,7 +407,7 @@ export function Example() {
 
 ## DraggableColorMixer
 
-Interactive MercuryUI DraggableColorMixer component in the Experimental category.
+DraggableColorMixer is a MercuryUI experimental component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/experimental/ExperimentalPickers.tsx`

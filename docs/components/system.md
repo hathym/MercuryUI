@@ -53,7 +53,7 @@ Exported library constant (MERCURY_VERSION).
 ```tsx
 import { MERCURY_VERSION } from '@mercuryui/ui';
 
-console.log(MERCURY_VERSION); // "0.4.5"
+console.log(MERCURY_VERSION); // "0.4.6"
 ```
 
 **Accessibility**: Respects user reduced-motion preferences when paired with MotionProvider.
@@ -90,7 +90,7 @@ Observes Base UI's `[data-highlighted]` (plus keyboard focus & pointerdown) insi
 import { GlidingHighlight } from '@mercuryui/ui';
 
 export function Example() {
-  return <GlidingHighlight containerRef="Example" />;
+  return <GlidingHighlight containerRef="Gliding Highlight" />;
 }
 ```
 
@@ -107,7 +107,7 @@ export function Example() {
 
 ## MotionProvider
 
-Interactive MercuryUI MotionProvider component in the Motion, Theme & Sound category.
+MotionProvider is a MercuryUI motion, theme & sound provider with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `provider`
 - **Source**: `packages/ui/src/motion/MotionProvider.tsx`
@@ -116,7 +116,7 @@ Interactive MercuryUI MotionProvider component in the Motion, Theme & Sound cate
 import { MotionProvider } from '@mercuryui/ui';
 
 export function Example() {
-  return <MotionProvider>Example</MotionProvider>;
+  return <MotionProvider>Motion Provider</MotionProvider>;
 }
 ```
 
@@ -126,7 +126,7 @@ export function Example() {
 
 ## useMotionSettings
 
-React hook exported from @mercuryui/ui for motion, theme & sound workflows.
+useMotionSettings is a React hook for motion, theme & sound state in MercuryUI applications.
 
 - **Kind**: `hook`
 - **Source**: `packages/ui/src/motion/MotionProvider.tsx`
@@ -166,7 +166,7 @@ function Example() {
 
 ## defaultMotion
 
-Utility helper exported from @mercuryui/ui.
+defaultMotion is a MercuryUI helper for motion, theme & sound workflows.
 
 - **Kind**: `utility`
 - **Source**: `packages/ui/src/motion/MotionProvider.tsx`
@@ -196,7 +196,7 @@ import { resolveMotion } from '@mercuryui/ui';
 
 ## stepSpring
 
-Utility helper exported from @mercuryui/ui.
+stepSpring is a MercuryUI helper for motion, theme & sound workflows.
 
 - **Kind**: `utility`
 - **Source**: `packages/ui/src/motion/spring.ts`
@@ -442,7 +442,7 @@ import { playTactile } from '@mercuryui/ui';
 
 ## isMercurySoundEnabled
 
-Utility helper exported from @mercuryui/ui.
+isMercurySoundEnabled is a MercuryUI helper for motion, theme & sound workflows.
 
 - **Kind**: `utility`
 - **Source**: `packages/ui/src/motion/sound.ts`
@@ -457,7 +457,7 @@ import { isMercurySoundEnabled } from '@mercuryui/ui';
 
 ## setMercurySoundEnabled
 
-Utility helper exported from @mercuryui/ui.
+setMercurySoundEnabled is a MercuryUI helper for motion, theme & sound workflows.
 
 - **Kind**: `utility`
 - **Source**: `packages/ui/src/motion/sound.ts`
@@ -472,7 +472,7 @@ import { setMercurySoundEnabled } from '@mercuryui/ui';
 
 ## subscribeMercurySound
 
-Utility helper exported from @mercuryui/ui.
+subscribeMercurySound is a MercuryUI helper for motion, theme & sound workflows.
 
 - **Kind**: `utility`
 - **Source**: `packages/ui/src/motion/sound.ts`
@@ -487,7 +487,7 @@ import { subscribeMercurySound } from '@mercuryui/ui';
 
 ## ThemeProvider
 
-Interactive MercuryUI ThemeProvider component in the Motion, Theme & Sound category.
+ThemeProvider is a MercuryUI motion, theme & sound provider with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `provider`
 - **Source**: `packages/ui/src/theme/Theme.tsx`
@@ -496,7 +496,7 @@ Interactive MercuryUI ThemeProvider component in the Motion, Theme & Sound categ
 import { ThemeProvider } from '@mercuryui/ui';
 
 export function Example() {
-  return <ThemeProvider>Example</ThemeProvider>;
+  return <ThemeProvider>Theme Provider</ThemeProvider>;
 }
 ```
 
@@ -517,7 +517,7 @@ export function Example() {
 
 ## useTheme
 
-React hook exported from @mercuryui/ui for motion, theme & sound workflows.
+useTheme is a React hook for motion, theme & sound state in MercuryUI applications.
 
 - **Kind**: `hook`
 - **Source**: `packages/ui/src/theme/Theme.tsx`
@@ -567,7 +567,7 @@ Overrides Mercury's expression level (`essential` | `expressive` | `experimental
 import { ExpressionScope } from '@mercuryui/ui';
 
 export function Example() {
-  return <ExpressionScope level="Example">Example</ExpressionScope>;
+  return <ExpressionScope level="Expression Scope">Expression Scope</ExpressionScope>;
 }
 ```
 

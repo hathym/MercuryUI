@@ -204,6 +204,32 @@
     gap: 2px;
   }
 
+  .caption {
+    caption-side: top;
+    text-align: start;
+    padding: 10px 16px 0;
+    font-size: var(--mx-text-sm);
+    color: var(--mx-color-text-muted);
+  }
+
+  .treeItem {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    outline: none;
+
+    &:focus-visible > .treeRow {
+      outline: 2px solid var(--mx-color-focus);
+      outline-offset: -1px;
+    }
+
+    &[data-selected] > .treeRow {
+      background: var(--mx-color-accent-soft);
+      color: var(--mx-color-accent-text);
+      font-weight: 600;
+    }
+  }
+
   .treeRow {
     appearance: none;
     display: flex;

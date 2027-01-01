@@ -314,3 +314,5 @@ export function AvatarGroup({ max, className, children, ...rest }: AvatarGroupPr
     </div>
   );
 }
+
+export const RadialProgress = CircularProgress;

@@ -43,7 +43,7 @@ function ComboCase() {
   return (
     <div style={{ paddingTop: 220, paddingInline: 16 }}>
       <Combobox.Root items={zones} defaultValue="Europe/Paris">
-        <Combobox.InputControl placeholder="Search timezone…" />
+        <Combobox.InputControl placeholder="Search timezone…" aria-label="Timezone" />
         <Combobox.Portal>
           <Combobox.Positioner sideOffset={12}>
             <Combobox.Popup>

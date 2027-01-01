@@ -66,3 +66,5 @@ export const ContextMenu = {
   Item,
   Separator,
 };
+
+export type ContextMenuRootProps = React.ComponentProps<typeof BaseContextMenu.Root>;

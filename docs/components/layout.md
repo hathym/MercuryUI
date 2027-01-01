@@ -19,6 +19,7 @@ Surfaces, cards, stacks, grids, containers, headings, text, and icons.
 - [`Tag`](#tag) (component)
 - [`Spinner`](#spinner) (component)
 - [`CircularProgress`](#circularprogress) (component)
+- [`RadialProgress`](#radialprogress) (alias)
 - [`AvatarGroup`](#avatargroup) (component)
 - [`MercuryMark`](#mercurymark) (component)
 - [`MERCURY_MARK_PATH`](#mercury_mark_path) (constant)
@@ -33,7 +34,7 @@ Surfaces, cards, stacks, grids, containers, headings, text, and icons.
 
 ## Avatar
 
-Interactive MercuryUI Avatar component in the Layout & Typography category.
+Avatar is a MercuryUI layout & typography component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/avatar/Avatar.tsx`
@@ -63,7 +64,7 @@ export function Example() {
 
 ## Badge
 
-Interactive MercuryUI Badge component in the Layout & Typography category.
+Badge is a MercuryUI layout & typography component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/chip/Chip.tsx`
@@ -73,7 +74,7 @@ Interactive MercuryUI Badge component in the Layout & Typography category.
 import { Badge } from '@mercuryui/ui';
 
 export function Example() {
-  return <Badge>Example</Badge>;
+  return <Badge>New</Badge>;
 }
 ```
 
@@ -92,7 +93,7 @@ export function Example() {
 
 ## Chip
 
-Interactive MercuryUI Chip component in the Layout & Typography category.
+Chip is a MercuryUI layout & typography component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/chip/Chip.tsx`
@@ -102,7 +103,7 @@ Interactive MercuryUI Chip component in the Layout & Typography category.
 import { Chip } from '@mercuryui/ui';
 
 export function Example() {
-  return <Chip>Example</Chip>;
+  return <Chip selected>Draft</Chip>;
 }
 ```
 
@@ -121,7 +122,7 @@ export function Example() {
 
 ## Text
 
-Interactive MercuryUI Text component in the Layout & Typography category.
+Text is a MercuryUI layout & typography component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/primitives/Primitives.tsx`
@@ -152,7 +153,7 @@ export function Example() {
 
 ## Heading
 
-Interactive MercuryUI Heading component in the Layout & Typography category.
+Heading is a MercuryUI layout & typography component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/primitives/Primitives.tsx`
@@ -179,7 +180,7 @@ export function Example() {
 
 ## Link
 
-Interactive MercuryUI Link component in the Layout & Typography category.
+Link is a MercuryUI layout & typography component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/primitives/Primitives.tsx`
@@ -207,7 +208,7 @@ export function Example() {
 
 ## Icon
 
-Interactive MercuryUI Icon component in the Layout & Typography category.
+Icon is a MercuryUI layout & typography component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/primitives/Primitives.tsx`
@@ -234,7 +235,7 @@ export function Example() {
 
 ## VisuallyHidden
 
-Interactive MercuryUI VisuallyHidden component in the Layout & Typography category.
+VisuallyHidden is a MercuryUI layout & typography component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/primitives/Primitives.tsx`
@@ -253,7 +254,7 @@ export function Example() {
 
 ## Divider
 
-Interactive MercuryUI Divider component in the Layout & Typography category.
+Divider is a MercuryUI layout & typography component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/primitives/Primitives.tsx`
@@ -281,7 +282,7 @@ export function Example() {
 
 ## StatusDot
 
-Interactive MercuryUI StatusDot component in the Layout & Typography category.
+StatusDot is a MercuryUI layout & typography component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/primitives/Primitives.tsx`
@@ -308,7 +309,7 @@ export function Example() {
 
 ## Tag
 
-Interactive MercuryUI Tag component in the Layout & Typography category.
+Tag is a MercuryUI layout & typography component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/primitives/Primitives.tsx`
@@ -338,7 +339,7 @@ export function Example() {
 
 ## Spinner
 
-Interactive MercuryUI Spinner component in the Layout & Typography category.
+Spinner is a MercuryUI layout & typography component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/primitives/Primitives.tsx`
@@ -366,7 +367,7 @@ export function Example() {
 
 ## CircularProgress
 
-Interactive MercuryUI CircularProgress component in the Layout & Typography category.
+CircularProgress is a MercuryUI layout & typography component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/primitives/Primitives.tsx`
@@ -395,9 +396,41 @@ export function Example() {
 
 ---
 
+## RadialProgress
+
+Alias of CircularProgress.
+
+- **Kind**: `alias`
+- **Source**: `packages/ui/src/primitives/Primitives.tsx`
+- **Alias of**: `CircularProgress`
+- **Extends**: `React.ComponentProps<'div'>`
+
+```tsx
+import { RadialProgress } from '@mercuryui/ui';
+
+export function Example() {
+  return <RadialProgress />;
+}
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `number` | - | 0 to 100. Omit for indeterminate mode. |
+| `size` | `number` | `44` | Visual size scale. |
+| `thickness` | `number` | `4` | - |
+| `tone` | `'accent' \| 'success' \| 'warning' \| 'danger' \| 'neutral'` | `'accent'` | Semantic or material surface tone. |
+| `showValue` | `boolean` | `false` | - |
+| `label` | `string` | `'Progress'` | Visible or accessible label. |
+
+**Accessibility**: Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.
+
+---
+
 ## AvatarGroup
 
-Interactive MercuryUI AvatarGroup component in the Layout & Typography category.
+AvatarGroup is a MercuryUI layout & typography component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/primitives/Primitives.tsx`
@@ -423,7 +456,7 @@ export function Example() {
 
 ## MercuryMark
 
-Interactive MercuryUI MercuryMark component in the Layout & Typography category.
+MercuryMark is a MercuryUI layout & typography component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/primitives/MercuryMark.tsx`
@@ -466,7 +499,7 @@ import { MERCURY_MARK_PATH } from '@mercuryui/ui';
 
 ## Surface
 
-Interactive MercuryUI Surface component in the Layout & Typography category.
+Surface is a MercuryUI layout & typography component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/layout/Layout.tsx`
@@ -476,7 +509,7 @@ Interactive MercuryUI Surface component in the Layout & Typography category.
 import { Surface } from '@mercuryui/ui';
 
 export function Example() {
-  return <Surface>Example</Surface>;
+  return <Surface>Surface</Surface>;
 }
 ```
 
@@ -498,7 +531,7 @@ export function Example() {
 
 ## Card
 
-Compound component composed of Card.Root, Card.Header, Card.Title, Card.Description, Card.Body, Card.Footer.
+Card is a compound layout & typography control composed of Card.Root, Card.Header, Card.Title, Card.Description, Card.Body, Card.Footer.
 
 - **Kind**: `compound`
 - **Source**: `packages/ui/src/layout/Layout.tsx`
@@ -536,7 +569,7 @@ export function Example() {
 
 ## Stack
 
-Interactive MercuryUI Stack component in the Layout & Typography category.
+Stack is a MercuryUI layout & typography component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/layout/Layout.tsx`
@@ -566,7 +599,7 @@ export function Example() {
 
 ## Grid
 
-Interactive MercuryUI Grid component in the Layout & Typography category.
+Grid is a MercuryUI layout & typography component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/layout/Layout.tsx`
@@ -595,7 +628,7 @@ export function Example() {
 
 ## Container
 
-Interactive MercuryUI Container component in the Layout & Typography category.
+Container is a MercuryUI layout & typography component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/layout/Layout.tsx`
@@ -622,7 +655,7 @@ export function Example() {
 
 ## AspectRatio
 
-Interactive MercuryUI AspectRatio component in the Layout & Typography category.
+AspectRatio is a MercuryUI layout & typography component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/layout/Layout.tsx`

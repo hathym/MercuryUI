@@ -116,7 +116,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#components/foundations/sec-core-surfaces",
     "accessibility": "Respects user reduced-motion preferences when paired with MotionProvider.",
     "importCode": "import { MERCURY_VERSION } from '@mercuryui/ui';",
-    "usageCode": "import { MERCURY_VERSION } from '@mercuryui/ui';\n\nconsole.log(MERCURY_VERSION); // \"0.4.5\""
+    "usageCode": "import { MERCURY_VERSION } from '@mercuryui/ui';\n\nconsole.log(MERCURY_VERSION); // \"0.4.6\""
   },
   {
     "name": "Button",
@@ -126,7 +126,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Actions",
     "sourcePath": "packages/ui/src/button/Button.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI Button component in the Actions category.",
+    "summary": "Button is a MercuryUI actions component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "Omit<BaseButton.Props, 'className'>",
     "props": [
@@ -239,7 +239,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#components/foundations/sec-core-buttons",
     "accessibility": "Supports Enter and Space activation, aria-busy loading semantics, and reduced-motion fallbacks.",
     "importCode": "import { Button } from '@mercuryui/ui';",
-    "usageCode": "import { Button } from '@mercuryui/ui';\n\nexport function Example() {\n  return <Button>Example</Button>;\n}"
+    "usageCode": "import { Button } from '@mercuryui/ui';\n\nexport function Example() {\n  return <Button variant=\"accent\">Save changes</Button>;\n}"
   },
   {
     "name": "IconButton",
@@ -249,7 +249,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Actions",
     "sourcePath": "packages/ui/src/button/ButtonExtras.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI IconButton component in the Actions category.",
+    "summary": "IconButton is a MercuryUI actions component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "Omit<ButtonProps, 'leftIcon' | 'rightIcon' | 'fullWidth'>",
     "props": [
@@ -264,7 +264,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#components/foundations/sec-core-buttons",
     "accessibility": "Supports Enter and Space activation, aria-busy loading semantics, and reduced-motion fallbacks.",
     "importCode": "import { IconButton } from '@mercuryui/ui';",
-    "usageCode": "import { IconButton } from '@mercuryui/ui';\n\nexport function Example() {\n  return <IconButton aria-label=\"Example\" />;\n}"
+    "usageCode": "import { IconButton } from '@mercuryui/ui';\n\nexport function Example() {\n  return <IconButton aria-label=\"Icon Button\" />;\n}"
   },
   {
     "name": "ButtonGroup",
@@ -274,7 +274,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Actions",
     "sourcePath": "packages/ui/src/button/ButtonExtras.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI ButtonGroup component in the Actions category.",
+    "summary": "ButtonGroup is a MercuryUI actions component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "React.ComponentProps<'div'>",
     "props": [
@@ -306,7 +306,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Actions",
     "sourcePath": "packages/ui/src/button/ButtonExtras.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI SplitButton component in the Actions category.",
+    "summary": "SplitButton is a MercuryUI actions component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -377,7 +377,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#components/foundations/sec-core-buttons",
     "accessibility": "Supports Enter and Space activation, aria-busy loading semantics, and reduced-motion fallbacks.",
     "importCode": "import { SplitButton } from '@mercuryui/ui';",
-    "usageCode": "import { SplitButton } from '@mercuryui/ui';\n\nexport function Example() {\n  return <SplitButton label=\"Example\" onClick={() => {}} options={[]} />;\n}"
+    "usageCode": "import { SplitButton } from '@mercuryui/ui';\n\nexport function Example() {\n  return <SplitButton label=\"Split Button\" onClick={() => {}} options={[]} />;\n}"
   },
   {
     "name": "Popover",
@@ -387,7 +387,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Overlays & Popups",
     "sourcePath": "packages/ui/src/popover/Popover.tsx",
     "aliasOf": null,
-    "summary": "Compound component composed of Popover.Root, Popover.Trigger, Popover.Portal, Popover.Positioner, Popover.Popup, Popover.Title, Popover.Description, Popover.Close.",
+    "summary": "Popover is a compound overlays & popups control composed of Popover.Root, Popover.Trigger, Popover.Portal, Popover.Positioner, Popover.Popup, Popover.Title, Popover.Description, Popover.Close.",
     "subParts": [
       "Root",
       "Trigger",
@@ -413,7 +413,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Overlays & Popups",
     "sourcePath": "packages/ui/src/dialog/Dialog.tsx",
     "aliasOf": null,
-    "summary": "Compound component composed of Dialog.Root, Dialog.Trigger, Dialog.Portal, Dialog.Backdrop, Dialog.Popup, Dialog.Title, Dialog.Description, Dialog.Close, Dialog.Actions.",
+    "summary": "Dialog is a compound overlays & popups control composed of Dialog.Root, Dialog.Trigger, Dialog.Portal, Dialog.Backdrop, Dialog.Popup, Dialog.Title, Dialog.Description, Dialog.Close, Dialog.Actions.",
     "subParts": [
       "Root",
       "Trigger",
@@ -455,7 +455,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Overlays & Popups",
     "sourcePath": "packages/ui/src/alert-dialog/AlertDialog.tsx",
     "aliasOf": null,
-    "summary": "Compound component composed of AlertDialog.Root, AlertDialog.Trigger, AlertDialog.Portal, AlertDialog.Backdrop, AlertDialog.Popup, AlertDialog.Title, AlertDialog.Description, AlertDialog.Actions, AlertDialog.Close.",
+    "summary": "AlertDialog is a compound overlays & popups control composed of AlertDialog.Root, AlertDialog.Trigger, AlertDialog.Portal, AlertDialog.Backdrop, AlertDialog.Popup, AlertDialog.Title, AlertDialog.Description, AlertDialog.Actions, AlertDialog.Close.",
     "subParts": [
       "Root",
       "Trigger",
@@ -482,7 +482,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Pickers & Selection",
     "sourcePath": "packages/ui/src/select/Select.tsx",
     "aliasOf": null,
-    "summary": "Compound component composed of Select.Root, Select.Trigger, Select.Value, Select.Icon, Select.Portal, Select.Positioner, Select.Popup, Select.List, Select.Item, Select.ItemText, Select.ItemIndicator, Select.Swatch.",
+    "summary": "Select is a compound pickers & selection control composed of Select.Root, Select.Trigger, Select.Value, Select.Icon, Select.Portal, Select.Positioner, Select.Popup, Select.List, Select.Item, Select.ItemText, Select.ItemIndicator, Select.Swatch.",
     "subParts": [
       "Root",
       "Trigger",
@@ -512,7 +512,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Pickers & Selection",
     "sourcePath": "packages/ui/src/combobox/Combobox.tsx",
     "aliasOf": null,
-    "summary": "Compound component composed of Combobox.Root, Combobox.InputControl, Combobox.Portal, Combobox.Positioner, Combobox.Popup, Combobox.List, Combobox.Item, Combobox.Empty.",
+    "summary": "Combobox is a compound pickers & selection control composed of Combobox.Root, Combobox.InputControl, Combobox.Portal, Combobox.Positioner, Combobox.Popup, Combobox.List, Combobox.Item, Combobox.Empty.",
     "subParts": [
       "Root",
       "InputControl",
@@ -526,9 +526,9 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "extendsClause": "",
     "props": [],
     "demoRoute": "#components/popups/sec-pop-selects",
-    "accessibility": "Supports keyboard navigation, visible :focus-visible rings, ARIA state attributes, and 48px minimum touch targets.",
+    "accessibility": "The text field needs an accessible name via aria-label, aria-labelledby, or a wrapping Field label. The chevron button is labeled separately.",
     "importCode": "import { Combobox } from '@mercuryui/ui';",
-    "usageCode": "import { Combobox } from '@mercuryui/ui';\n\nexport function Example() {\n  return (\n    <Combobox.Root items={['Tokyo', 'Paris', 'New York']}>\n      <Combobox.Input placeholder=\"Search city...\" />\n      <Combobox.Portal>\n        <Combobox.Positioner sideOffset={8}>\n          <Combobox.Popup>\n            <Combobox.List>\n              {(item: string) => <Combobox.Item key={item} value={item}>{item}</Combobox.Item>}\n            </Combobox.List>\n          </Combobox.Popup>\n        </Combobox.Positioner>\n      </Combobox.Portal>\n    </Combobox.Root>\n  );\n}"
+    "usageCode": "import { Combobox } from '@mercuryui/ui';\n\nexport function Example() {\n  return (\n    <Combobox.Root items={['Tokyo', 'Paris', 'New York']}>\n      <Combobox.InputControl placeholder=\"Search city...\" aria-label=\"City\" />\n      <Combobox.Portal>\n        <Combobox.Positioner sideOffset={8}>\n          <Combobox.Popup>\n            <Combobox.List>\n              {(item: string) => <Combobox.Item key={item} value={item}>{item}</Combobox.Item>}\n            </Combobox.List>\n          </Combobox.Popup>\n        </Combobox.Positioner>\n      </Combobox.Portal>\n    </Combobox.Root>\n  );\n}"
   },
   {
     "name": "Menu",
@@ -538,7 +538,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Overlays & Popups",
     "sourcePath": "packages/ui/src/menu/Menu.tsx",
     "aliasOf": null,
-    "summary": "Compound component composed of Menu.Root, Menu.Trigger, Menu.Portal, Menu.Positioner, Menu.Popup, Menu.Header, Menu.Item, Menu.Separator, Menu.Group, Menu.GroupLabel, Menu.SubmenuRoot, Menu.SubmenuTrigger, Menu.CheckboxItem, Menu.RadioGroup, Menu.RadioItem.",
+    "summary": "Menu is a compound overlays & popups control composed of Menu.Root, Menu.Trigger, Menu.Portal, Menu.Positioner, Menu.Popup, Menu.Header, Menu.Item, Menu.Separator, Menu.Group, Menu.GroupLabel, Menu.SubmenuRoot, Menu.SubmenuTrigger, Menu.CheckboxItem, Menu.RadioGroup, Menu.RadioItem.",
     "subParts": [
       "Root",
       "Trigger",
@@ -564,6 +564,39 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "usageCode": "import { Button, Menu } from '@mercuryui/ui';\n\nexport function Example() {\n  return (\n    <Menu.Root>\n      <Menu.Trigger render={<Button variant=\"neutral\">Actions</Button>} />\n      <Menu.Portal>\n        <Menu.Positioner sideOffset={10}>\n          <Menu.Popup>\n            <Menu.Item>Duplicate</Menu.Item>\n            <Menu.Item>Share link</Menu.Item>\n            <Menu.Separator />\n            <Menu.Item>Delete</Menu.Item>\n          </Menu.Popup>\n        </Menu.Positioner>\n      </Menu.Portal>\n    </Menu.Root>\n  );\n}"
   },
   {
+    "name": "DropdownMenu",
+    "slug": "dropdown-menu",
+    "kind": "compound",
+    "category": "overlays",
+    "categoryTitle": "Overlays & Popups",
+    "sourcePath": "packages/ui/src/menu/Menu.tsx",
+    "aliasOf": "Menu",
+    "summary": "Alias of Menu.",
+    "subParts": [
+      "Root",
+      "Trigger",
+      "Portal",
+      "Positioner",
+      "Popup",
+      "Header",
+      "Item",
+      "Separator",
+      "Group",
+      "GroupLabel",
+      "SubmenuRoot",
+      "SubmenuTrigger",
+      "CheckboxItem",
+      "RadioGroup",
+      "RadioItem"
+    ],
+    "extendsClause": "BaseMenu.Root.Props",
+    "props": [],
+    "demoRoute": "#components/popups/sec-pop-dialogs",
+    "accessibility": "Manages focus trapping, Escape key dismissal, scroll locking, and focus restoration to the trigger element.",
+    "importCode": "import { DropdownMenu } from '@mercuryui/ui';",
+    "usageCode": "import { Button, DropdownMenu } from '@mercuryui/ui';\n\nexport function Example() {\n  return (\n    <DropdownMenu.Root>\n      <DropdownMenu.Trigger render={<Button variant=\"neutral\">Actions</Button>} />\n      <DropdownMenu.Portal>\n        <DropdownMenu.Positioner sideOffset={10}>\n          <DropdownMenu.Popup>\n            <DropdownMenu.Item>Duplicate</DropdownMenu.Item>\n            <DropdownMenu.Item>Share link</DropdownMenu.Item>\n            <DropdownMenu.Separator />\n            <DropdownMenu.Item>Delete</DropdownMenu.Item>\n          </DropdownMenu.Popup>\n        </DropdownMenu.Positioner>\n      </DropdownMenu.Portal>\n    </DropdownMenu.Root>\n  );\n}"
+  },
+  {
     "name": "ContextMenu",
     "slug": "context-menu",
     "kind": "compound",
@@ -571,7 +604,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Overlays & Popups",
     "sourcePath": "packages/ui/src/context-menu/ContextMenu.tsx",
     "aliasOf": null,
-    "summary": "Compound component composed of ContextMenu.Root, ContextMenu.Trigger, ContextMenu.Portal, ContextMenu.Positioner, ContextMenu.Popup, ContextMenu.Item, ContextMenu.Separator.",
+    "summary": "ContextMenu is a compound overlays & popups control composed of ContextMenu.Root, ContextMenu.Trigger, ContextMenu.Portal, ContextMenu.Positioner, ContextMenu.Popup, ContextMenu.Item, ContextMenu.Separator.",
     "subParts": [
       "Root",
       "Trigger",
@@ -780,7 +813,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Navigation",
     "sourcePath": "packages/ui/src/tabs/Tabs.tsx",
     "aliasOf": null,
-    "summary": "Compound component composed of Tabs.Root, Tabs.List, Tabs.Tab, Tabs.Panel.",
+    "summary": "Tabs is a compound navigation control composed of Tabs.Root, Tabs.List, Tabs.Tab, Tabs.Panel.",
     "subParts": [
       "Root",
       "List",
@@ -862,7 +895,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Forms & Inputs",
     "sourcePath": "packages/ui/src/input/Input.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI Input component in the Forms & Inputs category.",
+    "summary": "Input is a MercuryUI forms & inputs component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "Omit<BaseInput.Props, 'className'>",
     "props": [
@@ -943,7 +976,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Forms & Inputs",
     "sourcePath": "packages/ui/src/input/Input.tsx",
     "aliasOf": null,
-    "summary": "Compound component composed of Field.Control.",
+    "summary": "Field is a compound forms & inputs control composed of Field.Control.",
     "subParts": [
       "Control"
     ],
@@ -962,7 +995,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Forms & Inputs",
     "sourcePath": "packages/ui/src/textarea/Textarea.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI Textarea component in the Forms & Inputs category.",
+    "summary": "Textarea is a MercuryUI forms & inputs component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "React.ComponentProps<'textarea'>",
     "props": [
@@ -987,7 +1020,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Forms & Inputs",
     "sourcePath": "packages/ui/src/password-field/PasswordField.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI PasswordField component in the Forms & Inputs category.",
+    "summary": "PasswordField is a MercuryUI forms & inputs component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "Omit<BasePassword.Root.Props, 'children'>, Omit<BasePassword.Input.Props, 'id' | 'ref' | 'className' | 'children'>",
     "props": [
@@ -1012,7 +1045,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Forms & Inputs",
     "sourcePath": "packages/ui/src/number-field/NumberField.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI NumberField component in the Forms & Inputs category.",
+    "summary": "NumberField is a MercuryUI forms & inputs component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "Omit<BaseNumber.Root.Props, 'className'>",
     "props": [
@@ -1044,7 +1077,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Forms & Inputs",
     "sourcePath": "packages/ui/src/otp-field/OTPField.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI OTPField component in the Forms & Inputs category.",
+    "summary": "OTPField is a MercuryUI forms & inputs component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "Omit<BaseOTP.Root.Props, 'className' | 'length'>",
     "props": [
@@ -1076,7 +1109,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Forms & Inputs",
     "sourcePath": "packages/ui/src/form/Form.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI Form component in the Forms & Inputs category.",
+    "summary": "Form is a MercuryUI forms & inputs component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [],
@@ -1093,7 +1126,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Forms & Inputs",
     "sourcePath": "packages/ui/src/form/Form.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI Fieldset component in the Forms & Inputs category.",
+    "summary": "Fieldset is a MercuryUI forms & inputs component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [],
@@ -1110,7 +1143,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Forms & Inputs",
     "sourcePath": "packages/ui/src/checkbox/Checkbox.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI Checkbox component in the Forms & Inputs category.",
+    "summary": "Checkbox is a MercuryUI forms & inputs component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "Omit<BaseCheckbox.Root.Props, 'className'>",
     "props": [
@@ -1149,7 +1182,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Forms & Inputs",
     "sourcePath": "packages/ui/src/radio/RadioGroup.tsx",
     "aliasOf": null,
-    "summary": "Compound component composed of RadioGroup.Root, RadioGroup.Item.",
+    "summary": "RadioGroup is a compound forms & inputs control composed of RadioGroup.Root, RadioGroup.Item.",
     "subParts": [
       "Root",
       "Item"
@@ -1169,7 +1202,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Forms & Inputs",
     "sourcePath": "packages/ui/src/slider/Slider.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI Slider component in the Forms & Inputs category.",
+    "summary": "Slider is a MercuryUI forms & inputs component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "Omit<BaseSlider.Root.Props, 'className'>",
     "props": [
@@ -1236,7 +1269,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Navigation",
     "sourcePath": "packages/ui/src/accordion/Accordion.tsx",
     "aliasOf": null,
-    "summary": "Compound component composed of Accordion.Root, Accordion.Item, Accordion.Trigger, Accordion.Panel.",
+    "summary": "Accordion is a compound navigation control composed of Accordion.Root, Accordion.Item, Accordion.Trigger, Accordion.Panel.",
     "subParts": [
       "Root",
       "Item",
@@ -1258,7 +1291,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Navigation",
     "sourcePath": "packages/ui/src/collapsible/Collapsible.tsx",
     "aliasOf": null,
-    "summary": "Compound component composed of Collapsible.Root, Collapsible.Trigger, Collapsible.Panel.",
+    "summary": "Collapsible is a compound navigation control composed of Collapsible.Root, Collapsible.Trigger, Collapsible.Panel.",
     "subParts": [
       "Root",
       "Trigger",
@@ -1279,7 +1312,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Feedback & Status",
     "sourcePath": "packages/ui/src/progress/Progress.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI Progress component in the Feedback & Status category.",
+    "summary": "Progress is a MercuryUI feedback & status component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "Omit<BaseProgress.Root.Props, 'className'>",
     "props": [
@@ -1318,7 +1351,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Feedback & Status",
     "sourcePath": "packages/ui/src/meter/Meter.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI Meter component in the Feedback & Status category.",
+    "summary": "Meter is a MercuryUI feedback & status component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "Omit<BaseMeter.Root.Props, 'className'>",
     "props": [
@@ -1364,7 +1397,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Layout & Typography",
     "sourcePath": "packages/ui/src/avatar/Avatar.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI Avatar component in the Layout & Typography category.",
+    "summary": "Avatar is a MercuryUI layout & typography component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -1424,7 +1457,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Layout & Typography",
     "sourcePath": "packages/ui/src/chip/Chip.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI Badge component in the Layout & Typography category.",
+    "summary": "Badge is a MercuryUI layout & typography component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "React.ComponentProps<'span'>",
     "props": [
@@ -1460,7 +1493,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#components/foundations/sec-core-identity",
     "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
     "importCode": "import { Badge } from '@mercuryui/ui';",
-    "usageCode": "import { Badge } from '@mercuryui/ui';\n\nexport function Example() {\n  return <Badge>Example</Badge>;\n}"
+    "usageCode": "import { Badge } from '@mercuryui/ui';\n\nexport function Example() {\n  return <Badge>New</Badge>;\n}"
   },
   {
     "name": "Chip",
@@ -1470,7 +1503,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Layout & Typography",
     "sourcePath": "packages/ui/src/chip/Chip.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI Chip component in the Layout & Typography category.",
+    "summary": "Chip is a MercuryUI layout & typography component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "Omit<React.ComponentProps<'button'>, 'onClick'>",
     "props": [
@@ -1506,7 +1539,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#components/forms/sec-form-selection",
     "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
     "importCode": "import { Chip } from '@mercuryui/ui';",
-    "usageCode": "import { Chip } from '@mercuryui/ui';\n\nexport function Example() {\n  return <Chip>Example</Chip>;\n}"
+    "usageCode": "import { Chip } from '@mercuryui/ui';\n\nexport function Example() {\n  return <Chip selected>Draft</Chip>;\n}"
   },
   {
     "name": "ListGroup",
@@ -1516,12 +1549,12 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Data Display & Charts",
     "sourcePath": "packages/ui/src/list-row/ListRow.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI ListGroup component in the Data Display & Charts category.",
+    "summary": "ListGroup is a MercuryUI data display & charts component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [],
     "demoRoute": "#components/data/sec-data-charts",
-    "accessibility": "Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.",
+    "accessibility": "Rows are keyboard operable. Swipe actions have a visible button or keyboard equivalent.",
     "importCode": "import { ListGroup } from '@mercuryui/ui';",
     "usageCode": "import { ListGroup } from '@mercuryui/ui';\n\nexport function Example() {\n  return <ListGroup />;\n}"
   },
@@ -1533,12 +1566,12 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Data Display & Charts",
     "sourcePath": "packages/ui/src/list-row/ListRow.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI ListRow component in the Data Display & Charts category.",
+    "summary": "ListRow is a MercuryUI data display & charts component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [],
     "demoRoute": "#components/data/sec-data-charts",
-    "accessibility": "Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.",
+    "accessibility": "Rows are keyboard operable. Swipe actions have a visible button or keyboard equivalent.",
     "importCode": "import { ListRow } from '@mercuryui/ui';",
     "usageCode": "import { ListRow } from '@mercuryui/ui';\n\nexport function Example() {\n  return <ListRow />;\n}"
   },
@@ -1550,7 +1583,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Media & Interactive",
     "sourcePath": "packages/ui/src/scroll-area/ScrollArea.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI ScrollArea component in the Media & Interactive category.",
+    "summary": "ScrollArea is a MercuryUI media & interactive component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -1579,7 +1612,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#components/gallery/sec-gal-media",
     "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
     "importCode": "import { ScrollArea } from '@mercuryui/ui';",
-    "usageCode": "import { ScrollArea } from '@mercuryui/ui';\n\nexport function Example() {\n  return <ScrollArea>Example</ScrollArea>;\n}"
+    "usageCode": "import { ScrollArea } from '@mercuryui/ui';\n\nexport function Example() {\n  return <ScrollArea>Scroll Area</ScrollArea>;\n}"
   },
   {
     "name": "Skeleton",
@@ -1589,7 +1622,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Feedback & Status",
     "sourcePath": "packages/ui/src/skeleton/Skeleton.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI Skeleton component in the Feedback & Status category.",
+    "summary": "Skeleton is a MercuryUI feedback & status component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "React.ComponentProps<'span'>",
     "props": [
@@ -1628,7 +1661,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Feedback & Status",
     "sourcePath": "packages/ui/src/empty-state/EmptyState.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI EmptyState component in the Feedback & Status category.",
+    "summary": "EmptyState is a MercuryUI feedback & status component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -1678,7 +1711,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#components/feedback/sec-fb-states",
     "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
     "importCode": "import { EmptyState } from '@mercuryui/ui';",
-    "usageCode": "import { EmptyState } from '@mercuryui/ui';\n\nexport function Example() {\n  return <EmptyState title=\"Example\" />;\n}"
+    "usageCode": "import { EmptyState } from '@mercuryui/ui';\n\nexport function Example() {\n  return <EmptyState title=\"Empty State\" />;\n}"
   },
   {
     "name": "Toaster",
@@ -1818,7 +1851,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Feedback & Status",
     "sourcePath": "packages/ui/src/toast/Toast.tsx",
     "aliasOf": null,
-    "summary": "Utility helper exported from @mercuryui/ui.",
+    "summary": "toast is a MercuryUI helper for feedback & status workflows.",
     "subParts": [],
     "extendsClause": "",
     "props": [],
@@ -1835,7 +1868,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Feedback & Status",
     "sourcePath": "packages/ui/src/toast/Toast.tsx",
     "aliasOf": null,
-    "summary": "Utility helper exported from @mercuryui/ui.",
+    "summary": "createToaster is a MercuryUI helper for feedback & status workflows.",
     "subParts": [],
     "extendsClause": "",
     "props": [],
@@ -1952,7 +1985,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Data Display & Charts",
     "sourcePath": "packages/ui/src/charts/LineChart.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI LineChart component in the Data Display & Charts category.",
+    "summary": "LineChart is a MercuryUI data display & charts component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -2028,9 +2061,26 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
       }
     ],
     "demoRoute": "#components/data/sec-data-charts",
-    "accessibility": "Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.",
+    "accessibility": "Charts expose a text alternative through labels and values. Interactive points remain reachable without relying on color alone.",
     "importCode": "import { LineChart } from '@mercuryui/ui';",
     "usageCode": "import { LineChart } from '@mercuryui/ui';\n\nexport function Example() {\n  return <LineChart />;\n}"
+  },
+  {
+    "name": "AreaChart",
+    "slug": "area-chart",
+    "kind": "component",
+    "category": "data",
+    "categoryTitle": "Data Display & Charts",
+    "sourcePath": "packages/ui/src/charts/LineChart.tsx",
+    "aliasOf": null,
+    "summary": "Area-filled alias of `LineChart`.",
+    "subParts": [],
+    "extendsClause": "",
+    "props": [],
+    "demoRoute": "#components/data/sec-data-charts",
+    "accessibility": "Charts expose a text alternative through labels and values. Interactive points remain reachable without relying on color alone.",
+    "importCode": "import { AreaChart } from '@mercuryui/ui';",
+    "usageCode": "import { AreaChart } from '@mercuryui/ui';\n\nexport function Example() {\n  return <AreaChart />;\n}"
   },
   {
     "name": "BarChart",
@@ -2040,7 +2090,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Data Display & Charts",
     "sourcePath": "packages/ui/src/charts/BarChart.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI BarChart component in the Data Display & Charts category.",
+    "summary": "BarChart is a MercuryUI data display & charts component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -2109,7 +2159,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
       }
     ],
     "demoRoute": "#components/data/sec-data-charts",
-    "accessibility": "Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.",
+    "accessibility": "Charts expose a text alternative through labels and values. Interactive points remain reachable without relying on color alone.",
     "importCode": "import { BarChart } from '@mercuryui/ui';",
     "usageCode": "import { BarChart } from '@mercuryui/ui';\n\nexport function Example() {\n  return <BarChart data={[]} />;\n}"
   },
@@ -2121,7 +2171,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Data Display & Charts",
     "sourcePath": "packages/ui/src/charts/DonutChart.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI DonutChart component in the Data Display & Charts category.",
+    "summary": "DonutChart is a MercuryUI data display & charts component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -2176,7 +2226,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
       }
     ],
     "demoRoute": "#components/data/sec-data-charts",
-    "accessibility": "Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.",
+    "accessibility": "Charts expose a text alternative through labels and values. Interactive points remain reachable without relying on color alone.",
     "importCode": "import { DonutChart } from '@mercuryui/ui';",
     "usageCode": "import { DonutChart } from '@mercuryui/ui';\n\nexport function Example() {\n  return <DonutChart data={[]} />;\n}"
   },
@@ -2188,7 +2238,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Data Display & Charts",
     "sourcePath": "packages/ui/src/charts/Sparkline.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI Sparkline component in the Data Display & Charts category.",
+    "summary": "Sparkline is a MercuryUI data display & charts component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -2250,7 +2300,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
       }
     ],
     "demoRoute": "#components/data/sec-data-charts",
-    "accessibility": "Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.",
+    "accessibility": "Charts expose a text alternative through labels and values. Interactive points remain reachable without relying on color alone.",
     "importCode": "import { Sparkline } from '@mercuryui/ui';",
     "usageCode": "import { Sparkline } from '@mercuryui/ui';\n\nexport function Example() {\n  return <Sparkline data={[]} />;\n}"
   },
@@ -2323,6 +2373,59 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
     "importCode": "import { CarouselGallery } from '@mercuryui/ui';",
     "usageCode": "import { CarouselGallery } from '@mercuryui/ui';\n\nexport function Example() {\n  return <CarouselGallery images={[]} />;\n}"
+  },
+  {
+    "name": "Carousel",
+    "slug": "carousel",
+    "kind": "alias",
+    "category": "media",
+    "categoryTitle": "Media & Interactive",
+    "sourcePath": "packages/ui/src/gallery/CarouselGallery.tsx",
+    "aliasOf": "CarouselGallery",
+    "summary": "Physics-based Swiper hero carousel with finger-linked depth scaling, stretching pill dots, keyboard navigation, and fullscreen Lightbox.",
+    "subParts": [],
+    "extendsClause": "",
+    "props": [
+      {
+        "name": "images",
+        "type": "GalleryImage[]",
+        "required": true,
+        "defaultValue": "",
+        "description": ""
+      },
+      {
+        "name": "lightbox",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "true",
+        "description": ""
+      },
+      {
+        "name": "loop",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": "Infinite loop vs rubber-band edge resistance (default: false / rubber-band)."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'Image carousel'",
+        "description": "Accessible name for screen readers."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": "",
+        "description": "Additional CSS class name applied to the root element."
+      }
+    ],
+    "demoRoute": "#components/gallery/sec-gal-media",
+    "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
+    "importCode": "import { Carousel } from '@mercuryui/ui';",
+    "usageCode": "import { Carousel } from '@mercuryui/ui';\n\nexport function Example() {\n  return <Carousel images={[]} />;\n}"
   },
   {
     "name": "SwipeDeck",
@@ -2431,6 +2534,112 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "usageCode": "import { FilmstripGallery } from '@mercuryui/ui';\n\nexport function Example() {\n  return <FilmstripGallery images={[]} />;\n}"
   },
   {
+    "name": "ImageGallery",
+    "slug": "image-gallery",
+    "kind": "alias",
+    "category": "media",
+    "categoryTitle": "Media & Interactive",
+    "sourcePath": "packages/ui/src/gallery/FilmstripGallery.tsx",
+    "aliasOf": "FilmstripGallery",
+    "summary": "Linked Swiper stage + momentum FreeMode thumbnail strip with full keyboard navigation, optional loop or rubber-band resistance, and fullscreen Lightbox.",
+    "subParts": [],
+    "extendsClause": "",
+    "props": [
+      {
+        "name": "images",
+        "type": "GalleryImage[]",
+        "required": true,
+        "defaultValue": "",
+        "description": ""
+      },
+      {
+        "name": "lightbox",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "true",
+        "description": ""
+      },
+      {
+        "name": "loop",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": "Infinite loop vs rubber-band edge resistance (default: false / rubber-band)."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'Filmstrip gallery'",
+        "description": "Accessible name for screen readers."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": "",
+        "description": "Additional CSS class name applied to the root element."
+      }
+    ],
+    "demoRoute": "#components/gallery/sec-gal-media",
+    "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
+    "importCode": "import { ImageGallery } from '@mercuryui/ui';",
+    "usageCode": "import { ImageGallery } from '@mercuryui/ui';\n\nexport function Example() {\n  return <ImageGallery images={[]} />;\n}"
+  },
+  {
+    "name": "Filmstrip",
+    "slug": "filmstrip",
+    "kind": "alias",
+    "category": "media",
+    "categoryTitle": "Media & Interactive",
+    "sourcePath": "packages/ui/src/gallery/FilmstripGallery.tsx",
+    "aliasOf": "FilmstripGallery",
+    "summary": "Linked Swiper stage + momentum FreeMode thumbnail strip with full keyboard navigation, optional loop or rubber-band resistance, and fullscreen Lightbox.",
+    "subParts": [],
+    "extendsClause": "",
+    "props": [
+      {
+        "name": "images",
+        "type": "GalleryImage[]",
+        "required": true,
+        "defaultValue": "",
+        "description": ""
+      },
+      {
+        "name": "lightbox",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "true",
+        "description": ""
+      },
+      {
+        "name": "loop",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": "Infinite loop vs rubber-band edge resistance (default: false / rubber-band)."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'Filmstrip gallery'",
+        "description": "Accessible name for screen readers."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": "",
+        "description": "Additional CSS class name applied to the root element."
+      }
+    ],
+    "demoRoute": "#components/gallery/sec-gal-media",
+    "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
+    "importCode": "import { Filmstrip } from '@mercuryui/ui';",
+    "usageCode": "import { Filmstrip } from '@mercuryui/ui';\n\nexport function Example() {\n  return <Filmstrip images={[]} />;\n}"
+  },
+  {
     "name": "MasonryGallery",
     "slug": "masonry-gallery",
     "kind": "component",
@@ -2482,6 +2691,59 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
     "importCode": "import { MasonryGallery } from '@mercuryui/ui';",
     "usageCode": "import { MasonryGallery } from '@mercuryui/ui';\n\nexport function Example() {\n  return <MasonryGallery images={[]} />;\n}"
+  },
+  {
+    "name": "MasonryGrid",
+    "slug": "masonry-grid",
+    "kind": "alias",
+    "category": "media",
+    "categoryTitle": "Media & Interactive",
+    "sourcePath": "packages/ui/src/gallery/MasonryGallery.tsx",
+    "aliasOf": "MasonryGallery",
+    "summary": "Editorial rounded masonry grid that opens the fullscreen Swiper-powered Lightbox.",
+    "subParts": [],
+    "extendsClause": "",
+    "props": [
+      {
+        "name": "images",
+        "type": "GalleryImage[]",
+        "required": true,
+        "defaultValue": "",
+        "description": ""
+      },
+      {
+        "name": "lightbox",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "true",
+        "description": ""
+      },
+      {
+        "name": "loop",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": ""
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'Photo grid'",
+        "description": "Accessible name for screen readers."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": "",
+        "description": "Additional CSS class name applied to the root element."
+      }
+    ],
+    "demoRoute": "#components/gallery/sec-gal-media",
+    "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
+    "importCode": "import { MasonryGrid } from '@mercuryui/ui';",
+    "usageCode": "import { MasonryGrid } from '@mercuryui/ui';\n\nexport function Example() {\n  return <MasonryGrid images={[]} />;\n}"
   },
   {
     "name": "Lightbox",
@@ -2541,7 +2803,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#components/gallery/sec-gal-media",
     "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
     "importCode": "import { Lightbox } from '@mercuryui/ui';",
-    "usageCode": "import { Lightbox } from '@mercuryui/ui';\n\nexport function Example() {\n  return <Lightbox images={[]} index=\"Example\" onIndexChange={() => {}} />;\n}"
+    "usageCode": "import { Lightbox } from '@mercuryui/ui';\n\nexport function Example() {\n  return <Lightbox images={[]} index=\"Lightbox\" onIndexChange={() => {}} />;\n}"
   },
   {
     "name": "GooeyLayer",
@@ -2590,7 +2852,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#components/foundations/sec-core-surfaces",
     "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
     "importCode": "import { GlidingHighlight } from '@mercuryui/ui';",
-    "usageCode": "import { GlidingHighlight } from '@mercuryui/ui';\n\nexport function Example() {\n  return <GlidingHighlight containerRef=\"Example\" />;\n}"
+    "usageCode": "import { GlidingHighlight } from '@mercuryui/ui';\n\nexport function Example() {\n  return <GlidingHighlight containerRef=\"Gliding Highlight\" />;\n}"
   },
   {
     "name": "MotionProvider",
@@ -2600,14 +2862,14 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Motion, Theme & Sound",
     "sourcePath": "packages/ui/src/motion/MotionProvider.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI MotionProvider component in the Motion, Theme & Sound category.",
+    "summary": "MotionProvider is a MercuryUI motion, theme & sound provider with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [],
     "demoRoute": "#components/foundations/sec-core-surfaces",
     "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
     "importCode": "import { MotionProvider } from '@mercuryui/ui';",
-    "usageCode": "import { MotionProvider } from '@mercuryui/ui';\n\nexport function Example() {\n  return <MotionProvider>Example</MotionProvider>;\n}"
+    "usageCode": "import { MotionProvider } from '@mercuryui/ui';\n\nexport function Example() {\n  return <MotionProvider>Motion Provider</MotionProvider>;\n}"
   },
   {
     "name": "useMotionSettings",
@@ -2617,7 +2879,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Motion, Theme & Sound",
     "sourcePath": "packages/ui/src/motion/MotionProvider.tsx",
     "aliasOf": null,
-    "summary": "React hook exported from @mercuryui/ui for motion, theme & sound workflows.",
+    "summary": "useMotionSettings is a React hook for motion, theme & sound state in MercuryUI applications.",
     "subParts": [],
     "extendsClause": "",
     "props": [],
@@ -2651,7 +2913,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Motion, Theme & Sound",
     "sourcePath": "packages/ui/src/motion/MotionProvider.tsx",
     "aliasOf": null,
-    "summary": "Utility helper exported from @mercuryui/ui.",
+    "summary": "defaultMotion is a MercuryUI helper for motion, theme & sound workflows.",
     "subParts": [],
     "extendsClause": "",
     "props": [],
@@ -2685,7 +2947,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Motion, Theme & Sound",
     "sourcePath": "packages/ui/src/motion/spring.ts",
     "aliasOf": null,
-    "summary": "Utility helper exported from @mercuryui/ui.",
+    "summary": "stepSpring is a MercuryUI helper for motion, theme & sound workflows.",
     "subParts": [],
     "extendsClause": "",
     "props": [],
@@ -2968,7 +3230,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Motion, Theme & Sound",
     "sourcePath": "packages/ui/src/motion/sound.ts",
     "aliasOf": null,
-    "summary": "Utility helper exported from @mercuryui/ui.",
+    "summary": "isMercurySoundEnabled is a MercuryUI helper for motion, theme & sound workflows.",
     "subParts": [],
     "extendsClause": "",
     "props": [],
@@ -2985,7 +3247,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Motion, Theme & Sound",
     "sourcePath": "packages/ui/src/motion/sound.ts",
     "aliasOf": null,
-    "summary": "Utility helper exported from @mercuryui/ui.",
+    "summary": "setMercurySoundEnabled is a MercuryUI helper for motion, theme & sound workflows.",
     "subParts": [],
     "extendsClause": "",
     "props": [],
@@ -3002,7 +3264,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Motion, Theme & Sound",
     "sourcePath": "packages/ui/src/motion/sound.ts",
     "aliasOf": null,
-    "summary": "Utility helper exported from @mercuryui/ui.",
+    "summary": "subscribeMercurySound is a MercuryUI helper for motion, theme & sound workflows.",
     "subParts": [],
     "extendsClause": "",
     "props": [],
@@ -3019,7 +3281,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Motion, Theme & Sound",
     "sourcePath": "packages/ui/src/theme/Theme.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI ThemeProvider component in the Motion, Theme & Sound category.",
+    "summary": "ThemeProvider is a MercuryUI motion, theme & sound provider with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -3069,7 +3331,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#components/foundations/sec-core-surfaces",
     "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
     "importCode": "import { ThemeProvider } from '@mercuryui/ui';",
-    "usageCode": "import { ThemeProvider } from '@mercuryui/ui';\n\nexport function Example() {\n  return <ThemeProvider>Example</ThemeProvider>;\n}"
+    "usageCode": "import { ThemeProvider } from '@mercuryui/ui';\n\nexport function Example() {\n  return <ThemeProvider>Theme Provider</ThemeProvider>;\n}"
   },
   {
     "name": "useTheme",
@@ -3079,7 +3341,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Motion, Theme & Sound",
     "sourcePath": "packages/ui/src/theme/Theme.tsx",
     "aliasOf": null,
-    "summary": "React hook exported from @mercuryui/ui for motion, theme & sound workflows.",
+    "summary": "useTheme is a React hook for motion, theme & sound state in MercuryUI applications.",
     "subParts": [],
     "extendsClause": "",
     "props": [],
@@ -3135,7 +3397,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#components/foundations/sec-core-surfaces",
     "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
     "importCode": "import { ExpressionScope } from '@mercuryui/ui';",
-    "usageCode": "import { ExpressionScope } from '@mercuryui/ui';\n\nexport function Example() {\n  return <ExpressionScope level=\"Example\">Example</ExpressionScope>;\n}"
+    "usageCode": "import { ExpressionScope } from '@mercuryui/ui';\n\nexport function Example() {\n  return <ExpressionScope level=\"Expression Scope\">Expression Scope</ExpressionScope>;\n}"
   },
   {
     "name": "ThemeToggle",
@@ -3309,7 +3571,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#gallery/exp-world-clock",
     "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
     "importCode": "import { RollingPicker } from '@mercuryui/ui';",
-    "usageCode": "import { RollingPicker } from '@mercuryui/ui';\n\nexport function Example() {\n  return <RollingPicker items={[]} value=\"Example\" onValueChange={() => {}} />;\n}"
+    "usageCode": "import { RollingPicker } from '@mercuryui/ui';\n\nexport function Example() {\n  return <RollingPicker items={[]} value=\"Rolling Picker\" onValueChange={() => {}} />;\n}"
   },
   {
     "name": "LiquidRange",
@@ -3488,7 +3750,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Expressive Controls",
     "sourcePath": "packages/ui/src/expressive/TactileControls.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI StickerBadge component in the Expressive Controls category.",
+    "summary": "StickerBadge is a MercuryUI expressive controls component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -3545,7 +3807,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#gallery/exp-tactile-studio",
     "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
     "importCode": "import { StickerBadge } from '@mercuryui/ui';",
-    "usageCode": "import { StickerBadge } from '@mercuryui/ui';\n\nexport function Example() {\n  return <StickerBadge>Example</StickerBadge>;\n}"
+    "usageCode": "import { StickerBadge } from '@mercuryui/ui';\n\nexport function Example() {\n  return <StickerBadge>Sticker Badge</StickerBadge>;\n}"
   },
   {
     "name": "KineticType",
@@ -3555,7 +3817,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Expressive Controls",
     "sourcePath": "packages/ui/src/expressive/TactileControls.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI KineticType component in the Expressive Controls category.",
+    "summary": "KineticType is a MercuryUI expressive controls component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -3598,7 +3860,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#gallery/exp-tactile-studio",
     "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
     "importCode": "import { KineticType } from '@mercuryui/ui';",
-    "usageCode": "import { KineticType } from '@mercuryui/ui';\n\nexport function Example() {\n  return <KineticType text=\"Example\" />;\n}"
+    "usageCode": "import { KineticType } from '@mercuryui/ui';\n\nexport function Example() {\n  return <KineticType text=\"Kinetic Type\" />;\n}"
   },
   {
     "name": "OrbitMenu",
@@ -3608,7 +3870,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Expressive Controls",
     "sourcePath": "packages/ui/src/expressive/TactileControls.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI OrbitMenu component in the Expressive Controls category.",
+    "summary": "OrbitMenu is a MercuryUI expressive controls component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -3654,7 +3916,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Expressive Controls",
     "sourcePath": "packages/ui/src/expressive/TactileControls.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI MorphingFab component in the Expressive Controls category.",
+    "summary": "MorphingFab is a MercuryUI expressive controls component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -3732,7 +3994,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#gallery/exp-tactile-studio",
     "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
     "importCode": "import { MorphingFab } from '@mercuryui/ui';",
-    "usageCode": "import { MorphingFab } from '@mercuryui/ui';\n\nexport function Example() {\n  return <MorphingFab label=\"Example\">Example</MorphingFab>;\n}"
+    "usageCode": "import { MorphingFab } from '@mercuryui/ui';\n\nexport function Example() {\n  return <MorphingFab label=\"Morphing Fab\">Morphing Fab</MorphingFab>;\n}"
   },
   {
     "name": "SegmentedGauge",
@@ -3742,7 +4004,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Expressive Controls",
     "sourcePath": "packages/ui/src/expressive/TactileControls.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI SegmentedGauge component in the Expressive Controls category.",
+    "summary": "SegmentedGauge is a MercuryUI expressive controls component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -3830,7 +4092,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Expressive Controls",
     "sourcePath": "packages/ui/src/expressive/TactileControls.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI ElasticAccordion component in the Expressive Controls category.",
+    "summary": "ElasticAccordion is a MercuryUI expressive controls component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -3869,7 +4131,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Expressive Controls",
     "sourcePath": "packages/ui/src/expressive/TactileControls.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI PeelCard component in the Expressive Controls category.",
+    "summary": "PeelCard is a MercuryUI expressive controls component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -3926,7 +4188,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#gallery/exp-card-stack",
     "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
     "importCode": "import { PeelCard } from '@mercuryui/ui';",
-    "usageCode": "import { PeelCard } from '@mercuryui/ui';\n\nexport function Example() {\n  return <PeelCard front=\"Example\" back=\"Example\" />;\n}"
+    "usageCode": "import { PeelCard } from '@mercuryui/ui';\n\nexport function Example() {\n  return <PeelCard front=\"Peel Card\" back=\"Peel Card\" />;\n}"
   },
   {
     "name": "MagneticDock",
@@ -3936,7 +4198,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Expressive Controls",
     "sourcePath": "packages/ui/src/expressive/TactileControls.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI MagneticDock component in the Expressive Controls category.",
+    "summary": "MagneticDock is a MercuryUI expressive controls component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -3979,7 +4241,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#gallery/exp-tactile-studio",
     "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
     "importCode": "import { MagneticDock } from '@mercuryui/ui';",
-    "usageCode": "import { MagneticDock } from '@mercuryui/ui';\n\nexport function Example() {\n  return <MagneticDock items={[]} value=\"Example\" onValueChange={() => {}} />;\n}"
+    "usageCode": "import { MagneticDock } from '@mercuryui/ui';\n\nexport function Example() {\n  return <MagneticDock items={[]} value=\"Magnetic Dock\" onValueChange={() => {}} />;\n}"
   },
   {
     "name": "Text",
@@ -3989,7 +4251,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Layout & Typography",
     "sourcePath": "packages/ui/src/primitives/Primitives.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI Text component in the Layout & Typography category.",
+    "summary": "Text is a MercuryUI layout & typography component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "React.HTMLAttributes<HTMLElement>",
     "props": [
@@ -4049,7 +4311,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Layout & Typography",
     "sourcePath": "packages/ui/src/primitives/Primitives.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI Heading component in the Layout & Typography category.",
+    "summary": "Heading is a MercuryUI layout & typography component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "React.HTMLAttributes<HTMLHeadingElement>",
     "props": [
@@ -4081,7 +4343,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Layout & Typography",
     "sourcePath": "packages/ui/src/primitives/Primitives.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI Link component in the Layout & Typography category.",
+    "summary": "Link is a MercuryUI layout & typography component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "React.ComponentProps<'a'>",
     "props": [
@@ -4120,7 +4382,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Layout & Typography",
     "sourcePath": "packages/ui/src/primitives/Primitives.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI Icon component in the Layout & Typography category.",
+    "summary": "Icon is a MercuryUI layout & typography component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "React.ComponentProps<'span'>",
     "props": [
@@ -4152,7 +4414,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Layout & Typography",
     "sourcePath": "packages/ui/src/primitives/Primitives.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI VisuallyHidden component in the Layout & Typography category.",
+    "summary": "VisuallyHidden is a MercuryUI layout & typography component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [],
@@ -4169,7 +4431,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Layout & Typography",
     "sourcePath": "packages/ui/src/primitives/Primitives.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI Divider component in the Layout & Typography category.",
+    "summary": "Divider is a MercuryUI layout & typography component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "React.ComponentProps<'div'>",
     "props": [
@@ -4208,7 +4470,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Layout & Typography",
     "sourcePath": "packages/ui/src/primitives/Primitives.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI StatusDot component in the Layout & Typography category.",
+    "summary": "StatusDot is a MercuryUI layout & typography component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "React.ComponentProps<'span'>",
     "props": [
@@ -4240,7 +4502,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Layout & Typography",
     "sourcePath": "packages/ui/src/primitives/Primitives.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI Tag component in the Layout & Typography category.",
+    "summary": "Tag is a MercuryUI layout & typography component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "React.ComponentProps<'span'>",
     "props": [
@@ -4293,7 +4555,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Layout & Typography",
     "sourcePath": "packages/ui/src/primitives/Primitives.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI Spinner component in the Layout & Typography category.",
+    "summary": "Spinner is a MercuryUI layout & typography component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "React.ComponentProps<'span'>",
     "props": [
@@ -4332,7 +4594,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Layout & Typography",
     "sourcePath": "packages/ui/src/primitives/Primitives.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI CircularProgress component in the Layout & Typography category.",
+    "summary": "CircularProgress is a MercuryUI layout & typography component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "React.ComponentProps<'div'>",
     "props": [
@@ -4385,6 +4647,66 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "usageCode": "import { CircularProgress } from '@mercuryui/ui';\n\nexport function Example() {\n  return <CircularProgress />;\n}"
   },
   {
+    "name": "RadialProgress",
+    "slug": "radial-progress",
+    "kind": "alias",
+    "category": "layout",
+    "categoryTitle": "Layout & Typography",
+    "sourcePath": "packages/ui/src/primitives/Primitives.tsx",
+    "aliasOf": "CircularProgress",
+    "summary": "Alias of CircularProgress.",
+    "subParts": [],
+    "extendsClause": "React.ComponentProps<'div'>",
+    "props": [
+      {
+        "name": "value",
+        "type": "number",
+        "required": false,
+        "defaultValue": "",
+        "description": "0 to 100. Omit for indeterminate mode."
+      },
+      {
+        "name": "size",
+        "type": "number",
+        "required": false,
+        "defaultValue": "44",
+        "description": "Visual size scale."
+      },
+      {
+        "name": "thickness",
+        "type": "number",
+        "required": false,
+        "defaultValue": "4",
+        "description": ""
+      },
+      {
+        "name": "tone",
+        "type": "'accent' | 'success' | 'warning' | 'danger' | 'neutral'",
+        "required": false,
+        "defaultValue": "'accent'",
+        "description": "Semantic or material surface tone."
+      },
+      {
+        "name": "showValue",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'Progress'",
+        "description": "Visible or accessible label."
+      }
+    ],
+    "demoRoute": "#components/data/sec-data-gauge",
+    "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
+    "importCode": "import { RadialProgress } from '@mercuryui/ui';",
+    "usageCode": "import { RadialProgress } from '@mercuryui/ui';\n\nexport function Example() {\n  return <RadialProgress />;\n}"
+  },
+  {
     "name": "AvatarGroup",
     "slug": "avatar-group",
     "kind": "component",
@@ -4392,7 +4714,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Layout & Typography",
     "sourcePath": "packages/ui/src/primitives/Primitives.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI AvatarGroup component in the Layout & Typography category.",
+    "summary": "AvatarGroup is a MercuryUI layout & typography component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "React.ComponentProps<'div'>",
     "props": [
@@ -4417,7 +4739,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Layout & Typography",
     "sourcePath": "packages/ui/src/primitives/MercuryMark.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI MercuryMark component in the Layout & Typography category.",
+    "summary": "MercuryMark is a MercuryUI layout & typography component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "React.SVGProps<SVGSVGElement>",
     "props": [
@@ -4473,7 +4795,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Layout & Typography",
     "sourcePath": "packages/ui/src/layout/Layout.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI Surface component in the Layout & Typography category.",
+    "summary": "Surface is a MercuryUI layout & typography component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "React.HTMLAttributes<HTMLElement>",
     "props": [
@@ -4530,7 +4852,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#components/foundations/sec-core-surfaces",
     "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
     "importCode": "import { Surface } from '@mercuryui/ui';",
-    "usageCode": "import { Surface } from '@mercuryui/ui';\n\nexport function Example() {\n  return <Surface>Example</Surface>;\n}"
+    "usageCode": "import { Surface } from '@mercuryui/ui';\n\nexport function Example() {\n  return <Surface>Surface</Surface>;\n}"
   },
   {
     "name": "Card",
@@ -4540,7 +4862,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Layout & Typography",
     "sourcePath": "packages/ui/src/layout/Layout.tsx",
     "aliasOf": null,
-    "summary": "Compound component composed of Card.Root, Card.Header, Card.Title, Card.Description, Card.Body, Card.Footer.",
+    "summary": "Card is a compound layout & typography control composed of Card.Root, Card.Header, Card.Title, Card.Description, Card.Body, Card.Footer.",
     "subParts": [
       "Root",
       "Header",
@@ -4600,7 +4922,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Layout & Typography",
     "sourcePath": "packages/ui/src/layout/Layout.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI Stack component in the Layout & Typography category.",
+    "summary": "Stack is a MercuryUI layout & typography component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "React.ComponentProps<'div'>",
     "props": [
@@ -4653,7 +4975,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Layout & Typography",
     "sourcePath": "packages/ui/src/layout/Layout.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI Grid component in the Layout & Typography category.",
+    "summary": "Grid is a MercuryUI layout & typography component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "React.ComponentProps<'div'>",
     "props": [
@@ -4699,7 +5021,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Layout & Typography",
     "sourcePath": "packages/ui/src/layout/Layout.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI Container component in the Layout & Typography category.",
+    "summary": "Container is a MercuryUI layout & typography component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "React.ComponentProps<'div'>",
     "props": [
@@ -4731,7 +5053,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Layout & Typography",
     "sourcePath": "packages/ui/src/layout/Layout.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI AspectRatio component in the Layout & Typography category.",
+    "summary": "AspectRatio is a MercuryUI layout & typography component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "React.ComponentProps<'div'>",
     "props": [
@@ -4763,7 +5085,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Forms & Inputs",
     "sourcePath": "packages/ui/src/forms-advanced/FormFields.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI FormField component in the Forms & Inputs category.",
+    "summary": "FormField is a MercuryUI forms & inputs component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "React.ComponentProps<'div'>",
     "props": [
@@ -4823,7 +5145,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Forms & Inputs",
     "sourcePath": "packages/ui/src/forms-advanced/FormFields.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI ValidationMessage component in the Forms & Inputs category.",
+    "summary": "ValidationMessage is a MercuryUI forms & inputs component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "React.ComponentProps<'p'>",
     "props": [
@@ -4848,7 +5170,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Forms & Inputs",
     "sourcePath": "packages/ui/src/forms-advanced/FormFields.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI TextField component in the Forms & Inputs category.",
+    "summary": "TextField is a MercuryUI forms & inputs component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "Omit<React.ComponentProps<'input'>, 'size' | 'prefix'>",
     "props": [
@@ -4929,7 +5251,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Forms & Inputs",
     "sourcePath": "packages/ui/src/forms-advanced/FormFields.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI SearchField component in the Forms & Inputs category.",
+    "summary": "SearchField is a MercuryUI forms & inputs component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "Omit<TextFieldProps, 'type' | 'prefix'>",
     "props": [
@@ -4961,7 +5283,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Forms & Inputs",
     "sourcePath": "packages/ui/src/forms-advanced/FormFields.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI InputGroup component in the Forms & Inputs category.",
+    "summary": "InputGroup is a MercuryUI forms & inputs component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "Omit<React.ComponentProps<'input'>, 'prefix'>",
     "props": [
@@ -5000,7 +5322,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Forms & Inputs",
     "sourcePath": "packages/ui/src/forms-advanced/FormFields.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI PINInput component in the Forms & Inputs category.",
+    "summary": "PINInput is a MercuryUI forms & inputs component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -5081,7 +5403,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Forms & Inputs",
     "sourcePath": "packages/ui/src/forms-advanced/FormFields.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI CheckboxGroup component in the Forms & Inputs category.",
+    "summary": "CheckboxGroup is a MercuryUI forms & inputs component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -5148,7 +5470,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Forms & Inputs",
     "sourcePath": "packages/ui/src/forms-advanced/FormFields.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI Toggle component in the Forms & Inputs category.",
+    "summary": "Toggle is a MercuryUI forms & inputs component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "Omit<React.ComponentProps<'button'>, 'onChange'>",
     "props": [
@@ -5187,7 +5509,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Forms & Inputs",
     "sourcePath": "packages/ui/src/forms-advanced/FormFields.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI ToggleGroup component in the Forms & Inputs category.",
+    "summary": "ToggleGroup is a MercuryUI forms & inputs component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -5254,7 +5576,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Forms & Inputs",
     "sourcePath": "packages/ui/src/forms-advanced/FormFields.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI RangeSlider component in the Forms & Inputs category.",
+    "summary": "RangeSlider is a MercuryUI forms & inputs component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -5335,7 +5657,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Forms & Inputs",
     "sourcePath": "packages/ui/src/forms-advanced/FormFields.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI EditableText component in the Forms & Inputs category.",
+    "summary": "EditableText is a MercuryUI forms & inputs component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -5395,7 +5717,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Pickers & Selection",
     "sourcePath": "packages/ui/src/forms-advanced/Pickers.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI TagInput component in the Pickers & Selection category.",
+    "summary": "TagInput is a MercuryUI pickers & selection component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -5469,7 +5791,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Pickers & Selection",
     "sourcePath": "packages/ui/src/forms-advanced/Pickers.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI MultiSelect component in the Pickers & Selection category.",
+    "summary": "MultiSelect is a MercuryUI pickers & selection component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -5536,7 +5858,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Pickers & Selection",
     "sourcePath": "packages/ui/src/forms-advanced/Pickers.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI Autocomplete component in the Pickers & Selection category.",
+    "summary": "Autocomplete is a MercuryUI pickers & selection component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -5603,7 +5925,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Pickers & Selection",
     "sourcePath": "packages/ui/src/forms-advanced/Pickers.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI Rating component in the Pickers & Selection category.",
+    "summary": "Rating is a MercuryUI pickers & selection component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -5670,7 +5992,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Pickers & Selection",
     "sourcePath": "packages/ui/src/forms-advanced/Pickers.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI ColorPicker component in the Pickers & Selection category.",
+    "summary": "ColorPicker is a MercuryUI pickers & selection component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -5723,7 +6045,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Pickers & Selection",
     "sourcePath": "packages/ui/src/forms-advanced/Pickers.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI Calendar component in the Pickers & Selection category.",
+    "summary": "Calendar is a MercuryUI pickers & selection component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -5746,7 +6068,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "(date: Date) => void",
         "required": false,
         "defaultValue": "",
-        "description": "Callback fired when an item or date is selected."
+        "description": "Callback fired when the current selection changes."
       },
       {
         "name": "className",
@@ -5757,9 +6079,9 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
       }
     ],
     "demoRoute": "#components/forms/sec-form-pickers",
-    "accessibility": "Supports keyboard navigation, visible :focus-visible rings, ARIA state attributes, and 48px minimum touch targets.",
+    "accessibility": "Implements the APG date-grid pattern with a roving tabindex, arrow-key day movement, PageUp/PageDown month changes, aria-selected on the chosen day, and aria-current=\"date\" for today.",
     "importCode": "import { Calendar } from '@mercuryui/ui';",
-    "usageCode": "import { Calendar } from '@mercuryui/ui';\n\nexport function Example() {\n  return <Calendar />;\n}"
+    "usageCode": "import { Calendar } from '@mercuryui/ui';\n\nexport function Example() {\n  return <Calendar value={new Date(2027, 0, 15)} onSelect={(date) => console.log(date)} />;\n}"
   },
   {
     "name": "DatePicker",
@@ -5769,7 +6091,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Pickers & Selection",
     "sourcePath": "packages/ui/src/forms-advanced/Pickers.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI DatePicker component in the Pickers & Selection category.",
+    "summary": "DatePicker is a MercuryUI pickers & selection component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -5822,7 +6144,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Pickers & Selection",
     "sourcePath": "packages/ui/src/forms-advanced/Pickers.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI DateRangePicker component in the Pickers & Selection category.",
+    "summary": "DateRangePicker is a MercuryUI pickers & selection component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -5875,7 +6197,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Pickers & Selection",
     "sourcePath": "packages/ui/src/forms-advanced/Pickers.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI TimePicker component in the Pickers & Selection category.",
+    "summary": "TimePicker is a MercuryUI pickers & selection component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -5921,7 +6243,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Pickers & Selection",
     "sourcePath": "packages/ui/src/forms-advanced/Pickers.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI Dropzone component in the Pickers & Selection category.",
+    "summary": "Dropzone is a MercuryUI pickers & selection component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -5981,7 +6303,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Pickers & Selection",
     "sourcePath": "packages/ui/src/forms-advanced/Pickers.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI FileUpload component in the Pickers & Selection category.",
+    "summary": "FileUpload is a MercuryUI pickers & selection component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -6148,7 +6470,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Navigation",
     "sourcePath": "packages/ui/src/navigation/Navigation.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI VerticalTabs component in the Navigation category.",
+    "summary": "VerticalTabs is a MercuryUI navigation component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -6208,7 +6530,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Navigation",
     "sourcePath": "packages/ui/src/navigation/Navigation.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI NavigationBar component in the Navigation category.",
+    "summary": "NavigationBar is a MercuryUI navigation component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "React.ComponentProps<'header'>",
     "props": [
@@ -6247,7 +6569,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Navigation",
     "sourcePath": "packages/ui/src/navigation/Navigation.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI Sidebar component in the Navigation category.",
+    "summary": "Sidebar is a MercuryUI navigation component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "Omit<React.ComponentProps<'aside'>, 'onSelect'>",
     "props": [
@@ -6270,7 +6592,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "(id: string) => void",
         "required": false,
         "defaultValue": "",
-        "description": "Callback fired when an item or date is selected."
+        "description": "Callback fired when the current selection changes."
       },
       {
         "name": "collapsed",
@@ -6307,7 +6629,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Navigation",
     "sourcePath": "packages/ui/src/navigation/Navigation.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI CollapsibleSidebar component in the Navigation category.",
+    "summary": "CollapsibleSidebar is a MercuryUI navigation component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [],
@@ -6324,7 +6646,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Navigation",
     "sourcePath": "packages/ui/src/navigation/Navigation.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI Breadcrumbs component in the Navigation category.",
+    "summary": "Breadcrumbs is a MercuryUI navigation component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -6363,7 +6685,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Navigation",
     "sourcePath": "packages/ui/src/navigation/Navigation.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI Pagination component in the Navigation category.",
+    "summary": "Pagination is a MercuryUI navigation component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -6409,7 +6731,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Navigation",
     "sourcePath": "packages/ui/src/navigation/Navigation.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI Stepper component in the Navigation category.",
+    "summary": "Stepper is a MercuryUI navigation component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -6462,7 +6784,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Navigation",
     "sourcePath": "packages/ui/src/navigation/Navigation.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI Menubar component in the Navigation category.",
+    "summary": "Menubar is a MercuryUI navigation component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -6487,23 +6809,6 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "usageCode": "import { Menubar } from '@mercuryui/ui';\n\nexport function Example() {\n  return <Menubar menus={[]} />;\n}"
   },
   {
-    "name": "DropdownMenu",
-    "slug": "dropdown-menu",
-    "kind": "alias",
-    "category": "navigation",
-    "categoryTitle": "Navigation",
-    "sourcePath": "packages/ui/src/navigation/Navigation.tsx",
-    "aliasOf": null,
-    "summary": "Interactive MercuryUI DropdownMenu component in the Navigation category.",
-    "subParts": [],
-    "extendsClause": "",
-    "props": [],
-    "demoRoute": "#components/navigation/sec-nav-tabs",
-    "accessibility": "Implements roving keyboard focus (Arrow keys, Home, End) and semantic ARIA landmarks or tablist roles.",
-    "importCode": "import { DropdownMenu } from '@mercuryui/ui';",
-    "usageCode": "import { DropdownMenu } from '@mercuryui/ui';\n\nexport function Example() {\n  return <DropdownMenu />;\n}"
-  },
-  {
     "name": "Tooltip",
     "slug": "tooltip",
     "kind": "component",
@@ -6511,7 +6816,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Overlays & Popups",
     "sourcePath": "packages/ui/src/overlays/Overlays.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI Tooltip component in the Overlays & Popups category.",
+    "summary": "Tooltip is a MercuryUI overlays & popups component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -6547,7 +6852,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#components/popups/sec-pop-menus",
     "accessibility": "Manages focus trapping, Escape key dismissal, scroll locking, and focus restoration to the trigger element.",
     "importCode": "import { Tooltip } from '@mercuryui/ui';",
-    "usageCode": "import { Tooltip } from '@mercuryui/ui';\n\nexport function Example() {\n  return <Tooltip content=\"Example\">Example</Tooltip>;\n}"
+    "usageCode": "import { Tooltip } from '@mercuryui/ui';\n\nexport function Example() {\n  return <Tooltip content=\"Tooltip\">Tooltip</Tooltip>;\n}"
   },
   {
     "name": "HoverCard",
@@ -6557,7 +6862,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Overlays & Popups",
     "sourcePath": "packages/ui/src/overlays/Overlays.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI HoverCard component in the Overlays & Popups category.",
+    "summary": "HoverCard is a MercuryUI overlays & popups component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -6586,7 +6891,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#components/popups/sec-pop-menus",
     "accessibility": "Manages focus trapping, Escape key dismissal, scroll locking, and focus restoration to the trigger element.",
     "importCode": "import { HoverCard } from '@mercuryui/ui';",
-    "usageCode": "import { HoverCard } from '@mercuryui/ui';\n\nexport function Example() {\n  return <HoverCard trigger={<button type=\"button\">Open</button>}>Example</HoverCard>;\n}"
+    "usageCode": "import { HoverCard } from '@mercuryui/ui';\n\nexport function Example() {\n  return <HoverCard trigger={<button type=\"button\">Open Hover Card</button>}>Hover Card</HoverCard>;\n}"
   },
   {
     "name": "CommandPalette",
@@ -6596,7 +6901,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Overlays & Popups",
     "sourcePath": "packages/ui/src/overlays/Overlays.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI CommandPalette component in the Overlays & Popups category.",
+    "summary": "CommandPalette is a MercuryUI overlays & popups component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -6644,9 +6949,9 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
       }
     ],
     "demoRoute": "#components/popups/sec-pop-dialogs",
-    "accessibility": "Manages focus trapping, Escape key dismissal, scroll locking, and focus restoration to the trigger element.",
+    "accessibility": "The search field is labeled and shows a focus-visible ring. Arrow keys, Home, and End move the active option; Enter runs it; Escape closes the dialog.",
     "importCode": "import { CommandPalette } from '@mercuryui/ui';",
-    "usageCode": "import { CommandPalette } from '@mercuryui/ui';\n\nexport function Example() {\n  return <CommandPalette open={true} onOpenChange={() => {}} items={[]} />;\n}"
+    "usageCode": "import { CommandPalette } from '@mercuryui/ui';\n\nexport function Example() {\n  return (\n    <CommandPalette\n      open\n      onOpenChange={() => {}}\n      items={[{ id: 'save', label: 'Save changes', onSelect: () => {} }]}\n    />\n  );\n}"
   },
   {
     "name": "SpotlightSearch",
@@ -6655,15 +6960,58 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "category": "overlays",
     "categoryTitle": "Overlays & Popups",
     "sourcePath": "packages/ui/src/overlays/Overlays.tsx",
-    "aliasOf": null,
-    "summary": "Interactive MercuryUI SpotlightSearch component in the Overlays & Popups category.",
+    "aliasOf": "CommandPalette",
+    "summary": "Alias of CommandPalette.",
     "subParts": [],
     "extendsClause": "",
-    "props": [],
+    "props": [
+      {
+        "name": "open",
+        "type": "boolean",
+        "required": true,
+        "defaultValue": "",
+        "description": "Controlled open state."
+      },
+      {
+        "name": "onOpenChange",
+        "type": "(open: boolean) => void",
+        "required": true,
+        "defaultValue": "",
+        "description": "Callback fired when open state changes."
+      },
+      {
+        "name": "items",
+        "type": "CommandItem[]",
+        "required": true,
+        "defaultValue": "",
+        "description": "Array of items rendered by the component."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'Search commands",
+        "description": "Placeholder text shown when empty."
+      },
+      {
+        "name": "emptyText",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'No matching commands.'",
+        "description": "Fallback copy rendered when no items match."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'Command palette'",
+        "description": "Primary heading or title content."
+      }
+    ],
     "demoRoute": "#components/popups/sec-pop-dialogs",
-    "accessibility": "Manages focus trapping, Escape key dismissal, scroll locking, and focus restoration to the trigger element.",
+    "accessibility": "The search field is labeled and shows a focus-visible ring. Arrow keys, Home, and End move the active option; Enter runs it; Escape closes the dialog.",
     "importCode": "import { SpotlightSearch } from '@mercuryui/ui';",
-    "usageCode": "import { SpotlightSearch } from '@mercuryui/ui';\n\nexport function Example() {\n  return <SpotlightSearch />;\n}"
+    "usageCode": "import { CommandPalette } from '@mercuryui/ui';\n\nexport function Example() {\n  return (\n    <CommandPalette\n      open\n      onOpenChange={() => {}}\n      items={[{ id: 'save', label: 'Save changes', onSelect: () => {} }]}\n    />\n  );\n}"
   },
   {
     "name": "Drawer",
@@ -6673,7 +7021,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Overlays & Popups",
     "sourcePath": "packages/ui/src/overlays/Overlays.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI Drawer component in the Overlays & Popups category.",
+    "summary": "Drawer is a MercuryUI overlays & popups component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -6723,7 +7071,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#components/popups/sec-pop-dialogs",
     "accessibility": "Manages focus trapping, Escape key dismissal, scroll locking, and focus restoration to the trigger element.",
     "importCode": "import { Drawer } from '@mercuryui/ui';",
-    "usageCode": "import { Drawer } from '@mercuryui/ui';\n\nexport function Example() {\n  return <Drawer open={true} onOpenChange={() => {}}>Example</Drawer>;\n}"
+    "usageCode": "import { Drawer } from '@mercuryui/ui';\n\nexport function Example() {\n  return <Drawer open={true} onOpenChange={() => {}}>Drawer</Drawer>;\n}"
   },
   {
     "name": "BottomSheet",
@@ -6733,7 +7081,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Overlays & Popups",
     "sourcePath": "packages/ui/src/overlays/Overlays.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI BottomSheet component in the Overlays & Popups category.",
+    "summary": "BottomSheet is a MercuryUI overlays & popups component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -6777,7 +7125,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "number",
         "required": false,
         "defaultValue": "0",
-        "description": ""
+        "description": "Zero-based snap index used when the sheet opens."
       },
       {
         "name": "children",
@@ -6788,9 +7136,9 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
       }
     ],
     "demoRoute": "#components/popups/sec-pop-dialogs",
-    "accessibility": "Manages focus trapping, Escape key dismissal, scroll locking, and focus restoration to the trigger element.",
+    "accessibility": "Traps focus, restores it to the trigger, and dismisses on Escape. Multi-snap sheets expose a Resize sheet button that cycles snap heights from the keyboard.",
     "importCode": "import { BottomSheet } from '@mercuryui/ui';",
-    "usageCode": "import { BottomSheet } from '@mercuryui/ui';\n\nexport function Example() {\n  return <BottomSheet open={true} onOpenChange={() => {}}>Example</BottomSheet>;\n}"
+    "usageCode": "import { BottomSheet } from '@mercuryui/ui';\n\nexport function Example() {\n  return (\n    <BottomSheet open onOpenChange={() => {}} title=\"Quick share\" snapPoints={[0.45, 0.85]}>\n      Copy a link or export the current view.\n    </BottomSheet>\n  );\n}"
   },
   {
     "name": "Sheet",
@@ -6799,15 +7147,65 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "category": "overlays",
     "categoryTitle": "Overlays & Popups",
     "sourcePath": "packages/ui/src/overlays/Overlays.tsx",
-    "aliasOf": null,
-    "summary": "Interactive MercuryUI Sheet component in the Overlays & Popups category.",
+    "aliasOf": "BottomSheet",
+    "summary": "Alias of BottomSheet.",
     "subParts": [],
     "extendsClause": "",
-    "props": [],
+    "props": [
+      {
+        "name": "open",
+        "type": "boolean",
+        "required": true,
+        "defaultValue": "",
+        "description": "Controlled open state."
+      },
+      {
+        "name": "onOpenChange",
+        "type": "(open: boolean) => void",
+        "required": true,
+        "defaultValue": "",
+        "description": "Callback fired when open state changes."
+      },
+      {
+        "name": "title",
+        "type": "React.ReactNode",
+        "required": false,
+        "defaultValue": "",
+        "description": "Primary heading or title content."
+      },
+      {
+        "name": "description",
+        "type": "React.ReactNode",
+        "required": false,
+        "defaultValue": "",
+        "description": "Supporting secondary text."
+      },
+      {
+        "name": "snapPoints",
+        "type": "number[]",
+        "required": false,
+        "defaultValue": "",
+        "description": "Optional multi-snap heights as viewport fractions (e.g. [0.42, 0.86]) with rubber-band drag."
+      },
+      {
+        "name": "initialSnap",
+        "type": "number",
+        "required": false,
+        "defaultValue": "0",
+        "description": "Zero-based snap index used when the sheet opens."
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "required": true,
+        "defaultValue": "",
+        "description": "Component content."
+      }
+    ],
     "demoRoute": "#components/popups/sec-pop-dialogs",
-    "accessibility": "Manages focus trapping, Escape key dismissal, scroll locking, and focus restoration to the trigger element.",
+    "accessibility": "Traps focus, restores it to the trigger, and dismisses on Escape. Multi-snap sheets expose a Resize sheet button that cycles snap heights from the keyboard.",
     "importCode": "import { Sheet } from '@mercuryui/ui';",
-    "usageCode": "import { Sheet } from '@mercuryui/ui';\n\nexport function Example() {\n  return <Sheet />;\n}"
+    "usageCode": "import { BottomSheet } from '@mercuryui/ui';\n\nexport function Example() {\n  return (\n    <BottomSheet open onOpenChange={() => {}} title=\"Quick share\" snapPoints={[0.45, 0.85]}>\n      Copy a link or export the current view.\n    </BottomSheet>\n  );\n}"
   },
   {
     "name": "ActionSheet",
@@ -6817,7 +7215,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Overlays & Popups",
     "sourcePath": "packages/ui/src/overlays/Overlays.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI ActionSheet component in the Overlays & Popups category.",
+    "summary": "ActionSheet is a MercuryUI overlays & popups component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -6863,7 +7261,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Overlays & Popups",
     "sourcePath": "packages/ui/src/overlays/Overlays.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI FullscreenDialog component in the Overlays & Popups category.",
+    "summary": "FullscreenDialog is a MercuryUI overlays & popups component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -6906,7 +7304,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#components/popups/sec-pop-dialogs",
     "accessibility": "Manages focus trapping, Escape key dismissal, scroll locking, and focus restoration to the trigger element.",
     "importCode": "import { FullscreenDialog } from '@mercuryui/ui';",
-    "usageCode": "import { FullscreenDialog } from '@mercuryui/ui';\n\nexport function Example() {\n  return <FullscreenDialog open={true} onOpenChange={() => {}} title=\"Example\">Example</FullscreenDialog>;\n}"
+    "usageCode": "import { FullscreenDialog } from '@mercuryui/ui';\n\nexport function Example() {\n  return <FullscreenDialog open={true} onOpenChange={() => {}} title=\"Fullscreen Dialog\">Fullscreen Dialog</FullscreenDialog>;\n}"
   },
   {
     "name": "SpeedDial",
@@ -6916,7 +7314,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Overlays & Popups",
     "sourcePath": "packages/ui/src/overlays/Overlays.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI SpeedDial component in the Overlays & Popups category.",
+    "summary": "SpeedDial is a MercuryUI overlays & popups component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -6955,7 +7353,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Feedback & Status",
     "sourcePath": "packages/ui/src/feedback/Feedback.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI Alert component in the Feedback & Status category.",
+    "summary": "Alert is a MercuryUI feedback & status component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "Omit<React.ComponentProps<'div'>, 'title'>",
     "props": [
@@ -6998,7 +7396,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#components/feedback/sec-fb-alerts",
     "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
     "importCode": "import { Alert } from '@mercuryui/ui';",
-    "usageCode": "import { Alert } from '@mercuryui/ui';\n\nexport function Example() {\n  return <Alert>Example</Alert>;\n}"
+    "usageCode": "import { Alert } from '@mercuryui/ui';\n\nexport function Example() {\n  return <Alert>Changes saved</Alert>;\n}"
   },
   {
     "name": "Banner",
@@ -7008,7 +7406,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Feedback & Status",
     "sourcePath": "packages/ui/src/feedback/Feedback.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI Banner component in the Feedback & Status category.",
+    "summary": "Banner is a MercuryUI feedback & status component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "React.ComponentProps<'div'>",
     "props": [
@@ -7037,7 +7435,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#components/feedback/sec-fb-alerts",
     "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
     "importCode": "import { Banner } from '@mercuryui/ui';",
-    "usageCode": "import { Banner } from '@mercuryui/ui';\n\nexport function Example() {\n  return <Banner>Example</Banner>;\n}"
+    "usageCode": "import { Banner } from '@mercuryui/ui';\n\nexport function Example() {\n  return <Banner>Changes saved</Banner>;\n}"
   },
   {
     "name": "InlineMessage",
@@ -7047,7 +7445,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Feedback & Status",
     "sourcePath": "packages/ui/src/feedback/Feedback.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI InlineMessage component in the Feedback & Status category.",
+    "summary": "InlineMessage is a MercuryUI feedback & status component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "React.ComponentProps<'span'>",
     "props": [
@@ -7072,7 +7470,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Feedback & Status",
     "sourcePath": "packages/ui/src/feedback/Feedback.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI Snackbar component in the Feedback & Status category.",
+    "summary": "Snackbar is a MercuryUI feedback & status component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -7122,7 +7520,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#components/feedback/sec-fb-alerts",
     "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
     "importCode": "import { Snackbar } from '@mercuryui/ui';",
-    "usageCode": "import { Snackbar } from '@mercuryui/ui';\n\nexport function Example() {\n  return <Snackbar open={true} message=\"Example\" />;\n}"
+    "usageCode": "import { Snackbar } from '@mercuryui/ui';\n\nexport function Example() {\n  return <Snackbar open={true} message=\"Snackbar\" />;\n}"
   },
   {
     "name": "UndoToast",
@@ -7132,7 +7530,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Feedback & Status",
     "sourcePath": "packages/ui/src/feedback/Feedback.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI UndoToast component in the Feedback & Status category.",
+    "summary": "UndoToast is a MercuryUI feedback & status component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [],
@@ -7149,7 +7547,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Feedback & Status",
     "sourcePath": "packages/ui/src/feedback/Feedback.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI LoadingOverlay component in the Feedback & Status category.",
+    "summary": "LoadingOverlay is a MercuryUI feedback & status component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -7185,7 +7583,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#components/feedback/sec-fb-states",
     "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
     "importCode": "import { LoadingOverlay } from '@mercuryui/ui';",
-    "usageCode": "import { LoadingOverlay } from '@mercuryui/ui';\n\nexport function Example() {\n  return <LoadingOverlay loading={true}>Example</LoadingOverlay>;\n}"
+    "usageCode": "import { LoadingOverlay } from '@mercuryui/ui';\n\nexport function Example() {\n  return <LoadingOverlay loading={true}>Loading Overlay</LoadingOverlay>;\n}"
   },
   {
     "name": "ErrorState",
@@ -7195,7 +7593,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Feedback & Status",
     "sourcePath": "packages/ui/src/feedback/Feedback.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI ErrorState component in the Feedback & Status category.",
+    "summary": "ErrorState is a MercuryUI feedback & status component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [],
@@ -7212,7 +7610,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Feedback & Status",
     "sourcePath": "packages/ui/src/feedback/Feedback.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI SuccessState component in the Feedback & Status category.",
+    "summary": "SuccessState is a MercuryUI feedback & status component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [],
@@ -7229,7 +7627,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Feedback & Status",
     "sourcePath": "packages/ui/src/feedback/Feedback.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI ConfirmationPopover component in the Feedback & Status category.",
+    "summary": "ConfirmationPopover is a MercuryUI feedback & status component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -7286,7 +7684,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#components/feedback/sec-fb-alerts",
     "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
     "importCode": "import { ConfirmationPopover } from '@mercuryui/ui';",
-    "usageCode": "import { ConfirmationPopover } from '@mercuryui/ui';\n\nexport function Example() {\n  return <ConfirmationPopover trigger={<button type=\"button\">Open</button>} title=\"Example\" onConfirm={() => {}} />;\n}"
+    "usageCode": "import { ConfirmationPopover } from '@mercuryui/ui';\n\nexport function Example() {\n  return <ConfirmationPopover trigger={<button type=\"button\">Open Confirmation Popover</button>} title=\"Confirmation Popover\" onConfirm={() => {}} />;\n}"
   },
   {
     "name": "CopyButton",
@@ -7296,7 +7694,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Feedback & Status",
     "sourcePath": "packages/ui/src/feedback/Feedback.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI CopyButton component in the Feedback & Status category.",
+    "summary": "CopyButton is a MercuryUI feedback & status component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -7346,7 +7744,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#components/feedback/sec-fb-alerts",
     "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
     "importCode": "import { CopyButton } from '@mercuryui/ui';",
-    "usageCode": "import { CopyButton } from '@mercuryui/ui';\n\nexport function Example() {\n  return <CopyButton value=\"Example\" />;\n}"
+    "usageCode": "import { CopyButton } from '@mercuryui/ui';\n\nexport function Example() {\n  return <CopyButton value=\"Copy Button\" />;\n}"
   },
   {
     "name": "ConnectionStatus",
@@ -7356,7 +7754,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Feedback & Status",
     "sourcePath": "packages/ui/src/feedback/Feedback.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI ConnectionStatus component in the Feedback & Status category.",
+    "summary": "ConnectionStatus is a MercuryUI feedback & status component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -7388,7 +7786,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Feedback & Status",
     "sourcePath": "packages/ui/src/feedback/Feedback.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI OfflineIndicator component in the Feedback & Status category.",
+    "summary": "OfflineIndicator is a MercuryUI feedback & status component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -7420,7 +7818,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Feedback & Status",
     "sourcePath": "packages/ui/src/feedback/Feedback.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI NotificationCenter component in the Feedback & Status category.",
+    "summary": "NotificationCenter is a MercuryUI feedback & status component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -7466,7 +7864,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Feedback & Status",
     "sourcePath": "packages/ui/src/feedback/Feedback.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI PullToRefresh component in the Feedback & Status category.",
+    "summary": "PullToRefresh is a MercuryUI feedback & status component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -7495,7 +7893,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#components/feedback/sec-fb-states",
     "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
     "importCode": "import { PullToRefresh } from '@mercuryui/ui';",
-    "usageCode": "import { PullToRefresh } from '@mercuryui/ui';\n\nexport function Example() {\n  return <PullToRefresh onRefresh={() => {}}>Example</PullToRefresh>;\n}"
+    "usageCode": "import { PullToRefresh } from '@mercuryui/ui';\n\nexport function Example() {\n  return <PullToRefresh onRefresh={() => {}}>Pull To Refresh</PullToRefresh>;\n}"
   },
   {
     "name": "useOnlineStatus",
@@ -7505,7 +7903,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Feedback & Status",
     "sourcePath": "packages/ui/src/feedback/Feedback.tsx",
     "aliasOf": null,
-    "summary": "React hook exported from @mercuryui/ui for feedback & status workflows.",
+    "summary": "useOnlineStatus is a React hook for feedback & status state in MercuryUI applications.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -7535,9 +7933,9 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "kind": "component",
     "category": "data",
     "categoryTitle": "Data Display & Charts",
-    "sourcePath": "packages/ui/src/data-display/DataDisplay.tsx",
+    "sourcePath": "packages/ui/src/data-display/DataTable.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI DataTable component in the Data Display & Charts category.",
+    "summary": "DataTable is a MercuryUI data display & charts component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -7577,6 +7975,20 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "description": "Callback fired when a row is activated via click or keyboard."
       },
       {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "defaultValue": "",
+        "description": "Accessible name for the table or grid."
+      },
+      {
+        "name": "caption",
+        "type": "React.ReactNode",
+        "required": false,
+        "defaultValue": "",
+        "description": ""
+      },
+      {
         "name": "className",
         "type": "string",
         "required": false,
@@ -7587,7 +7999,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#components/data/sec-data-table",
     "accessibility": "Interactive and selectable tables use role=\"grid\" with cell-focused roving tabindex. Arrow keys move between cells; Enter or Space activates the row and ignores nested interactive controls.",
     "importCode": "import { DataTable } from '@mercuryui/ui';",
-    "usageCode": "import { DataTable } from '@mercuryui/ui';\n\nexport function Example() {\n  return <DataTable data={[]} columns={[]} />;\n}"
+    "usageCode": "import { DataTable } from '@mercuryui/ui';\n\nexport function Example() {\n  return (\n    <DataTable\n      label=\"Components\"\n      data={[{ id: 'btn', name: 'Button', status: 'Stable' }]}\n      columns={[\n        { key: 'name', header: 'Name', sortable: true },\n        { key: 'status', header: 'Status' },\n      ]}\n    />\n  );\n}"
   },
   {
     "name": "SortableTable",
@@ -7595,16 +8007,126 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "kind": "alias",
     "category": "data",
     "categoryTitle": "Data Display & Charts",
-    "sourcePath": "packages/ui/src/data-display/DataDisplay.tsx",
-    "aliasOf": null,
-    "summary": "Interactive MercuryUI SortableTable component in the Data Display & Charts category.",
+    "sourcePath": "packages/ui/src/data-display/DataTable.tsx",
+    "aliasOf": "DataTable",
+    "summary": "Alias of DataTable.",
     "subParts": [],
     "extendsClause": "",
-    "props": [],
+    "props": [
+      {
+        "name": "data",
+        "type": "T[]",
+        "required": true,
+        "defaultValue": "",
+        "description": "Dataset array rendered by the component."
+      },
+      {
+        "name": "columns",
+        "type": "DataColumn<T>[]",
+        "required": true,
+        "defaultValue": "",
+        "description": "Column definitions for table or grid layout."
+      },
+      {
+        "name": "emptyText",
+        "type": "string",
+        "required": false,
+        "defaultValue": "",
+        "description": "Fallback copy rendered when no items match."
+      },
+      {
+        "name": "selectedId",
+        "type": "string | number | null",
+        "required": false,
+        "defaultValue": "",
+        "description": "ID of the currently selected row or node."
+      },
+      {
+        "name": "onRowClick",
+        "type": "(row: T) => void",
+        "required": false,
+        "defaultValue": "",
+        "description": "Callback fired when a row is activated via click or keyboard."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "defaultValue": "",
+        "description": "Accessible name for the table or grid."
+      },
+      {
+        "name": "caption",
+        "type": "React.ReactNode",
+        "required": false,
+        "defaultValue": "",
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": "",
+        "description": "Additional CSS class name applied to the root element."
+      }
+    ],
     "demoRoute": "#components/data/sec-data-table",
     "accessibility": "Interactive and selectable tables use role=\"grid\" with cell-focused roving tabindex. Arrow keys move between cells; Enter or Space activates the row and ignores nested interactive controls.",
     "importCode": "import { SortableTable } from '@mercuryui/ui';",
-    "usageCode": "import { SortableTable } from '@mercuryui/ui';\n\nexport function Example() {\n  return <SortableTable />;\n}"
+    "usageCode": "import { DataTable } from '@mercuryui/ui';\n\nexport function Example() {\n  return (\n    <DataTable\n      label=\"Components\"\n      data={[{ id: 'btn', name: 'Button', status: 'Stable' }]}\n      columns={[\n        { key: 'name', header: 'Name', sortable: true },\n        { key: 'status', header: 'Status' },\n      ]}\n    />\n  );\n}"
+  },
+  {
+    "name": "TreeView",
+    "slug": "tree-view",
+    "kind": "component",
+    "category": "data",
+    "categoryTitle": "Data Display & Charts",
+    "sourcePath": "packages/ui/src/data-display/TreeView.tsx",
+    "aliasOf": null,
+    "summary": "TreeView is a MercuryUI data display & charts component with token-driven styling, visible focus, and reduced-motion support.",
+    "subParts": [],
+    "extendsClause": "",
+    "props": [
+      {
+        "name": "nodes",
+        "type": "TreeNode[]",
+        "required": true,
+        "defaultValue": "",
+        "description": "Hierarchical tree data rendered by the component."
+      },
+      {
+        "name": "selectedId",
+        "type": "string",
+        "required": false,
+        "defaultValue": "",
+        "description": "ID of the currently selected row or node."
+      },
+      {
+        "name": "onSelect",
+        "type": "(node: TreeNode) => void",
+        "required": false,
+        "defaultValue": "",
+        "description": "Callback fired when the current selection changes."
+      },
+      {
+        "name": "defaultExpanded",
+        "type": "string[]",
+        "required": false,
+        "defaultValue": "[]",
+        "description": "Initially expanded node IDs."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": "",
+        "description": "Additional CSS class name applied to the root element."
+      }
+    ],
+    "demoRoute": "#components/data/sec-data-hierarchy",
+    "accessibility": "Implements the APG tree pattern: each item is a focusable treeitem with aria-expanded and aria-selected. Arrow keys move, expand, and collapse; Home and End jump to the first and last visible items; Enter or Space selects.",
+    "importCode": "import { TreeView } from '@mercuryui/ui';",
+    "usageCode": "import { TreeView } from '@mercuryui/ui';\n\nexport function Example() {\n  return (\n    <TreeView\n      defaultExpanded={['design']}\n      nodes={[\n        { id: 'design', label: 'Design', children: [{ id: 'tokens', label: 'Tokens' }] },\n        { id: 'docs', label: 'Docs' },\n      ]}\n    />\n  );\n}"
   },
   {
     "name": "VirtualizedList",
@@ -7614,7 +8136,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Data Display & Charts",
     "sourcePath": "packages/ui/src/data-display/DataDisplay.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI VirtualizedList component in the Data Display & Charts category.",
+    "summary": "VirtualizedList is a MercuryUI data display & charts component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -7669,7 +8191,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
       }
     ],
     "demoRoute": "#components/data/sec-data-list",
-    "accessibility": "Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.",
+    "accessibility": "The list is keyboard reachable. Offscreen rows stay out of the tab order until rendered.",
     "importCode": "import { VirtualizedList } from '@mercuryui/ui';",
     "usageCode": "import { VirtualizedList } from '@mercuryui/ui';\n\nexport function Example() {\n  return <VirtualizedList items={[]} itemHeight={50} height={50} />;\n}"
   },
@@ -7680,13 +8202,13 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "category": "data",
     "categoryTitle": "Data Display & Charts",
     "sourcePath": "packages/ui/src/data-display/DataDisplay.tsx",
-    "aliasOf": null,
-    "summary": "Interactive MercuryUI ListItem component in the Data Display & Charts category.",
+    "aliasOf": "ListRow",
+    "summary": "Alias of ListRow.",
     "subParts": [],
     "extendsClause": "",
     "props": [],
     "demoRoute": "#components/data/sec-data-charts",
-    "accessibility": "Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.",
+    "accessibility": "The list is keyboard reachable. Offscreen rows stay out of the tab order until rendered.",
     "importCode": "import { ListItem } from '@mercuryui/ui';",
     "usageCode": "import { ListItem } from '@mercuryui/ui';\n\nexport function Example() {\n  return <ListItem />;\n}"
   },
@@ -7698,7 +8220,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Data Display & Charts",
     "sourcePath": "packages/ui/src/data-display/DataDisplay.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI SwipeableListItem component in the Data Display & Charts category.",
+    "summary": "SwipeableListItem is a MercuryUI data display & charts component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -7746,9 +8268,9 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
       }
     ],
     "demoRoute": "#components/data/sec-data-list",
-    "accessibility": "Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.",
+    "accessibility": "Rows are keyboard operable. Swipe actions have a visible button or keyboard equivalent.",
     "importCode": "import { SwipeableListItem } from '@mercuryui/ui';",
-    "usageCode": "import { SwipeableListItem } from '@mercuryui/ui';\n\nexport function Example() {\n  return <SwipeableListItem title=\"Example\" onAction={() => {}} />;\n}"
+    "usageCode": "import { SwipeableListItem } from '@mercuryui/ui';\n\nexport function Example() {\n  return <SwipeableListItem title=\"Swipeable List Item\" onAction={() => {}} />;\n}"
   },
   {
     "name": "Timeline",
@@ -7758,7 +8280,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Data Display & Charts",
     "sourcePath": "packages/ui/src/data-display/DataDisplay.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI Timeline component in the Data Display & Charts category.",
+    "summary": "Timeline is a MercuryUI data display & charts component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -7785,7 +8307,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
       }
     ],
     "demoRoute": "#components/data/sec-data-hierarchy",
-    "accessibility": "Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.",
+    "accessibility": "Timeline entries are rendered in document order with visible status text, not color alone.",
     "importCode": "import { Timeline } from '@mercuryui/ui';",
     "usageCode": "import { Timeline } from '@mercuryui/ui';\n\nexport function Example() {\n  return <Timeline items={[]} />;\n}"
   },
@@ -7796,55 +8318,24 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "category": "data",
     "categoryTitle": "Data Display & Charts",
     "sourcePath": "packages/ui/src/data-display/DataDisplay.tsx",
-    "aliasOf": null,
-    "summary": "Interactive MercuryUI ActivityFeed component in the Data Display & Charts category.",
-    "subParts": [],
-    "extendsClause": "",
-    "props": [],
-    "demoRoute": "#components/data/sec-data-hierarchy",
-    "accessibility": "Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.",
-    "importCode": "import { ActivityFeed } from '@mercuryui/ui';",
-    "usageCode": "import { ActivityFeed } from '@mercuryui/ui';\n\nexport function Example() {\n  return <ActivityFeed />;\n}"
-  },
-  {
-    "name": "TreeView",
-    "slug": "tree-view",
-    "kind": "component",
-    "category": "data",
-    "categoryTitle": "Data Display & Charts",
-    "sourcePath": "packages/ui/src/data-display/DataDisplay.tsx",
-    "aliasOf": null,
-    "summary": "Interactive MercuryUI TreeView component in the Data Display & Charts category.",
+    "aliasOf": "Timeline",
+    "summary": "Alias of Timeline.",
     "subParts": [],
     "extendsClause": "",
     "props": [
       {
-        "name": "nodes",
-        "type": "TreeNode[]",
+        "name": "items",
+        "type": "TimelineEntry[]",
         "required": true,
         "defaultValue": "",
-        "description": "Hierarchical tree data rendered by the component."
+        "description": "Array of items rendered by the component."
       },
       {
-        "name": "selectedId",
-        "type": "string",
+        "name": "lineWidth",
+        "type": "number",
         "required": false,
-        "defaultValue": "",
-        "description": "ID of the currently selected row or node."
-      },
-      {
-        "name": "onSelect",
-        "type": "(node: TreeNode) => void",
-        "required": false,
-        "defaultValue": "",
-        "description": "Callback fired when an item or date is selected."
-      },
-      {
-        "name": "defaultExpanded",
-        "type": "string[]",
-        "required": false,
-        "defaultValue": "[]",
-        "description": "Initially expanded node IDs."
+        "defaultValue": "1",
+        "description": "Thickness of the vertical connector line in pixels (default 1)."
       },
       {
         "name": "className",
@@ -7855,9 +8346,9 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
       }
     ],
     "demoRoute": "#components/data/sec-data-hierarchy",
-    "accessibility": "Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.",
-    "importCode": "import { TreeView } from '@mercuryui/ui';",
-    "usageCode": "import { TreeView } from '@mercuryui/ui';\n\nexport function Example() {\n  return <TreeView nodes={[]} />;\n}"
+    "accessibility": "Timeline entries are rendered in document order with visible status text, not color alone.",
+    "importCode": "import { ActivityFeed } from '@mercuryui/ui';",
+    "usageCode": "import { ActivityFeed } from '@mercuryui/ui';\n\nexport function Example() {\n  return <ActivityFeed items={[]} />;\n}"
   },
   {
     "name": "DescriptionList",
@@ -7867,7 +8358,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Data Display & Charts",
     "sourcePath": "packages/ui/src/data-display/DataDisplay.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI DescriptionList component in the Data Display & Charts category.",
+    "summary": "DescriptionList is a MercuryUI data display & charts component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -7887,7 +8378,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
       }
     ],
     "demoRoute": "#components/data/sec-data-charts",
-    "accessibility": "Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.",
+    "accessibility": "Values are available as text. Color encodes status only alongside a label or numeric value.",
     "importCode": "import { DescriptionList } from '@mercuryui/ui';",
     "usageCode": "import { DescriptionList } from '@mercuryui/ui';\n\nexport function Example() {\n  return <DescriptionList items={[]} />;\n}"
   },
@@ -7899,7 +8390,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Data Display & Charts",
     "sourcePath": "packages/ui/src/data-display/DataDisplay.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI StatCard component in the Data Display & Charts category.",
+    "summary": "StatCard is a MercuryUI data display & charts component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -7947,43 +8438,9 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
       }
     ],
     "demoRoute": "#components/data/sec-data-stats",
-    "accessibility": "Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.",
+    "accessibility": "Values are available as text. Color encodes status only alongside a label or numeric value.",
     "importCode": "import { StatCard } from '@mercuryui/ui';",
-    "usageCode": "import { StatCard } from '@mercuryui/ui';\n\nexport function Example() {\n  return <StatCard label=\"Example\" value=\"Example\" />;\n}"
-  },
-  {
-    "name": "AreaChart",
-    "slug": "area-chart",
-    "kind": "component",
-    "category": "data",
-    "categoryTitle": "Data Display & Charts",
-    "sourcePath": "packages/ui/src/data-display/DataDisplay.tsx",
-    "aliasOf": null,
-    "summary": "Interactive MercuryUI AreaChart component in the Data Display & Charts category.",
-    "subParts": [],
-    "extendsClause": "",
-    "props": [],
-    "demoRoute": "#components/data/sec-data-charts",
-    "accessibility": "Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.",
-    "importCode": "import { AreaChart } from '@mercuryui/ui';",
-    "usageCode": "import { AreaChart } from '@mercuryui/ui';\n\nexport function Example() {\n  return <AreaChart />;\n}"
-  },
-  {
-    "name": "RadialProgress",
-    "slug": "radial-progress",
-    "kind": "alias",
-    "category": "data",
-    "categoryTitle": "Data Display & Charts",
-    "sourcePath": "packages/ui/src/data-display/DataDisplay.tsx",
-    "aliasOf": null,
-    "summary": "Interactive MercuryUI RadialProgress component in the Data Display & Charts category.",
-    "subParts": [],
-    "extendsClause": "",
-    "props": [],
-    "demoRoute": "#components/data/sec-data-gauge",
-    "accessibility": "Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.",
-    "importCode": "import { RadialProgress } from '@mercuryui/ui';",
-    "usageCode": "import { RadialProgress } from '@mercuryui/ui';\n\nexport function Example() {\n  return <RadialProgress />;\n}"
+    "usageCode": "import { StatCard } from '@mercuryui/ui';\n\nexport function Example() {\n  return <StatCard label=\"Stat Card\" value=\"Stat Card\" />;\n}"
   },
   {
     "name": "Gauge",
@@ -7993,7 +8450,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Data Display & Charts",
     "sourcePath": "packages/ui/src/data-display/DataDisplay.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI Gauge component in the Data Display & Charts category.",
+    "summary": "Gauge is a MercuryUI data display & charts component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -8048,7 +8505,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
       }
     ],
     "demoRoute": "#components/data/sec-data-gauge",
-    "accessibility": "Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.",
+    "accessibility": "Values are available as text. Color encodes status only alongside a label or numeric value.",
     "importCode": "import { Gauge } from '@mercuryui/ui';",
     "usageCode": "import { Gauge } from '@mercuryui/ui';\n\nexport function Example() {\n  return <Gauge value={50} />;\n}"
   },
@@ -8060,7 +8517,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Data Display & Charts",
     "sourcePath": "packages/ui/src/data-display/DataDisplay.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI Heatmap component in the Data Display & Charts category.",
+    "summary": "Heatmap is a MercuryUI data display & charts component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -8094,7 +8551,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
       }
     ],
     "demoRoute": "#components/data/sec-data-gauge",
-    "accessibility": "Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.",
+    "accessibility": "Values are available as text. Color encodes status only alongside a label or numeric value.",
     "importCode": "import { Heatmap } from '@mercuryui/ui';",
     "usageCode": "import { Heatmap } from '@mercuryui/ui';\n\nexport function Example() {\n  return <Heatmap values={[]} />;\n}"
   },
@@ -8106,7 +8563,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Data Display & Charts",
     "sourcePath": "packages/ui/src/data-display/DataDisplay.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI CalendarHeatmap component in the Data Display & Charts category.",
+    "summary": "CalendarHeatmap is a MercuryUI data display & charts component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -8126,9 +8583,9 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
       }
     ],
     "demoRoute": "#components/data/sec-data-gauge",
-    "accessibility": "Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.",
+    "accessibility": "Values are available as text. Color encodes status only alongside a label or numeric value.",
     "importCode": "import { CalendarHeatmap } from '@mercuryui/ui';",
-    "usageCode": "import { CalendarHeatmap } from '@mercuryui/ui';\n\nexport function Example() {\n  return <CalendarHeatmap items=\"Example\" />;\n}"
+    "usageCode": "import { CalendarHeatmap } from '@mercuryui/ui';\n\nexport function Example() {\n  return <CalendarHeatmap items=\"Calendar Heatmap\" />;\n}"
   },
   {
     "name": "ChartLegend",
@@ -8138,7 +8595,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Data Display & Charts",
     "sourcePath": "packages/ui/src/data-display/DataDisplay.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI ChartLegend component in the Data Display & Charts category.",
+    "summary": "ChartLegend is a MercuryUI data display & charts component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -8158,9 +8615,9 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
       }
     ],
     "demoRoute": "#components/data/sec-data-charts",
-    "accessibility": "Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.",
+    "accessibility": "Values are available as text. Color encodes status only alongside a label or numeric value.",
     "importCode": "import { ChartLegend } from '@mercuryui/ui';",
-    "usageCode": "import { ChartLegend } from '@mercuryui/ui';\n\nexport function Example() {\n  return <ChartLegend items=\"Example\" />;\n}"
+    "usageCode": "import { ChartLegend } from '@mercuryui/ui';\n\nexport function Example() {\n  return <ChartLegend items=\"Chart Legend\" />;\n}"
   },
   {
     "name": "ChartTooltip",
@@ -8170,7 +8627,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Data Display & Charts",
     "sourcePath": "packages/ui/src/data-display/DataDisplay.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI ChartTooltip component in the Data Display & Charts category.",
+    "summary": "ChartTooltip is a MercuryUI data display & charts component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -8197,77 +8654,9 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
       }
     ],
     "demoRoute": "#components/data/sec-data-charts",
-    "accessibility": "Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.",
+    "accessibility": "Values are available as text. Color encodes status only alongside a label or numeric value.",
     "importCode": "import { ChartTooltip } from '@mercuryui/ui';",
-    "usageCode": "import { ChartTooltip } from '@mercuryui/ui';\n\nexport function Example() {\n  return <ChartTooltip title=\"Example\" items=\"Example\" />;\n}"
-  },
-  {
-    "name": "Carousel",
-    "slug": "carousel",
-    "kind": "alias",
-    "category": "media",
-    "categoryTitle": "Media & Interactive",
-    "sourcePath": "packages/ui/src/interactive/Interactive.tsx",
-    "aliasOf": null,
-    "summary": "Interactive MercuryUI Carousel component in the Media & Interactive category.",
-    "subParts": [],
-    "extendsClause": "",
-    "props": [],
-    "demoRoute": "#components/gallery/sec-gal-media",
-    "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
-    "importCode": "import { Carousel } from '@mercuryui/ui';",
-    "usageCode": "import { Carousel } from '@mercuryui/ui';\n\nexport function Example() {\n  return <Carousel />;\n}"
-  },
-  {
-    "name": "ImageGallery",
-    "slug": "image-gallery",
-    "kind": "alias",
-    "category": "media",
-    "categoryTitle": "Media & Interactive",
-    "sourcePath": "packages/ui/src/interactive/Interactive.tsx",
-    "aliasOf": null,
-    "summary": "Interactive MercuryUI ImageGallery component in the Media & Interactive category.",
-    "subParts": [],
-    "extendsClause": "",
-    "props": [],
-    "demoRoute": "#components/gallery/sec-gal-media",
-    "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
-    "importCode": "import { ImageGallery } from '@mercuryui/ui';",
-    "usageCode": "import { ImageGallery } from '@mercuryui/ui';\n\nexport function Example() {\n  return <ImageGallery />;\n}"
-  },
-  {
-    "name": "Filmstrip",
-    "slug": "filmstrip",
-    "kind": "alias",
-    "category": "media",
-    "categoryTitle": "Media & Interactive",
-    "sourcePath": "packages/ui/src/interactive/Interactive.tsx",
-    "aliasOf": null,
-    "summary": "Interactive MercuryUI Filmstrip component in the Media & Interactive category.",
-    "subParts": [],
-    "extendsClause": "",
-    "props": [],
-    "demoRoute": "#components/gallery/sec-gal-media",
-    "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
-    "importCode": "import { Filmstrip } from '@mercuryui/ui';",
-    "usageCode": "import { Filmstrip } from '@mercuryui/ui';\n\nexport function Example() {\n  return <Filmstrip />;\n}"
-  },
-  {
-    "name": "MasonryGrid",
-    "slug": "masonry-grid",
-    "kind": "alias",
-    "category": "media",
-    "categoryTitle": "Media & Interactive",
-    "sourcePath": "packages/ui/src/interactive/Interactive.tsx",
-    "aliasOf": null,
-    "summary": "Interactive MercuryUI MasonryGrid component in the Media & Interactive category.",
-    "subParts": [],
-    "extendsClause": "",
-    "props": [],
-    "demoRoute": "#components/gallery/sec-gal-media",
-    "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
-    "importCode": "import { MasonryGrid } from '@mercuryui/ui';",
-    "usageCode": "import { MasonryGrid } from '@mercuryui/ui';\n\nexport function Example() {\n  return <MasonryGrid />;\n}"
+    "usageCode": "import { ChartTooltip } from '@mercuryui/ui';\n\nexport function Example() {\n  return <ChartTooltip title=\"Chart Tooltip\" items=\"Chart Tooltip\" />;\n}"
   },
   {
     "name": "ImageZoom",
@@ -8275,9 +8664,9 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "kind": "component",
     "category": "media",
     "categoryTitle": "Media & Interactive",
-    "sourcePath": "packages/ui/src/interactive/Interactive.tsx",
+    "sourcePath": "packages/ui/src/interactive/ImageZoom.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI ImageZoom component in the Media & Interactive category.",
+    "summary": "ImageZoom is a MercuryUI media & interactive component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -8311,9 +8700,9 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
       }
     ],
     "demoRoute": "#components/gallery/sec-gal-inspect",
-    "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
+    "accessibility": "The zoom stage is a button with aria-pressed. Enter or Space toggles zoom from the center; Escape exits zoom without closing a parent overlay.",
     "importCode": "import { ImageZoom } from '@mercuryui/ui';",
-    "usageCode": "import { ImageZoom } from '@mercuryui/ui';\n\nexport function Example() {\n  return <ImageZoom src=\"Example\" alt=\"Example\" />;\n}"
+    "usageCode": "import { ImageZoom } from '@mercuryui/ui';\n\nexport function Example() {\n  return <ImageZoom src=\"Image Zoom\" alt=\"Image Zoom\" />;\n}"
   },
   {
     "name": "ImageComparison",
@@ -8323,7 +8712,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Media & Interactive",
     "sourcePath": "packages/ui/src/interactive/Interactive.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI ImageComparison component in the Media & Interactive category.",
+    "summary": "ImageComparison is a MercuryUI media & interactive component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -8380,7 +8769,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#components/gallery/sec-gal-inspect",
     "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
     "importCode": "import { ImageComparison } from '@mercuryui/ui';",
-    "usageCode": "import { ImageComparison } from '@mercuryui/ui';\n\nexport function Example() {\n  return <ImageComparison beforeSrc=\"Example\" afterSrc=\"Example\" />;\n}"
+    "usageCode": "import { ImageComparison } from '@mercuryui/ui';\n\nexport function Example() {\n  return <ImageComparison beforeSrc=\"Image Comparison\" afterSrc=\"Image Comparison\" />;\n}"
   },
   {
     "name": "ResizablePanels",
@@ -8390,7 +8779,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Media & Interactive",
     "sourcePath": "packages/ui/src/interactive/Interactive.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI ResizablePanels component in the Media & Interactive category.",
+    "summary": "ResizablePanels is a MercuryUI media & interactive component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -8447,7 +8836,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#components/gallery/sec-gal-layout",
     "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
     "importCode": "import { ResizablePanels } from '@mercuryui/ui';",
-    "usageCode": "import { ResizablePanels } from '@mercuryui/ui';\n\nexport function Example() {\n  return <ResizablePanels left=\"Example\" right=\"Example\" />;\n}"
+    "usageCode": "import { ResizablePanels } from '@mercuryui/ui';\n\nexport function Example() {\n  return <ResizablePanels left=\"Resizable Panels\" right=\"Resizable Panels\" />;\n}"
   },
   {
     "name": "ScrollProgress",
@@ -8457,7 +8846,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Media & Interactive",
     "sourcePath": "packages/ui/src/interactive/Interactive.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI ScrollProgress component in the Media & Interactive category.",
+    "summary": "ScrollProgress is a MercuryUI media & interactive component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -8489,7 +8878,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Media & Interactive",
     "sourcePath": "packages/ui/src/interactive/Interactive.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI ScrollShadow component in the Media & Interactive category.",
+    "summary": "ScrollShadow is a MercuryUI media & interactive component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [],
@@ -8506,7 +8895,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Media & Interactive",
     "sourcePath": "packages/ui/src/interactive/Interactive.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI DraggableList component in the Media & Interactive category.",
+    "summary": "DraggableList is a MercuryUI media & interactive component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -8552,7 +8941,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Media & Interactive",
     "sourcePath": "packages/ui/src/interactive/Interactive.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI ReorderableGrid component in the Media & Interactive category.",
+    "summary": "ReorderableGrid is a MercuryUI media & interactive component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [],
@@ -8569,7 +8958,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Media & Interactive",
     "sourcePath": "packages/ui/src/interactive/Interactive.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI KanbanBoard component in the Media & Interactive category.",
+    "summary": "KanbanBoard is a MercuryUI media & interactive component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -8608,7 +8997,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Media & Interactive",
     "sourcePath": "packages/ui/src/interactive/Interactive.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI FloatingToolbar component in the Media & Interactive category.",
+    "summary": "FloatingToolbar is a MercuryUI media & interactive component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -8646,15 +9035,37 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "category": "media",
     "categoryTitle": "Media & Interactive",
     "sourcePath": "packages/ui/src/interactive/Interactive.tsx",
-    "aliasOf": null,
-    "summary": "Interactive MercuryUI SelectionToolbar component in the Media & Interactive category.",
+    "aliasOf": "FloatingToolbar",
+    "summary": "Alias of FloatingToolbar.",
     "subParts": [],
     "extendsClause": "",
-    "props": [],
+    "props": [
+      {
+        "name": "actions",
+        "type": "ToolbarAction[]",
+        "required": true,
+        "defaultValue": "",
+        "description": ""
+      },
+      {
+        "name": "ariaLabel",
+        "type": "string",
+        "required": false,
+        "defaultValue": "'Toolbar'",
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": "",
+        "description": "Additional CSS class name applied to the root element."
+      }
+    ],
     "demoRoute": "#components/gallery/sec-gal-media",
     "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
     "importCode": "import { SelectionToolbar } from '@mercuryui/ui';",
-    "usageCode": "import { SelectionToolbar } from '@mercuryui/ui';\n\nexport function Example() {\n  return <SelectionToolbar />;\n}"
+    "usageCode": "import { SelectionToolbar } from '@mercuryui/ui';\n\nexport function Example() {\n  return <SelectionToolbar actions={[]} />;\n}"
   },
   {
     "name": "EmojiPicker",
@@ -8664,7 +9075,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Media & Interactive",
     "sourcePath": "packages/ui/src/interactive/Interactive.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI EmojiPicker component in the Media & Interactive category.",
+    "summary": "EmojiPicker is a MercuryUI media & interactive component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -8673,7 +9084,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "(emoji: string) => void",
         "required": true,
         "defaultValue": "",
-        "description": "Callback fired when an item or date is selected."
+        "description": "Callback fired when the current selection changes."
       },
       {
         "name": "value",
@@ -8710,7 +9121,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Media & Interactive",
     "sourcePath": "packages/ui/src/interactive/Interactive.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI ReactionBar component in the Media & Interactive category.",
+    "summary": "ReactionBar is a MercuryUI media & interactive component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -8749,7 +9160,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Media & Interactive",
     "sourcePath": "packages/ui/src/interactive/Interactive.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI ShareSheet component in the Media & Interactive category.",
+    "summary": "ShareSheet is a MercuryUI media & interactive component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -8785,7 +9196,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#components/gallery/sec-gal-boards",
     "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
     "importCode": "import { ShareSheet } from '@mercuryui/ui';",
-    "usageCode": "import { ShareSheet } from '@mercuryui/ui';\n\nexport function Example() {\n  return <ShareSheet url=\"Example\" trigger={<button type=\"button\">Open</button>} />;\n}"
+    "usageCode": "import { ShareSheet } from '@mercuryui/ui';\n\nexport function Example() {\n  return <ShareSheet url=\"Share Sheet\" trigger={<button type=\"button\">Open Share Sheet</button>} />;\n}"
   },
   {
     "name": "DynamicIsland",
@@ -8795,7 +9206,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Signature Components",
     "sourcePath": "packages/ui/src/signature/DynamicIsland.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI DynamicIsland component in the Signature Components category.",
+    "summary": "DynamicIsland is a MercuryUI signature components component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -8869,7 +9280,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Signature Components",
     "sourcePath": "packages/ui/src/signature/Signature.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI LiquidButton component in the Signature Components category.",
+    "summary": "LiquidButton is a MercuryUI signature components component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "Omit<ButtonProps, 'loading'>",
     "props": [
@@ -8915,7 +9326,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Signature Components",
     "sourcePath": "packages/ui/src/signature/Signature.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI MorphingPopover component in the Signature Components category.",
+    "summary": "MorphingPopover is a MercuryUI signature components component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -8958,7 +9369,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#components/signature/sec-sig-actions",
     "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
     "importCode": "import { MorphingPopover } from '@mercuryui/ui';",
-    "usageCode": "import { MorphingPopover } from '@mercuryui/ui';\n\nexport function Example() {\n  return <MorphingPopover trigger={<button type=\"button\">Open</button>}>Example</MorphingPopover>;\n}"
+    "usageCode": "import { MorphingPopover } from '@mercuryui/ui';\n\nexport function Example() {\n  return <MorphingPopover trigger={<button type=\"button\">Open Morphing Popover</button>}>Morphing Popover</MorphingPopover>;\n}"
   },
   {
     "name": "LiquidTabs",
@@ -8968,7 +9379,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Signature Components",
     "sourcePath": "packages/ui/src/signature/Signature.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI LiquidTabs component in the Signature Components category.",
+    "summary": "LiquidTabs is a MercuryUI signature components component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -9028,7 +9439,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Signature Components",
     "sourcePath": "packages/ui/src/signature/Signature.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI ExpandableCard component in the Signature Components category.",
+    "summary": "ExpandableCard is a MercuryUI signature components component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -9071,7 +9482,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#components/signature/sec-sig-expand",
     "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
     "importCode": "import { ExpandableCard } from '@mercuryui/ui';",
-    "usageCode": "import { ExpandableCard } from '@mercuryui/ui';\n\nexport function Example() {\n  return <ExpandableCard title=\"Example\">Example</ExpandableCard>;\n}"
+    "usageCode": "import { ExpandableCard } from '@mercuryui/ui';\n\nexport function Example() {\n  return <ExpandableCard title=\"Expandable Card\">Expandable Card</ExpandableCard>;\n}"
   },
   {
     "name": "FluidBottomSheet",
@@ -9081,7 +9492,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Signature Components",
     "sourcePath": "packages/ui/src/signature/Signature.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI FluidBottomSheet component in the Signature Components category.",
+    "summary": "FluidBottomSheet is a MercuryUI signature components component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -9118,7 +9529,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "number",
         "required": false,
         "defaultValue": "0",
-        "description": ""
+        "description": "Zero-based snap index used when the sheet opens."
       },
       {
         "name": "children",
@@ -9129,9 +9540,9 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
       }
     ],
     "demoRoute": "#components/signature/sec-sig-sheets",
-    "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
+    "accessibility": "Traps focus, restores it to the trigger, and dismisses on Escape. Multi-snap sheets expose a Resize sheet button that cycles snap heights from the keyboard.",
     "importCode": "import { FluidBottomSheet } from '@mercuryui/ui';",
-    "usageCode": "import { FluidBottomSheet } from '@mercuryui/ui';\n\nexport function Example() {\n  return <FluidBottomSheet open={true} onOpenChange={() => {}}>Example</FluidBottomSheet>;\n}"
+    "usageCode": "import { FluidBottomSheet } from '@mercuryui/ui';\n\nexport function Example() {\n  return (\n    <FluidBottomSheet open onOpenChange={() => {}} title=\"Filters\" snapPoints={[0.42, 0.86]}>\n      Narrow results by status and owner.\n    </FluidBottomSheet>\n  );\n}"
   },
   {
     "name": "MercuryDock",
@@ -9141,7 +9552,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Signature Components",
     "sourcePath": "packages/ui/src/signature/Signature.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI MercuryDock component in the Signature Components category.",
+    "summary": "MercuryDock is a MercuryUI signature components component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -9171,7 +9582,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "(id: string) => void",
         "required": false,
         "defaultValue": "",
-        "description": "Callback fired when an item or date is selected."
+        "description": "Callback fired when the current selection changes."
       },
       {
         "name": "magnify",
@@ -9231,7 +9642,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "(id: string) => void",
         "required": false,
         "defaultValue": "",
-        "description": "Callback fired when an item or date is selected."
+        "description": "Callback fired when the current selection changes."
       },
       {
         "name": "magnify",
@@ -9261,7 +9672,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Signature Components",
     "sourcePath": "packages/ui/src/signature/Signature.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI ElasticSwitch component in the Signature Components category.",
+    "summary": "ElasticSwitch is a MercuryUI signature components component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -9314,7 +9725,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Signature Components",
     "sourcePath": "packages/ui/src/signature/Signature.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI SmartToastStack component in the Signature Components category.",
+    "summary": "SmartToastStack is a MercuryUI signature components component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -9352,15 +9763,37 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "category": "signature",
     "categoryTitle": "Signature Components",
     "sourcePath": "packages/ui/src/signature/Signature.tsx",
-    "aliasOf": null,
-    "summary": "Interactive MercuryUI StackedToasts component in the Signature Components category.",
+    "aliasOf": "SmartToastStack",
+    "summary": "Alias of SmartToastStack.",
     "subParts": [],
     "extendsClause": "",
-    "props": [],
+    "props": [
+      {
+        "name": "items",
+        "type": "SmartToastItem[]",
+        "required": true,
+        "defaultValue": "",
+        "description": "Array of items rendered by the component."
+      },
+      {
+        "name": "onDismiss",
+        "type": "(id: string) => void",
+        "required": true,
+        "defaultValue": "",
+        "description": "Callback fired when dismissed."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": "",
+        "description": "Additional CSS class name applied to the root element."
+      }
+    ],
     "demoRoute": "#components/signature/sec-sig-actions",
     "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
     "importCode": "import { StackedToasts } from '@mercuryui/ui';",
-    "usageCode": "import { StackedToasts } from '@mercuryui/ui';\n\nexport function Example() {\n  return <StackedToasts />;\n}"
+    "usageCode": "import { StackedToasts } from '@mercuryui/ui';\n\nexport function Example() {\n  return <StackedToasts items={[]} onDismiss={() => {}} />;\n}"
   },
   {
     "name": "LiquidSlider",
@@ -9370,7 +9803,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Signature Components",
     "sourcePath": "packages/ui/src/signature/Signature.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI LiquidSlider component in the Signature Components category.",
+    "summary": "LiquidSlider is a MercuryUI signature components component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -9451,7 +9884,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Signature Components",
     "sourcePath": "packages/ui/src/signature/Signature.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI MorphingSearch component in the Signature Components category.",
+    "summary": "MorphingSearch is a MercuryUI signature components component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -9474,7 +9907,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
         "type": "(value: string) => void",
         "required": true,
         "defaultValue": "",
-        "description": "Callback fired when an item or date is selected."
+        "description": "Callback fired when the current selection changes."
       },
       {
         "name": "placeholder",
@@ -9504,7 +9937,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Signature Components",
     "sourcePath": "packages/ui/src/signature/Signature.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI AnimatedNumber component in the Signature Components category.",
+    "summary": "AnimatedNumber is a MercuryUI signature components component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -9563,15 +9996,58 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "category": "signature",
     "categoryTitle": "Signature Components",
     "sourcePath": "packages/ui/src/signature/Signature.tsx",
-    "aliasOf": null,
-    "summary": "Interactive MercuryUI AnimatedCounter component in the Signature Components category.",
+    "aliasOf": "AnimatedNumber",
+    "summary": "Alias of AnimatedNumber.",
     "subParts": [],
     "extendsClause": "",
-    "props": [],
+    "props": [
+      {
+        "name": "value",
+        "type": "number",
+        "required": true,
+        "defaultValue": "",
+        "description": "Controlled value."
+      },
+      {
+        "name": "format",
+        "type": "Intl.NumberFormatOptions",
+        "required": false,
+        "defaultValue": "",
+        "description": ""
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "required": false,
+        "defaultValue": "",
+        "description": ""
+      },
+      {
+        "name": "prefix",
+        "type": "string",
+        "required": false,
+        "defaultValue": "''",
+        "description": ""
+      },
+      {
+        "name": "suffix",
+        "type": "string",
+        "required": false,
+        "defaultValue": "''",
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": "",
+        "description": "Additional CSS class name applied to the root element."
+      }
+    ],
     "demoRoute": "#components/signature/sec-sig-actions",
     "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
     "importCode": "import { AnimatedCounter } from '@mercuryui/ui';",
-    "usageCode": "import { AnimatedCounter } from '@mercuryui/ui';\n\nexport function Example() {\n  return <AnimatedCounter />;\n}"
+    "usageCode": "import { AnimatedCounter } from '@mercuryui/ui';\n\nexport function Example() {\n  return <AnimatedCounter value={50} />;\n}"
   },
   {
     "name": "NumberTicker",
@@ -9580,15 +10056,58 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "category": "signature",
     "categoryTitle": "Signature Components",
     "sourcePath": "packages/ui/src/signature/Signature.tsx",
-    "aliasOf": null,
-    "summary": "Interactive MercuryUI NumberTicker component in the Signature Components category.",
+    "aliasOf": "AnimatedNumber",
+    "summary": "Alias of AnimatedNumber.",
     "subParts": [],
     "extendsClause": "",
-    "props": [],
+    "props": [
+      {
+        "name": "value",
+        "type": "number",
+        "required": true,
+        "defaultValue": "",
+        "description": "Controlled value."
+      },
+      {
+        "name": "format",
+        "type": "Intl.NumberFormatOptions",
+        "required": false,
+        "defaultValue": "",
+        "description": ""
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "required": false,
+        "defaultValue": "",
+        "description": ""
+      },
+      {
+        "name": "prefix",
+        "type": "string",
+        "required": false,
+        "defaultValue": "''",
+        "description": ""
+      },
+      {
+        "name": "suffix",
+        "type": "string",
+        "required": false,
+        "defaultValue": "''",
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": "",
+        "description": "Additional CSS class name applied to the root element."
+      }
+    ],
     "demoRoute": "#components/signature/sec-sig-actions",
     "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
     "importCode": "import { NumberTicker } from '@mercuryui/ui';",
-    "usageCode": "import { NumberTicker } from '@mercuryui/ui';\n\nexport function Example() {\n  return <NumberTicker />;\n}"
+    "usageCode": "import { NumberTicker } from '@mercuryui/ui';\n\nexport function Example() {\n  return <NumberTicker value={50} />;\n}"
   },
   {
     "name": "StretchableButton",
@@ -9627,7 +10146,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#components/experimental/exp-lab",
     "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
     "importCode": "import { StretchableButton } from '@mercuryui/ui';",
-    "usageCode": "import { StretchableButton } from '@mercuryui/ui';\n\nexport function Example() {\n  return <StretchableButton>Example</StretchableButton>;\n}"
+    "usageCode": "import { StretchableButton } from '@mercuryui/ui';\n\nexport function Example() {\n  return <StretchableButton>Stretchable Button</StretchableButton>;\n}"
   },
   {
     "name": "MorphingCheckbox",
@@ -9637,7 +10156,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Experimental",
     "sourcePath": "packages/ui/src/experimental/ExperimentalControls.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI MorphingCheckbox component in the Experimental category.",
+    "summary": "MorphingCheckbox is a MercuryUI experimental component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -9697,7 +10216,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Experimental",
     "sourcePath": "packages/ui/src/experimental/ExperimentalControls.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI LiquidProgress component in the Experimental category.",
+    "summary": "LiquidProgress is a MercuryUI experimental component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -9750,7 +10269,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Experimental",
     "sourcePath": "packages/ui/src/experimental/ExperimentalControls.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI StickerReactions component in the Experimental category.",
+    "summary": "StickerReactions is a MercuryUI experimental component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -9789,7 +10308,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Experimental",
     "sourcePath": "packages/ui/src/experimental/ExperimentalControls.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI MagneticSegmentedControl component in the Experimental category.",
+    "summary": "MagneticSegmentedControl is a MercuryUI experimental component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -9849,7 +10368,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Experimental",
     "sourcePath": "packages/ui/src/experimental/ExperimentalControls.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI ElasticBottomNavigation component in the Experimental category.",
+    "summary": "ElasticBottomNavigation is a MercuryUI experimental component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -9892,7 +10411,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#components/experimental/exp-lab",
     "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
     "importCode": "import { ElasticBottomNavigation } from '@mercuryui/ui';",
-    "usageCode": "import { ElasticBottomNavigation } from '@mercuryui/ui';\n\nexport function Example() {\n  return <ElasticBottomNavigation items={[]} value=\"Example\" onValueChange={() => {}} />;\n}"
+    "usageCode": "import { ElasticBottomNavigation } from '@mercuryui/ui';\n\nexport function Example() {\n  return <ElasticBottomNavigation items={[]} value=\"Elastic Bottom Navigation\" onValueChange={() => {}} />;\n}"
   },
   {
     "name": "MorphingNotification",
@@ -9902,7 +10421,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Experimental",
     "sourcePath": "packages/ui/src/experimental/ExperimentalControls.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI MorphingNotification component in the Experimental category.",
+    "summary": "MorphingNotification is a MercuryUI experimental component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -9959,7 +10478,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#components/experimental/exp-lab",
     "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
     "importCode": "import { MorphingNotification } from '@mercuryui/ui';",
-    "usageCode": "import { MorphingNotification } from '@mercuryui/ui';\n\nexport function Example() {\n  return <MorphingNotification title=\"Example\">Example</MorphingNotification>;\n}"
+    "usageCode": "import { MorphingNotification } from '@mercuryui/ui';\n\nexport function Example() {\n  return <MorphingNotification title=\"Morphing Notification\">Morphing Notification</MorphingNotification>;\n}"
   },
   {
     "name": "ElasticNumberPad",
@@ -9969,7 +10488,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Experimental",
     "sourcePath": "packages/ui/src/experimental/ExperimentalPickers.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI ElasticNumberPad component in the Experimental category.",
+    "summary": "ElasticNumberPad is a MercuryUI experimental component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -10026,7 +10545,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#components/experimental/exp-lab",
     "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
     "importCode": "import { ElasticNumberPad } from '@mercuryui/ui';",
-    "usageCode": "import { ElasticNumberPad } from '@mercuryui/ui';\n\nexport function Example() {\n  return <ElasticNumberPad value=\"Example\" onValueChange={() => {}} />;\n}"
+    "usageCode": "import { ElasticNumberPad } from '@mercuryui/ui';\n\nexport function Example() {\n  return <ElasticNumberPad value=\"Elastic Number Pad\" onValueChange={() => {}} />;\n}"
   },
   {
     "name": "RollingTimePicker",
@@ -10036,7 +10555,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Experimental",
     "sourcePath": "packages/ui/src/experimental/ExperimentalPickers.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI RollingTimePicker component in the Experimental category.",
+    "summary": "RollingTimePicker is a MercuryUI experimental component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -10096,7 +10615,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Experimental",
     "sourcePath": "packages/ui/src/experimental/ExperimentalPickers.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI KineticCalendar component in the Experimental category.",
+    "summary": "KineticCalendar is a MercuryUI experimental component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -10140,7 +10659,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "kind": "component",
     "category": "experimental",
     "categoryTitle": "Experimental",
-    "sourcePath": "packages/ui/src/experimental/ExperimentalPickers.tsx",
+    "sourcePath": "packages/ui/src/experimental/InteractiveRadialDial.tsx",
     "aliasOf": null,
     "summary": "Rotary dial built on SegmentedGauge with discrete detents and central readout.",
     "subParts": [],
@@ -10223,7 +10742,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Experimental",
     "sourcePath": "packages/ui/src/experimental/ExperimentalPickers.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI SwipeableCardWallet component in the Experimental category.",
+    "summary": "SwipeableCardWallet is a MercuryUI experimental component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -10269,7 +10788,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Experimental",
     "sourcePath": "packages/ui/src/experimental/ExperimentalPickers.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI PullToReveal component in the Experimental category.",
+    "summary": "PullToReveal is a MercuryUI experimental component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [
@@ -10305,7 +10824,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "demoRoute": "#components/experimental/exp-lab",
     "accessibility": "Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.",
     "importCode": "import { PullToReveal } from '@mercuryui/ui';",
-    "usageCode": "import { PullToReveal } from '@mercuryui/ui';\n\nexport function Example() {\n  return <PullToReveal revealContent=\"Example\">Example</PullToReveal>;\n}"
+    "usageCode": "import { PullToReveal } from '@mercuryui/ui';\n\nexport function Example() {\n  return <PullToReveal revealContent=\"Pull To Reveal\">Pull To Reveal</PullToReveal>;\n}"
   },
   {
     "name": "DraggableColorMixer",
@@ -10315,7 +10834,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "categoryTitle": "Experimental",
     "sourcePath": "packages/ui/src/experimental/ExperimentalPickers.tsx",
     "aliasOf": null,
-    "summary": "Interactive MercuryUI DraggableColorMixer component in the Experimental category.",
+    "summary": "DraggableColorMixer is a MercuryUI experimental component with token-driven styling, visible focus, and reduced-motion support.",
     "subParts": [],
     "extendsClause": "",
     "props": [

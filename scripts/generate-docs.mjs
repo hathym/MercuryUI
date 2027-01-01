@@ -486,7 +486,8 @@ function defaultPropDescription(name) {
     emptyText: 'Fallback copy rendered when no items match.',
     selectedId: 'ID of the currently selected row or node.',
     onRowClick: 'Callback fired when a row is activated via click or keyboard.',
-    onSelect: 'Callback fired when an item or date is selected.',
+    onSelect: 'Callback fired when the current selection changes.',
+    initialSnap: 'Zero-based snap index used when the sheet opens.',
     nodes: 'Hierarchical tree data rendered by the component.',
     defaultExpanded: 'Initially expanded node IDs.',
     columns: 'Column definitions for table or grid layout.',
@@ -615,15 +616,51 @@ function classifyKind(name, subParts, src) {
 function defaultSummary(name, kind, cat, subParts, aliasOf) {
   if (aliasOf) return `Alias of ${aliasOf}.`;
   if (kind === 'constant') return `Exported library constant (${name}).`;
-  if (kind === 'hook') return `React hook exported from @mercuryui/ui for ${cat.toLowerCase()} workflows.`;
-  if (kind === 'utility') return `Utility helper exported from @mercuryui/ui.`;
-  if (kind === 'compound') return `Compound component composed of ${subParts.map((p) => `${name}.${p}`).join(', ')}.`;
-  return `Interactive MercuryUI ${name} component in the ${cat} category.`;
+  if (kind === 'hook') return `${name} is a React hook for ${cat.toLowerCase()} state in MercuryUI applications.`;
+  if (kind === 'utility') return `${name} is a MercuryUI helper for ${cat.toLowerCase()} workflows.`;
+  if (kind === 'compound') return `${name} is a compound ${cat.toLowerCase()} control composed of ${subParts.map((p) => `${name}.${p}`).join(', ')}.`;
+  return `${name} is a MercuryUI ${cat.toLowerCase()} ${kind} with token-driven styling, visible focus, and reduced-motion support.`;
 }
 
 function accessibilityNotes(name, kind, cat) {
   if (kind === 'hook' || kind === 'utility' || kind === 'constant') {
     return 'Respects user reduced-motion preferences when paired with MotionProvider.';
+  }
+  if (name === 'DataTable' || name === 'SortableTable') {
+    return 'Interactive and selectable tables use role="grid" with cell-focused roving tabindex. Arrow keys move between cells; Enter or Space activates the row and ignores nested interactive controls.';
+  }
+  if (name === 'TreeView') {
+    return 'Implements the APG tree pattern: each item is a focusable treeitem with aria-expanded and aria-selected. Arrow keys move, expand, and collapse; Home and End jump to the first and last visible items; Enter or Space selects.';
+  }
+  if (name === 'Calendar') {
+    return 'Implements the APG date-grid pattern with a roving tabindex, arrow-key day movement, PageUp/PageDown month changes, aria-selected on the chosen day, and aria-current="date" for today.';
+  }
+  if (name === 'ImageZoom') {
+    return 'The zoom stage is a button with aria-pressed. Enter or Space toggles zoom from the center; Escape exits zoom without closing a parent overlay.';
+  }
+  if (name === 'Combobox') {
+    return 'The text field needs an accessible name via aria-label, aria-labelledby, or a wrapping Field label. The chevron button is labeled separately.';
+  }
+  if (name === 'CommandPalette' || name === 'SpotlightSearch') {
+    return 'The search field is labeled and shows a focus-visible ring. Arrow keys, Home, and End move the active option; Enter runs it; Escape closes the dialog.';
+  }
+  if (name === 'BottomSheet' || name === 'Sheet' || name === 'FluidBottomSheet') {
+    return 'Traps focus, restores it to the trigger, and dismisses on Escape. Multi-snap sheets expose a Resize sheet button that cycles snap heights from the keyboard.';
+  }
+  if (name === 'LineChart' || name === 'AreaChart' || name === 'BarChart' || name === 'DonutChart' || name === 'Sparkline') {
+    return 'Charts expose a text alternative through labels and values. Interactive points remain reachable without relying on color alone.';
+  }
+  if (name === 'VirtualizedList' || name === 'ListItem') {
+    return 'The list is keyboard reachable. Offscreen rows stay out of the tab order until rendered.';
+  }
+  if (name === 'Timeline' || name === 'ActivityFeed') {
+    return 'Timeline entries are rendered in document order with visible status text, not color alone.';
+  }
+  if (name === 'StatCard' || name === 'Gauge' || name === 'Heatmap' || name === 'CalendarHeatmap' || name === 'DescriptionList' || name === 'ChartLegend' || name === 'ChartTooltip') {
+    return 'Values are available as text. Color encodes status only alongside a label or numeric value.';
+  }
+  if (name === 'ListGroup' || name === 'ListRow' || name === 'SwipeableListItem') {
+    return 'Rows are keyboard operable. Swipe actions have a visible button or keyboard equivalent.';
   }
   if (cat === 'overlays') {
     return 'Manages focus trapping, Escape key dismissal, scroll locking, and focus restoration to the trigger element.';
@@ -634,11 +671,8 @@ function accessibilityNotes(name, kind, cat) {
   if (cat === 'navigation') {
     return 'Implements roving keyboard focus (Arrow keys, Home, End) and semantic ARIA landmarks or tablist roles.';
   }
-  if (name === 'DataTable' || name === 'SortableTable') {
-    return 'Interactive and selectable tables use role="grid" with cell-focused roving tabindex. Arrow keys move between cells; Enter or Space activates the row and ignores nested interactive controls.';
-  }
   if (cat === 'data') {
-    return 'Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.';
+    return 'Uses semantic roles, visible focus, and WCAG AA+ contrast in light, dark, and system themes. Interactive data widgets expose keyboard alternatives for pointer actions.';
   }
   if (cat === 'actions') {
     return 'Supports Enter and Space activation, aria-busy loading semantics, and reduced-motion fallbacks.';
@@ -648,6 +682,30 @@ function accessibilityNotes(name, kind, cat) {
 
 function buildUsageSnippet(entry) {
   const { name, kind, subParts, props } = entry;
+  if (name === 'Calendar') {
+    return `import { Calendar } from '@mercuryui/ui';\n\nexport function Example() {\n  return <Calendar value={new Date(2027, 0, 15)} onSelect={(date) => console.log(date)} />;\n}`;
+  }
+  if (name === 'BottomSheet' || name === 'Sheet') {
+    return `import { BottomSheet } from '@mercuryui/ui';\n\nexport function Example() {\n  return (\n    <BottomSheet open onOpenChange={() => {}} title="Quick share" snapPoints={[0.45, 0.85]}>\n      Copy a link or export the current view.\n    </BottomSheet>\n  );\n}`;
+  }
+  if (name === 'FluidBottomSheet') {
+    return `import { FluidBottomSheet } from '@mercuryui/ui';\n\nexport function Example() {\n  return (\n    <FluidBottomSheet open onOpenChange={() => {}} title="Filters" snapPoints={[0.42, 0.86]}>\n      Narrow results by status and owner.\n    </FluidBottomSheet>\n  );\n}`;
+  }
+  if (name === 'Button') {
+    return `import { Button } from '@mercuryui/ui';\n\nexport function Example() {\n  return <Button variant="accent">Save changes</Button>;\n}`;
+  }
+  if (name === 'Chip') {
+    return `import { Chip } from '@mercuryui/ui';\n\nexport function Example() {\n  return <Chip selected>Draft</Chip>;\n}`;
+  }
+  if (name === 'CommandPalette' || name === 'SpotlightSearch') {
+    return `import { CommandPalette } from '@mercuryui/ui';\n\nexport function Example() {\n  return (\n    <CommandPalette\n      open\n      onOpenChange={() => {}}\n      items={[{ id: 'save', label: 'Save changes', onSelect: () => {} }]}\n    />\n  );\n}`;
+  }
+  if (name === 'TreeView') {
+    return `import { TreeView } from '@mercuryui/ui';\n\nexport function Example() {\n  return (\n    <TreeView\n      defaultExpanded={['design']}\n      nodes={[\n        { id: 'design', label: 'Design', children: [{ id: 'tokens', label: 'Tokens' }] },\n        { id: 'docs', label: 'Docs' },\n      ]}\n    />\n  );\n}`;
+  }
+  if (name === 'DataTable' || name === 'SortableTable') {
+    return `import { DataTable } from '@mercuryui/ui';\n\nexport function Example() {\n  return (\n    <DataTable\n      label="Components"\n      data={[{ id: 'btn', name: 'Button', status: 'Stable' }]}\n      columns={[\n        { key: 'name', header: 'Name', sortable: true },\n        { key: 'status', header: 'Status' },\n      ]}\n    />\n  );\n}`;
+  }
   if (name === 'Toaster') {
     return `import { Button, Toaster, toast } from '@mercuryui/ui';
 
@@ -714,14 +772,14 @@ export function Example() {
     if (name === 'Popover') {
       return `import { Button, Popover } from '@mercuryui/ui';\n\nexport function Example() {\n  return (\n    <Popover.Root>\n      <Popover.Trigger render={<Button variant="neutral">Open Popover</Button>} />\n      <Popover.Portal>\n        <Popover.Positioner sideOffset={12}>\n          <Popover.Popup>\n            <Popover.Title>Quick Settings</Popover.Title>\n            <Popover.Description>Adjust options right from the trigger.</Popover.Description>\n            <Popover.Close>Done</Popover.Close>\n          </Popover.Popup>\n        </Popover.Positioner>\n      </Popover.Portal>\n    </Popover.Root>\n  );\n}`;
     }
-    if (name === 'Menu') {
-      return `import { Button, Menu } from '@mercuryui/ui';\n\nexport function Example() {\n  return (\n    <Menu.Root>\n      <Menu.Trigger render={<Button variant="neutral">Actions</Button>} />\n      <Menu.Portal>\n        <Menu.Positioner sideOffset={10}>\n          <Menu.Popup>\n            <Menu.Item>Duplicate</Menu.Item>\n            <Menu.Item>Share link</Menu.Item>\n            <Menu.Separator />\n            <Menu.Item>Delete</Menu.Item>\n          </Menu.Popup>\n        </Menu.Positioner>\n      </Menu.Portal>\n    </Menu.Root>\n  );\n}`;
+    if (name === 'Menu' || name === 'DropdownMenu') {
+      return `import { Button, ${name} } from '@mercuryui/ui';\n\nexport function Example() {\n  return (\n    <${name}.Root>\n      <${name}.Trigger render={<Button variant="neutral">Actions</Button>} />\n      <${name}.Portal>\n        <${name}.Positioner sideOffset={10}>\n          <${name}.Popup>\n            <${name}.Item>Duplicate</${name}.Item>\n            <${name}.Item>Share link</${name}.Item>\n            <${name}.Separator />\n            <${name}.Item>Delete</${name}.Item>\n          </${name}.Popup>\n        </${name}.Positioner>\n      </${name}.Portal>\n    </${name}.Root>\n  );\n}`;
     }
     if (name === 'ContextMenu') {
       return `import { ContextMenu } from '@mercuryui/ui';\n\nexport function Example() {\n  return (\n    <ContextMenu.Root>\n      <ContextMenu.Trigger>Right-click this area</ContextMenu.Trigger>\n      <ContextMenu.Portal>\n        <ContextMenu.Positioner>\n          <ContextMenu.Popup>\n            <ContextMenu.Item>Inspect</ContextMenu.Item>\n            <ContextMenu.Item>Copy link</ContextMenu.Item>\n          </ContextMenu.Popup>\n        </ContextMenu.Positioner>\n      </ContextMenu.Portal>\n    </ContextMenu.Root>\n  );\n}`;
     }
     if (name === 'Combobox') {
-      return `import { Combobox } from '@mercuryui/ui';\n\nexport function Example() {\n  return (\n    <Combobox.Root items={['Tokyo', 'Paris', 'New York']}>\n      <Combobox.Input placeholder="Search city..." />\n      <Combobox.Portal>\n        <Combobox.Positioner sideOffset={8}>\n          <Combobox.Popup>\n            <Combobox.List>\n              {(item: string) => <Combobox.Item key={item} value={item}>{item}</Combobox.Item>}\n            </Combobox.List>\n          </Combobox.Popup>\n        </Combobox.Positioner>\n      </Combobox.Portal>\n    </Combobox.Root>\n  );\n}`;
+      return `import { Combobox } from '@mercuryui/ui';\n\nexport function Example() {\n  return (\n    <Combobox.Root items={['Tokyo', 'Paris', 'New York']}>\n      <Combobox.InputControl placeholder="Search city..." aria-label="City" />\n      <Combobox.Portal>\n        <Combobox.Positioner sideOffset={8}>\n          <Combobox.Popup>\n            <Combobox.List>\n              {(item: string) => <Combobox.Item key={item} value={item}>{item}</Combobox.Item>}\n            </Combobox.List>\n          </Combobox.Popup>\n        </Combobox.Positioner>\n      </Combobox.Portal>\n    </Combobox.Root>\n  );\n}`;
     }
     if (name === 'Accordion') {
       return `import { Accordion } from '@mercuryui/ui';\n\nexport function Example() {\n  return (\n    <Accordion.Root>\n      <Accordion.Item value="motion">\n        <Accordion.Header>\n          <Accordion.Trigger>How does Mercury motion work?</Accordion.Trigger>\n        </Accordion.Header>\n        <Accordion.Panel>Analytical springs with automatic reduced-motion fallbacks.</Accordion.Panel>\n      </Accordion.Item>\n    </Accordion.Root>\n  );\n}`;
@@ -746,21 +804,25 @@ export function Example() {
   }
 
   // Build sensible JSX props from required props
+  const sampleLabel = name.replace(/([a-z])([A-Z])/g, '$1 $2');
   const reqProps = props.filter((p) => p.required && p.name !== 'children').slice(0, 3);
   const propStrings = reqProps.map((p) => {
-    if (p.type === 'string' || p.type.includes("'")) return `${p.name}="Example"`;
+    if (p.name === 'aria-label' || p.name === 'ariaLabel' || p.name === 'label') return `${p.name}="${sampleLabel}"`;
+    if (p.name === 'title') return `${p.name}="${sampleLabel}"`;
+    if (p.type === 'string' || p.type.includes("'")) return `${p.name}="${sampleLabel}"`;
     if (p.type === 'number') return `${p.name}={50}`;
     if (p.type === 'boolean') return `${p.name}={true}`;
     if (p.type.includes('[]')) return `${p.name}={[]}`;
     if (p.type.includes('=>')) return `${p.name}={() => {}}`;
-    if (p.type.includes('ReactElement') || p.name === 'trigger') return `${p.name}={<button type="button">Open</button>}`;
-    if (p.type.includes('ReactNode')) return `${p.name}="Example"`;
-    if (p.type.includes('Date')) return `${p.name}={new Date()}`;
-    return `${p.name}="Example"`;
+    if (p.type.includes('ReactElement') || p.name === 'trigger') return `${p.name}={<button type="button">Open ${sampleLabel}</button>}`;
+    if (p.type.includes('ReactNode')) return `${p.name}="${sampleLabel}"`;
+    if (p.type.includes('Date')) return `${p.name}={new Date(2027, 0, 1)}`;
+    return `${p.name}="${sampleLabel}"`;
   });
   const hasChildren = props.some((p) => p.name === 'children') || ['Button', 'Badge', 'Chip', 'Card', 'Surface', 'Alert', 'Banner', 'StickerBadge', 'StretchableButton', 'ThemeProvider', 'MotionProvider', 'ExpressionScope'].includes(name);
   const propChunk = propStrings.length ? ' ' + propStrings.join(' ') : '';
-  const jsx = hasChildren ? `<${name}${propChunk}>Example</${name}>` : `<${name}${propChunk} />`;
+  const childText = name === 'Badge' || name === 'Tag' ? 'New' : name === 'Alert' || name === 'Banner' ? 'Changes saved' : sampleLabel;
+  const jsx = hasChildren ? `<${name}${propChunk}>${childText}</${name}>` : `<${name}${propChunk} />`;
   return `import { ${name} } from '@mercuryui/ui';\n\nexport function Example() {\n  return ${jsx};\n}`;
 }
 
@@ -778,7 +840,9 @@ function buildDocs() {
     const relSourcePath = exp.file ? path.relative(ROOT, exp.file).replaceAll('\\', '/') : 'packages/ui/src/index.ts';
     const catId = CATEGORY_RULES.find((r) => r.match(exp.name, relSourcePath))?.cat ?? 'forms';
     const catMeta = CATEGORY_META.find((c) => c.id === catId) ?? CATEGORY_META[0];
-    const subParts = extractCompoundParts(src, exp.sourceName);
+    const constAliasMatch = src.match(new RegExp(`export\\s+const\\s+${exp.sourceName}\\s*=\\s*(\\w+);`));
+    const resolvedTargetName = exp.aliasOf ?? (constAliasMatch ? constAliasMatch[1] : null);
+    const subParts = extractCompoundParts(src, resolvedTargetName ?? exp.sourceName);
     const kind = exp.aliasOf ? 'alias' : classifyKind(exp.sourceName, subParts, src);
 
     // Find declaration index for JSDoc summary
@@ -786,13 +850,14 @@ function buildDocs() {
     const dm = declRe.exec(src);
     const jsdoc = dm ? extractPrecedingJsDoc(src, dm.index) : '';
 
-    const { props, extendsClause } = extractPropsForComponent(src, exp.sourceName);
-    const defaults = extractDefaults(src, exp.sourceName);
+    const { props, extendsClause } = extractPropsForComponent(src, resolvedTargetName ?? exp.sourceName);
+    const defaults = extractDefaults(src, resolvedTargetName ?? exp.sourceName);
     for (const p of props) {
       if (defaults.has(p.name)) p.defaultValue = defaults.get(p.name);
     }
 
-    const summary = jsdoc || defaultSummary(exp.name, kind, catMeta.title, subParts, exp.aliasOf);
+    const aliasOf = exp.aliasOf ?? (constAliasMatch ? constAliasMatch[1] : null);
+    const summary = jsdoc || defaultSummary(exp.name, kind, catMeta.title, subParts, aliasOf);
     const entry = {
       name: exp.name,
       slug: toSlug(exp.name),
@@ -800,7 +865,7 @@ function buildDocs() {
       category: catId,
       categoryTitle: catMeta.title,
       sourcePath: relSourcePath,
-      aliasOf: exp.aliasOf,
+      aliasOf,
       summary,
       subParts,
       extendsClause,

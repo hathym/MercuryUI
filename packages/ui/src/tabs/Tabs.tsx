@@ -1,3 +1,4 @@
+import type * as React from 'react';
 import { useSelectionPill } from '../highlight/useSelectionPill';
 import { Tabs as BaseTabs } from '@base-ui/react/tabs';
 import { cx } from '../utils/refs';
@@ -44,3 +45,5 @@ export const Tabs = {
   Tab,
   Panel,
 };
+
+export type TabsRootProps = React.ComponentProps<typeof Root>;

@@ -210,8 +210,14 @@
       background: var(--mx-color-surface);
       box-shadow: inset 0 0 0 1px var(--mx-color-rim-strong);
 
-      :root[data-theme='dark'] & {
+      :is(:root[data-theme='dark'], :global(.mx-ink)) & {
         background: var(--mx-color-surface-raised);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme]) & {
+          background: var(--mx-color-surface-raised);
+        }
       }
     }
   }

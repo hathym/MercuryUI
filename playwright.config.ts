@@ -6,7 +6,7 @@ export default defineConfig({
   testIgnore: '**/unit/**',
   projects: [
     { name: 'chromium', use: { browserName: 'chromium' } },
-    { name: 'webkit', use: { browserName: 'webkit' }, testMatch: '**/review.spec.ts' },
+    { name: 'webkit', use: { browserName: 'webkit' } },
   ],
   use: { baseURL: 'http://127.0.0.1:4189', viewport: { width: 390, height: 844 } },
   webServer: {

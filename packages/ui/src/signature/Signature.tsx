@@ -384,6 +384,7 @@ export function FluidBottomSheet({
   const sheetRef = React.useRef<HTMLDivElement>(null);
   const handleRef = React.useRef<HTMLDivElement>(null);
   const bodyRef = React.useRef<HTMLDivElement>(null);
+  const didDragRef = React.useRef(false);
   const [snapIndex, setSnapIndex] = React.useState(initialSnap);
   const [present, setPresent] = React.useState(open);
   const dragRef = React.useRef<{
@@ -394,6 +395,7 @@ export function FluidBottomSheet({
     last: number;
     tracker: VelocityTracker;
     active: boolean;
+    fromHandle: boolean;
     scrollEl: HTMLElement | null;
   } | null>(null);
   const [viewport, resize] = React.useState(() => typeof window === 'undefined' ? 800 : window.innerHeight);
@@ -462,6 +464,20 @@ export function FluidBottomSheet({
     dragRef.current = null;
     sheetRef.current?.removeAttribute('data-dragging');
     if (!d.active) return;
+    const moved = Math.hypot(e.clientX - d.startX, e.clientY - d.startY) >= 5;
+    if (d.fromHandle) {
+      didDragRef.current = true;
+      requestAnimationFrame(() => {
+        didDragRef.current = false;
+      });
+    }
+    if (!moved) {
+      spring.animateTo(target);
+      if (!cancel && e.type === 'pointerup' && d.fromHandle && snapPoints.length >= 2) {
+        setSnapIndex((i) => (i + 1) % snapPoints.length);
+      }
+      return;
+    }
     const velocity = cancel ? 0 : Math.max(-1800, Math.min(1800, -d.tracker.getVelocity(e.timeStamp)));
     const projected = cancel ? target : d.origin + d.startY - d.last + velocity * .16;
     const next = snapPoints.reduce((best, point, index) =>
@@ -532,6 +548,7 @@ export function FluidBottomSheet({
               last: e.clientY,
               tracker,
               active: true,
+              fromHandle: true,
               scrollEl: null,
             };
             sheetRef.current?.setPointerCapture(e.pointerId);
@@ -551,6 +568,7 @@ export function FluidBottomSheet({
             last: e.clientY,
             tracker,
             active: false,
+            fromHandle: false,
             scrollEl,
           };
         }}
@@ -595,15 +613,34 @@ export function FluidBottomSheet({
           d.last = e.clientY;
           const limit = viewport * (snapPoints.at(-1) ?? .5);
           const raw = d.origin + d.startY - d.last;
-          if (resolvedMotion !== 'reduced')
-            spring.setImmediate(Math.max(0, raw > limit ? limit + rubberBand(raw - limit, 72) : raw));
+          spring.setImmediate(Math.max(0, raw > limit ? limit + rubberBand(raw - limit, 72) : raw));
         }}
         onPointerUp={e => release(e)}
         onPointerCancel={e => release(e, true)}
         onLostPointerCapture={e => release(e, true)}
       >
         <div ref={handleRef} className={styles.fluidHandleZone}>
-          <span className={styles.fluidHandle} aria-hidden="true" />
+          {snapPoints.length > 1 ? (
+            <button
+              type="button"
+              className={styles.fluidHandleBtn}
+              aria-label="Resize sheet"
+              onPointerDown={() => {
+                didDragRef.current = false;
+              }}
+              onClick={() => {
+                if (didDragRef.current) {
+                  didDragRef.current = false;
+                  return;
+                }
+                setSnapIndex((i) => (i + 1) % snapPoints.length);
+              }}
+            >
+              <span className={styles.fluidHandle} aria-hidden="true" />
+            </button>
+          ) : (
+            <span className={styles.fluidHandle} aria-hidden="true" />
+          )}
         </div>
         <div className={styles.fluidHeader}>
           <span id={titleId} style={{ fontFamily: 'var(--mx-font-display)', fontWeight: 560, fontSize: 16, letterSpacing: 'var(--mx-tracking-tight)' }}>{title}</span>

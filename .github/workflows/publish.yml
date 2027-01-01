@@ -42,6 +42,17 @@ jobs:
 
       - run: npm ci
 
+      - name: Require a version tag for publish
+        if: github.event_name == 'workflow_dispatch' && github.event.inputs.dry_run != 'true'
+        run: |
+          case "$GITHUB_REF" in
+            refs/tags/v*) ;;
+            *)
+              echo "Publish must run from a v* tag. Ref was $GITHUB_REF."
+              exit 1
+              ;;
+          esac
+
       - name: Verify package version matches tag
         if: startsWith(github.ref, 'refs/tags/v')
         run: |

@@ -19,7 +19,6 @@ Tabs, docks, sidebars, breadcrumbs, steppers, pagination, and menus.
 - [`Pagination`](#pagination) (component)
 - [`Stepper`](#stepper) (component)
 - [`Menubar`](#menubar) (component)
-- [`DropdownMenu`](#dropdownmenu) (alias)
 
 ---
 
@@ -92,7 +91,7 @@ export function Example() {
 
 ## Tabs
 
-Compound component composed of Tabs.Root, Tabs.List, Tabs.Tab, Tabs.Panel.
+Tabs is a compound navigation control composed of Tabs.Root, Tabs.List, Tabs.Tab, Tabs.Panel.
 
 - **Kind**: `compound`
 - **Source**: `packages/ui/src/tabs/Tabs.tsx`
@@ -121,7 +120,7 @@ export function Example() {
 
 ## Accordion
 
-Compound component composed of Accordion.Root, Accordion.Item, Accordion.Trigger, Accordion.Panel.
+Accordion is a compound navigation control composed of Accordion.Root, Accordion.Item, Accordion.Trigger, Accordion.Panel.
 
 - **Kind**: `compound`
 - **Source**: `packages/ui/src/accordion/Accordion.tsx`
@@ -150,7 +149,7 @@ export function Example() {
 
 ## Collapsible
 
-Compound component composed of Collapsible.Root, Collapsible.Trigger, Collapsible.Panel.
+Collapsible is a compound navigation control composed of Collapsible.Root, Collapsible.Trigger, Collapsible.Panel.
 
 - **Kind**: `compound`
 - **Source**: `packages/ui/src/collapsible/Collapsible.tsx`
@@ -175,7 +174,7 @@ export function Example() {
 
 ## VerticalTabs
 
-Interactive MercuryUI VerticalTabs component in the Navigation category.
+VerticalTabs is a MercuryUI navigation component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/navigation/Navigation.tsx`
@@ -205,7 +204,7 @@ export function Example() {
 
 ## NavigationBar
 
-Interactive MercuryUI NavigationBar component in the Navigation category.
+NavigationBar is a MercuryUI navigation component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/navigation/Navigation.tsx`
@@ -233,7 +232,7 @@ export function Example() {
 
 ## Sidebar
 
-Interactive MercuryUI Sidebar component in the Navigation category.
+Sidebar is a MercuryUI navigation component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/navigation/Navigation.tsx`
@@ -253,7 +252,7 @@ export function Example() {
 | --- | --- | --- | --- |
 | `sections` * | `SidebarSection[]` | - | - |
 | `activeId` | `string` | - | - |
-| `onSelect` | `(id: string) => void` | - | Callback fired when an item or date is selected. |
+| `onSelect` | `(id: string) => void` | - | Callback fired when the current selection changes. |
 | `collapsed` | `boolean` | `false` | - |
 | `header` | `React.ReactNode` | - | - |
 | `footer` | `React.ReactNode` | - | - |
@@ -264,7 +263,7 @@ export function Example() {
 
 ## CollapsibleSidebar
 
-Interactive MercuryUI CollapsibleSidebar component in the Navigation category.
+CollapsibleSidebar is a MercuryUI navigation component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/navigation/Navigation.tsx`
@@ -283,7 +282,7 @@ export function Example() {
 
 ## Breadcrumbs
 
-Interactive MercuryUI Breadcrumbs component in the Navigation category.
+Breadcrumbs is a MercuryUI navigation component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/navigation/Navigation.tsx`
@@ -310,7 +309,7 @@ export function Example() {
 
 ## Pagination
 
-Interactive MercuryUI Pagination component in the Navigation category.
+Pagination is a MercuryUI navigation component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/navigation/Navigation.tsx`
@@ -338,7 +337,7 @@ export function Example() {
 
 ## Stepper
 
-Interactive MercuryUI Stepper component in the Navigation category.
+Stepper is a MercuryUI navigation component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/navigation/Navigation.tsx`
@@ -367,7 +366,7 @@ export function Example() {
 
 ## Menubar
 
-Interactive MercuryUI Menubar component in the Navigation category.
+Menubar is a MercuryUI navigation component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/navigation/Navigation.tsx`
@@ -386,24 +385,5 @@ export function Example() {
 | --- | --- | --- | --- |
 | `menus` * | `MenubarMenu[]` | - | - |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
-
-**Accessibility**: Implements roving keyboard focus (Arrow keys, Home, End) and semantic ARIA landmarks or tablist roles.
-
----
-
-## DropdownMenu
-
-Interactive MercuryUI DropdownMenu component in the Navigation category.
-
-- **Kind**: `alias`
-- **Source**: `packages/ui/src/navigation/Navigation.tsx`
-
-```tsx
-import { DropdownMenu } from '@mercuryui/ui';
-
-export function Example() {
-  return <DropdownMenu />;
-}
-```
 
 **Accessibility**: Implements roving keyboard focus (Arrow keys, Home, End) and semantic ARIA landmarks or tablist roles.

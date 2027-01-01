@@ -27,7 +27,7 @@ Motion-first Mercury signature surfaces, islands, tabs, and expanding cards.
 
 ## DynamicIsland
 
-Interactive MercuryUI DynamicIsland component in the Signature Components category.
+DynamicIsland is a MercuryUI signature components component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/signature/DynamicIsland.tsx`
@@ -67,7 +67,7 @@ export function Example() {
 
 ## LiquidButton
 
-Interactive MercuryUI LiquidButton component in the Signature Components category.
+LiquidButton is a MercuryUI signature components component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/signature/Signature.tsx`
@@ -96,7 +96,7 @@ export function Example() {
 
 ## MorphingPopover
 
-Interactive MercuryUI MorphingPopover component in the Signature Components category.
+MorphingPopover is a MercuryUI signature components component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/signature/Signature.tsx`
@@ -105,7 +105,7 @@ Interactive MercuryUI MorphingPopover component in the Signature Components cate
 import { MorphingPopover } from '@mercuryui/ui';
 
 export function Example() {
-  return <MorphingPopover trigger={<button type="button">Open</button>}>Example</MorphingPopover>;
+  return <MorphingPopover trigger={<button type="button">Open Morphing Popover</button>}>Morphing Popover</MorphingPopover>;
 }
 ```
 
@@ -125,7 +125,7 @@ export function Example() {
 
 ## LiquidTabs
 
-Interactive MercuryUI LiquidTabs component in the Signature Components category.
+LiquidTabs is a MercuryUI signature components component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/signature/Signature.tsx`
@@ -155,7 +155,7 @@ export function Example() {
 
 ## ExpandableCard
 
-Interactive MercuryUI ExpandableCard component in the Signature Components category.
+ExpandableCard is a MercuryUI signature components component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/signature/Signature.tsx`
@@ -164,7 +164,7 @@ Interactive MercuryUI ExpandableCard component in the Signature Components categ
 import { ExpandableCard } from '@mercuryui/ui';
 
 export function Example() {
-  return <ExpandableCard title="Example">Example</ExpandableCard>;
+  return <ExpandableCard title="Expandable Card">Expandable Card</ExpandableCard>;
 }
 ```
 
@@ -184,7 +184,7 @@ export function Example() {
 
 ## FluidBottomSheet
 
-Interactive MercuryUI FluidBottomSheet component in the Signature Components category.
+FluidBottomSheet is a MercuryUI signature components component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/signature/Signature.tsx`
@@ -193,7 +193,11 @@ Interactive MercuryUI FluidBottomSheet component in the Signature Components cat
 import { FluidBottomSheet } from '@mercuryui/ui';
 
 export function Example() {
-  return <FluidBottomSheet open={true} onOpenChange={() => {}}>Example</FluidBottomSheet>;
+  return (
+    <FluidBottomSheet open onOpenChange={() => {}} title="Filters" snapPoints={[0.42, 0.86]}>
+      Narrow results by status and owner.
+    </FluidBottomSheet>
+  );
 }
 ```
 
@@ -205,16 +209,16 @@ export function Example() {
 | `onOpenChange` * | `(open: boolean) => void` | - | Callback fired when open state changes. |
 | `title` | `React.ReactNode` | - | Primary heading or title content. |
 | `snapPoints` | `number[]` | `[0.42` | Snap points as fractions of viewport height (0.2 to 0.94). |
-| `initialSnap` | `number` | `0` | - |
+| `initialSnap` | `number` | `0` | Zero-based snap index used when the sheet opens. |
 | `children` * | `React.ReactNode` | - | Component content. |
 
-**Accessibility**: Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.
+**Accessibility**: Traps focus, restores it to the trigger, and dismisses on Escape. Multi-snap sheets expose a Resize sheet button that cycles snap heights from the keyboard.
 
 ---
 
 ## MercuryDock
 
-Interactive MercuryUI MercuryDock component in the Signature Components category.
+MercuryDock is a MercuryUI signature components component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/signature/Signature.tsx`
@@ -234,7 +238,7 @@ export function Example() {
 | `items` * | `MercuryDockItem[]` | - | Array of items rendered by the component. |
 | `activeId` | `string` | - | - |
 | `defaultActiveId` | `string` | - | - |
-| `onSelect` | `(id: string) => void` | - | Callback fired when an item or date is selected. |
+| `onSelect` | `(id: string) => void` | - | Callback fired when the current selection changes. |
 | `magnify` | `boolean` | `true` | - |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
@@ -265,7 +269,7 @@ export function Example() {
 | `items` * | `MercuryDockItem[]` | - | Array of items rendered by the component. |
 | `activeId` | `string` | - | - |
 | `defaultActiveId` | `string` | - | - |
-| `onSelect` | `(id: string) => void` | - | Callback fired when an item or date is selected. |
+| `onSelect` | `(id: string) => void` | - | Callback fired when the current selection changes. |
 | `magnify` | `boolean` | `true` | - |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
@@ -275,7 +279,7 @@ export function Example() {
 
 ## ElasticSwitch
 
-Interactive MercuryUI ElasticSwitch component in the Signature Components category.
+ElasticSwitch is a MercuryUI signature components component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/signature/Signature.tsx`
@@ -304,7 +308,7 @@ export function Example() {
 
 ## SmartToastStack
 
-Interactive MercuryUI SmartToastStack component in the Signature Components category.
+SmartToastStack is a MercuryUI signature components component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/signature/Signature.tsx`
@@ -331,18 +335,27 @@ export function Example() {
 
 ## StackedToasts
 
-Interactive MercuryUI StackedToasts component in the Signature Components category.
+Alias of SmartToastStack.
 
 - **Kind**: `alias`
 - **Source**: `packages/ui/src/signature/Signature.tsx`
+- **Alias of**: `SmartToastStack`
 
 ```tsx
 import { StackedToasts } from '@mercuryui/ui';
 
 export function Example() {
-  return <StackedToasts />;
+  return <StackedToasts items={[]} onDismiss={() => {}} />;
 }
 ```
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` * | `SmartToastItem[]` | - | Array of items rendered by the component. |
+| `onDismiss` * | `(id: string) => void` | - | Callback fired when dismissed. |
+| `className` | `string` | - | Additional CSS class name applied to the root element. |
 
 **Accessibility**: Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.
 
@@ -350,7 +363,7 @@ export function Example() {
 
 ## LiquidSlider
 
-Interactive MercuryUI LiquidSlider component in the Signature Components category.
+LiquidSlider is a MercuryUI signature components component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/signature/Signature.tsx`
@@ -383,7 +396,7 @@ export function Example() {
 
 ## MorphingSearch
 
-Interactive MercuryUI MorphingSearch component in the Signature Components category.
+MorphingSearch is a MercuryUI signature components component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/signature/Signature.tsx`
@@ -402,7 +415,7 @@ export function Example() {
 | --- | --- | --- | --- |
 | `suggestions` * | `string[]` | - | - |
 | `recents` | `string[]` | `[]` | - |
-| `onSelect` * | `(value: string) => void` | - | Callback fired when an item or date is selected. |
+| `onSelect` * | `(value: string) => void` | - | Callback fired when the current selection changes. |
 | `placeholder` | `string` | `'Search Mercury…'` | Placeholder text shown when empty. |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
@@ -412,7 +425,7 @@ export function Example() {
 
 ## AnimatedNumber
 
-Interactive MercuryUI AnimatedNumber component in the Signature Components category.
+AnimatedNumber is a MercuryUI signature components component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/signature/Signature.tsx`
@@ -442,18 +455,30 @@ export function Example() {
 
 ## AnimatedCounter
 
-Interactive MercuryUI AnimatedCounter component in the Signature Components category.
+Alias of AnimatedNumber.
 
 - **Kind**: `alias`
 - **Source**: `packages/ui/src/signature/Signature.tsx`
+- **Alias of**: `AnimatedNumber`
 
 ```tsx
 import { AnimatedCounter } from '@mercuryui/ui';
 
 export function Example() {
-  return <AnimatedCounter />;
+  return <AnimatedCounter value={50} />;
 }
 ```
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` * | `number` | - | Controlled value. |
+| `format` | `Intl.NumberFormatOptions` | - | - |
+| `locale` | `string` | - | - |
+| `prefix` | `string` | `''` | - |
+| `suffix` | `string` | `''` | - |
+| `className` | `string` | - | Additional CSS class name applied to the root element. |
 
 **Accessibility**: Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.
 
@@ -461,17 +486,29 @@ export function Example() {
 
 ## NumberTicker
 
-Interactive MercuryUI NumberTicker component in the Signature Components category.
+Alias of AnimatedNumber.
 
 - **Kind**: `alias`
 - **Source**: `packages/ui/src/signature/Signature.tsx`
+- **Alias of**: `AnimatedNumber`
 
 ```tsx
 import { NumberTicker } from '@mercuryui/ui';
 
 export function Example() {
-  return <NumberTicker />;
+  return <NumberTicker value={50} />;
 }
 ```
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` * | `number` | - | Controlled value. |
+| `format` | `Intl.NumberFormatOptions` | - | - |
+| `locale` | `string` | - | - |
+| `prefix` | `string` | `''` | - |
+| `suffix` | `string` | `''` | - |
+| `className` | `string` | - | Additional CSS class name applied to the root element. |
 
 **Accessibility**: Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.

@@ -72,6 +72,10 @@
     box-shadow: var(--mx-elevation-5);
     overflow: hidden;
     outline: none;
+    &:focus-visible {
+      outline: 2px solid var(--mx-color-focus);
+      outline-offset: 2px;
+    }
     @media (prefers-reduced-motion: no-preference) {
       animation: mxCmdIn 220ms var(--mx-ease-out);
     }
@@ -99,6 +103,12 @@
     font: inherit;
     font-size: var(--mx-text-md);
     outline: none;
+
+    &:focus-visible {
+      outline: 2px solid var(--mx-color-focus);
+      outline-offset: 2px;
+      border-radius: var(--mx-radius-sm);
+    }
 
     &::placeholder { color: var(--mx-color-text-subtle); }
   }
@@ -245,6 +255,10 @@
     overflow: hidden;
     overscroll-behavior: contain;
     outline: none;
+    &:focus-visible {
+      outline: 2px solid var(--mx-color-focus);
+      outline-offset: 2px;
+    }
 
     &[data-side='right'] {
       top: 0;
@@ -310,6 +324,10 @@
     color: var(--mx-color-text);
     overscroll-behavior: contain;
     outline: none;
+    &:focus-visible {
+      outline: 2px solid var(--mx-color-focus);
+      outline-offset: -2px;
+    }
     @media (prefers-reduced-motion: no-preference) {
       animation: mxCmdIn 220ms var(--mx-ease-out);
     }

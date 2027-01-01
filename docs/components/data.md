@@ -9,22 +9,21 @@ Tables, virtualized lists, charts, gauges, heatmaps, timelines, and stat cards.
 - [`ListGroup`](#listgroup) (component)
 - [`ListRow`](#listrow) (component)
 - [`LineChart`](#linechart) (component)
+- [`AreaChart`](#areachart) (component)
 - [`BarChart`](#barchart) (component)
 - [`DonutChart`](#donutchart) (component)
 - [`Sparkline`](#sparkline) (component)
 - [`CHART_PALETTE`](#chart_palette) (constant)
 - [`DataTable`](#datatable) (component)
 - [`SortableTable`](#sortabletable) (alias)
+- [`TreeView`](#treeview) (component)
 - [`VirtualizedList`](#virtualizedlist) (component)
 - [`ListItem`](#listitem) (alias)
 - [`SwipeableListItem`](#swipeablelistitem) (component)
 - [`Timeline`](#timeline) (component)
 - [`ActivityFeed`](#activityfeed) (alias)
-- [`TreeView`](#treeview) (component)
 - [`DescriptionList`](#descriptionlist) (component)
 - [`StatCard`](#statcard) (component)
-- [`AreaChart`](#areachart) (component)
-- [`RadialProgress`](#radialprogress) (alias)
 - [`Gauge`](#gauge) (component)
 - [`Heatmap`](#heatmap) (component)
 - [`CalendarHeatmap`](#calendarheatmap) (component)
@@ -35,7 +34,7 @@ Tables, virtualized lists, charts, gauges, heatmaps, timelines, and stat cards.
 
 ## ListGroup
 
-Interactive MercuryUI ListGroup component in the Data Display & Charts category.
+ListGroup is a MercuryUI data display & charts component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/list-row/ListRow.tsx`
@@ -48,13 +47,13 @@ export function Example() {
 }
 ```
 
-**Accessibility**: Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.
+**Accessibility**: Rows are keyboard operable. Swipe actions have a visible button or keyboard equivalent.
 
 ---
 
 ## ListRow
 
-Interactive MercuryUI ListRow component in the Data Display & Charts category.
+ListRow is a MercuryUI data display & charts component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/list-row/ListRow.tsx`
@@ -67,13 +66,13 @@ export function Example() {
 }
 ```
 
-**Accessibility**: Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.
+**Accessibility**: Rows are keyboard operable. Swipe actions have a visible button or keyboard equivalent.
 
 ---
 
 ## LineChart
 
-Interactive MercuryUI LineChart component in the Data Display & Charts category.
+LineChart is a MercuryUI data display & charts component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/charts/LineChart.tsx`
@@ -101,13 +100,32 @@ export function Example() {
 | `aria-label` | `string` | `'Line chart'` | Accessible name for screen readers. |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
-**Accessibility**: Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.
+**Accessibility**: Charts expose a text alternative through labels and values. Interactive points remain reachable without relying on color alone.
+
+---
+
+## AreaChart
+
+Area-filled alias of `LineChart`.
+
+- **Kind**: `component`
+- **Source**: `packages/ui/src/charts/LineChart.tsx`
+
+```tsx
+import { AreaChart } from '@mercuryui/ui';
+
+export function Example() {
+  return <AreaChart />;
+}
+```
+
+**Accessibility**: Charts expose a text alternative through labels and values. Interactive points remain reachable without relying on color alone.
 
 ---
 
 ## BarChart
 
-Interactive MercuryUI BarChart component in the Data Display & Charts category.
+BarChart is a MercuryUI data display & charts component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/charts/BarChart.tsx`
@@ -134,13 +152,13 @@ export function Example() {
 | `aria-label` | `string` | `'Bar chart'` | Accessible name for screen readers. |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
-**Accessibility**: Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.
+**Accessibility**: Charts expose a text alternative through labels and values. Interactive points remain reachable without relying on color alone.
 
 ---
 
 ## DonutChart
 
-Interactive MercuryUI DonutChart component in the Data Display & Charts category.
+DonutChart is a MercuryUI data display & charts component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/charts/DonutChart.tsx`
@@ -165,13 +183,13 @@ export function Example() {
 | `formatValue` | `(value: number) => string` | `formatCompact` | - |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
-**Accessibility**: Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.
+**Accessibility**: Charts expose a text alternative through labels and values. Interactive points remain reachable without relying on color alone.
 
 ---
 
 ## Sparkline
 
-Interactive MercuryUI Sparkline component in the Data Display & Charts category.
+Sparkline is a MercuryUI data display & charts component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/charts/Sparkline.tsx`
@@ -197,7 +215,7 @@ export function Example() {
 | `aria-label` | `string` | `'Trend'` | Accessible name for screen readers. |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
-**Accessibility**: Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.
+**Accessibility**: Charts expose a text alternative through labels and values. Interactive points remain reachable without relying on color alone.
 
 ---
 
@@ -218,16 +236,25 @@ import { CHART_PALETTE } from '@mercuryui/ui';
 
 ## DataTable
 
-Interactive MercuryUI DataTable component in the Data Display & Charts category.
+DataTable is a MercuryUI data display & charts component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
-- **Source**: `packages/ui/src/data-display/DataDisplay.tsx`
+- **Source**: `packages/ui/src/data-display/DataTable.tsx`
 
 ```tsx
 import { DataTable } from '@mercuryui/ui';
 
 export function Example() {
-  return <DataTable data={[]} columns={[]} />;
+  return (
+    <DataTable
+      label="Components"
+      data={[{ id: 'btn', name: 'Button', status: 'Stable' }]}
+      columns={[
+        { key: 'name', header: 'Name', sortable: true },
+        { key: 'status', header: 'Status' },
+      ]}
+    />
+  );
 }
 ```
 
@@ -240,6 +267,8 @@ export function Example() {
 | `emptyText` | `string` | - | Fallback copy rendered when no items match. |
 | `selectedId` | `string \| number \| null` | - | ID of the currently selected row or node. |
 | `onRowClick` | `(row: T) => void` | - | Callback fired when a row is activated via click or keyboard. |
+| `label` | `string` | - | Accessible name for the table or grid. |
+| `caption` | `React.ReactNode` | - | - |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
 **Accessibility**: Interactive and selectable tables use role="grid" with cell-focused roving tabindex. Arrow keys move between cells; Enter or Space activates the row and ignores nested interactive controls.
@@ -248,26 +277,86 @@ export function Example() {
 
 ## SortableTable
 
-Interactive MercuryUI SortableTable component in the Data Display & Charts category.
+Alias of DataTable.
 
 - **Kind**: `alias`
-- **Source**: `packages/ui/src/data-display/DataDisplay.tsx`
+- **Source**: `packages/ui/src/data-display/DataTable.tsx`
+- **Alias of**: `DataTable`
 
 ```tsx
-import { SortableTable } from '@mercuryui/ui';
+import { DataTable } from '@mercuryui/ui';
 
 export function Example() {
-  return <SortableTable />;
+  return (
+    <DataTable
+      label="Components"
+      data={[{ id: 'btn', name: 'Button', status: 'Stable' }]}
+      columns={[
+        { key: 'name', header: 'Name', sortable: true },
+        { key: 'status', header: 'Status' },
+      ]}
+    />
+  );
 }
 ```
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `data` * | `T[]` | - | Dataset array rendered by the component. |
+| `columns` * | `DataColumn<T>[]` | - | Column definitions for table or grid layout. |
+| `emptyText` | `string` | - | Fallback copy rendered when no items match. |
+| `selectedId` | `string \| number \| null` | - | ID of the currently selected row or node. |
+| `onRowClick` | `(row: T) => void` | - | Callback fired when a row is activated via click or keyboard. |
+| `label` | `string` | - | Accessible name for the table or grid. |
+| `caption` | `React.ReactNode` | - | - |
+| `className` | `string` | - | Additional CSS class name applied to the root element. |
 
 **Accessibility**: Interactive and selectable tables use role="grid" with cell-focused roving tabindex. Arrow keys move between cells; Enter or Space activates the row and ignores nested interactive controls.
 
 ---
 
+## TreeView
+
+TreeView is a MercuryUI data display & charts component with token-driven styling, visible focus, and reduced-motion support.
+
+- **Kind**: `component`
+- **Source**: `packages/ui/src/data-display/TreeView.tsx`
+
+```tsx
+import { TreeView } from '@mercuryui/ui';
+
+export function Example() {
+  return (
+    <TreeView
+      defaultExpanded={['design']}
+      nodes={[
+        { id: 'design', label: 'Design', children: [{ id: 'tokens', label: 'Tokens' }] },
+        { id: 'docs', label: 'Docs' },
+      ]}
+    />
+  );
+}
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `nodes` * | `TreeNode[]` | - | Hierarchical tree data rendered by the component. |
+| `selectedId` | `string` | - | ID of the currently selected row or node. |
+| `onSelect` | `(node: TreeNode) => void` | - | Callback fired when the current selection changes. |
+| `defaultExpanded` | `string[]` | `[]` | Initially expanded node IDs. |
+| `className` | `string` | - | Additional CSS class name applied to the root element. |
+
+**Accessibility**: Implements the APG tree pattern: each item is a focusable treeitem with aria-expanded and aria-selected. Arrow keys move, expand, and collapse; Home and End jump to the first and last visible items; Enter or Space selects.
+
+---
+
 ## VirtualizedList
 
-Interactive MercuryUI VirtualizedList component in the Data Display & Charts category.
+VirtualizedList is a MercuryUI data display & charts component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/data-display/DataDisplay.tsx`
@@ -292,16 +381,17 @@ export function Example() {
 | `renderItem` * | `(item: T, index: number) => React.ReactNode` | - | Render function for each item. |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
-**Accessibility**: Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.
+**Accessibility**: The list is keyboard reachable. Offscreen rows stay out of the tab order until rendered.
 
 ---
 
 ## ListItem
 
-Interactive MercuryUI ListItem component in the Data Display & Charts category.
+Alias of ListRow.
 
 - **Kind**: `alias`
 - **Source**: `packages/ui/src/data-display/DataDisplay.tsx`
+- **Alias of**: `ListRow`
 
 ```tsx
 import { ListItem } from '@mercuryui/ui';
@@ -311,13 +401,13 @@ export function Example() {
 }
 ```
 
-**Accessibility**: Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.
+**Accessibility**: The list is keyboard reachable. Offscreen rows stay out of the tab order until rendered.
 
 ---
 
 ## SwipeableListItem
 
-Interactive MercuryUI SwipeableListItem component in the Data Display & Charts category.
+SwipeableListItem is a MercuryUI data display & charts component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/data-display/DataDisplay.tsx`
@@ -326,7 +416,7 @@ Interactive MercuryUI SwipeableListItem component in the Data Display & Charts c
 import { SwipeableListItem } from '@mercuryui/ui';
 
 export function Example() {
-  return <SwipeableListItem title="Example" onAction={() => {}} />;
+  return <SwipeableListItem title="Swipeable List Item" onAction={() => {}} />;
 }
 ```
 
@@ -341,13 +431,13 @@ export function Example() {
 | `onAction` * | `() => void` | - | - |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
-**Accessibility**: Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.
+**Accessibility**: Rows are keyboard operable. Swipe actions have a visible button or keyboard equivalent.
 
 ---
 
 ## Timeline
 
-Interactive MercuryUI Timeline component in the Data Display & Charts category.
+Timeline is a MercuryUI data display & charts component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/data-display/DataDisplay.tsx`
@@ -368,41 +458,23 @@ export function Example() {
 | `lineWidth` | `number` | `1` | Thickness of the vertical connector line in pixels (default 1). |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
-**Accessibility**: Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.
+**Accessibility**: Timeline entries are rendered in document order with visible status text, not color alone.
 
 ---
 
 ## ActivityFeed
 
-Interactive MercuryUI ActivityFeed component in the Data Display & Charts category.
+Alias of Timeline.
 
 - **Kind**: `alias`
 - **Source**: `packages/ui/src/data-display/DataDisplay.tsx`
+- **Alias of**: `Timeline`
 
 ```tsx
 import { ActivityFeed } from '@mercuryui/ui';
 
 export function Example() {
-  return <ActivityFeed />;
-}
-```
-
-**Accessibility**: Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.
-
----
-
-## TreeView
-
-Interactive MercuryUI TreeView component in the Data Display & Charts category.
-
-- **Kind**: `component`
-- **Source**: `packages/ui/src/data-display/DataDisplay.tsx`
-
-```tsx
-import { TreeView } from '@mercuryui/ui';
-
-export function Example() {
-  return <TreeView nodes={[]} />;
+  return <ActivityFeed items={[]} />;
 }
 ```
 
@@ -410,19 +482,17 @@ export function Example() {
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `nodes` * | `TreeNode[]` | - | Hierarchical tree data rendered by the component. |
-| `selectedId` | `string` | - | ID of the currently selected row or node. |
-| `onSelect` | `(node: TreeNode) => void` | - | Callback fired when an item or date is selected. |
-| `defaultExpanded` | `string[]` | `[]` | Initially expanded node IDs. |
+| `items` * | `TimelineEntry[]` | - | Array of items rendered by the component. |
+| `lineWidth` | `number` | `1` | Thickness of the vertical connector line in pixels (default 1). |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
-**Accessibility**: Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.
+**Accessibility**: Timeline entries are rendered in document order with visible status text, not color alone.
 
 ---
 
 ## DescriptionList
 
-Interactive MercuryUI DescriptionList component in the Data Display & Charts category.
+DescriptionList is a MercuryUI data display & charts component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/data-display/DataDisplay.tsx`
@@ -442,13 +512,13 @@ export function Example() {
 | `items` * | `DescriptionItem[]` | - | Array of items rendered by the component. |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
-**Accessibility**: Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.
+**Accessibility**: Values are available as text. Color encodes status only alongside a label or numeric value.
 
 ---
 
 ## StatCard
 
-Interactive MercuryUI StatCard component in the Data Display & Charts category.
+StatCard is a MercuryUI data display & charts component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/data-display/DataDisplay.tsx`
@@ -457,7 +527,7 @@ Interactive MercuryUI StatCard component in the Data Display & Charts category.
 import { StatCard } from '@mercuryui/ui';
 
 export function Example() {
-  return <StatCard label="Example" value="Example" />;
+  return <StatCard label="Stat Card" value="Stat Card" />;
 }
 ```
 
@@ -472,51 +542,13 @@ export function Example() {
 | `sparkline` | `number[]` | - | - |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
-**Accessibility**: Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.
-
----
-
-## AreaChart
-
-Interactive MercuryUI AreaChart component in the Data Display & Charts category.
-
-- **Kind**: `component`
-- **Source**: `packages/ui/src/data-display/DataDisplay.tsx`
-
-```tsx
-import { AreaChart } from '@mercuryui/ui';
-
-export function Example() {
-  return <AreaChart />;
-}
-```
-
-**Accessibility**: Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.
-
----
-
-## RadialProgress
-
-Interactive MercuryUI RadialProgress component in the Data Display & Charts category.
-
-- **Kind**: `alias`
-- **Source**: `packages/ui/src/data-display/DataDisplay.tsx`
-
-```tsx
-import { RadialProgress } from '@mercuryui/ui';
-
-export function Example() {
-  return <RadialProgress />;
-}
-```
-
-**Accessibility**: Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.
+**Accessibility**: Values are available as text. Color encodes status only alongside a label or numeric value.
 
 ---
 
 ## Gauge
 
-Interactive MercuryUI Gauge component in the Data Display & Charts category.
+Gauge is a MercuryUI data display & charts component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/data-display/DataDisplay.tsx`
@@ -541,13 +573,13 @@ export function Example() {
 | `size` | `number` | `152` | Visual size scale. |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
-**Accessibility**: Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.
+**Accessibility**: Values are available as text. Color encodes status only alongside a label or numeric value.
 
 ---
 
 ## Heatmap
 
-Interactive MercuryUI Heatmap component in the Data Display & Charts category.
+Heatmap is a MercuryUI data display & charts component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/data-display/DataDisplay.tsx`
@@ -569,13 +601,13 @@ export function Example() {
 | `ariaLabel` | `string` | `'Activity heatmap'` | - |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
-**Accessibility**: Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.
+**Accessibility**: Values are available as text. Color encodes status only alongside a label or numeric value.
 
 ---
 
 ## CalendarHeatmap
 
-Interactive MercuryUI CalendarHeatmap component in the Data Display & Charts category.
+CalendarHeatmap is a MercuryUI data display & charts component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/data-display/DataDisplay.tsx`
@@ -584,7 +616,7 @@ Interactive MercuryUI CalendarHeatmap component in the Data Display & Charts cat
 import { CalendarHeatmap } from '@mercuryui/ui';
 
 export function Example() {
-  return <CalendarHeatmap items="Example" />;
+  return <CalendarHeatmap items="Calendar Heatmap" />;
 }
 ```
 
@@ -595,13 +627,13 @@ export function Example() {
 | `items` * | `Array<{ label: string; color: string; value?: string }>` | - | Array of items rendered by the component. |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
-**Accessibility**: Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.
+**Accessibility**: Values are available as text. Color encodes status only alongside a label or numeric value.
 
 ---
 
 ## ChartLegend
 
-Interactive MercuryUI ChartLegend component in the Data Display & Charts category.
+ChartLegend is a MercuryUI data display & charts component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/data-display/DataDisplay.tsx`
@@ -610,7 +642,7 @@ Interactive MercuryUI ChartLegend component in the Data Display & Charts categor
 import { ChartLegend } from '@mercuryui/ui';
 
 export function Example() {
-  return <ChartLegend items="Example" />;
+  return <ChartLegend items="Chart Legend" />;
 }
 ```
 
@@ -621,13 +653,13 @@ export function Example() {
 | `items` * | `Array<{ label: string; color: string; value?: string }>` | - | Array of items rendered by the component. |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
-**Accessibility**: Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.
+**Accessibility**: Values are available as text. Color encodes status only alongside a label or numeric value.
 
 ---
 
 ## ChartTooltip
 
-Interactive MercuryUI ChartTooltip component in the Data Display & Charts category.
+ChartTooltip is a MercuryUI data display & charts component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/data-display/DataDisplay.tsx`
@@ -636,7 +668,7 @@ Interactive MercuryUI ChartTooltip component in the Data Display & Charts catego
 import { ChartTooltip } from '@mercuryui/ui';
 
 export function Example() {
-  return <ChartTooltip title="Example" items="Example" />;
+  return <ChartTooltip title="Chart Tooltip" items="Chart Tooltip" />;
 }
 ```
 
@@ -648,4 +680,4 @@ export function Example() {
 | `items` * | `Array<{ label: string; value: string; color?: string }>` | - | Array of items rendered by the component. |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
-**Accessibility**: Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.
+**Accessibility**: Values are available as text. Color encodes status only alongside a label or numeric value.

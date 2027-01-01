@@ -287,3 +287,8 @@ export function LineChart({
     </div>
   );
 }
+
+/** Area-filled alias of `LineChart`. */
+export function AreaChart(props: Omit<LineChartProps, 'variant'>) {
+  return <LineChart {...props} variant="area" />;
+}

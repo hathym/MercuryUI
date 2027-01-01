@@ -586,6 +586,10 @@ export function useLiquidMorphPopup(
       spring.value = target;
       spring.velocity = 0;
       settleAtOpen();
+      if (target === 0 && !openRef.current && ctx.closingRef.current) {
+        ctx.closingRef.current = false;
+        ctx.actionsRef.current?.unmount();
+      }
       return;
     }
 

@@ -228,7 +228,21 @@
     padding: 0 20px 24px;
   }
 
+  .fluidHandleBtn {
+    appearance: none;
+    border: 0;
+    padding: 8px;
+    background: transparent;
+    cursor: pointer;
+    &:focus-visible {
+      outline: 2px solid var(--mx-color-focus);
+      outline-offset: 2px;
+      border-radius: var(--mx-radius-sm);
+    }
+  }
+
   .fluidHandle {
+    display: block;
     width: 52px;
     height: 6px;
     border-radius: var(--mx-radius-pill);
@@ -253,8 +267,14 @@
       var(--mx-shadow-float);
     max-width: 100%;
 
-    :root[data-theme='dark'] & {
+    :is(:root[data-theme='dark'], :global(.mx-ink)) & {
       background: var(--mx-color-surface-raised);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) & {
+        background: var(--mx-color-surface-raised);
+      }
     }
 
     &::before {

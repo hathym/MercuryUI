@@ -346,20 +346,18 @@ export function CopyButton({
 
 /* ── ConnectionStatus & OfflineIndicator ── */
 export function useOnlineStatus(): boolean {
-  const [online, setOnline] = React.useState(
-    typeof navigator === 'undefined' ? true : navigator.onLine,
+  return React.useSyncExternalStore(
+    (onStoreChange) => {
+      window.addEventListener('online', onStoreChange);
+      window.addEventListener('offline', onStoreChange);
+      return () => {
+        window.removeEventListener('online', onStoreChange);
+        window.removeEventListener('offline', onStoreChange);
+      };
+    },
+    () => (typeof navigator === 'undefined' ? true : navigator.onLine),
+    () => true,
   );
-  React.useEffect(() => {
-    const up = () => setOnline(true);
-    const down = () => setOnline(false);
-    window.addEventListener('online', up);
-    window.addEventListener('offline', down);
-    return () => {
-      window.removeEventListener('online', up);
-      window.removeEventListener('offline', down);
-    };
-  }, []);
-  return online;
 }
 
 export function ConnectionStatus({

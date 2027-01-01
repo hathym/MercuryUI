@@ -24,7 +24,7 @@ Selects, comboboxes, date/time pickers, color pickers, and upload controls.
 
 ## Select
 
-Compound component composed of Select.Root, Select.Trigger, Select.Value, Select.Icon, Select.Portal, Select.Positioner, Select.Popup, Select.List, Select.Item, Select.ItemText, Select.ItemIndicator, Select.Swatch.
+Select is a compound pickers & selection control composed of Select.Root, Select.Trigger, Select.Value, Select.Icon, Select.Portal, Select.Positioner, Select.Popup, Select.List, Select.Item, Select.ItemText, Select.ItemIndicator, Select.Swatch.
 
 - **Kind**: `compound`
 - **Source**: `packages/ui/src/select/Select.tsx`
@@ -61,7 +61,7 @@ export function Example() {
 
 ## Combobox
 
-Compound component composed of Combobox.Root, Combobox.InputControl, Combobox.Portal, Combobox.Positioner, Combobox.Popup, Combobox.List, Combobox.Item, Combobox.Empty.
+Combobox is a compound pickers & selection control composed of Combobox.Root, Combobox.InputControl, Combobox.Portal, Combobox.Positioner, Combobox.Popup, Combobox.List, Combobox.Item, Combobox.Empty.
 
 - **Kind**: `compound`
 - **Source**: `packages/ui/src/combobox/Combobox.tsx`
@@ -73,7 +73,7 @@ import { Combobox } from '@mercuryui/ui';
 export function Example() {
   return (
     <Combobox.Root items={['Tokyo', 'Paris', 'New York']}>
-      <Combobox.Input placeholder="Search city..." />
+      <Combobox.InputControl placeholder="Search city..." aria-label="City" />
       <Combobox.Portal>
         <Combobox.Positioner sideOffset={8}>
           <Combobox.Popup>
@@ -88,13 +88,13 @@ export function Example() {
 }
 ```
 
-**Accessibility**: Supports keyboard navigation, visible :focus-visible rings, ARIA state attributes, and 48px minimum touch targets.
+**Accessibility**: The text field needs an accessible name via aria-label, aria-labelledby, or a wrapping Field label. The chevron button is labeled separately.
 
 ---
 
 ## TagInput
 
-Interactive MercuryUI TagInput component in the Pickers & Selection category.
+TagInput is a MercuryUI pickers & selection component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/forms-advanced/Pickers.tsx`
@@ -126,7 +126,7 @@ export function Example() {
 
 ## MultiSelect
 
-Interactive MercuryUI MultiSelect component in the Pickers & Selection category.
+MultiSelect is a MercuryUI pickers & selection component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/forms-advanced/Pickers.tsx`
@@ -157,7 +157,7 @@ export function Example() {
 
 ## Autocomplete
 
-Interactive MercuryUI Autocomplete component in the Pickers & Selection category.
+Autocomplete is a MercuryUI pickers & selection component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/forms-advanced/Pickers.tsx`
@@ -188,7 +188,7 @@ export function Example() {
 
 ## Rating
 
-Interactive MercuryUI Rating component in the Pickers & Selection category.
+Rating is a MercuryUI pickers & selection component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/forms-advanced/Pickers.tsx`
@@ -219,7 +219,7 @@ export function Example() {
 
 ## ColorPicker
 
-Interactive MercuryUI ColorPicker component in the Pickers & Selection category.
+ColorPicker is a MercuryUI pickers & selection component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/forms-advanced/Pickers.tsx`
@@ -248,7 +248,7 @@ export function Example() {
 
 ## Calendar
 
-Interactive MercuryUI Calendar component in the Pickers & Selection category.
+Calendar is a MercuryUI pickers & selection component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/forms-advanced/Pickers.tsx`
@@ -257,7 +257,7 @@ Interactive MercuryUI Calendar component in the Pickers & Selection category.
 import { Calendar } from '@mercuryui/ui';
 
 export function Example() {
-  return <Calendar />;
+  return <Calendar value={new Date(2027, 0, 15)} onSelect={(date) => console.log(date)} />;
 }
 ```
 
@@ -267,16 +267,16 @@ export function Example() {
 | --- | --- | --- | --- |
 | `value` | `Date \| null` | - | Controlled value. |
 | `range` | `[Date \| null, Date \| null]` | - | Selected start and end date range tuple. |
-| `onSelect` | `(date: Date) => void` | - | Callback fired when an item or date is selected. |
+| `onSelect` | `(date: Date) => void` | - | Callback fired when the current selection changes. |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
-**Accessibility**: Supports keyboard navigation, visible :focus-visible rings, ARIA state attributes, and 48px minimum touch targets.
+**Accessibility**: Implements the APG date-grid pattern with a roving tabindex, arrow-key day movement, PageUp/PageDown month changes, aria-selected on the chosen day, and aria-current="date" for today.
 
 ---
 
 ## DatePicker
 
-Interactive MercuryUI DatePicker component in the Pickers & Selection category.
+DatePicker is a MercuryUI pickers & selection component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/forms-advanced/Pickers.tsx`
@@ -305,7 +305,7 @@ export function Example() {
 
 ## DateRangePicker
 
-Interactive MercuryUI DateRangePicker component in the Pickers & Selection category.
+DateRangePicker is a MercuryUI pickers & selection component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/forms-advanced/Pickers.tsx`
@@ -334,7 +334,7 @@ export function Example() {
 
 ## TimePicker
 
-Interactive MercuryUI TimePicker component in the Pickers & Selection category.
+TimePicker is a MercuryUI pickers & selection component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/forms-advanced/Pickers.tsx`
@@ -362,7 +362,7 @@ export function Example() {
 
 ## Dropzone
 
-Interactive MercuryUI Dropzone component in the Pickers & Selection category.
+Dropzone is a MercuryUI pickers & selection component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/forms-advanced/Pickers.tsx`
@@ -392,7 +392,7 @@ export function Example() {
 
 ## FileUpload
 
-Interactive MercuryUI FileUpload component in the Pickers & Selection category.
+FileUpload is a MercuryUI pickers & selection component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/forms-advanced/Pickers.tsx`

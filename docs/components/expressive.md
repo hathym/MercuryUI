@@ -31,7 +31,7 @@ Physically weighted rolling drum picker. Supports pointer drag with velocity ine
 import { RollingPicker } from '@mercuryui/ui';
 
 export function Example() {
-  return <RollingPicker items={[]} value="Example" onValueChange={() => {}} />;
+  return <RollingPicker items={[]} value="Rolling Picker" onValueChange={() => {}} />;
 }
 ```
 
@@ -122,7 +122,7 @@ export function Example() {
 
 ## StickerBadge
 
-Interactive MercuryUI StickerBadge component in the Expressive Controls category.
+StickerBadge is a MercuryUI expressive controls component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/expressive/TactileControls.tsx`
@@ -131,7 +131,7 @@ Interactive MercuryUI StickerBadge component in the Expressive Controls category
 import { StickerBadge } from '@mercuryui/ui';
 
 export function Example() {
-  return <StickerBadge>Example</StickerBadge>;
+  return <StickerBadge>Sticker Badge</StickerBadge>;
 }
 ```
 
@@ -153,7 +153,7 @@ export function Example() {
 
 ## KineticType
 
-Interactive MercuryUI KineticType component in the Expressive Controls category.
+KineticType is a MercuryUI expressive controls component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/expressive/TactileControls.tsx`
@@ -162,7 +162,7 @@ Interactive MercuryUI KineticType component in the Expressive Controls category.
 import { KineticType } from '@mercuryui/ui';
 
 export function Example() {
-  return <KineticType text="Example" />;
+  return <KineticType text="Kinetic Type" />;
 }
 ```
 
@@ -182,7 +182,7 @@ export function Example() {
 
 ## OrbitMenu
 
-Interactive MercuryUI OrbitMenu component in the Expressive Controls category.
+OrbitMenu is a MercuryUI expressive controls component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/expressive/TactileControls.tsx`
@@ -210,7 +210,7 @@ export function Example() {
 
 ## MorphingFab
 
-Interactive MercuryUI MorphingFab component in the Expressive Controls category.
+MorphingFab is a MercuryUI expressive controls component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/expressive/TactileControls.tsx`
@@ -219,7 +219,7 @@ Interactive MercuryUI MorphingFab component in the Expressive Controls category.
 import { MorphingFab } from '@mercuryui/ui';
 
 export function Example() {
-  return <MorphingFab label="Example">Example</MorphingFab>;
+  return <MorphingFab label="Morphing Fab">Morphing Fab</MorphingFab>;
 }
 ```
 
@@ -244,7 +244,7 @@ export function Example() {
 
 ## SegmentedGauge
 
-Interactive MercuryUI SegmentedGauge component in the Expressive Controls category.
+SegmentedGauge is a MercuryUI expressive controls component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/expressive/TactileControls.tsx`
@@ -278,7 +278,7 @@ export function Example() {
 
 ## ElasticAccordion
 
-Interactive MercuryUI ElasticAccordion component in the Expressive Controls category.
+ElasticAccordion is a MercuryUI expressive controls component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/expressive/TactileControls.tsx`
@@ -305,7 +305,7 @@ export function Example() {
 
 ## PeelCard
 
-Interactive MercuryUI PeelCard component in the Expressive Controls category.
+PeelCard is a MercuryUI expressive controls component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/expressive/TactileControls.tsx`
@@ -314,7 +314,7 @@ Interactive MercuryUI PeelCard component in the Expressive Controls category.
 import { PeelCard } from '@mercuryui/ui';
 
 export function Example() {
-  return <PeelCard front="Example" back="Example" />;
+  return <PeelCard front="Peel Card" back="Peel Card" />;
 }
 ```
 
@@ -336,7 +336,7 @@ export function Example() {
 
 ## MagneticDock
 
-Interactive MercuryUI MagneticDock component in the Expressive Controls category.
+MagneticDock is a MercuryUI expressive controls component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/expressive/TactileControls.tsx`
@@ -345,7 +345,7 @@ Interactive MercuryUI MagneticDock component in the Expressive Controls category
 import { MagneticDock } from '@mercuryui/ui';
 
 export function Example() {
-  return <MagneticDock items={[]} value="Example" onValueChange={() => {}} />;
+  return <MagneticDock items={[]} value="Magnetic Dock" onValueChange={() => {}} />;
 }
 ```
 

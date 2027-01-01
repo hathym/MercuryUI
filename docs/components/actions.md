@@ -15,7 +15,7 @@ Buttons, icon buttons, split actions, and pressable triggers.
 
 ## Button
 
-Interactive MercuryUI Button component in the Actions category.
+Button is a MercuryUI actions component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/button/Button.tsx`
@@ -25,7 +25,7 @@ Interactive MercuryUI Button component in the Actions category.
 import { Button } from '@mercuryui/ui';
 
 export function Example() {
-  return <Button>Example</Button>;
+  return <Button variant="accent">Save changes</Button>;
 }
 ```
 
@@ -55,7 +55,7 @@ export function Example() {
 
 ## IconButton
 
-Interactive MercuryUI IconButton component in the Actions category.
+IconButton is a MercuryUI actions component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/button/ButtonExtras.tsx`
@@ -65,7 +65,7 @@ Interactive MercuryUI IconButton component in the Actions category.
 import { IconButton } from '@mercuryui/ui';
 
 export function Example() {
-  return <IconButton aria-label="Example" />;
+  return <IconButton aria-label="Icon Button" />;
 }
 ```
 
@@ -81,7 +81,7 @@ export function Example() {
 
 ## ButtonGroup
 
-Interactive MercuryUI ButtonGroup component in the Actions category.
+ButtonGroup is a MercuryUI actions component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/button/ButtonExtras.tsx`
@@ -108,7 +108,7 @@ export function Example() {
 
 ## SplitButton
 
-Interactive MercuryUI SplitButton component in the Actions category.
+SplitButton is a MercuryUI actions component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/button/ButtonExtras.tsx`
@@ -117,7 +117,7 @@ Interactive MercuryUI SplitButton component in the Actions category.
 import { SplitButton } from '@mercuryui/ui';
 
 export function Example() {
-  return <SplitButton label="Example" onClick={() => {}} options={[]} />;
+  return <SplitButton label="Split Button" onClick={() => {}} options={[]} />;
 }
 ```
 

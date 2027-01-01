@@ -6,6 +6,7 @@ import {
   subscribeMercurySound,
 } from '../motion/sound';
 import { cx } from '../utils/refs';
+import { applyCustomAccentTokens, isSafeAccentColor } from './customAccent';
 import styles from './Theme.module.css';
 
 export type ThemeMode = 'dark' | 'light' | 'system';
@@ -131,7 +132,7 @@ function readStoredCustomAccent(): string | null {
   if (typeof localStorage === 'undefined') return null;
   try {
     const raw = localStorage.getItem(CUSTOM_ACCENT_STORAGE_KEY);
-    return raw && raw.trim() ? raw.trim() : null;
+    return raw && isSafeAccentColor(raw) ? raw.trim() : null;
   } catch {
     // Ignore storage access errors.
   }
@@ -232,11 +233,7 @@ export function ThemeProvider({
       root.setAttribute('data-accent', accent);
     }
 
-    if (customAccent) {
-      root.style.setProperty('--mx-color-accent', customAccent);
-    } else {
-      root.style.removeProperty('--mx-color-accent');
-    }
+    applyCustomAccentTokens(root, customAccent);
 
     if (density === 'default') {
       root.removeAttribute('data-density');
@@ -282,10 +279,11 @@ export function ThemeProvider({
   }, []);
 
   const setCustomAccent = React.useCallback((color: string | null) => {
-    setCustomAccentState(color);
+    const next = color && isSafeAccentColor(color) ? color.trim() : null;
+    setCustomAccentState(next);
     try {
-      if (color) {
-        localStorage.setItem(CUSTOM_ACCENT_STORAGE_KEY, color);
+      if (next) {
+        localStorage.setItem(CUSTOM_ACCENT_STORAGE_KEY, next);
       } else {
         localStorage.removeItem(CUSTOM_ACCENT_STORAGE_KEY);
       }

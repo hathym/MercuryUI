@@ -38,7 +38,7 @@ Toasts, alerts, banners, progress indicators, loaders, and empty states.
 
 ## Progress
 
-Interactive MercuryUI Progress component in the Feedback & Status category.
+Progress is a MercuryUI feedback & status component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/progress/Progress.tsx`
@@ -66,7 +66,7 @@ export function Example() {
 
 ## Meter
 
-Interactive MercuryUI Meter component in the Feedback & Status category.
+Meter is a MercuryUI feedback & status component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/meter/Meter.tsx`
@@ -95,7 +95,7 @@ export function Example() {
 
 ## Skeleton
 
-Interactive MercuryUI Skeleton component in the Feedback & Status category.
+Skeleton is a MercuryUI feedback & status component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/skeleton/Skeleton.tsx`
@@ -123,7 +123,7 @@ export function Example() {
 
 ## EmptyState
 
-Interactive MercuryUI EmptyState component in the Feedback & Status category.
+EmptyState is a MercuryUI feedback & status component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/empty-state/EmptyState.tsx`
@@ -132,7 +132,7 @@ Interactive MercuryUI EmptyState component in the Feedback & Status category.
 import { EmptyState } from '@mercuryui/ui';
 
 export function Example() {
-  return <EmptyState title="Example" />;
+  return <EmptyState title="Empty State" />;
 }
 ```
 
@@ -198,7 +198,7 @@ export function Example() {
 
 ## toast
 
-Utility helper exported from @mercuryui/ui.
+toast is a MercuryUI helper for feedback & status workflows.
 
 - **Kind**: `utility`
 - **Source**: `packages/ui/src/toast/Toast.tsx`
@@ -221,7 +221,7 @@ toast.promise(save(), {
 
 ## createToaster
 
-Utility helper exported from @mercuryui/ui.
+createToaster is a MercuryUI helper for feedback & status workflows.
 
 - **Kind**: `utility`
 - **Source**: `packages/ui/src/toast/Toast.tsx`
@@ -323,7 +323,7 @@ import { DEFAULT_TOAST_SPRINGS } from '@mercuryui/ui';
 
 ## Alert
 
-Interactive MercuryUI Alert component in the Feedback & Status category.
+Alert is a MercuryUI feedback & status component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/feedback/Feedback.tsx`
@@ -333,7 +333,7 @@ Interactive MercuryUI Alert component in the Feedback & Status category.
 import { Alert } from '@mercuryui/ui';
 
 export function Example() {
-  return <Alert>Example</Alert>;
+  return <Alert>Changes saved</Alert>;
 }
 ```
 
@@ -353,7 +353,7 @@ export function Example() {
 
 ## Banner
 
-Interactive MercuryUI Banner component in the Feedback & Status category.
+Banner is a MercuryUI feedback & status component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/feedback/Feedback.tsx`
@@ -363,7 +363,7 @@ Interactive MercuryUI Banner component in the Feedback & Status category.
 import { Banner } from '@mercuryui/ui';
 
 export function Example() {
-  return <Banner>Example</Banner>;
+  return <Banner>Changes saved</Banner>;
 }
 ```
 
@@ -381,7 +381,7 @@ export function Example() {
 
 ## InlineMessage
 
-Interactive MercuryUI InlineMessage component in the Feedback & Status category.
+InlineMessage is a MercuryUI feedback & status component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/feedback/Feedback.tsx`
@@ -407,7 +407,7 @@ export function Example() {
 
 ## Snackbar
 
-Interactive MercuryUI Snackbar component in the Feedback & Status category.
+Snackbar is a MercuryUI feedback & status component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/feedback/Feedback.tsx`
@@ -416,7 +416,7 @@ Interactive MercuryUI Snackbar component in the Feedback & Status category.
 import { Snackbar } from '@mercuryui/ui';
 
 export function Example() {
-  return <Snackbar open={true} message="Example" />;
+  return <Snackbar open={true} message="Snackbar" />;
 }
 ```
 
@@ -437,7 +437,7 @@ export function Example() {
 
 ## UndoToast
 
-Interactive MercuryUI UndoToast component in the Feedback & Status category.
+UndoToast is a MercuryUI feedback & status component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/feedback/Feedback.tsx`
@@ -456,7 +456,7 @@ export function Example() {
 
 ## LoadingOverlay
 
-Interactive MercuryUI LoadingOverlay component in the Feedback & Status category.
+LoadingOverlay is a MercuryUI feedback & status component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/feedback/Feedback.tsx`
@@ -465,7 +465,7 @@ Interactive MercuryUI LoadingOverlay component in the Feedback & Status category
 import { LoadingOverlay } from '@mercuryui/ui';
 
 export function Example() {
-  return <LoadingOverlay loading={true}>Example</LoadingOverlay>;
+  return <LoadingOverlay loading={true}>Loading Overlay</LoadingOverlay>;
 }
 ```
 
@@ -484,7 +484,7 @@ export function Example() {
 
 ## ErrorState
 
-Interactive MercuryUI ErrorState component in the Feedback & Status category.
+ErrorState is a MercuryUI feedback & status component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/feedback/Feedback.tsx`
@@ -503,7 +503,7 @@ export function Example() {
 
 ## SuccessState
 
-Interactive MercuryUI SuccessState component in the Feedback & Status category.
+SuccessState is a MercuryUI feedback & status component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/feedback/Feedback.tsx`
@@ -522,7 +522,7 @@ export function Example() {
 
 ## ConfirmationPopover
 
-Interactive MercuryUI ConfirmationPopover component in the Feedback & Status category.
+ConfirmationPopover is a MercuryUI feedback & status component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/feedback/Feedback.tsx`
@@ -531,7 +531,7 @@ Interactive MercuryUI ConfirmationPopover component in the Feedback & Status cat
 import { ConfirmationPopover } from '@mercuryui/ui';
 
 export function Example() {
-  return <ConfirmationPopover trigger={<button type="button">Open</button>} title="Example" onConfirm={() => {}} />;
+  return <ConfirmationPopover trigger={<button type="button">Open Confirmation Popover</button>} title="Confirmation Popover" onConfirm={() => {}} />;
 }
 ```
 
@@ -553,7 +553,7 @@ export function Example() {
 
 ## CopyButton
 
-Interactive MercuryUI CopyButton component in the Feedback & Status category.
+CopyButton is a MercuryUI feedback & status component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/feedback/Feedback.tsx`
@@ -562,7 +562,7 @@ Interactive MercuryUI CopyButton component in the Feedback & Status category.
 import { CopyButton } from '@mercuryui/ui';
 
 export function Example() {
-  return <CopyButton value="Example" />;
+  return <CopyButton value="Copy Button" />;
 }
 ```
 
@@ -583,7 +583,7 @@ export function Example() {
 
 ## ConnectionStatus
 
-Interactive MercuryUI ConnectionStatus component in the Feedback & Status category.
+ConnectionStatus is a MercuryUI feedback & status component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/feedback/Feedback.tsx`
@@ -609,7 +609,7 @@ export function Example() {
 
 ## OfflineIndicator
 
-Interactive MercuryUI OfflineIndicator component in the Feedback & Status category.
+OfflineIndicator is a MercuryUI feedback & status component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/feedback/Feedback.tsx`
@@ -635,7 +635,7 @@ export function Example() {
 
 ## NotificationCenter
 
-Interactive MercuryUI NotificationCenter component in the Feedback & Status category.
+NotificationCenter is a MercuryUI feedback & status component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/feedback/Feedback.tsx`
@@ -663,7 +663,7 @@ export function Example() {
 
 ## PullToRefresh
 
-Interactive MercuryUI PullToRefresh component in the Feedback & Status category.
+PullToRefresh is a MercuryUI feedback & status component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/feedback/Feedback.tsx`
@@ -672,7 +672,7 @@ Interactive MercuryUI PullToRefresh component in the Feedback & Status category.
 import { PullToRefresh } from '@mercuryui/ui';
 
 export function Example() {
-  return <PullToRefresh onRefresh={() => {}}>Example</PullToRefresh>;
+  return <PullToRefresh onRefresh={() => {}}>Pull To Refresh</PullToRefresh>;
 }
 ```
 
@@ -690,7 +690,7 @@ export function Example() {
 
 ## useOnlineStatus
 
-React hook exported from @mercuryui/ui for feedback & status workflows.
+useOnlineStatus is a React hook for feedback & status state in MercuryUI applications.
 
 - **Kind**: `hook`
 - **Source**: `packages/ui/src/feedback/Feedback.tsx`

@@ -1,4 +1,4 @@
-# MercuryUI v0.4.5 Component Reference
+# MercuryUI v0.4.6 Component Reference
 
 Complete API reference for all **246** exports from `@mercuryui/ui`.
 
@@ -9,11 +9,11 @@ Complete API reference for all **246** exports from `@mercuryui/ui`.
 | [Actions](./actions.md) | 4 | Buttons, icon buttons, split actions, and pressable triggers. |
 | [Forms & Inputs](./forms.md) | 28 | Text fields, switches, sliders, checkboxes, radios, OTP, and form primitives. |
 | [Pickers & Selection](./pickers.md) | 13 | Selects, comboboxes, date/time pickers, color pickers, and upload controls. |
-| [Navigation](./navigation.md) | 14 | Tabs, docks, sidebars, breadcrumbs, steppers, pagination, and menus. |
-| [Overlays & Popups](./overlays.md) | 16 | Popovers, dialogs, drawers, bottom sheets, tooltips, and command palettes. |
+| [Navigation](./navigation.md) | 13 | Tabs, docks, sidebars, breadcrumbs, steppers, pagination, and menus. |
+| [Overlays & Popups](./overlays.md) | 17 | Popovers, dialogs, drawers, bottom sheets, tooltips, and command palettes. |
 | [Feedback & Status](./feedback.md) | 27 | Toasts, alerts, banners, progress indicators, loaders, and empty states. |
-| [Data Display & Charts](./data.md) | 24 | Tables, virtualized lists, charts, gauges, heatmaps, timelines, and stat cards. |
-| [Layout & Typography](./layout.md) | 22 | Surfaces, cards, stacks, grids, containers, headings, text, and icons. |
+| [Data Display & Charts](./data.md) | 23 | Tables, virtualized lists, charts, gauges, heatmaps, timelines, and stat cards. |
+| [Layout & Typography](./layout.md) | 23 | Surfaces, cards, stacks, grids, containers, headings, text, and icons. |
 | [Media & Interactive](./media.md) | 23 | Carousels, galleries, lightboxes, zoom, split panes, drag lists, and boards. |
 | [Signature Components](./signature.md) | 16 | Motion-first Mercury signature surfaces, islands, tabs, and expanding cards. |
 | [Expressive Controls](./expressive.md) | 11 | Tactile rolling pickers, card stacks, radial gauges, orbit menus, and stickers. |
@@ -38,7 +38,7 @@ Complete API reference for all **246** exports from `@mercuryui/ui`.
 | [`AlertDialog`](./overlays.md#alertdialog) | `compound` | Overlays & Popups | `packages/ui/src/alert-dialog/AlertDialog.tsx` |
 | [`AnimatedCounter`](./signature.md#animatedcounter) | `alias` | Signature Components | `packages/ui/src/signature/Signature.tsx` |
 | [`AnimatedNumber`](./signature.md#animatednumber) | `component` | Signature Components | `packages/ui/src/signature/Signature.tsx` |
-| [`AreaChart`](./data.md#areachart) | `component` | Data Display & Charts | `packages/ui/src/data-display/DataDisplay.tsx` |
+| [`AreaChart`](./data.md#areachart) | `component` | Data Display & Charts | `packages/ui/src/charts/LineChart.tsx` |
 | [`AspectRatio`](./layout.md#aspectratio) | `component` | Layout & Typography | `packages/ui/src/layout/Layout.tsx` |
 | [`Autocomplete`](./pickers.md#autocomplete) | `component` | Pickers & Selection | `packages/ui/src/forms-advanced/Pickers.tsx` |
 | [`Avatar`](./layout.md#avatar) | `component` | Layout & Typography | `packages/ui/src/avatar/Avatar.tsx` |
@@ -54,7 +54,7 @@ Complete API reference for all **246** exports from `@mercuryui/ui`.
 | [`CalendarHeatmap`](./data.md#calendarheatmap) | `component` | Data Display & Charts | `packages/ui/src/data-display/DataDisplay.tsx` |
 | [`Card`](./layout.md#card) | `compound` | Layout & Typography | `packages/ui/src/layout/Layout.tsx` |
 | [`CardStack`](./expressive.md#cardstack) | `component` | Expressive Controls | `packages/ui/src/expressive/CardStack.tsx` |
-| [`Carousel`](./media.md#carousel) | `alias` | Media & Interactive | `packages/ui/src/interactive/Interactive.tsx` |
+| [`Carousel`](./media.md#carousel) | `alias` | Media & Interactive | `packages/ui/src/gallery/CarouselGallery.tsx` |
 | [`CarouselGallery`](./media.md#carouselgallery) | `component` | Media & Interactive | `packages/ui/src/gallery/CarouselGallery.tsx` |
 | [`CHART_PALETTE`](./data.md#chart_palette) | `constant` | Data Display & Charts | `packages/ui/src/charts/math.ts` |
 | [`ChartLegend`](./data.md#chartlegend) | `component` | Data Display & Charts | `packages/ui/src/data-display/DataDisplay.tsx` |
@@ -75,7 +75,7 @@ Complete API reference for all **246** exports from `@mercuryui/ui`.
 | [`CopyButton`](./feedback.md#copybutton) | `component` | Feedback & Status | `packages/ui/src/feedback/Feedback.tsx` |
 | [`createToaster`](./feedback.md#createtoaster) | `utility` | Feedback & Status | `packages/ui/src/toast/Toast.tsx` |
 | [`createVelocityTracker`](./system.md#createvelocitytracker) | `utility` | Motion, Theme & Sound | `packages/ui/src/motion/physics.ts` |
-| [`DataTable`](./data.md#datatable) | `component` | Data Display & Charts | `packages/ui/src/data-display/DataDisplay.tsx` |
+| [`DataTable`](./data.md#datatable) | `component` | Data Display & Charts | `packages/ui/src/data-display/DataTable.tsx` |
 | [`DatePicker`](./pickers.md#datepicker) | `component` | Pickers & Selection | `packages/ui/src/forms-advanced/Pickers.tsx` |
 | [`DateRangePicker`](./pickers.md#daterangepicker) | `component` | Pickers & Selection | `packages/ui/src/forms-advanced/Pickers.tsx` |
 | [`DEFAULT_TOAST_ICONS`](./feedback.md#default_toast_icons) | `constant` | Feedback & Status | `packages/ui/src/toast/icons.ts` |
@@ -89,7 +89,7 @@ Complete API reference for all **246** exports from `@mercuryui/ui`.
 | [`DraggableColorMixer`](./experimental.md#draggablecolormixer) | `component` | Experimental | `packages/ui/src/experimental/ExperimentalPickers.tsx` |
 | [`DraggableList`](./media.md#draggablelist) | `component` | Media & Interactive | `packages/ui/src/interactive/Interactive.tsx` |
 | [`Drawer`](./overlays.md#drawer) | `component` | Overlays & Popups | `packages/ui/src/overlays/Overlays.tsx` |
-| [`DropdownMenu`](./navigation.md#dropdownmenu) | `alias` | Navigation | `packages/ui/src/navigation/Navigation.tsx` |
+| [`DropdownMenu`](./overlays.md#dropdownmenu) | `compound` | Overlays & Popups | `packages/ui/src/menu/Menu.tsx` |
 | [`Dropzone`](./pickers.md#dropzone) | `component` | Pickers & Selection | `packages/ui/src/forms-advanced/Pickers.tsx` |
 | [`DynamicIsland`](./signature.md#dynamicisland) | `component` | Signature Components | `packages/ui/src/signature/DynamicIsland.tsx` |
 | [`EditableText`](./forms.md#editabletext) | `component` | Forms & Inputs | `packages/ui/src/forms-advanced/FormFields.tsx` |
@@ -107,7 +107,7 @@ Complete API reference for all **246** exports from `@mercuryui/ui`.
 | [`Field`](./forms.md#field) | `compound` | Forms & Inputs | `packages/ui/src/input/Input.tsx` |
 | [`Fieldset`](./forms.md#fieldset) | `component` | Forms & Inputs | `packages/ui/src/form/Form.tsx` |
 | [`FileUpload`](./pickers.md#fileupload) | `component` | Pickers & Selection | `packages/ui/src/forms-advanced/Pickers.tsx` |
-| [`Filmstrip`](./media.md#filmstrip) | `alias` | Media & Interactive | `packages/ui/src/interactive/Interactive.tsx` |
+| [`Filmstrip`](./media.md#filmstrip) | `alias` | Media & Interactive | `packages/ui/src/gallery/FilmstripGallery.tsx` |
 | [`FilmstripGallery`](./media.md#filmstripgallery) | `component` | Media & Interactive | `packages/ui/src/gallery/FilmstripGallery.tsx` |
 | [`FloatingDock`](./signature.md#floatingdock) | `alias` | Signature Components | `packages/ui/src/signature/Signature.tsx` |
 | [`FloatingToolbar`](./media.md#floatingtoolbar) | `component` | Media & Interactive | `packages/ui/src/interactive/Interactive.tsx` |
@@ -126,12 +126,12 @@ Complete API reference for all **246** exports from `@mercuryui/ui`.
 | [`Icon`](./layout.md#icon) | `component` | Layout & Typography | `packages/ui/src/primitives/Primitives.tsx` |
 | [`IconButton`](./actions.md#iconbutton) | `component` | Actions | `packages/ui/src/button/ButtonExtras.tsx` |
 | [`ImageComparison`](./media.md#imagecomparison) | `component` | Media & Interactive | `packages/ui/src/interactive/Interactive.tsx` |
-| [`ImageGallery`](./media.md#imagegallery) | `alias` | Media & Interactive | `packages/ui/src/interactive/Interactive.tsx` |
-| [`ImageZoom`](./media.md#imagezoom) | `component` | Media & Interactive | `packages/ui/src/interactive/Interactive.tsx` |
+| [`ImageGallery`](./media.md#imagegallery) | `alias` | Media & Interactive | `packages/ui/src/gallery/FilmstripGallery.tsx` |
+| [`ImageZoom`](./media.md#imagezoom) | `component` | Media & Interactive | `packages/ui/src/interactive/ImageZoom.tsx` |
 | [`InlineMessage`](./feedback.md#inlinemessage) | `component` | Feedback & Status | `packages/ui/src/feedback/Feedback.tsx` |
 | [`Input`](./forms.md#input) | `component` | Forms & Inputs | `packages/ui/src/input/Input.tsx` |
 | [`InputGroup`](./forms.md#inputgroup) | `component` | Forms & Inputs | `packages/ui/src/forms-advanced/FormFields.tsx` |
-| [`InteractiveRadialDial`](./experimental.md#interactiveradialdial) | `component` | Experimental | `packages/ui/src/experimental/ExperimentalPickers.tsx` |
+| [`InteractiveRadialDial`](./experimental.md#interactiveradialdial) | `component` | Experimental | `packages/ui/src/experimental/InteractiveRadialDial.tsx` |
 | [`isMercurySoundEnabled`](./system.md#ismercurysoundenabled) | `utility` | Motion, Theme & Sound | `packages/ui/src/motion/sound.ts` |
 | [`KanbanBoard`](./media.md#kanbanboard) | `component` | Media & Interactive | `packages/ui/src/interactive/Interactive.tsx` |
 | [`KineticCalendar`](./experimental.md#kineticcalendar) | `component` | Experimental | `packages/ui/src/experimental/ExperimentalPickers.tsx` |
@@ -151,7 +151,7 @@ Complete API reference for all **246** exports from `@mercuryui/ui`.
 | [`MagneticDock`](./expressive.md#magneticdock) | `component` | Expressive Controls | `packages/ui/src/expressive/TactileControls.tsx` |
 | [`MagneticSegmentedControl`](./experimental.md#magneticsegmentedcontrol) | `component` | Experimental | `packages/ui/src/experimental/ExperimentalControls.tsx` |
 | [`MasonryGallery`](./media.md#masonrygallery) | `component` | Media & Interactive | `packages/ui/src/gallery/MasonryGallery.tsx` |
-| [`MasonryGrid`](./media.md#masonrygrid) | `alias` | Media & Interactive | `packages/ui/src/interactive/Interactive.tsx` |
+| [`MasonryGrid`](./media.md#masonrygrid) | `alias` | Media & Interactive | `packages/ui/src/gallery/MasonryGallery.tsx` |
 | [`Menu`](./overlays.md#menu) | `compound` | Overlays & Popups | `packages/ui/src/menu/Menu.tsx` |
 | [`Menubar`](./navigation.md#menubar) | `component` | Navigation | `packages/ui/src/navigation/Navigation.tsx` |
 | [`MERCURY_MARK_PATH`](./layout.md#mercury_mark_path) | `constant` | Layout & Typography | `packages/ui/src/primitives/MercuryMark.tsx` |
@@ -191,7 +191,7 @@ Complete API reference for all **246** exports from `@mercuryui/ui`.
 | [`projectInertia`](./system.md#projectinertia) | `utility` | Motion, Theme & Sound | `packages/ui/src/motion/physics.ts` |
 | [`PullToRefresh`](./feedback.md#pulltorefresh) | `component` | Feedback & Status | `packages/ui/src/feedback/Feedback.tsx` |
 | [`PullToReveal`](./experimental.md#pulltoreveal) | `component` | Experimental | `packages/ui/src/experimental/ExperimentalPickers.tsx` |
-| [`RadialProgress`](./data.md#radialprogress) | `alias` | Data Display & Charts | `packages/ui/src/data-display/DataDisplay.tsx` |
+| [`RadialProgress`](./layout.md#radialprogress) | `alias` | Layout & Typography | `packages/ui/src/primitives/Primitives.tsx` |
 | [`RadioGroup`](./forms.md#radiogroup) | `compound` | Forms & Inputs | `packages/ui/src/radio/RadioGroup.tsx` |
 | [`RangeSlider`](./forms.md#rangeslider) | `component` | Forms & Inputs | `packages/ui/src/forms-advanced/FormFields.tsx` |
 | [`Rating`](./pickers.md#rating) | `component` | Pickers & Selection | `packages/ui/src/forms-advanced/Pickers.tsx` |
@@ -220,7 +220,7 @@ Complete API reference for all **246** exports from `@mercuryui/ui`.
 | [`SmartToastStack`](./signature.md#smarttoaststack) | `component` | Signature Components | `packages/ui/src/signature/Signature.tsx` |
 | [`Snackbar`](./feedback.md#snackbar) | `component` | Feedback & Status | `packages/ui/src/feedback/Feedback.tsx` |
 | [`snapToNearest`](./system.md#snaptonearest) | `utility` | Motion, Theme & Sound | `packages/ui/src/motion/physics.ts` |
-| [`SortableTable`](./data.md#sortabletable) | `alias` | Data Display & Charts | `packages/ui/src/data-display/DataDisplay.tsx` |
+| [`SortableTable`](./data.md#sortabletable) | `alias` | Data Display & Charts | `packages/ui/src/data-display/DataTable.tsx` |
 | [`Sparkline`](./data.md#sparkline) | `component` | Data Display & Charts | `packages/ui/src/charts/Sparkline.tsx` |
 | [`SpeedDial`](./overlays.md#speeddial) | `component` | Overlays & Popups | `packages/ui/src/overlays/Overlays.tsx` |
 | [`Spinner`](./layout.md#spinner) | `component` | Layout & Typography | `packages/ui/src/primitives/Primitives.tsx` |
@@ -261,7 +261,7 @@ Complete API reference for all **246** exports from `@mercuryui/ui`.
 | [`ToggleGroup`](./forms.md#togglegroup) | `component` | Forms & Inputs | `packages/ui/src/forms-advanced/FormFields.tsx` |
 | [`Tooltip`](./overlays.md#tooltip) | `component` | Overlays & Popups | `packages/ui/src/overlays/Overlays.tsx` |
 | [`TooltipBar`](./overlays.md#tooltipbar) | `component` | Overlays & Popups | `packages/ui/src/tooltip/TooltipBar.tsx` |
-| [`TreeView`](./data.md#treeview) | `component` | Data Display & Charts | `packages/ui/src/data-display/DataDisplay.tsx` |
+| [`TreeView`](./data.md#treeview) | `component` | Data Display & Charts | `packages/ui/src/data-display/TreeView.tsx` |
 | [`UndoToast`](./feedback.md#undotoast) | `component` | Feedback & Status | `packages/ui/src/feedback/Feedback.tsx` |
 | [`useExpression`](./system.md#useexpression) | `hook` | Motion, Theme & Sound | `packages/ui/src/theme/Theme.tsx` |
 | [`useMagneticPull`](./system.md#usemagneticpull) | `hook` | Motion, Theme & Sound | `packages/ui/src/motion/physics.ts` |

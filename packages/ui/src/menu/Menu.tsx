@@ -226,3 +226,5 @@ export const Menu = {
   RadioGroup: BaseMenu.RadioGroup,
   RadioItem: BaseMenu.RadioItem,
 };
+
+export const DropdownMenu = Menu;

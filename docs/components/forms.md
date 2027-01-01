@@ -99,7 +99,7 @@ export function Example() {
 
 ## Input
 
-Interactive MercuryUI Input component in the Forms & Inputs category.
+Input is a MercuryUI forms & inputs component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/input/Input.tsx`
@@ -133,7 +133,7 @@ export function Example() {
 
 ## Field
 
-Compound component composed of Field.Control.
+Field is a compound forms & inputs control composed of Field.Control.
 
 - **Kind**: `compound`
 - **Source**: `packages/ui/src/input/Input.tsx`
@@ -159,7 +159,7 @@ export function Example() {
 
 ## Textarea
 
-Interactive MercuryUI Textarea component in the Forms & Inputs category.
+Textarea is a MercuryUI forms & inputs component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/textarea/Textarea.tsx`
@@ -185,7 +185,7 @@ export function Example() {
 
 ## PasswordField
 
-Interactive MercuryUI PasswordField component in the Forms & Inputs category.
+PasswordField is a MercuryUI forms & inputs component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/password-field/PasswordField.tsx`
@@ -211,7 +211,7 @@ export function Example() {
 
 ## NumberField
 
-Interactive MercuryUI NumberField component in the Forms & Inputs category.
+NumberField is a MercuryUI forms & inputs component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/number-field/NumberField.tsx`
@@ -238,7 +238,7 @@ export function Example() {
 
 ## OTPField
 
-Interactive MercuryUI OTPField component in the Forms & Inputs category.
+OTPField is a MercuryUI forms & inputs component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/otp-field/OTPField.tsx`
@@ -265,7 +265,7 @@ export function Example() {
 
 ## Form
 
-Interactive MercuryUI Form component in the Forms & Inputs category.
+Form is a MercuryUI forms & inputs component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/form/Form.tsx`
@@ -284,7 +284,7 @@ export function Example() {
 
 ## Fieldset
 
-Interactive MercuryUI Fieldset component in the Forms & Inputs category.
+Fieldset is a MercuryUI forms & inputs component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/form/Form.tsx`
@@ -303,7 +303,7 @@ export function Example() {
 
 ## Checkbox
 
-Interactive MercuryUI Checkbox component in the Forms & Inputs category.
+Checkbox is a MercuryUI forms & inputs component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/checkbox/Checkbox.tsx`
@@ -331,7 +331,7 @@ export function Example() {
 
 ## RadioGroup
 
-Compound component composed of RadioGroup.Root, RadioGroup.Item.
+RadioGroup is a compound forms & inputs control composed of RadioGroup.Root, RadioGroup.Item.
 
 - **Kind**: `compound`
 - **Source**: `packages/ui/src/radio/RadioGroup.tsx`
@@ -357,7 +357,7 @@ export function Example() {
 
 ## Slider
 
-Interactive MercuryUI Slider component in the Forms & Inputs category.
+Slider is a MercuryUI forms & inputs component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/slider/Slider.tsx`
@@ -389,7 +389,7 @@ export function Example() {
 
 ## FormField
 
-Interactive MercuryUI FormField component in the Forms & Inputs category.
+FormField is a MercuryUI forms & inputs component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/forms-advanced/FormFields.tsx`
@@ -420,7 +420,7 @@ export function Example() {
 
 ## ValidationMessage
 
-Interactive MercuryUI ValidationMessage component in the Forms & Inputs category.
+ValidationMessage is a MercuryUI forms & inputs component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/forms-advanced/FormFields.tsx`
@@ -446,7 +446,7 @@ export function Example() {
 
 ## TextField
 
-Interactive MercuryUI TextField component in the Forms & Inputs category.
+TextField is a MercuryUI forms & inputs component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/forms-advanced/FormFields.tsx`
@@ -480,7 +480,7 @@ export function Example() {
 
 ## SearchField
 
-Interactive MercuryUI SearchField component in the Forms & Inputs category.
+SearchField is a MercuryUI forms & inputs component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/forms-advanced/FormFields.tsx`
@@ -507,7 +507,7 @@ export function Example() {
 
 ## InputGroup
 
-Interactive MercuryUI InputGroup component in the Forms & Inputs category.
+InputGroup is a MercuryUI forms & inputs component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/forms-advanced/FormFields.tsx`
@@ -535,7 +535,7 @@ export function Example() {
 
 ## PINInput
 
-Interactive MercuryUI PINInput component in the Forms & Inputs category.
+PINInput is a MercuryUI forms & inputs component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/forms-advanced/FormFields.tsx`
@@ -568,7 +568,7 @@ export function Example() {
 
 ## CheckboxGroup
 
-Interactive MercuryUI CheckboxGroup component in the Forms & Inputs category.
+CheckboxGroup is a MercuryUI forms & inputs component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/forms-advanced/FormFields.tsx`
@@ -599,7 +599,7 @@ export function Example() {
 
 ## Toggle
 
-Interactive MercuryUI Toggle component in the Forms & Inputs category.
+Toggle is a MercuryUI forms & inputs component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/forms-advanced/FormFields.tsx`
@@ -627,7 +627,7 @@ export function Example() {
 
 ## ToggleGroup
 
-Interactive MercuryUI ToggleGroup component in the Forms & Inputs category.
+ToggleGroup is a MercuryUI forms & inputs component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/forms-advanced/FormFields.tsx`
@@ -658,7 +658,7 @@ export function Example() {
 
 ## RangeSlider
 
-Interactive MercuryUI RangeSlider component in the Forms & Inputs category.
+RangeSlider is a MercuryUI forms & inputs component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/forms-advanced/FormFields.tsx`
@@ -691,7 +691,7 @@ export function Example() {
 
 ## EditableText
 
-Interactive MercuryUI EditableText component in the Forms & Inputs category.
+EditableText is a MercuryUI forms & inputs component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/forms-advanced/FormFields.tsx`

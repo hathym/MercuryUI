@@ -2,16 +2,32 @@
 
 Notable changes to `@mercuryui/ui` are documented here. Releases follow Semantic Versioning.
 
+## 0.4.6
+
+### Fixed
+- Custom overlay focus traps keep nested portaled pickers, menus, and toast viewports interactive, retry empty refs, and stay mounted through exit motion.
+- Selected Calendar and Chip fills follow system dark as well as explicit `data-theme='dark'`.
+- Accent text and CircularProgress use `--mx-color-accent-text` so default mint meets contrast on light surfaces.
+- Custom accents set hover and contrast tokens, reject unsafe stored colors, and apply the same tokens in the pre-paint init script.
+- `ImageZoom`, `DataTable`, `TreeView`, gallery aliases, `AreaChart`, `RadialProgress`, and `DropdownMenu` no longer pull sibling gallery/Swiper barrels.
+- `CommandPalette` shows a visible search focus ring, Home/End navigation, and a live empty state.
+- `TreeView` focuses the `treeitem`, `Calendar` uses `aria-selected`/`aria-current`, `Combobox` names the input, and snap sheets expose a keyboard snap control.
+- `FluidBottomSheet` drag follows the pointer under reduced motion. `useOnlineStatus` hydrates through `useSyncExternalStore`.
+- Publish `workflow_dispatch` requires a matching `v*` tag unless the run is a dry run. WebKit runs the full Playwright suite.
+
+### Changed
+- `ThemeProvider` still defaults to `defaultTheme: 'system'`. The playground continues to pass `defaultTheme: 'light'` for its own chrome. `npm test` runs unit tests and Playwright.
+
 ## 0.4.5
 
 ### Added
 - `DataTable` cell-focused keyboard grid: roving `tabIndex` on `gridcell`s, `ArrowLeft`/`ArrowRight`/`ArrowUp`/`ArrowDown`, `Home`/`End` within the row, and `Ctrl+Home`/`Ctrl+End` to the grid extremes. Row click, `Enter`/`Space` activation, and nested-control isolation are unchanged.
 
 ### Changed
-- Playground theme pre-paint now uses the same `defaultTheme: 'light'` as `ThemeProvider`. The Playwright playground harness injects the same `getMercuryThemeInitScript()` before first paint.
-- Playwright ignores `tests/unit` so `npm test` runs only the browser suite. Unit cases stay on `npm run test:unit`.
+- Playground theme pre-paint uses `defaultTheme: 'light'` to match the playground `ThemeProvider`. Library `ThemeProvider` defaults to `'system'`. The Playwright playground harness injects the same `getMercuryThemeInitScript({ defaultTheme: 'light' })` before first paint.
+- Playwright ignores `tests/unit` so the browser suite stays separate from `npm run test:unit`.
 - Restored mercury-craft button-roundness and QA screenshot coverage, LineChart `pathLength` draw-in assertions, and v4 reduced-motion theme coverage.
-- Documented `DataTable` keyboard behavior in `docs/accessibility.md`. Compatibility aliases and experimental root re-exports remain a later version decision. WebKit stays on `review.spec.ts` because the extra specs did not stay green in the combined Playwright run.
+- Documented `DataTable` keyboard behavior in `docs/accessibility.md`. Compatibility aliases and experimental root re-exports remain a later version decision.
 
 ## 0.4.4
 

@@ -26,16 +26,18 @@ export {
   ElasticNumberPad,
   RollingTimePicker,
   KineticCalendar,
-  InteractiveRadialDial,
   SwipeableCardWallet,
   PullToReveal,
   DraggableColorMixer,
   type ElasticNumberPadProps,
   type RollingTimePickerProps,
   type KineticCalendarProps,
-  type InteractiveRadialDialProps,
   type SwipeableCardWalletProps,
   type WalletCardItem,
   type PullToRevealProps,
   type DraggableColorMixerProps,
 } from './ExperimentalPickers';
+export {
+  InteractiveRadialDial,
+  type InteractiveRadialDialProps,
+} from './InteractiveRadialDial';

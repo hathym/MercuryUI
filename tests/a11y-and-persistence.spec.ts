@@ -15,7 +15,7 @@ test('Calendar implements APG grid semantics, roving tabIndex, arrow navigation,
 
   const jan15 = page.getByRole('button', { name: /January 15, 2027/ });
   await expect(jan15).toHaveAttribute('tabindex', '0');
-  await expect(jan15).toHaveAttribute('aria-pressed', 'true');
+  await expect(jan15.locator('xpath=ancestor::*[@role="gridcell"]')).toHaveAttribute('aria-selected', 'true');
   await jan15.focus();
 
   // Arrow navigation within month
@@ -117,22 +117,28 @@ test('DataTable exposes grid semantics, roving tabIndex, arrow navigation, and n
 test('TreeView implements roving tabindex and full arrow-key navigation', async ({ page }) => {
   await page.goto('/tests/fixture.html#a11y');
   const tree = page.getByRole('tree');
-  await expect(tree.locator('button[tabindex="0"]')).toHaveCount(1);
+  await expect(tree.locator('[role="treeitem"][tabindex="0"]')).toHaveCount(1);
 
-  const design = tree.getByRole('button', { name: 'Design' });
+  const design = tree.getByRole('treeitem', { name: 'Design' });
   await design.focus();
   await page.keyboard.press('ArrowRight'); // expands Design
-  await expect(tree.getByRole('button', { name: 'Tokens' })).toBeVisible();
+  await expect(tree.getByRole('treeitem', { name: 'Tokens' })).toBeVisible();
+  const layout = await page.evaluate(() => {
+    const parent = document.querySelector('[role="treeitem"][aria-label="Design"] > div')!;
+    const child = document.querySelector('[role="treeitem"][aria-label="Tokens"] > div')!;
+    return { parentBottom: parent.getBoundingClientRect().bottom, childTop: child.getBoundingClientRect().top };
+  });
+  expect(layout.childTop).toBeGreaterThanOrEqual(layout.parentBottom - 1);
   await page.keyboard.press('ArrowRight'); // moves into first child
-  await expect(tree.getByRole('button', { name: 'Tokens' })).toBeFocused();
+  await expect(tree.getByRole('treeitem', { name: 'Tokens' })).toBeFocused();
   await page.keyboard.press('ArrowDown');
-  await expect(tree.getByRole('button', { name: 'Motion' })).toBeFocused();
+  await expect(tree.getByRole('treeitem', { name: 'Motion' })).toBeFocused();
   await page.keyboard.press('End');
-  await expect(tree.getByRole('button', { name: 'Docs' })).toBeFocused();
+  await expect(tree.getByRole('treeitem', { name: 'Docs' })).toBeFocused();
   await page.keyboard.press('Home');
   await expect(design).toBeFocused();
   await page.keyboard.press('ArrowLeft'); // collapses Design
-  await expect(tree.getByRole('button', { name: 'Tokens' })).toHaveCount(0);
+  await expect(tree.getByRole('treeitem', { name: 'Tokens' })).toHaveCount(0);
 });
 
 test('ImageZoom toggles zoom with keyboard using center origin and resets on Escape', async ({ page }) => {
@@ -161,6 +167,8 @@ test('sound preference, custom accent, and init script helper persist and restor
   await expect(page.getByTestId('persist-sound')).toHaveText('true');
   await expect(page.getByTestId('persist-custom-accent')).toHaveText('#123456');
   expect(await page.evaluate(() => document.documentElement.style.getPropertyValue('--mx-color-accent'))).toBe('#123456');
+  expect(await page.evaluate(() => document.documentElement.style.getPropertyValue('--mx-color-accent-hover'))).toContain('#123456');
+  expect(await page.evaluate(() => document.documentElement.style.getPropertyValue('--mx-color-accent-contrast'))).not.toBe('');
 
   // Switching to a preset clears persisted custom accent.
   await page.getByRole('button', { name: 'Use butter preset' }).click();
@@ -198,4 +206,29 @@ test('sound preference, custom accent, and init script helper persist and restor
     density: 'compact',
     expression: 'experimental',
   });
+
+  // Malformed custom accents are rejected pre-paint and dark rgb()/8-digit hex get light contrast text.
+  const accentChecks = await page.evaluate(() => {
+    const code = document.querySelector('[data-testid="init-script-source"]')?.textContent ?? '';
+    const r = document.documentElement;
+    const run = (val: string) => {
+      r.style.removeProperty('--mx-color-accent');
+      r.style.removeProperty('--mx-color-accent-hover');
+      r.style.removeProperty('--mx-color-accent-contrast');
+      localStorage.setItem('mx-custom-accent', val);
+      new Function(code)();
+      return {
+        accent: r.style.getPropertyValue('--mx-color-accent'),
+        contrast: r.style.getPropertyValue('--mx-color-accent-contrast'),
+      };
+    };
+    return {
+      invalid: run('#zzzzzz'),
+      hex8Dark: run('#112233ff'),
+      rgbDark: run('rgb(10, 20, 30)'),
+    };
+  });
+  expect(accentChecks.invalid).toEqual({ accent: '', contrast: '' });
+  expect(accentChecks.hex8Dark.contrast).toBe('#F6F6F9');
+  expect(accentChecks.rgbDark.contrast).toBe('#F6F6F9');
 });

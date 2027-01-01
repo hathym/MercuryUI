@@ -1,6 +1,5 @@
 import * as React from 'react';
 import { RollingPicker, type ExpressiveMaterial } from '../expressive/RollingPicker';
-import { SegmentedGauge } from '../expressive/TactileControls';
 import { projectInertia, createVelocityTracker } from '../motion/physics';
 import { rubberBand } from '../motion/spring';
 import { cx } from '../utils/refs';
@@ -240,48 +239,10 @@ export function KineticCalendar({
   );
 }
 
-/* ── 11. InteractiveRadialDial ── */
-export interface InteractiveRadialDialProps {
-  value: number;
-  onValueChange: (value: number) => void;
-  min?: number;
-  max?: number;
-  unit?: string;
-  label?: string;
-  color?: string;
-  size?: number;
-  className?: string;
-}
-
-/**
- * Rotary dial built on SegmentedGauge with discrete detents and central readout.
- */
-export function InteractiveRadialDial({
-  value,
-  onValueChange,
-  min = 5,
-  max = 90,
-  unit = 'm',
-  label = 'Focus',
-  color = 'var(--mx-palette-tangerine)',
-  size = 244,
-  className,
-}: InteractiveRadialDialProps) {
-  return (
-    <SegmentedGauge
-      value={value}
-      onValueChange={onValueChange}
-      min={min}
-      max={max}
-      segments={28}
-      unit={unit}
-      label={label}
-      activeColor={color}
-      size={size}
-      className={className}
-    />
-  );
-}
+export {
+  InteractiveRadialDial,
+  type InteractiveRadialDialProps,
+} from './InteractiveRadialDial';
 
 /* ── 12. SwipeableCardWallet ── */
 export interface WalletCardItem {

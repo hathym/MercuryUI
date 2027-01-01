@@ -26,9 +26,16 @@
     touch-action: none;
     will-change: transform;
 
-    :root[data-theme='dark'] &[data-material='ink'] {
+    :is(:root[data-theme='dark'], :global(.mx-ink)) &[data-material='ink'] {
       background: var(--mx-palette-butter);
       color: var(--mx-palette-ink);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) &[data-material='ink'] {
+        background: var(--mx-palette-butter);
+        color: var(--mx-palette-ink);
+      }
     }
 
     &[data-material='tangerine'] { --_bg: var(--mx-palette-tangerine); --_fg: var(--mx-palette-ink); }
@@ -318,8 +325,14 @@
     z-index: 0;
     will-change: transform, width;
 
-    :root[data-theme='dark'] & {
+    :is(:root[data-theme='dark'], :global(.mx-ink)) & {
       background: var(--mx-palette-butter);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) & {
+        background: var(--mx-palette-butter);
+      }
     }
   }
 
@@ -343,8 +356,14 @@
     &[data-active='true'] {
       color: var(--mx-palette-milk);
 
-      :root[data-theme='dark'] & {
+      :is(:root[data-theme='dark'], :global(.mx-ink)) & {
         color: var(--mx-palette-ink);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme]) & {
+          color: var(--mx-palette-ink);
+        }
       }
     }
 
@@ -367,8 +386,14 @@
     box-shadow: var(--mx-shadow-float);
     max-width: 100%;
 
-    :root[data-theme='dark'] & {
+    :is(:root[data-theme='dark'], :global(.mx-ink)) & {
       background: var(--mx-color-surface-raised);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) & {
+        background: var(--mx-color-surface-raised);
+      }
     }
   }
 
@@ -452,8 +477,14 @@
       transition-duration: 75ms;
     }
 
-    :root[data-theme='dark'] & {
+    :is(:root[data-theme='dark'], :global(.mx-ink)) & {
       background: var(--mx-color-surface-raised);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) & {
+        background: var(--mx-color-surface-raised);
+      }
     }
   }
 

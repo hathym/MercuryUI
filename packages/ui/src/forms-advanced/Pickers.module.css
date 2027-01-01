@@ -72,7 +72,7 @@
     }
 
     &[data-selected] {
-      color: var(--mx-color-accent);
+      color: var(--mx-color-accent-text);
       font-weight: var(--mx-weight-medium);
     }
   }
@@ -334,9 +334,16 @@
       border-radius: var(--mx-radius-pill);
       font-weight: 800;
 
-      :root[data-theme='dark'] & {
+      :is(:root[data-theme='dark'], :global(.mx-ink)) & {
         background: var(--mx-palette-butter);
         color: var(--mx-palette-ink);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme]) & {
+          background: var(--mx-palette-butter);
+          color: var(--mx-palette-ink);
+        }
       }
     }
 

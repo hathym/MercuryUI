@@ -71,7 +71,9 @@ function getAudioContext(): AudioContext | null {
  */
 export function playTactile(kind: TactileSoundKind = 'tap', force = false): void {
   if (!soundEnabled && !force) return;
-  if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+  const reduced =
+    typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduced && typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
     try {
       navigator.vibrate(kind === 'tick' ? 4 : kind === 'thud' ? 12 : 7);
     } catch {

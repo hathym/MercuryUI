@@ -640,7 +640,7 @@ export function Calendar({ value, range, onSelect, className }: CalendarProps) {
               const isTabStop = key === focusedKey;
               const fullLabel = `${MONTHS[date.getMonth()]} ${date.getDate()}, ${date.getFullYear()}${isToday ? ' (today)' : ''}`;
               return (
-                <div key={key} role="gridcell" aria-selected={isSelected || undefined} className={styles.calCell}>
+                <div key={key} role="gridcell" aria-selected={isSelected} className={styles.calCell}>
                   <button
                     ref={(el) => {
                       if (el) cellRefs.current.set(key, el);
@@ -649,7 +649,7 @@ export function Calendar({ value, range, onSelect, className }: CalendarProps) {
                     type="button"
                     tabIndex={isTabStop ? 0 : -1}
                     aria-label={fullLabel}
-                    aria-pressed={isSelected}
+                    aria-current={isToday ? 'date' : undefined}
                     data-outside={outside ? '' : undefined}
                     data-today={isToday ? '' : undefined}
                     data-selected={isSelected ? '' : undefined}

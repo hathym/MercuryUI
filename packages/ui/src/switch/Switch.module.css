@@ -118,6 +118,12 @@
       background: var(--mx-palette-milk);
     }
 
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) & {
+        background: var(--mx-palette-milk);
+      }
+    }
+
     @media (prefers-reduced-motion: no-preference) {
       transition:
         transform 440ms var(--mx-ease-bouncy),
@@ -129,8 +135,14 @@
       transform: translate3d(var(--_travel), 0, 0);
       transform-origin: right center;
 
-      :root[data-theme='dark'] & {
+      :is(:root[data-theme='dark'], :global(.mx-ink)) & {
         background: var(--mx-palette-ink);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme]) & {
+          background: var(--mx-palette-ink);
+        }
       }
     }
 
@@ -168,8 +180,14 @@
     transform: scale(0.75);
     transition: transform 320ms var(--mx-ease-bouncy), opacity 180ms ease-out, background-color 180ms ease-out;
 
-    :root[data-theme='dark'] & {
+    :is(:root[data-theme='dark'], :global(.mx-ink)) & {
       background: var(--mx-palette-ink);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) & {
+        background: var(--mx-palette-ink);
+      }
     }
 
     .thumb[data-checked] & {

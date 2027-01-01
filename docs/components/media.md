@@ -8,14 +8,14 @@ Carousels, galleries, lightboxes, zoom, split panes, drag lists, and boards.
 
 - [`ScrollArea`](#scrollarea) (component)
 - [`CarouselGallery`](#carouselgallery) (component)
+- [`Carousel`](#carousel) (alias)
 - [`SwipeDeck`](#swipedeck) (component)
 - [`FilmstripGallery`](#filmstripgallery) (component)
-- [`MasonryGallery`](#masonrygallery) (component)
-- [`Lightbox`](#lightbox) (component)
-- [`Carousel`](#carousel) (alias)
 - [`ImageGallery`](#imagegallery) (alias)
 - [`Filmstrip`](#filmstrip) (alias)
+- [`MasonryGallery`](#masonrygallery) (component)
 - [`MasonryGrid`](#masonrygrid) (alias)
+- [`Lightbox`](#lightbox) (component)
 - [`ImageZoom`](#imagezoom) (component)
 - [`ImageComparison`](#imagecomparison) (component)
 - [`ResizablePanels`](#resizablepanels) (component)
@@ -34,7 +34,7 @@ Carousels, galleries, lightboxes, zoom, split panes, drag lists, and boards.
 
 ## ScrollArea
 
-Interactive MercuryUI ScrollArea component in the Media & Interactive category.
+ScrollArea is a MercuryUI media & interactive component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/scroll-area/ScrollArea.tsx`
@@ -43,7 +43,7 @@ Interactive MercuryUI ScrollArea component in the Media & Interactive category.
 import { ScrollArea } from '@mercuryui/ui';
 
 export function Example() {
-  return <ScrollArea>Example</ScrollArea>;
+  return <ScrollArea>Scroll Area</ScrollArea>;
 }
 ```
 
@@ -71,6 +71,36 @@ import { CarouselGallery } from '@mercuryui/ui';
 
 export function Example() {
   return <CarouselGallery images={[]} />;
+}
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `images` * | `GalleryImage[]` | - | - |
+| `lightbox` | `boolean` | `true` | - |
+| `loop` | `boolean` | `false` | Infinite loop vs rubber-band edge resistance (default: false / rubber-band). |
+| `aria-label` | `string` | `'Image carousel'` | Accessible name for screen readers. |
+| `className` | `string` | - | Additional CSS class name applied to the root element. |
+
+**Accessibility**: Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.
+
+---
+
+## Carousel
+
+Physics-based Swiper hero carousel with finger-linked depth scaling, stretching pill dots, keyboard navigation, and fullscreen Lightbox.
+
+- **Kind**: `alias`
+- **Source**: `packages/ui/src/gallery/CarouselGallery.tsx`
+- **Alias of**: `CarouselGallery`
+
+```tsx
+import { Carousel } from '@mercuryui/ui';
+
+export function Example() {
+  return <Carousel images={[]} />;
 }
 ```
 
@@ -146,6 +176,66 @@ export function Example() {
 
 ---
 
+## ImageGallery
+
+Linked Swiper stage + momentum FreeMode thumbnail strip with full keyboard navigation, optional loop or rubber-band resistance, and fullscreen Lightbox.
+
+- **Kind**: `alias`
+- **Source**: `packages/ui/src/gallery/FilmstripGallery.tsx`
+- **Alias of**: `FilmstripGallery`
+
+```tsx
+import { ImageGallery } from '@mercuryui/ui';
+
+export function Example() {
+  return <ImageGallery images={[]} />;
+}
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `images` * | `GalleryImage[]` | - | - |
+| `lightbox` | `boolean` | `true` | - |
+| `loop` | `boolean` | `false` | Infinite loop vs rubber-band edge resistance (default: false / rubber-band). |
+| `aria-label` | `string` | `'Filmstrip gallery'` | Accessible name for screen readers. |
+| `className` | `string` | - | Additional CSS class name applied to the root element. |
+
+**Accessibility**: Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.
+
+---
+
+## Filmstrip
+
+Linked Swiper stage + momentum FreeMode thumbnail strip with full keyboard navigation, optional loop or rubber-band resistance, and fullscreen Lightbox.
+
+- **Kind**: `alias`
+- **Source**: `packages/ui/src/gallery/FilmstripGallery.tsx`
+- **Alias of**: `FilmstripGallery`
+
+```tsx
+import { Filmstrip } from '@mercuryui/ui';
+
+export function Example() {
+  return <Filmstrip images={[]} />;
+}
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `images` * | `GalleryImage[]` | - | - |
+| `lightbox` | `boolean` | `true` | - |
+| `loop` | `boolean` | `false` | Infinite loop vs rubber-band edge resistance (default: false / rubber-band). |
+| `aria-label` | `string` | `'Filmstrip gallery'` | Accessible name for screen readers. |
+| `className` | `string` | - | Additional CSS class name applied to the root element. |
+
+**Accessibility**: Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.
+
+---
+
 ## MasonryGallery
 
 Editorial rounded masonry grid that opens the fullscreen Swiper-powered Lightbox.
@@ -175,6 +265,36 @@ export function Example() {
 
 ---
 
+## MasonryGrid
+
+Editorial rounded masonry grid that opens the fullscreen Swiper-powered Lightbox.
+
+- **Kind**: `alias`
+- **Source**: `packages/ui/src/gallery/MasonryGallery.tsx`
+- **Alias of**: `MasonryGallery`
+
+```tsx
+import { MasonryGrid } from '@mercuryui/ui';
+
+export function Example() {
+  return <MasonryGrid images={[]} />;
+}
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `images` * | `GalleryImage[]` | - | - |
+| `lightbox` | `boolean` | `true` | - |
+| `loop` | `boolean` | `false` | - |
+| `aria-label` | `string` | `'Photo grid'` | Accessible name for screen readers. |
+| `className` | `string` | - | Additional CSS class name applied to the root element. |
+
+**Accessibility**: Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.
+
+---
+
 ## Lightbox
 
 Fullscreen Swiper-powered Lightbox: - Fluid horizontal swipe with optional infinite loop or rubber-band resistance - Pinch / double-tap zoom via Swiper Zoom module - Zero-rerender vertical swipe-down-to-dismiss when not zoomed - ArrowLeft / ArrowRight / Escape keyboard support + Base UI modal focus trap
@@ -186,7 +306,7 @@ Fullscreen Swiper-powered Lightbox: - Fluid horizontal swipe with optional infin
 import { Lightbox } from '@mercuryui/ui';
 
 export function Example() {
-  return <Lightbox images={[]} index="Example" onIndexChange={() => {}} />;
+  return <Lightbox images={[]} index="Lightbox" onIndexChange={() => {}} />;
 }
 ```
 
@@ -205,94 +325,18 @@ export function Example() {
 
 ---
 
-## Carousel
-
-Interactive MercuryUI Carousel component in the Media & Interactive category.
-
-- **Kind**: `alias`
-- **Source**: `packages/ui/src/interactive/Interactive.tsx`
-
-```tsx
-import { Carousel } from '@mercuryui/ui';
-
-export function Example() {
-  return <Carousel />;
-}
-```
-
-**Accessibility**: Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.
-
----
-
-## ImageGallery
-
-Interactive MercuryUI ImageGallery component in the Media & Interactive category.
-
-- **Kind**: `alias`
-- **Source**: `packages/ui/src/interactive/Interactive.tsx`
-
-```tsx
-import { ImageGallery } from '@mercuryui/ui';
-
-export function Example() {
-  return <ImageGallery />;
-}
-```
-
-**Accessibility**: Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.
-
----
-
-## Filmstrip
-
-Interactive MercuryUI Filmstrip component in the Media & Interactive category.
-
-- **Kind**: `alias`
-- **Source**: `packages/ui/src/interactive/Interactive.tsx`
-
-```tsx
-import { Filmstrip } from '@mercuryui/ui';
-
-export function Example() {
-  return <Filmstrip />;
-}
-```
-
-**Accessibility**: Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.
-
----
-
-## MasonryGrid
-
-Interactive MercuryUI MasonryGrid component in the Media & Interactive category.
-
-- **Kind**: `alias`
-- **Source**: `packages/ui/src/interactive/Interactive.tsx`
-
-```tsx
-import { MasonryGrid } from '@mercuryui/ui';
-
-export function Example() {
-  return <MasonryGrid />;
-}
-```
-
-**Accessibility**: Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.
-
----
-
 ## ImageZoom
 
-Interactive MercuryUI ImageZoom component in the Media & Interactive category.
+ImageZoom is a MercuryUI media & interactive component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
-- **Source**: `packages/ui/src/interactive/Interactive.tsx`
+- **Source**: `packages/ui/src/interactive/ImageZoom.tsx`
 
 ```tsx
 import { ImageZoom } from '@mercuryui/ui';
 
 export function Example() {
-  return <ImageZoom src="Example" alt="Example" />;
+  return <ImageZoom src="Image Zoom" alt="Image Zoom" />;
 }
 ```
 
@@ -305,13 +349,13 @@ export function Example() {
 | `scale` | `number` | `2.1` | Zoom scale multiplier. |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
-**Accessibility**: Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.
+**Accessibility**: The zoom stage is a button with aria-pressed. Enter or Space toggles zoom from the center; Escape exits zoom without closing a parent overlay.
 
 ---
 
 ## ImageComparison
 
-Interactive MercuryUI ImageComparison component in the Media & Interactive category.
+ImageComparison is a MercuryUI media & interactive component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/interactive/Interactive.tsx`
@@ -320,7 +364,7 @@ Interactive MercuryUI ImageComparison component in the Media & Interactive categ
 import { ImageComparison } from '@mercuryui/ui';
 
 export function Example() {
-  return <ImageComparison beforeSrc="Example" afterSrc="Example" />;
+  return <ImageComparison beforeSrc="Image Comparison" afterSrc="Image Comparison" />;
 }
 ```
 
@@ -342,7 +386,7 @@ export function Example() {
 
 ## ResizablePanels
 
-Interactive MercuryUI ResizablePanels component in the Media & Interactive category.
+ResizablePanels is a MercuryUI media & interactive component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/interactive/Interactive.tsx`
@@ -351,7 +395,7 @@ Interactive MercuryUI ResizablePanels component in the Media & Interactive categ
 import { ResizablePanels } from '@mercuryui/ui';
 
 export function Example() {
-  return <ResizablePanels left="Example" right="Example" />;
+  return <ResizablePanels left="Resizable Panels" right="Resizable Panels" />;
 }
 ```
 
@@ -373,7 +417,7 @@ export function Example() {
 
 ## ScrollProgress
 
-Interactive MercuryUI ScrollProgress component in the Media & Interactive category.
+ScrollProgress is a MercuryUI media & interactive component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/interactive/Interactive.tsx`
@@ -399,7 +443,7 @@ export function Example() {
 
 ## ScrollShadow
 
-Interactive MercuryUI ScrollShadow component in the Media & Interactive category.
+ScrollShadow is a MercuryUI media & interactive component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/interactive/Interactive.tsx`
@@ -418,7 +462,7 @@ export function Example() {
 
 ## DraggableList
 
-Interactive MercuryUI DraggableList component in the Media & Interactive category.
+DraggableList is a MercuryUI media & interactive component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/interactive/Interactive.tsx`
@@ -446,7 +490,7 @@ export function Example() {
 
 ## ReorderableGrid
 
-Interactive MercuryUI ReorderableGrid component in the Media & Interactive category.
+ReorderableGrid is a MercuryUI media & interactive component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/interactive/Interactive.tsx`
@@ -465,7 +509,7 @@ export function Example() {
 
 ## KanbanBoard
 
-Interactive MercuryUI KanbanBoard component in the Media & Interactive category.
+KanbanBoard is a MercuryUI media & interactive component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/interactive/Interactive.tsx`
@@ -492,7 +536,7 @@ export function Example() {
 
 ## FloatingToolbar
 
-Interactive MercuryUI FloatingToolbar component in the Media & Interactive category.
+FloatingToolbar is a MercuryUI media & interactive component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/interactive/Interactive.tsx`
@@ -519,18 +563,27 @@ export function Example() {
 
 ## SelectionToolbar
 
-Interactive MercuryUI SelectionToolbar component in the Media & Interactive category.
+Alias of FloatingToolbar.
 
 - **Kind**: `alias`
 - **Source**: `packages/ui/src/interactive/Interactive.tsx`
+- **Alias of**: `FloatingToolbar`
 
 ```tsx
 import { SelectionToolbar } from '@mercuryui/ui';
 
 export function Example() {
-  return <SelectionToolbar />;
+  return <SelectionToolbar actions={[]} />;
 }
 ```
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `actions` * | `ToolbarAction[]` | - | - |
+| `ariaLabel` | `string` | `'Toolbar'` | - |
+| `className` | `string` | - | Additional CSS class name applied to the root element. |
 
 **Accessibility**: Keyboard accessible with WCAG AA+ contrast across light, dark, and pastel material surfaces, plus prefers-reduced-motion support.
 
@@ -538,7 +591,7 @@ export function Example() {
 
 ## EmojiPicker
 
-Interactive MercuryUI EmojiPicker component in the Media & Interactive category.
+EmojiPicker is a MercuryUI media & interactive component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/interactive/Interactive.tsx`
@@ -555,7 +608,7 @@ export function Example() {
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `onSelect` * | `(emoji: string) => void` | - | Callback fired when an item or date is selected. |
+| `onSelect` * | `(emoji: string) => void` | - | Callback fired when the current selection changes. |
 | `value` | `string` | - | Controlled value. |
 | `items` | `EmojiOption[]` | `DEFAULT_EMOJI_OPTIONS` | Array of items rendered by the component. |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
@@ -566,7 +619,7 @@ export function Example() {
 
 ## ReactionBar
 
-Interactive MercuryUI ReactionBar component in the Media & Interactive category.
+ReactionBar is a MercuryUI media & interactive component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/interactive/Interactive.tsx`
@@ -593,7 +646,7 @@ export function Example() {
 
 ## ShareSheet
 
-Interactive MercuryUI ShareSheet component in the Media & Interactive category.
+ShareSheet is a MercuryUI media & interactive component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/interactive/Interactive.tsx`
@@ -602,7 +655,7 @@ Interactive MercuryUI ShareSheet component in the Media & Interactive category.
 import { ShareSheet } from '@mercuryui/ui';
 
 export function Example() {
-  return <ShareSheet url="Example" trigger={<button type="button">Open</button>} />;
+  return <ShareSheet url="Share Sheet" trigger={<button type="button">Open Share Sheet</button>} />;
 }
 ```
 

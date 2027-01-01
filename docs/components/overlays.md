@@ -10,6 +10,7 @@ Popovers, dialogs, drawers, bottom sheets, tooltips, and command palettes.
 - [`Dialog`](#dialog) (compound)
 - [`AlertDialog`](#alertdialog) (compound)
 - [`Menu`](#menu) (compound)
+- [`DropdownMenu`](#dropdownmenu) (compound)
 - [`ContextMenu`](#contextmenu) (compound)
 - [`TooltipBar`](#tooltipbar) (component)
 - [`Tooltip`](#tooltip) (component)
@@ -27,7 +28,7 @@ Popovers, dialogs, drawers, bottom sheets, tooltips, and command palettes.
 
 ## Popover
 
-Compound component composed of Popover.Root, Popover.Trigger, Popover.Portal, Popover.Positioner, Popover.Popup, Popover.Title, Popover.Description, Popover.Close.
+Popover is a compound overlays & popups control composed of Popover.Root, Popover.Trigger, Popover.Portal, Popover.Positioner, Popover.Popup, Popover.Title, Popover.Description, Popover.Close.
 
 - **Kind**: `compound`
 - **Source**: `packages/ui/src/popover/Popover.tsx`
@@ -61,7 +62,7 @@ export function Example() {
 
 ## Dialog
 
-Compound component composed of Dialog.Root, Dialog.Trigger, Dialog.Portal, Dialog.Backdrop, Dialog.Popup, Dialog.Title, Dialog.Description, Dialog.Close, Dialog.Actions.
+Dialog is a compound overlays & popups control composed of Dialog.Root, Dialog.Trigger, Dialog.Portal, Dialog.Backdrop, Dialog.Popup, Dialog.Title, Dialog.Description, Dialog.Close, Dialog.Actions.
 
 - **Kind**: `compound`
 - **Source**: `packages/ui/src/dialog/Dialog.tsx`
@@ -101,7 +102,7 @@ export function Example() {
 
 ## AlertDialog
 
-Compound component composed of AlertDialog.Root, AlertDialog.Trigger, AlertDialog.Portal, AlertDialog.Backdrop, AlertDialog.Popup, AlertDialog.Title, AlertDialog.Description, AlertDialog.Actions, AlertDialog.Close.
+AlertDialog is a compound overlays & popups control composed of AlertDialog.Root, AlertDialog.Trigger, AlertDialog.Portal, AlertDialog.Backdrop, AlertDialog.Popup, AlertDialog.Title, AlertDialog.Description, AlertDialog.Actions, AlertDialog.Close.
 
 - **Kind**: `compound`
 - **Source**: `packages/ui/src/alert-dialog/AlertDialog.tsx`
@@ -133,7 +134,7 @@ export function Example() {
 
 ## Menu
 
-Compound component composed of Menu.Root, Menu.Trigger, Menu.Portal, Menu.Positioner, Menu.Popup, Menu.Header, Menu.Item, Menu.Separator, Menu.Group, Menu.GroupLabel, Menu.SubmenuRoot, Menu.SubmenuTrigger, Menu.CheckboxItem, Menu.RadioGroup, Menu.RadioItem.
+Menu is a compound overlays & popups control composed of Menu.Root, Menu.Trigger, Menu.Portal, Menu.Positioner, Menu.Popup, Menu.Header, Menu.Item, Menu.Separator, Menu.Group, Menu.GroupLabel, Menu.SubmenuRoot, Menu.SubmenuTrigger, Menu.CheckboxItem, Menu.RadioGroup, Menu.RadioItem.
 
 - **Kind**: `compound`
 - **Source**: `packages/ui/src/menu/Menu.tsx`
@@ -166,9 +167,45 @@ export function Example() {
 
 ---
 
+## DropdownMenu
+
+Alias of Menu.
+
+- **Kind**: `compound`
+- **Source**: `packages/ui/src/menu/Menu.tsx`
+- **Alias of**: `Menu`
+- **Parts**: `DropdownMenu.Root`, `DropdownMenu.Trigger`, `DropdownMenu.Portal`, `DropdownMenu.Positioner`, `DropdownMenu.Popup`, `DropdownMenu.Header`, `DropdownMenu.Item`, `DropdownMenu.Separator`, `DropdownMenu.Group`, `DropdownMenu.GroupLabel`, `DropdownMenu.SubmenuRoot`, `DropdownMenu.SubmenuTrigger`, `DropdownMenu.CheckboxItem`, `DropdownMenu.RadioGroup`, `DropdownMenu.RadioItem`
+- **Extends**: `BaseMenu.Root.Props`
+
+```tsx
+import { Button, DropdownMenu } from '@mercuryui/ui';
+
+export function Example() {
+  return (
+    <DropdownMenu.Root>
+      <DropdownMenu.Trigger render={<Button variant="neutral">Actions</Button>} />
+      <DropdownMenu.Portal>
+        <DropdownMenu.Positioner sideOffset={10}>
+          <DropdownMenu.Popup>
+            <DropdownMenu.Item>Duplicate</DropdownMenu.Item>
+            <DropdownMenu.Item>Share link</DropdownMenu.Item>
+            <DropdownMenu.Separator />
+            <DropdownMenu.Item>Delete</DropdownMenu.Item>
+          </DropdownMenu.Popup>
+        </DropdownMenu.Positioner>
+      </DropdownMenu.Portal>
+    </DropdownMenu.Root>
+  );
+}
+```
+
+**Accessibility**: Manages focus trapping, Escape key dismissal, scroll locking, and focus restoration to the trigger element.
+
+---
+
 ## ContextMenu
 
-Compound component composed of ContextMenu.Root, ContextMenu.Trigger, ContextMenu.Portal, ContextMenu.Positioner, ContextMenu.Popup, ContextMenu.Item, ContextMenu.Separator.
+ContextMenu is a compound overlays & popups control composed of ContextMenu.Root, ContextMenu.Trigger, ContextMenu.Portal, ContextMenu.Positioner, ContextMenu.Popup, ContextMenu.Item, ContextMenu.Separator.
 
 - **Kind**: `compound`
 - **Source**: `packages/ui/src/context-menu/ContextMenu.tsx`
@@ -229,7 +266,7 @@ export function Example() {
 
 ## Tooltip
 
-Interactive MercuryUI Tooltip component in the Overlays & Popups category.
+Tooltip is a MercuryUI overlays & popups component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/overlays/Overlays.tsx`
@@ -238,7 +275,7 @@ Interactive MercuryUI Tooltip component in the Overlays & Popups category.
 import { Tooltip } from '@mercuryui/ui';
 
 export function Example() {
-  return <Tooltip content="Example">Example</Tooltip>;
+  return <Tooltip content="Tooltip">Tooltip</Tooltip>;
 }
 ```
 
@@ -257,7 +294,7 @@ export function Example() {
 
 ## HoverCard
 
-Interactive MercuryUI HoverCard component in the Overlays & Popups category.
+HoverCard is a MercuryUI overlays & popups component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/overlays/Overlays.tsx`
@@ -266,7 +303,7 @@ Interactive MercuryUI HoverCard component in the Overlays & Popups category.
 import { HoverCard } from '@mercuryui/ui';
 
 export function Example() {
-  return <HoverCard trigger={<button type="button">Open</button>}>Example</HoverCard>;
+  return <HoverCard trigger={<button type="button">Open Hover Card</button>}>Hover Card</HoverCard>;
 }
 ```
 
@@ -284,7 +321,7 @@ export function Example() {
 
 ## CommandPalette
 
-Interactive MercuryUI CommandPalette component in the Overlays & Popups category.
+CommandPalette is a MercuryUI overlays & popups component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/overlays/Overlays.tsx`
@@ -293,7 +330,13 @@ Interactive MercuryUI CommandPalette component in the Overlays & Popups category
 import { CommandPalette } from '@mercuryui/ui';
 
 export function Example() {
-  return <CommandPalette open={true} onOpenChange={() => {}} items={[]} />;
+  return (
+    <CommandPalette
+      open
+      onOpenChange={() => {}}
+      items={[{ id: 'save', label: 'Save changes', onSelect: () => {} }]}
+    />
+  );
 }
 ```
 
@@ -308,32 +351,50 @@ export function Example() {
 | `emptyText` | `string` | `'No matching commands.'` | Fallback copy rendered when no items match. |
 | `title` | `string` | `'Command palette'` | Primary heading or title content. |
 
-**Accessibility**: Manages focus trapping, Escape key dismissal, scroll locking, and focus restoration to the trigger element.
+**Accessibility**: The search field is labeled and shows a focus-visible ring. Arrow keys, Home, and End move the active option; Enter runs it; Escape closes the dialog.
 
 ---
 
 ## SpotlightSearch
 
-Interactive MercuryUI SpotlightSearch component in the Overlays & Popups category.
+Alias of CommandPalette.
 
 - **Kind**: `alias`
 - **Source**: `packages/ui/src/overlays/Overlays.tsx`
+- **Alias of**: `CommandPalette`
 
 ```tsx
-import { SpotlightSearch } from '@mercuryui/ui';
+import { CommandPalette } from '@mercuryui/ui';
 
 export function Example() {
-  return <SpotlightSearch />;
+  return (
+    <CommandPalette
+      open
+      onOpenChange={() => {}}
+      items={[{ id: 'save', label: 'Save changes', onSelect: () => {} }]}
+    />
+  );
 }
 ```
 
-**Accessibility**: Manages focus trapping, Escape key dismissal, scroll locking, and focus restoration to the trigger element.
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `open` * | `boolean` | - | Controlled open state. |
+| `onOpenChange` * | `(open: boolean) => void` | - | Callback fired when open state changes. |
+| `items` * | `CommandItem[]` | - | Array of items rendered by the component. |
+| `placeholder` | `string` | `'Search commands` | Placeholder text shown when empty. |
+| `emptyText` | `string` | `'No matching commands.'` | Fallback copy rendered when no items match. |
+| `title` | `string` | `'Command palette'` | Primary heading or title content. |
+
+**Accessibility**: The search field is labeled and shows a focus-visible ring. Arrow keys, Home, and End move the active option; Enter runs it; Escape closes the dialog.
 
 ---
 
 ## Drawer
 
-Interactive MercuryUI Drawer component in the Overlays & Popups category.
+Drawer is a MercuryUI overlays & popups component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/overlays/Overlays.tsx`
@@ -342,7 +403,7 @@ Interactive MercuryUI Drawer component in the Overlays & Popups category.
 import { Drawer } from '@mercuryui/ui';
 
 export function Example() {
-  return <Drawer open={true} onOpenChange={() => {}}>Example</Drawer>;
+  return <Drawer open={true} onOpenChange={() => {}}>Drawer</Drawer>;
 }
 ```
 
@@ -363,7 +424,7 @@ export function Example() {
 
 ## BottomSheet
 
-Interactive MercuryUI BottomSheet component in the Overlays & Popups category.
+BottomSheet is a MercuryUI overlays & popups component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/overlays/Overlays.tsx`
@@ -372,7 +433,11 @@ Interactive MercuryUI BottomSheet component in the Overlays & Popups category.
 import { BottomSheet } from '@mercuryui/ui';
 
 export function Example() {
-  return <BottomSheet open={true} onOpenChange={() => {}}>Example</BottomSheet>;
+  return (
+    <BottomSheet open onOpenChange={() => {}} title="Quick share" snapPoints={[0.45, 0.85]}>
+      Copy a link or export the current view.
+    </BottomSheet>
+  );
 }
 ```
 
@@ -385,35 +450,52 @@ export function Example() {
 | `title` | `React.ReactNode` | - | Primary heading or title content. |
 | `description` | `React.ReactNode` | - | Supporting secondary text. |
 | `snapPoints` | `number[]` | - | Optional multi-snap heights as viewport fractions (e.g. [0.42, 0.86]) with rubber-band drag. |
-| `initialSnap` | `number` | `0` | - |
+| `initialSnap` | `number` | `0` | Zero-based snap index used when the sheet opens. |
 | `children` * | `React.ReactNode` | - | Component content. |
 
-**Accessibility**: Manages focus trapping, Escape key dismissal, scroll locking, and focus restoration to the trigger element.
+**Accessibility**: Traps focus, restores it to the trigger, and dismisses on Escape. Multi-snap sheets expose a Resize sheet button that cycles snap heights from the keyboard.
 
 ---
 
 ## Sheet
 
-Interactive MercuryUI Sheet component in the Overlays & Popups category.
+Alias of BottomSheet.
 
 - **Kind**: `alias`
 - **Source**: `packages/ui/src/overlays/Overlays.tsx`
+- **Alias of**: `BottomSheet`
 
 ```tsx
-import { Sheet } from '@mercuryui/ui';
+import { BottomSheet } from '@mercuryui/ui';
 
 export function Example() {
-  return <Sheet />;
+  return (
+    <BottomSheet open onOpenChange={() => {}} title="Quick share" snapPoints={[0.45, 0.85]}>
+      Copy a link or export the current view.
+    </BottomSheet>
+  );
 }
 ```
 
-**Accessibility**: Manages focus trapping, Escape key dismissal, scroll locking, and focus restoration to the trigger element.
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `open` * | `boolean` | - | Controlled open state. |
+| `onOpenChange` * | `(open: boolean) => void` | - | Callback fired when open state changes. |
+| `title` | `React.ReactNode` | - | Primary heading or title content. |
+| `description` | `React.ReactNode` | - | Supporting secondary text. |
+| `snapPoints` | `number[]` | - | Optional multi-snap heights as viewport fractions (e.g. [0.42, 0.86]) with rubber-band drag. |
+| `initialSnap` | `number` | `0` | Zero-based snap index used when the sheet opens. |
+| `children` * | `React.ReactNode` | - | Component content. |
+
+**Accessibility**: Traps focus, restores it to the trigger, and dismisses on Escape. Multi-snap sheets expose a Resize sheet button that cycles snap heights from the keyboard.
 
 ---
 
 ## ActionSheet
 
-Interactive MercuryUI ActionSheet component in the Overlays & Popups category.
+ActionSheet is a MercuryUI overlays & popups component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/overlays/Overlays.tsx`
@@ -441,7 +523,7 @@ export function Example() {
 
 ## FullscreenDialog
 
-Interactive MercuryUI FullscreenDialog component in the Overlays & Popups category.
+FullscreenDialog is a MercuryUI overlays & popups component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/overlays/Overlays.tsx`
@@ -450,7 +532,7 @@ Interactive MercuryUI FullscreenDialog component in the Overlays & Popups catego
 import { FullscreenDialog } from '@mercuryui/ui';
 
 export function Example() {
-  return <FullscreenDialog open={true} onOpenChange={() => {}} title="Example">Example</FullscreenDialog>;
+  return <FullscreenDialog open={true} onOpenChange={() => {}} title="Fullscreen Dialog">Fullscreen Dialog</FullscreenDialog>;
 }
 ```
 
@@ -470,7 +552,7 @@ export function Example() {
 
 ## SpeedDial
 
-Interactive MercuryUI SpeedDial component in the Overlays & Popups category.
+SpeedDial is a MercuryUI overlays & popups component with token-driven styling, visible focus, and reduced-motion support.
 
 - **Kind**: `component`
 - **Source**: `packages/ui/src/overlays/Overlays.tsx`

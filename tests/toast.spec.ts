@@ -3,9 +3,14 @@ import { expect, test } from '@playwright/test';
 const TOAST_FIXTURE = '/tests/fixture.html#toast';
 const PLAYGROUND_URL = '/tests/playground.html';
 
+async function openToastFixture(page: import('@playwright/test').Page) {
+  await page.goto(TOAST_FIXTURE);
+  await page.waitForFunction(() => Boolean((window as unknown as { __toast?: unknown }).__toast));
+}
+
 test.describe('Morphing Toast (Ding-inspired)', () => {
   test('4-phase lifecycle, spring expansion, and in-place morphing', async ({ page }) => {
-    await page.goto(TOAST_FIXTURE);
+    await openToastFixture(page);
 
     await page.evaluate(() => {
       const t = (window as unknown as { __toast: typeof import('@mercuryui/ui').toast }).__toast;
@@ -47,7 +52,7 @@ test.describe('Morphing Toast (Ding-inspired)', () => {
   });
 
   test('duplicate collapsing increments repeat counter (×2, ×3)', async ({ page }) => {
-    await page.goto(TOAST_FIXTURE);
+    await openToastFixture(page);
 
     await page.evaluate(() => {
       const t = (window as unknown as { __toast: typeof import('@mercuryui/ui').toast }).__toast;
@@ -63,7 +68,7 @@ test.describe('Morphing Toast (Ding-inspired)', () => {
   });
 
   test('caller ownership protects newer toast from stale updates and dismissals', async ({ page }) => {
-    await page.goto(TOAST_FIXTURE);
+    await openToastFixture(page);
 
     await page.evaluate(() => {
       const t = (window as unknown as { __toast: typeof import('@mercuryui/ui').toast }).__toast;
@@ -81,7 +86,7 @@ test.describe('Morphing Toast (Ding-inspired)', () => {
   });
 
   test('promise morphs loading -> success and announces via persistent live regions', async ({ page }) => {
-    await page.goto(TOAST_FIXTURE);
+    await openToastFixture(page);
 
     const statusRegion = page.getByRole('status');
     const alertRegion = page.getByRole('alert');
@@ -117,7 +122,7 @@ test.describe('Morphing Toast (Ding-inspired)', () => {
   });
 
   test('synchronous action patch morphs in place; void action closes immediately', async ({ page }) => {
-    await page.goto(TOAST_FIXTURE);
+    await openToastFixture(page);
 
     await page.evaluate(() => {
       const t = (window as unknown as { __toast: typeof import('@mercuryui/ui').toast }).__toast;
@@ -158,7 +163,7 @@ test.describe('Morphing Toast (Ding-inspired)', () => {
   });
 
   test('held modes: list, queue, and replace', async ({ page }) => {
-    await page.goto(TOAST_FIXTURE);
+    await openToastFixture(page);
 
     // 1. list (default): error stays, quick toast opens next to it
     await page.evaluate(() => {
@@ -215,7 +220,7 @@ test.describe('Morphing Toast (Ding-inspired)', () => {
   });
 
   test('keyboard shortcuts: Alt+T focuses toast, Esc dismisses (except inside input)', async ({ page }) => {
-    await page.goto(TOAST_FIXTURE);
+    await openToastFixture(page);
 
     await page.evaluate(() => {
       const t = (window as unknown as { __toast: typeof import('@mercuryui/ui').toast }).__toast;
@@ -244,7 +249,7 @@ test.describe('Morphing Toast (Ding-inspired)', () => {
 
   test('reduced motion, Mercury materials, and backwards-compatible useToast().add()', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto(TOAST_FIXTURE);
+    await openToastFixture(page);
 
     await page.getByRole('button', { name: 'Legacy Accent' }).click();
     const pill = page.locator('[data-toast-viewport] [data-phase]');
@@ -313,7 +318,7 @@ test.describe('Morphing Toast (Ding-inspired)', () => {
   });
 
   test('pointer swipe toward viewport edge flings and dismisses toast', async ({ page }) => {
-    await page.goto(TOAST_FIXTURE);
+    await openToastFixture(page);
 
     await page.evaluate(() => {
       const t = (window as unknown as { __toast: typeof import('@mercuryui/ui').toast }).__toast;

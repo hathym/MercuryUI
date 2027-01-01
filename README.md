@@ -242,7 +242,7 @@ npm run deploy
 - [Contributing](./CONTRIBUTING.md)
 - [Security Policy](./SECURITY.md)
 
-To build `@mercuryui/ui` and write a publishable tarball at the repository root (for `0.4.5`, `mercuryui-ui-0.4.5.tgz`):
+To build `@mercuryui/ui` and write a publishable tarball at the repository root (for `0.4.6`, `mercuryui-ui-0.4.6.tgz`):
 
 ```sh
 npm run pack:release --workspace @mercuryui/ui

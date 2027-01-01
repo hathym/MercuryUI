@@ -157,9 +157,16 @@
       color: var(--mx-palette-milk);
       box-shadow: none;
 
-      :root[data-theme='dark'] & {
+      :is(:root[data-theme='dark'], :global(.mx-ink)) & {
         background: var(--mx-palette-butter);
         color: var(--mx-palette-ink);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme]) & {
+          background: var(--mx-palette-butter);
+          color: var(--mx-palette-ink);
+        }
       }
     }
 

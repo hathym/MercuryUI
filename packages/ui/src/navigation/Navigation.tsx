@@ -411,4 +411,3 @@ export function Menubar({ menus, className }: MenubarProps) {
   );
 }
 
-export const DropdownMenu = Menu;

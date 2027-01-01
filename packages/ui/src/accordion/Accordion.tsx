@@ -1,3 +1,4 @@
+import type * as React from 'react';
 import { Accordion as BaseAccordion } from '@base-ui/react/accordion';
 import { cx } from '../utils/refs';
 import styles from './Accordion.module.css';
@@ -59,3 +60,5 @@ export const Accordion = {
   Trigger,
   Panel,
 };
+
+export type AccordionRootProps = React.ComponentProps<typeof Root>;

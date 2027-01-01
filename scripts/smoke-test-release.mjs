@@ -103,6 +103,13 @@ try {
     import { CarouselGallery } from '@mercuryui/ui';
     createRoot(document.body).render(h(CarouselGallery, { images: [] }));
   `);
+  const imageZoom = await buildVirtual(`
+    import '@mercuryui/ui/tokens.css';
+    import { createRoot } from 'react-dom/client';
+    import { createElement as h } from 'react';
+    import { ImageZoom } from '@mercuryui/ui';
+    createRoot(document.body).render(h(ImageZoom, { src: '', alt: 'Preview' }));
+  `);
   const experimental = await buildVirtual(`
     import '@mercuryui/ui/tokens.css';
     import { createRoot } from 'react-dom/client';
@@ -125,6 +132,8 @@ try {
   const btnCode = btnAutoCss.filter((f) => f.type === 'chunk').map((f) => f.code).join('\n');
   const btnCss = cssText(btnAutoCss);
   const galleryCss = cssText(gallery);
+  const imageZoomCode = imageZoom.filter((f) => f.type === 'chunk').map((f) => f.code).join('\n');
+  const imageZoomCss = cssText(imageZoom);
 
   console.log(`Published Button (auto CSS) delta: +${btnDeltaJs} JS / +${btnDeltaCss} CSS gzip bytes`);
   console.log(`Published Button (legacy styles.css) total CSS: ${btnLegacyCssTotal} gzip bytes`);
@@ -133,6 +142,9 @@ try {
 
   if (/swiper/i.test(btnCode)) {
     throw new Error('Tree-shaking regression: importing Button from published package pulled in Swiper JS.');
+  }
+  if (/swiper/i.test(imageZoomCode) || /\.swiper\b/i.test(imageZoomCss)) {
+    throw new Error('Tree-shaking regression: importing ImageZoom pulled in Swiper.');
   }
   if (/\.swiper\b/i.test(btnCss)) {
     throw new Error('CSS tree-shaking regression: importing Button pulled in Swiper CSS.');

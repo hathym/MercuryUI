@@ -34,8 +34,10 @@ export { Dialog, type DialogRootProps } from './dialog/Dialog';
 export { AlertDialog, type AlertDialogActionProps } from './alert-dialog/AlertDialog';
 export { Select, type SelectRootProps, type SelectListProps } from './select/Select';
 export { Combobox } from './combobox/Combobox';
-export { Menu, type MenuRootProps, type MenuItemProps } from './menu/Menu';
+export type { ComboboxInputControlProps } from './combobox/Combobox';
+export { Menu, DropdownMenu, type MenuRootProps, type MenuItemProps } from './menu/Menu';
 export { ContextMenu } from './context-menu/ContextMenu';
+export type { ContextMenuRootProps } from './context-menu/ContextMenu';
 export { TooltipBar, type TooltipBarProps, type TooltipBarItem } from './tooltip/TooltipBar';
 export { Dock, type DockProps } from './dock/Dock';
 export {
@@ -44,6 +46,7 @@ export {
   type SegmentedOption,
 } from './segmented-control/SegmentedControl';
 export { Tabs } from './tabs/Tabs';
+export type { TabsRootProps } from './tabs/Tabs';
 export { Switch, type SwitchProps } from './switch/Switch';
 export { Reactions, type ReactionsRootProps, type ReactionItemProps } from './reactions/Reactions';
 export { Input, Field, type InputProps } from './input/Input';
@@ -56,6 +59,7 @@ export { Checkbox, type CheckboxProps } from './checkbox/Checkbox';
 export { RadioGroup, type RadioItemProps } from './radio/RadioGroup';
 export { Slider, type SliderProps } from './slider/Slider';
 export { Accordion } from './accordion/Accordion';
+export type { AccordionRootProps } from './accordion/Accordion';
 export { Collapsible } from './collapsible/Collapsible';
 export { Progress, type ProgressProps } from './progress/Progress';
 export { Meter, type MeterProps } from './meter/Meter';
@@ -98,6 +102,7 @@ export type {
 } from './toast/types';
 export {
   LineChart,
+  AreaChart,
   type LineChartProps,
   type LineChartDatum,
   type LineChartSeries,
@@ -106,10 +111,15 @@ export { BarChart, type BarChartProps, type BarChartDatum } from './charts/BarCh
 export { DonutChart, type DonutChartProps, type DonutDatum } from './charts/DonutChart';
 export { Sparkline, type SparklineProps } from './charts/Sparkline';
 export { CHART_PALETTE } from './charts/math';
-export { CarouselGallery, type CarouselGalleryProps } from './gallery/CarouselGallery';
+export { CarouselGallery, CarouselGallery as Carousel, type CarouselGalleryProps } from './gallery/CarouselGallery';
 export { SwipeDeck, type SwipeDeckProps } from './gallery/SwipeDeck';
-export { FilmstripGallery, type FilmstripGalleryProps } from './gallery/FilmstripGallery';
-export { MasonryGallery, type MasonryGalleryProps } from './gallery/MasonryGallery';
+export {
+  FilmstripGallery,
+  FilmstripGallery as ImageGallery,
+  FilmstripGallery as Filmstrip,
+  type FilmstripGalleryProps,
+} from './gallery/FilmstripGallery';
+export { MasonryGallery, MasonryGallery as MasonryGrid, type MasonryGalleryProps } from './gallery/MasonryGallery';
 export { Lightbox, type LightboxProps } from './gallery/Lightbox';
 export type { GalleryImage } from './gallery/types';
 export { GooeyLayer, type GooeyLayerRefs } from './goo/GooeyLayer';
@@ -176,7 +186,6 @@ export {
   MercuryThemeScript,
   type MercuryThemeInitScriptOptions,
 } from './theme/initScript';
-
 /* ── Expressive Tactile Signature Primitives ── */
 export {
   RollingPicker,
@@ -222,6 +231,7 @@ export {
   Tag,
   Spinner,
   CircularProgress,
+  RadialProgress,
   AvatarGroup,
   type TextProps,
   type HeadingProps,
@@ -255,6 +265,7 @@ export {
   type RadiusToken,
   type ElevationLevel,
   type CardSilhouette,
+  type SurfaceTone,
 } from './layout/Layout';
 
 /* Advanced Form Controls */
@@ -324,7 +335,6 @@ export {
   Pagination,
   Stepper,
   Menubar,
-  DropdownMenu,
   type VerticalTabsProps,
   type VerticalTabItem,
   type NavigationBarProps,
@@ -397,29 +407,27 @@ export {
 export {
   DataTable,
   SortableTable,
+  type DataTableProps,
+  type DataColumn,
+} from './data-display/DataTable';
+export { TreeView, type TreeViewProps, type TreeNode } from './data-display/TreeView';
+export {
   VirtualizedList,
   ListItem,
   SwipeableListItem,
   Timeline,
   ActivityFeed,
-  TreeView,
   DescriptionList,
   StatCard,
-  AreaChart,
-  RadialProgress,
   Gauge,
   Heatmap,
   CalendarHeatmap,
   ChartLegend,
   ChartTooltip,
-  type DataTableProps,
-  type DataColumn,
   type VirtualizedListProps,
   type SwipeableListItemProps,
   type TimelineProps,
   type TimelineEntry,
-  type TreeViewProps,
-  type TreeNode,
   type DescriptionItem,
   type StatCardProps,
   type GaugeProps,
@@ -427,12 +435,8 @@ export {
 } from './data-display/DataDisplay';
 
 /* Media and Interactive */
+export { ImageZoom, type ImageZoomProps } from './interactive/ImageZoom';
 export {
-  Carousel,
-  ImageGallery,
-  Filmstrip,
-  MasonryGrid,
-  ImageZoom,
   ImageComparison,
   ResizablePanels,
   ScrollProgress,
@@ -445,7 +449,6 @@ export {
   EmojiPicker,
   ReactionBar,
   ShareSheet,
-  type ImageZoomProps,
   type ImageComparisonProps,
   type ResizablePanelsProps,
   type DraggableListProps,
