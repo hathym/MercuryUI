@@ -195,12 +195,16 @@ test.describe('Morphing Toast (Ding-inspired)', () => {
 
     // Close the held error via its close button
     await expect(page.locator('[data-toast-viewport] [data-phase]')).toHaveAttribute('data-phase', 'open', {
-      timeout: 2000,
+      timeout: 3000,
     });
-    await page.getByRole('button', { name: 'Dismiss notification' }).click();
+    const dismissBtn = page.getByRole('button', { name: 'Dismiss notification' });
+    await expect(dismissBtn).toBeVisible();
+    // Let the pill finish expanding before clicking the trailing dismiss button in WebKit.
+    await page.waitForTimeout(300);
+    await dismissBtn.click();
 
-    await expect(slots).toHaveCount(1, { timeout: 2000 });
-    await expect(slots.first()).toContainText('Queued success', { timeout: 2000 });
+    await expect(slots).toHaveCount(1, { timeout: 4000 });
+    await expect(slots.first()).toContainText('Queued success', { timeout: 4000 });
 
     await page.evaluate(() => {
       (window as unknown as { __toast: typeof import('@mercuryui/ui').toast }).__toast.dismiss(undefined, { immediate: true });

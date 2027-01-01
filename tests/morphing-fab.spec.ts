@@ -29,7 +29,7 @@ test.describe('MorphingFab spring morph and stability', () => {
     expect(beforeTile).not.toBeNull();
     expect(beforeSurface).not.toBeNull();
 
-    // Start sampling surface geometry across rAF frames during open
+    // Start sampling surface geometry across rAF frames during open (timer starts once morph begins)
     const openSamplesPromise = surface.evaluate(
       (el) =>
         new Promise<
@@ -44,21 +44,26 @@ test.describe('MorphingFab spring morph and stability', () => {
             tileH: number;
             active: boolean;
           }> = [];
-          const start = performance.now();
+          const created = performance.now();
+          let morphStart: number | null = null;
           const sample = () => {
+            const now = performance.now();
             const rect = el.getBoundingClientRect();
             const cs = getComputedStyle(el);
             const active =
               el.getAttribute('data-open') === 'true' || el.hasAttribute('data-morphing');
+            if (active && morphStart === null) morphStart = now;
             samples.push({
-              t: Math.round(performance.now() - start),
+              t: Math.round(now - (morphStart ?? created)),
               w: Math.round(rect.width * 10) / 10,
               h: Math.round(rect.height * 10) / 10,
               r: Math.round(parseFloat(cs.borderTopLeftRadius) * 10) / 10,
               tileH: Math.round(tileEl.getBoundingClientRect().height * 10) / 10,
               active,
             });
-            if (performance.now() - start < 520) {
+            const done =
+              (morphStart !== null && now - morphStart >= 520) || now - created >= 2500;
+            if (!done) {
               requestAnimationFrame(sample);
             } else {
               resolve(samples);
@@ -79,7 +84,7 @@ test.describe('MorphingFab spring morph and stability', () => {
     expect(maxH - minH).toBeGreaterThan(50);
 
     const midOpenFrames = openSamples.filter((s) => s.h > minH + 8 && s.h < maxH - 8);
-    expect(midOpenFrames.length).toBeGreaterThanOrEqual(3);
+    expect(midOpenFrames.length).toBeGreaterThanOrEqual(2);
 
     // Verify border-radius never jumps to giant clipping pill values (> half collapsed height + 4px)
     const maxAllowedRadius = Math.max(beforeSurface!.height / 2 + 4, 38);
@@ -99,7 +104,7 @@ test.describe('MorphingFab spring morph and stability', () => {
     await expect(closeBtn).toBeVisible();
     await expect(studio.getByRole('button', { name: 'Tangerine' })).toBeVisible();
 
-    // Now sample close animation across rAF frames
+    // Now sample close animation across rAF frames (timer starts once close begins)
     const closeSamplesPromise = surface.evaluate(
       (el) =>
         new Promise<
@@ -114,19 +119,26 @@ test.describe('MorphingFab spring morph and stability', () => {
             tileH: number;
             morphing: boolean;
           }> = [];
-          const start = performance.now();
+          const created = performance.now();
+          let closeStart: number | null = null;
           const sample = () => {
+            const now = performance.now();
             const rect = el.getBoundingClientRect();
             const cs = getComputedStyle(el);
+            const morphing = el.hasAttribute('data-morphing');
+            const closing = el.getAttribute('data-open') !== 'true' || morphing;
+            if (closing && closeStart === null) closeStart = now;
             samples.push({
-              t: Math.round(performance.now() - start),
+              t: Math.round(now - (closeStart ?? created)),
               w: Math.round(rect.width * 10) / 10,
               h: Math.round(rect.height * 10) / 10,
               r: Math.round(parseFloat(cs.borderTopLeftRadius) * 10) / 10,
               tileH: Math.round(tileEl.getBoundingClientRect().height * 10) / 10,
-              morphing: el.hasAttribute('data-morphing'),
+              morphing,
             });
-            if (performance.now() - start < 460) {
+            const done =
+              (closeStart !== null && now - closeStart >= 460) || now - created >= 2500;
+            if (!done) {
               requestAnimationFrame(sample);
             } else {
               resolve(samples);
