@@ -31,7 +31,7 @@ export const Act5Payoff: React.FC = () => {
   const l2 = spr(frame, 0, [{ frame: beat(CUE.snippet2), target: 1, cfg: SPR.snap }]);
   const l3 = spr(frame, 0, [{ frame: beat(CUE.snippet3), target: 1, cfg: SPR.snap }]);
 
-  // Code-to-UI physical collapse into glowing "237 components · React 19 · Base UI" badge bar (116.5..117.75)
+  // Code-to-UI physical collapse into glowing "246 components · React 19 · Base UI" badge bar (116.5..117.75)
   const collapseP = easeInOutQuart(prog(frame, beat(CUE.collapse), beat(CUE.badge)));
   const badgePop = spr(frame, 0, [{ frame: beat(CUE.badge), target: 1, cfg: SPR.tactile }]);
 
@@ -57,7 +57,7 @@ export const Act5Payoff: React.FC = () => {
             zIndex: 10,
           }}
         >
-          {/* Morphing Code Editor Box that physically collapses into the 237-component pill bar */}
+          {/* Morphing Code Editor Box that physically collapses into the 246-component pill bar */}
           <At
             x={CX}
             y={CY}
@@ -182,7 +182,7 @@ export const Act5Payoff: React.FC = () => {
               </div>
             )}
 
-            {/* Collapsed Glowing Badge Bar: "237 components · React 19 · Base UI" */}
+            {/* Collapsed Glowing Badge Bar: "246 components · React 19 · Base UI" */}
             {collapseP > 0.45 && (
               <div
                 style={{

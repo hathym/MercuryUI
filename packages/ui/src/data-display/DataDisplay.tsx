@@ -37,7 +37,8 @@ export function DataTable<T extends { id: string | number }>({
 }: DataTableProps<T>) {
   const [sort, setSort] = React.useState<{ key: string; dir: 'asc' | 'desc' } | null>(null);
   const [focusedRowId, setFocusedRowId] = React.useState<string | number | null>(null);
-  const rowRefs = React.useRef<Map<string | number, HTMLTableRowElement>>(new Map());
+  const [focusedColIndex, setFocusedColIndex] = React.useState(0);
+  const cellRefs = React.useRef<Map<string, HTMLTableCellElement>>(new Map());
 
   const sorted = React.useMemo(() => {
     if (!sort) return data;
@@ -64,31 +65,49 @@ export function DataTable<T extends { id: string | number }>({
   };
 
   const isSelectable = selectedId !== undefined;
+  const keyboardEnabled = Boolean(onRowClick) || isSelectable;
   const activeRowId =
     focusedRowId !== null && sorted.some((r) => r.id === focusedRowId)
       ? focusedRowId
       : selectedId !== null && selectedId !== undefined && sorted.some((r) => r.id === selectedId)
         ? selectedId
         : sorted[0]?.id ?? null;
+  const activeColIndex = Math.max(0, Math.min(columns.length - 1, focusedColIndex));
 
-  const focusRowAt = (index: number) => {
-    const next = sorted[Math.max(0, Math.min(sorted.length - 1, index))];
-    if (!next) return;
-    setFocusedRowId(next.id);
-    rowRefs.current.get(next.id)?.focus();
+  const cellKey = (rowId: string | number, colIndex: number) => `${rowId}:${colIndex}`;
+
+  const focusCellAt = (rowIndex: number, colIndex: number) => {
+    const nextRow = sorted[Math.max(0, Math.min(sorted.length - 1, rowIndex))];
+    if (!nextRow) return;
+    const nextCol = Math.max(0, Math.min(columns.length - 1, colIndex));
+    setFocusedRowId(nextRow.id);
+    setFocusedColIndex(nextCol);
+    const key = cellKey(nextRow.id, nextCol);
+    const focus = () => cellRefs.current.get(key)?.focus();
+    if (cellRefs.current.get(key)) focus();
+    else requestAnimationFrame(focus);
+  };
+
+  const isNestedInteractive = (target: EventTarget | null, current: EventTarget) => {
+    const el = target as HTMLElement | null;
+    if (!el || el === current || !(current instanceof Node)) return false;
+    const match = el.closest(
+      'button, a, input, select, textarea, [role="button"], [role="link"], [role="checkbox"], [role="switch"], [role="combobox"], [role="menuitem"], [role="radio"]',
+    );
+    return Boolean(match && current.contains(match) && match !== current);
   };
 
   return (
     <div className={cx(styles.tableWrap, className)}>
-      <table className={styles.table} role={isSelectable ? 'grid' : undefined}>
+      <table className={styles.table} role={keyboardEnabled ? 'grid' : undefined}>
         <thead>
-          <tr role={isSelectable ? 'row' : undefined}>
+          <tr role={keyboardEnabled ? 'row' : undefined}>
             {columns.map((col) => {
               const activeSort = sort?.key === col.key ? sort.dir : undefined;
               return (
                 <th
                   key={col.key}
-                  role={isSelectable ? 'columnheader' : undefined}
+                  role={keyboardEnabled ? 'columnheader' : undefined}
                   className={styles.th}
                   style={{ textAlign: col.align ?? 'start' }}
                   aria-sort={
@@ -118,9 +137,9 @@ export function DataTable<T extends { id: string | number }>({
         </thead>
         <tbody>
           {sorted.length === 0 ? (
-            <tr role={isSelectable ? 'row' : undefined}>
+            <tr role={keyboardEnabled ? 'row' : undefined}>
               <td
-                role={isSelectable ? 'gridcell' : undefined}
+                role={keyboardEnabled ? 'gridcell' : undefined}
                 colSpan={columns.length}
                 className={styles.td}
                 style={{ textAlign: 'center', color: 'var(--mx-color-text-subtle)', padding: 24 }}
@@ -132,58 +151,80 @@ export function DataTable<T extends { id: string | number }>({
             sorted.map((row, rowIndex) => (
               <tr
                 key={row.id}
-                ref={(el) => {
-                  if (el) rowRefs.current.set(row.id, el);
-                  else rowRefs.current.delete(row.id);
-                }}
-                role={isSelectable ? 'row' : undefined}
+                role={keyboardEnabled ? 'row' : undefined}
                 aria-selected={isSelectable ? selectedId === row.id : undefined}
                 data-selected={selectedId === row.id ? '' : undefined}
                 data-interactive={onRowClick ? '' : undefined}
-                tabIndex={onRowClick ? (row.id === activeRowId ? 0 : -1) : undefined}
-                onFocus={onRowClick ? () => setFocusedRowId(row.id) : undefined}
                 onClick={
                   onRowClick
                     ? (e) => {
-                        const target = e.target as HTMLElement | null;
-                        if (target && target !== e.currentTarget && target.closest('button, a, input, select, textarea, [role="button"], [role="link"]')) {
-                          return;
-                        }
+                        if (isNestedInteractive(e.target, e.currentTarget)) return;
+                        const cell = (e.target as HTMLElement | null)?.closest('td');
+                        const colIndex = cell ? Array.from(e.currentTarget.children).indexOf(cell) : 0;
                         setFocusedRowId(row.id);
+                        setFocusedColIndex(Math.max(0, colIndex));
                         onRowClick(row);
-                      }
-                    : undefined
-                }
-                onKeyDown={
-                  onRowClick
-                    ? (e) => {
-                        if (e.target !== e.currentTarget) return;
-                        if (e.key === 'Enter' || e.key === ' ') {
-                          e.preventDefault();
-                          onRowClick(row);
-                        } else if (e.key === 'ArrowDown') {
-                          e.preventDefault();
-                          focusRowAt(rowIndex + 1);
-                        } else if (e.key === 'ArrowUp') {
-                          e.preventDefault();
-                          focusRowAt(rowIndex - 1);
-                        } else if (e.key === 'Home') {
-                          e.preventDefault();
-                          focusRowAt(0);
-                        } else if (e.key === 'End') {
-                          e.preventDefault();
-                          focusRowAt(sorted.length - 1);
-                        }
                       }
                     : undefined
                 }
                 style={onRowClick ? { cursor: 'pointer' } : undefined}
                 className={styles.tr}
               >
-                {columns.map((col) => (
+                {columns.map((col, colIndex) => (
                   <td
                     key={col.key}
-                    role={isSelectable ? 'gridcell' : undefined}
+                    ref={(el) => {
+                      const key = cellKey(row.id, colIndex);
+                      if (el) cellRefs.current.set(key, el);
+                      else cellRefs.current.delete(key);
+                    }}
+                    role={keyboardEnabled ? 'gridcell' : undefined}
+                    tabIndex={
+                      keyboardEnabled
+                        ? row.id === activeRowId && colIndex === activeColIndex
+                          ? 0
+                          : -1
+                        : undefined
+                    }
+                    onFocus={
+                      keyboardEnabled
+                        ? () => {
+                            setFocusedRowId(row.id);
+                            setFocusedColIndex(colIndex);
+                          }
+                        : undefined
+                    }
+                    onKeyDown={
+                      keyboardEnabled
+                        ? (e) => {
+                            if (e.target !== e.currentTarget) return;
+                            if ((e.key === 'Enter' || e.key === ' ') && onRowClick) {
+                              e.preventDefault();
+                              onRowClick(row);
+                            } else if (e.key === 'ArrowRight' && !e.altKey && !e.metaKey && !e.ctrlKey) {
+                              e.preventDefault();
+                              focusCellAt(rowIndex, colIndex + 1);
+                            } else if (e.key === 'ArrowLeft' && !e.altKey && !e.metaKey && !e.ctrlKey) {
+                              e.preventDefault();
+                              focusCellAt(rowIndex, colIndex - 1);
+                            } else if (e.key === 'ArrowDown' && !e.altKey && !e.metaKey && !e.ctrlKey) {
+                              e.preventDefault();
+                              focusCellAt(rowIndex + 1, colIndex);
+                            } else if (e.key === 'ArrowUp' && !e.altKey && !e.metaKey && !e.ctrlKey) {
+                              e.preventDefault();
+                              focusCellAt(rowIndex - 1, colIndex);
+                            } else if (e.key === 'Home') {
+                              e.preventDefault();
+                              if (e.ctrlKey || e.metaKey) focusCellAt(0, 0);
+                              else focusCellAt(rowIndex, 0);
+                            } else if (e.key === 'End') {
+                              e.preventDefault();
+                              if (e.ctrlKey || e.metaKey) focusCellAt(sorted.length - 1, columns.length - 1);
+                              else focusCellAt(rowIndex, columns.length - 1);
+                            }
+                          }
+                        : undefined
+                    }
                     className={styles.td}
                     style={{ textAlign: col.align ?? 'start' }}
                   >

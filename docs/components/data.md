@@ -242,7 +242,7 @@ export function Example() {
 | `onRowClick` | `(row: T) => void` | - | Callback fired when a row is activated via click or keyboard. |
 | `className` | `string` | - | Additional CSS class name applied to the root element. |
 
-**Accessibility**: Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.
+**Accessibility**: Interactive and selectable tables use role="grid" with cell-focused roving tabindex. Arrow keys move between cells; Enter or Space activates the row and ignores nested interactive controls.
 
 ---
 
@@ -261,7 +261,7 @@ export function Example() {
 }
 ```
 
-**Accessibility**: Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.
+**Accessibility**: Interactive and selectable tables use role="grid" with cell-focused roving tabindex. Arrow keys move between cells; Enter or Space activates the row and ignores nested interactive controls.
 
 ---
 

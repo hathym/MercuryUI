@@ -23,6 +23,7 @@ Run the same checks enforced by `.github/workflows/check.yml`:
 ```sh
 npm run docs:generate
 npm run typecheck
+npm run test:unit
 npm run build
 npm run check:size
 npm run pack:release --workspace @mercuryui/ui

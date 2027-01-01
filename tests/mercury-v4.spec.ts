@@ -48,7 +48,7 @@ test.describe('Mercury v4 Playground & New Components', () => {
     await expect(page).toHaveURL(/#components\/data/);
   });
 
-  test('Theme, accent, and density work end-to-end via Studio appearance settings', async ({
+  test('Theme, accent, density, and reduced motion work end-to-end via Studio appearance settings', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 844 });
@@ -60,6 +60,11 @@ test.describe('Mercury v4 Playground & New Components', () => {
     await expect(page.locator('html')).toHaveAttribute('data-accent', 'periwinkle');
     await page.getByRole('radiogroup', { name: 'Density' }).getByRole('radio', { name: 'Compact' }).click();
     await expect(page.locator('html')).toHaveAttribute('data-density', 'compact');
+
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(`${PLAYGROUND_URL}#components/forms`);
+    const thumb = page.getByRole('switch', { name: 'Auto-save' }).locator('[data-motion]');
+    await expect(thumb).toHaveAttribute('data-motion', 'reduced');
   });
 
   test('Signature components: LiquidButton, LiquidTabs, ExpandableCard, FluidBottomSheet, DynamicIsland', async ({
@@ -203,17 +208,42 @@ test.describe('Mercury v4 Playground & New Components', () => {
     });
   });
 
-  test('LineChart renders and settles solid stroke cleanly in Data section', async ({ page }) => {
-    await page.emulateMedia({ colorScheme: 'dark' });
+  test('LineChart draw-in uses normalized pathLength and never repeats dashes on wide charts', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'no-preference' });
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(`${PLAYGROUND_URL}#components/data`);
     const chart = page.locator('#sec-data-charts svg[role="img"]').first();
     await expect(chart).toBeVisible();
+
+    const mid = await chart.evaluate((el) => {
+      const svg = el as SVGSVGElement;
+      const p = svg.querySelector('path[pathLength]');
+      if (!p) return null;
+      const cs = getComputedStyle(p);
+      return {
+        svgWidth: Number(svg.getAttribute('width') ?? svg.getBoundingClientRect().width),
+        pathLength: p.getAttribute('pathLength'),
+        strokeDasharray: cs.strokeDasharray,
+        strokeDashoffset: parseFloat(cs.strokeDashoffset),
+      };
+    });
+
+    expect(mid).not.toBeNull();
+    expect(mid!.svgWidth).toBeGreaterThan(400);
+    expect(mid!.pathLength).toBe('100');
+    if (mid!.strokeDasharray !== 'none') {
+      const [dash, gap] = mid!.strokeDasharray.split(/[\s,]+/).map(parseFloat);
+      expect(dash).toBeGreaterThanOrEqual(100);
+      expect(gap ?? dash).toBeGreaterThanOrEqual(100);
+    }
+
     await page.waitForTimeout(950);
     const settled = await chart.evaluate((el) => {
       const p = el.querySelector('path[pathLength]');
       return p ? getComputedStyle(p).strokeDasharray : null;
     });
-    expect(settled === null || settled === 'none').toBe(true);
+    expect(settled).toBe('none');
   });
 });

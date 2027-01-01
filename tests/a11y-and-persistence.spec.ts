@@ -61,30 +61,57 @@ test('DataTable exposes grid semantics, roving tabIndex, arrow navigation, and n
   await expect(rows.nth(0)).toHaveAttribute('aria-selected', 'true');
   await expect(rows.nth(1)).toHaveAttribute('aria-selected', 'false');
 
-  // Exactly one row is a tab stop (roving tabindex).
-  await expect(grid.locator('tbody tr[tabindex="0"]')).toHaveCount(1);
-  await expect(grid.locator('tbody tr[tabindex="-1"]')).toHaveCount(2);
+  // Exactly one cell is a tab stop (roving tabindex).
+  await expect(grid.locator('tbody td[tabindex="0"]')).toHaveCount(1);
+  await expect(grid.locator('tbody td[tabindex="-1"]')).toHaveCount(5);
 
-  await rows.nth(0).focus();
+  const cell = (row: number, col: number) => rows.nth(row).getByRole('gridcell').nth(col);
+  await cell(0, 0).focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(cell(0, 1)).toBeFocused();
   await page.keyboard.press('ArrowDown');
-  await expect(rows.nth(1)).toBeFocused();
+  await expect(cell(1, 1)).toBeFocused();
+  await page.keyboard.press('ArrowLeft');
+  await expect(cell(1, 0)).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.getByTestId('table-selected')).toHaveText('b');
   await expect(rows.nth(1)).toHaveAttribute('aria-selected', 'true');
 
-  await page.keyboard.press('End');
-  await expect(rows.nth(2)).toBeFocused();
+  await page.keyboard.press('Control+End');
+  await expect(cell(2, 1)).toBeFocused();
   await page.keyboard.press('Space');
   await expect(page.getByTestId('table-selected')).toHaveText('c');
   await expect(rows.nth(2)).toHaveAttribute('aria-selected', 'true');
 
   await page.keyboard.press('Home');
-  await expect(rows.nth(0)).toBeFocused();
+  await expect(cell(2, 0)).toBeFocused();
+  await page.keyboard.press('ArrowUp');
+  await expect(cell(1, 0)).toBeFocused();
+  await page.keyboard.press('Control+Home');
+  await expect(cell(0, 0)).toBeFocused();
+  await page.keyboard.press('End');
+  await expect(cell(0, 1)).toBeFocused();
 
-  // Pressing Enter on a nested button activates the button, not the row handler.
+  // Pressing Enter or clicking a nested button activates the button, not the row handler.
   await rows.nth(0).getByRole('button', { name: 'Inspect Alpha' }).press('Enter');
   await expect(page.getByTestId('table-nested')).toHaveText('1');
   await expect(page.getByTestId('table-selected')).toHaveText('c');
+
+  await rows.nth(0).getByRole('button', { name: 'Inspect Alpha' }).click();
+  await expect(page.getByTestId('table-nested')).toHaveText('2');
+  await expect(page.getByTestId('table-selected')).toHaveText('c');
+
+  // Selected row keeps its selected background when a cell inside it has focus.
+  await cell(2, 0).click();
+  const rowColors = await grid.evaluate((el) => {
+    const selected = el.querySelector('tbody tr[data-selected]')!;
+    const unselected = el.querySelector('tbody tr:not([data-selected])')!;
+    return {
+      selectedBg: getComputedStyle(selected).backgroundColor,
+      unselectedBg: getComputedStyle(unselected).backgroundColor,
+    };
+  });
+  expect(rowColors.selectedBg).not.toBe(rowColors.unselectedBg);
 });
 
 test('TreeView implements roving tabindex and full arrow-key navigation', async ({ page }) => {

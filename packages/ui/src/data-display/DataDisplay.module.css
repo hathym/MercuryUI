@@ -54,6 +54,11 @@
     padding: 14px 16px;
     border-bottom: 1px solid var(--mx-color-rim-subtle);
     color: var(--mx-color-text);
+
+    &:focus-visible {
+      outline: 2px solid var(--mx-color-focus);
+      outline-offset: -2px;
+    }
   }
 
   .tr {
@@ -63,9 +68,7 @@
     @media (hover: hover) {
       &:hover { background: var(--mx-color-surface-subtle); }
     }
-    &[data-interactive]:focus-visible {
-      outline: 2px solid var(--mx-color-focus);
-      outline-offset: -2px;
+    &[data-interactive]:not([data-selected]):focus-within {
       background: var(--mx-color-surface-subtle);
     }
     &[data-selected] {

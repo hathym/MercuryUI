@@ -437,7 +437,7 @@ for (let b = 106; b < 119; b++) {
     renderBassNote(b, ch.bass, 3.0, 0.29, 1.05);
   }
 }
-// Gentle rising shimmer under JSX snippet & 237-component collapse
+// Gentle rising shimmer under JSX snippet & 246-component collapse
 [69, 72, 76, 79, 81, 84, 88].forEach((m, i) =>
   renderArpNote(114.0 + i * 0.75, m, 0.17 + i * 0.015, -0.28 + i * 0.09),
 );

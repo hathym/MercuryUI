@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 const PLAYGROUND_URL = '/tests/playground.html';
+const QA_DIR = 'test-results/screenshots/qa';
 
 function relativeLuminance(rgb: [number, number, number]): number {
   const s = rgb.map((v) => {
@@ -17,6 +18,41 @@ function contrastRatio(a: [number, number, number], b: [number, number, number])
 }
 
 test.describe('Mercury Craft & Production QA', () => {
+  test('button roundness refined while signature liquid components stay capsule', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 844 });
+    await page.goto(`${PLAYGROUND_URL}#components/signature`);
+
+    // LiquidButton stays capsule (pill radius)
+    const liquidRadius = await page
+      .getByRole('button', { name: 'Publish release' })
+      .evaluate((el) => parseFloat(getComputedStyle(el).borderTopLeftRadius));
+    expect(liquidRadius).toBeGreaterThanOrEqual(20);
+
+    // Essential expression uses the refined non-pill button radius.
+    await page.getByRole('button', { name: 'Studio appearance settings' }).click();
+    await page.getByRole('radiogroup', { name: 'Expression level' }).getByRole('radio', { name: 'Essential' }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-expression', 'essential');
+    await page.keyboard.press('Escape');
+    await page.goto(`${PLAYGROUND_URL}#components/foundations`);
+    await expect(page.getByRole('heading', { name: 'Foundations' })).toBeVisible();
+    const tokenRadius = await page.evaluate(() =>
+      parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--mx-radius-button')),
+    );
+    expect(tokenRadius).toBeGreaterThanOrEqual(10);
+    expect(tokenRadius).toBeLessThanOrEqual(14);
+    const squircleRadius = await page
+      .locator('#sec-core-buttons')
+      .getByRole('button', { name: 'Squircle' })
+      .evaluate((el) => parseFloat(getComputedStyle(el).borderTopLeftRadius));
+    expect(squircleRadius).toBeGreaterThanOrEqual(10);
+    expect(squircleRadius).toBeLessThanOrEqual(14);
+    await page.goto(`${PLAYGROUND_URL}#components/signature`);
+    const liquidAfter = await page
+      .getByRole('button', { name: 'Publish release' })
+      .evaluate((el) => parseFloat(getComputedStyle(el).borderTopLeftRadius));
+    expect(liquidAfter).toBeGreaterThanOrEqual(20);
+  });
+
   test('secondary and subtle text achieve WCAG AA (>= 4.5:1) in dark and light themes', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 844 });
     await page.goto(PLAYGROUND_URL);
@@ -88,20 +124,10 @@ test.describe('Mercury Craft & Production QA', () => {
       expect(state.rootInert).toBe(true);
       expect(state.overflow).toBe('hidden');
 
-      const diag = await dialog.evaluate((el) => ({
-        dialogInert: Boolean(el.closest('[inert]')),
-        parentInert: Boolean(el.parentElement?.inert),
-        activeTag: document.activeElement?.tagName,
-        focusables: el.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),[tabindex]:not([tabindex="-1"])').length,
-      }));
       for (let i = 0; i < 12; i++) {
         await page.keyboard.press('Tab');
-        const info = await dialog.evaluate((el) => ({
-          inside: el.contains(document.activeElement),
-          tag: document.activeElement?.tagName,
-          role: document.activeElement?.getAttribute('role'),
-        }));
-        expect(info.inside, `Tab #${i} escaped ${dialogName} to ${info.tag} (role=${info.role}); before=${JSON.stringify(diag)}`).toBe(true);
+        const inside = await dialog.evaluate((el) => el.contains(document.activeElement));
+        expect(inside).toBe(true);
       }
 
       for (let i = 0; i < 6; i++) {
@@ -203,5 +229,51 @@ test.describe('Mercury Craft & Production QA', () => {
         }),
       )
       .toBeLessThanOrEqual(2);
+  });
+
+  test('capture desktop, tablet, mobile, light/dark & overlay QA screenshots', async ({ page }) => {
+    test.setTimeout(60_000);
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(PLAYGROUND_URL);
+    await expect(page.getByRole('heading', { name: /Hold the/i })).toBeVisible();
+    await page.getByRole('button', { name: 'Switch to dark theme' }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await page.waitForTimeout(450);
+    await page.screenshot({ path: `${QA_DIR}/desktop-dark-signature.png` });
+
+    await page.getByRole('button', { name: 'Switch to light theme' }).click();
+    await page.goto(`${PLAYGROUND_URL}#components/foundations`);
+    await expect(page.getByRole('heading', { name: 'Foundations' })).toBeVisible();
+    await page.waitForTimeout(350);
+    await page.screenshot({ path: `${QA_DIR}/desktop-light-foundations.png` });
+
+    await page.getByRole('button', { name: 'Switch to dark theme' }).click();
+    await page.goto(`${PLAYGROUND_URL}#components/data`);
+    await expect(page.getByRole('heading', { name: 'Data & Charts' })).toBeVisible();
+    await page.waitForTimeout(600);
+    await page.screenshot({ path: `${QA_DIR}/desktop-dark-data.png` });
+
+    await page.keyboard.press('Control+k');
+    await page.keyboard.type('Liquid');
+    await page.waitForTimeout(250);
+    await page.screenshot({ path: `${QA_DIR}/desktop-dark-command.png` });
+    await page.keyboard.press('Escape');
+
+    await page.goto(`${PLAYGROUND_URL}#components/signature`);
+    await page.getByRole('button', { name: /Release 4\.2/ }).click();
+    await page.waitForTimeout(350);
+    await page.screenshot({ path: `${QA_DIR}/desktop-dark-expanded.png` });
+    await page.keyboard.press('Escape');
+
+    await page.setViewportSize({ width: 768, height: 900 });
+    await page.waitForTimeout(250);
+    await page.screenshot({ path: `${QA_DIR}/tablet-dark-signature.png` });
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForTimeout(250);
+    await page.screenshot({ path: `${QA_DIR}/mobile-dark-signature.png` });
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow).toBeLessThanOrEqual(1);
   });
 });

@@ -98,7 +98,7 @@ export const CUE = {
   snippet1: 113.0,
   snippet2: 113.6,
   snippet3: 114.2,
-  collapse: 116.5, //    code collapses into glowing "237 components · React 19 · Base UI" pill
+  collapse: 116.5, //    code collapses into glowing "246 components · React 19 · Base UI" pill
   badge: 117.75,
   finalChord: 119.5,
   wipe: 119.5, //        Ink -> Milk radial wipe on final Fmaj9 chord

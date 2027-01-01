@@ -634,6 +634,9 @@ function accessibilityNotes(name, kind, cat) {
   if (cat === 'navigation') {
     return 'Implements roving keyboard focus (Arrow keys, Home, End) and semantic ARIA landmarks or tablist roles.';
   }
+  if (name === 'DataTable' || name === 'SortableTable') {
+    return 'Interactive and selectable tables use role="grid" with cell-focused roving tabindex. Arrow keys move between cells; Enter or Space activates the row and ignores nested interactive controls.';
+  }
   if (cat === 'data') {
     return 'Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.';
   }

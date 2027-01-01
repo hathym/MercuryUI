@@ -14,7 +14,7 @@ function mercuryThemeHeadPlugin() {
         {
           tag: 'script',
           injectTo: 'head' as const,
-          children: getMercuryThemeInitScript({ defaultTheme: 'system' }),
+          children: getMercuryThemeInitScript({ defaultTheme: 'light' }),
         },
       ];
     },

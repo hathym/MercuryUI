@@ -161,7 +161,7 @@ add(CUE.snippet1, 'tap', CX - 160, -13, 1.2, 'snippet line 1');
 add(CUE.snippet2, 'tap', CX, -13, 1.1, 'snippet line 2');
 add(CUE.snippet3, 'tap', CX - 100, -13, 1.0, 'snippet line 3');
 add(CUE.collapse + 0.8, 'whoosh', CX, -8, 0.95, 'code collapses into badge bar');
-add(CUE.badge, 'snap', CX, -3, 0.9, '237 components badge locks');
+add(CUE.badge, 'snap', CX, -3, 0.9, '246 components badge locks');
 add(CUE.wipe, 'whoosh', CX, -10, 0.82, 'Ink -> Milk radial wipe');
 add(CUE.lockup, 'chime', CX, -8, 1.0, 'MercuryUI lockup resolve');
 

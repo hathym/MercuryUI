@@ -2,6 +2,17 @@
 
 Notable changes to `@mercuryui/ui` are documented here. Releases follow Semantic Versioning.
 
+## Unreleased
+
+### Added
+- `DataTable` cell-focused keyboard grid: roving `tabIndex` on `gridcell`s, `ArrowLeft`/`ArrowRight`/`ArrowUp`/`ArrowDown`, `Home`/`End` within the row, and `Ctrl+Home`/`Ctrl+End` to the grid extremes. Row click, `Enter`/`Space` activation, and nested-control isolation are unchanged.
+
+### Changed
+- Playground theme pre-paint now uses the same `defaultTheme: 'light'` as `ThemeProvider`. The Playwright playground harness injects the same `getMercuryThemeInitScript()` before first paint.
+- Playwright ignores `tests/unit` so `npm test` runs only the browser suite. Unit cases stay on `npm run test:unit`.
+- Restored mercury-craft button-roundness and QA screenshot coverage, LineChart `pathLength` draw-in assertions, and v4 reduced-motion theme coverage.
+- Documented `DataTable` keyboard behavior in `docs/accessibility.md`. Compatibility aliases and experimental root re-exports remain a later version decision. WebKit stays on `review.spec.ts` because the extra specs did not stay green in the combined Playwright run.
+
 ## 0.4.4
 
 ### Added
@@ -18,18 +29,9 @@ Notable changes to `@mercuryui/ui` are documented here. Releases follow Semantic
 ### Fixed
 - `useModalA11y`: excluded `tabIndex < 0` elements (such as `CommandPalette` option buttons and roving grid/tree controls) from the Tab focus trap list so `Tab` cannot escape single-tabstop modals to `BODY`.
 - Upgraded `tests/a11y-and-persistence.spec.ts` to execute `getMercuryThemeInitScript()` against `localStorage` and assert DOM attributes, plus `DataTable` arrow-key/gridcell checks.
+- CI: made the MorphingFab scroll check and Lightbox swipe more resilient so GitHub Check and the `v0.4.4` publish could pass (commit `4dd4781`).
 
 ## 0.4.3
-
-### Added
-- Repository metadata (`repository`, `homepage`, `bugs`) in `packages/ui/package.json` for npm OIDC provenance (commit `5c96d1d`).
-- Release commit `cdcf29e` (`246` exports).
-
-### Changed
-- `DataTable`: guarded `onClick` so bubbled clicks from nested interactive controls do not hijack row selection (commit `a52456a`).
-- Updated `ImageZoom` and `Calendar`/`DataTable`/`TreeView` accessibility tests (commit `a52456a`).
-
-## 0.4.2
 
 ### Added
 - Per-module CSS splitting in the published package (`cssCodeSplit: true`) with side-effect CSS imports so unused component and Swiper styles tree-shake automatically (`@mercuryui/ui/styles.css` remains available as an optional combined bundle).
@@ -38,21 +40,30 @@ Notable changes to `@mercuryui/ui` are documented here. Releases follow Semantic
 - Playwright accessibility & persistence suite (`tests/a11y-and-persistence.spec.ts`) covering `Calendar`, `DataTable`, `TreeView`, `ImageZoom`, `sound.ts`, `customAccent`, and `getMercuryThemeInitScript()`.
 - `Calendar`: APG grid semantics (`role="grid"`, `row`, `columnheader`, `gridcell`), single roving `tabIndex`, and `Arrow`/`Home`/`End`/`PageUp`/`PageDown` navigation.
 - `DataTable`: `role="grid"` and `aria-selected` on selectable rows.
+- Repository metadata (`repository`, `homepage`, `bugs`) in `packages/ui/package.json` for npm OIDC provenance (commit `5c96d1d`).
 
-## 0.4.1
+### Changed
+- Release commit `cdcf29e` published `@mercuryui/ui` v0.4.3 with 246 exports.
+- `DataTable`: guarded `onClick` so bubbled clicks from nested interactive controls do not hijack row selection (commit `a52456a`).
+- Updated `ImageZoom` and `Calendar`/`DataTable`/`TreeView` accessibility tests (commit `a52456a`).
+- Docs and README export count updated from 243 to 246.
+
+## 0.4.2
 
 ### Added
 - Dedicated `@mercuryui/ui/experimental` subpath export for the 14 experimental controls (retained on the root entry for compatibility).
 - `VirtualizedList` `getItemKey` prop (defaulting to `item.id` when available) and `requestAnimationFrame`-throttled scroll updates.
 - Tarball release smoke test (`npm run smoke:release --workspace @mercuryui/ui`) wired into CI alongside `docs:generate` drift checks and `pack:release`.
-- `engines: { "node": ">=24" }` in root `package.json`, plus `CHANGELOG.md`, `CONTRIBUTING.md`, and `SECURITY.md`.
+- Pre-paint theme initialization script in the playground `index.html` and documented for consumers.
+- `engines: { "node": ">=24" }` in root `package.json`.
+- Repository `CHANGELOG.md`, `CONTRIBUTING.md`, and `SECURITY.md`.
 
 ### Changed
-- Release bundler (`scripts/build-ui-release.mjs`) emits multi-module tree-shakeable ESM (`preserveModules: true`) while preserving single-file `@mercuryui/ui/styles.css`.
+- Release bundler (`scripts/build-ui-release.mjs`) emits multi-module tree-shakeable ESM (`preserveModules: true`) while preserving single-file `@mercuryui/ui/styles.css`. The published CSS bundle was still combined (`cssCodeSplit: false`) in this release.
 - Expanded `scripts/check-size.mjs` budgets to cover signature, toast, experimental, and form controls.
 - Marked `apps/playground/package.json` as `"private": true`.
 - Converted `.github/workflows/pages.yml` to manual `workflow_dispatch` so Cloudflare Workers is the single automatic production deployment.
-- Updated `docs/getting-started.md`, `README.md`, `docs/accessibility.md`, `docs/theming-and-expression.md`, and `DemoUsage.tsx` to match runtime tokens and export count (243 at 0.4.1; 246 from 0.4.2).
+- Updated `docs/getting-started.md`, `README.md`, `docs/accessibility.md`, `docs/theming-and-expression.md`, and `DemoUsage.tsx` to match runtime tokens, export count (243), and npm vs. workspace setup.
 
 ### Fixed
 - Restored `localStorage['mx-sound']` preference on initialization in `packages/ui/src/motion/sound.ts`.
@@ -62,6 +73,9 @@ Notable changes to `@mercuryui/ui` are documented here. Releases follow Semantic
 - `Calendar`: replaced `role="application"` with `role="group"`, added full-date `aria-label` attributes, and shifted the displayed month when clicking overflow dates.
 - `CommandPalette`: added `role="combobox"`, `aria-autocomplete="list"`, `aria-expanded`, `aria-controls`, `aria-activedescendant`, and grouped `role="listbox"` semantics.
 - `ImageZoom`: removed invalid click-to-pointer cast and handled keyboard center-origin toggling cleanly.
+
+## 0.4.1
+- Release `@mercuryui/ui` v0.4.1 (commit `7377cc2`).
 
 ## 0.4.0
 - Release `@mercuryui/ui` v0.4.0 (commit `e1128c4`).

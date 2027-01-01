@@ -7585,7 +7585,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
       }
     ],
     "demoRoute": "#components/data/sec-data-table",
-    "accessibility": "Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.",
+    "accessibility": "Interactive and selectable tables use role=\"grid\" with cell-focused roving tabindex. Arrow keys move between cells; Enter or Space activates the row and ignores nested interactive controls.",
     "importCode": "import { DataTable } from '@mercuryui/ui';",
     "usageCode": "import { DataTable } from '@mercuryui/ui';\n\nexport function Example() {\n  return <DataTable data={[]} columns={[]} />;\n}"
   },
@@ -7602,7 +7602,7 @@ export const COMPONENT_DOCS: ComponentDocEntry[] = [
     "extendsClause": "",
     "props": [],
     "demoRoute": "#components/data/sec-data-table",
-    "accessibility": "Supports keyboard scrubbing or sorting, tabular numerals, and WCAG AA+ surface contrast in light and dark themes.",
+    "accessibility": "Interactive and selectable tables use role=\"grid\" with cell-focused roving tabindex. Arrow keys move between cells; Enter or Space activates the row and ignores nested interactive controls.",
     "importCode": "import { SortableTable } from '@mercuryui/ui';",
     "usageCode": "import { SortableTable } from '@mercuryui/ui';\n\nexport function Example() {\n  return <SortableTable />;\n}"
   },
