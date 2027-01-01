@@ -2,7 +2,7 @@
 
 Notable changes to `@mercuryui/ui` are documented here. Releases follow Semantic Versioning.
 
-## Unreleased
+## 0.4.5
 
 ### Added
 - `DataTable` cell-focused keyboard grid: roving `tabIndex` on `gridcell`s, `ArrowLeft`/`ArrowRight`/`ArrowUp`/`ArrowDown`, `Home`/`End` within the row, and `Ctrl+Home`/`Ctrl+End` to the grid extremes. Row click, `Enter`/`Space` activation, and nested-control isolation are unchanged.

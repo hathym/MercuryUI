@@ -5,7 +5,7 @@ Tactile React components with soft surfaces, spring motion, and controls that re
 ## Install
 
 ```sh
-npm install @mercuryui/ui@0.4.4
+npm install @mercuryui/ui@0.4.5
 ```
 
 Import `@mercuryui/ui/tokens.css` once in your app entry. Component CSS is imported automatically per module so bundlers tree-shake unused styles (and `@mercuryui/ui/styles.css` remains available as a combined bundle).
