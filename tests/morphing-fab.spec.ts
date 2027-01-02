@@ -29,53 +29,64 @@ test.describe('MorphingFab spring morph and stability', () => {
     expect(beforeTile).not.toBeNull();
     expect(beforeSurface).not.toBeNull();
 
-    // Start sampling surface geometry across rAF frames during open (timer starts once morph begins)
-    const openSamplesPromise = surface.evaluate(
-      (el) =>
-        new Promise<
-          Array<{ t: number; w: number; h: number; r: number; tileH: number; active: boolean }>
-        >((resolve) => {
-          const tileEl = el.parentElement?.parentElement as HTMLElement;
-          const samples: Array<{
-            t: number;
-            w: number;
-            h: number;
-            r: number;
-            tileH: number;
-            active: boolean;
-          }> = [];
-          const created = performance.now();
-          let morphStart: number | null = null;
+    // Install rAF open sampler synchronously in the browser BEFORE clicking trigger (eliminates evaluate/click race)
+    await surface.evaluate((el) => {
+      const tileEl = el.parentElement?.parentElement as HTMLElement;
+      const samples: Array<{
+        t: number;
+        w: number;
+        h: number;
+        r: number;
+        tileH: number;
+        active: boolean;
+      }> = [];
+      const created = performance.now();
+      let morphStart: number | null = null;
+      const record = () => {
+        const now = performance.now();
+        const rect = el.getBoundingClientRect();
+        const cs = getComputedStyle(el);
+        const active =
+          el.getAttribute('data-open') === 'true' || el.hasAttribute('data-morphing');
+        if (active && morphStart === null) morphStart = now;
+        samples.push({
+          t: Math.round(now - (morphStart ?? created)),
+          w: Math.round(rect.width * 10) / 10,
+          h: Math.round(rect.height * 10) / 10,
+          r: Math.round(parseFloat(cs.borderTopLeftRadius) * 10) / 10,
+          tileH: Math.round(tileEl.getBoundingClientRect().height * 10) / 10,
+          active,
+        });
+        return now;
+      };
+      (window as unknown as { __fabOpenSamples?: Promise<typeof samples> }).__fabOpenSamples =
+        new Promise((resolve) => {
           const sample = () => {
-            const now = performance.now();
-            const rect = el.getBoundingClientRect();
-            const cs = getComputedStyle(el);
-            const active =
-              el.getAttribute('data-open') === 'true' || el.hasAttribute('data-morphing');
-            if (active && morphStart === null) morphStart = now;
-            samples.push({
-              t: Math.round(now - (morphStart ?? created)),
-              w: Math.round(rect.width * 10) / 10,
-              h: Math.round(rect.height * 10) / 10,
-              r: Math.round(parseFloat(cs.borderTopLeftRadius) * 10) / 10,
-              tileH: Math.round(tileEl.getBoundingClientRect().height * 10) / 10,
-              active,
-            });
+            const now = record();
             const done =
               (morphStart !== null && now - morphStart >= 520) || now - created >= 2500;
-            if (!done) {
-              requestAnimationFrame(sample);
-            } else {
-              resolve(samples);
-            }
+            if (!done) requestAnimationFrame(sample);
+            else resolve(samples);
           };
+          record();
           requestAnimationFrame(sample);
-        }),
-    );
+        });
+    });
 
     await trigger.click();
 
-    const openSamples = (await openSamplesPromise).filter((s) => s.active);
+    const openSamples = (
+      await page.evaluate(
+        () =>
+          (
+            window as unknown as {
+              __fabOpenSamples: Promise<
+                Array<{ t: number; w: number; h: number; r: number; tileH: number; active: boolean }>
+              >;
+            }
+          ).__fabOpenSamples,
+      )
+    ).filter((s) => s.active);
     expect(openSamples.length).toBeGreaterThanOrEqual(3);
 
     // Verify we observed intermediate heights strictly between collapsed and expanded (true animation, not 1-frame snap)
@@ -104,59 +115,63 @@ test.describe('MorphingFab spring morph and stability', () => {
     await expect(closeBtn).toBeVisible();
     await expect(studio.getByRole('button', { name: 'Tangerine' })).toBeVisible();
 
-    // Now sample close animation across rAF frames (timer starts once close begins)
-    const closeSamplesPromise = surface.evaluate(
-      (el) =>
-        new Promise<
-          Array<{ t: number; w: number; h: number; r: number; tileH: number; morphing: boolean }>
-        >((resolve) => {
-          const tileEl = el.parentElement?.parentElement as HTMLElement;
-          const samples: Array<{
-            t: number;
-            w: number;
-            h: number;
-            r: number;
-            tileH: number;
-            morphing: boolean;
-          }> = [];
-          const created = performance.now();
-          let closeStart: number | null = null;
-          const record = () => {
-            const now = performance.now();
-            const rect = el.getBoundingClientRect();
-            const cs = getComputedStyle(el);
-            const morphing = el.hasAttribute('data-morphing');
-            const closing = el.getAttribute('data-open') !== 'true';
-            if (closing && closeStart === null) closeStart = now;
-            samples.push({
-              t: Math.round(now - (closeStart ?? created)),
-              w: Math.round(rect.width * 10) / 10,
-              h: Math.round(rect.height * 10) / 10,
-              r: Math.round(parseFloat(cs.borderTopLeftRadius) * 10) / 10,
-              tileH: Math.round(tileEl.getBoundingClientRect().height * 10) / 10,
-              morphing,
-            });
-            return now;
-          };
+    // Wait for open spring to settle, then install close sampler synchronously BEFORE clicking closeBtn
+    await expect(surface).not.toHaveAttribute('data-morphing');
+    await surface.evaluate((el) => {
+      const tileEl = el.parentElement?.parentElement as HTMLElement;
+      const samples: Array<{
+        t: number;
+        w: number;
+        h: number;
+        r: number;
+        tileH: number;
+        morphing: boolean;
+      }> = [];
+      const created = performance.now();
+      let closeStart: number | null = null;
+      const record = () => {
+        const now = performance.now();
+        const rect = el.getBoundingClientRect();
+        const cs = getComputedStyle(el);
+        const morphing = el.hasAttribute('data-morphing');
+        const closing = el.getAttribute('data-open') !== 'true';
+        if (closing && closeStart === null) closeStart = now;
+        samples.push({
+          t: Math.round(now - (closeStart ?? created)),
+          w: Math.round(rect.width * 10) / 10,
+          h: Math.round(rect.height * 10) / 10,
+          r: Math.round(parseFloat(cs.borderTopLeftRadius) * 10) / 10,
+          tileH: Math.round(tileEl.getBoundingClientRect().height * 10) / 10,
+          morphing,
+        });
+        return now;
+      };
+      (window as unknown as { __fabCloseSamples?: Promise<typeof samples> }).__fabCloseSamples =
+        new Promise((resolve) => {
           const sample = () => {
             const now = record();
             const done =
               (closeStart !== null && now - closeStart >= 520) || now - created >= 2500;
-            if (!done) {
-              requestAnimationFrame(sample);
-            } else {
-              resolve(samples);
-            }
+            if (!done) requestAnimationFrame(sample);
+            else resolve(samples);
           };
-          // Capture the settled expanded frame synchronously before closeBtn.click() fires.
           record();
           requestAnimationFrame(sample);
-        }),
-    );
+        });
+    });
 
     await closeBtn.click();
 
-    const closeSamples = await closeSamplesPromise;
+    const closeSamples = await page.evaluate(
+      () =>
+        (
+          window as unknown as {
+            __fabCloseSamples: Promise<
+              Array<{ t: number; w: number; h: number; r: number; tileH: number; morphing: boolean }>
+            >;
+          }
+        ).__fabCloseSamples,
+    );
     const closeMinH = Math.min(...closeSamples.map((s) => s.h));
     const closeMaxH = Math.max(...closeSamples.map((s) => s.h));
     expect(closeMaxH - closeMinH).toBeGreaterThan(50);
