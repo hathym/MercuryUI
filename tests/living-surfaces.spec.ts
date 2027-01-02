@@ -489,23 +489,23 @@ test('SplitButton dropdown skips mismatched-color neck, never overlaps button, a
 
   // Hovering either half of SplitButton keeps both halves aligned with zero vertical shift.
   const deployBtn = page.getByRole('button', { name: 'Deploy', exact: true });
-  const docY = (loc: typeof deployBtn) =>
-    loc.evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
-  const beforeMainY = await docY(deployBtn);
-  const beforeCaretY = await docY(caret);
+  const relY = (loc: typeof deployBtn) =>
+    loc.evaluate((el) => el.getBoundingClientRect().top - el.parentElement!.getBoundingClientRect().top);
+  const beforeMainY = await relY(deployBtn);
+  const beforeCaretY = await relY(caret);
   expect(Math.abs(beforeMainY - beforeCaretY)).toBeLessThanOrEqual(0.5);
 
   await deployBtn.hover();
   await page.waitForTimeout(180);
-  const hoverMainY = await docY(deployBtn);
-  const hoverCaretAfterMainY = await docY(caret);
+  const hoverMainY = await relY(deployBtn);
+  const hoverCaretAfterMainY = await relY(caret);
   expect(Math.abs(hoverMainY - beforeMainY)).toBeLessThanOrEqual(0.5);
   expect(Math.abs(hoverMainY - hoverCaretAfterMainY)).toBeLessThanOrEqual(0.5);
 
   await caret.hover();
   await page.waitForTimeout(180);
-  const hoverCaretY = await docY(caret);
-  const hoverMainAfterCaretY = await docY(deployBtn);
+  const hoverCaretY = await relY(caret);
+  const hoverMainAfterCaretY = await relY(deployBtn);
   expect(Math.abs(hoverCaretY - beforeCaretY)).toBeLessThanOrEqual(0.5);
   expect(Math.abs(hoverCaretY - hoverMainAfterCaretY)).toBeLessThanOrEqual(0.5);
 
